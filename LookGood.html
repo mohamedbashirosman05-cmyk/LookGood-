@@ -377,11 +377,11 @@ h3.sh{margin:12px 4px 4px;font-size:.76rem;text-transform:uppercase;letter-spaci
 <section id="onb" class="screen hidden" aria-label="Über dich">
   <div class="wrap">
     <div class="ohead"><button class="back" id="oback" type="button" aria-label="Zurück"><svg viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg></button><div class="prog"><i id="pbar"></i></div></div>
-    <div class="step" data-s="0"><h2>Wie sollen wir dich nennen?</h2><p class="sub">So spricht dich dein Stylist an.</p>
-      <label>Spitzname<input id="oNick" type="text" autocomplete="nickname" maxlength="20"></label></div>
-    <div class="step hidden" data-s="1"><h2>Wie heißt du?</h2>
+    <div class="step" data-s="0"><h2>Wie heißt du?</h2>
       <label>Vorname<input id="oFirst" type="text" autocomplete="given-name" maxlength="30"></label>
       <label>Nachname<input id="oLast" type="text" autocomplete="family-name" maxlength="40"></label></div>
+    <div class="step hidden" data-s="1"><h2>Wie sollen wir dich nennen?</h2><p class="sub">So spricht dich dein Stylist an.</p>
+      <label>Spitzname<input id="oNick" type="text" autocomplete="nickname" maxlength="20"></label></div>
     <div class="step hidden" data-s="2"><h2>Wann hast du Geburtstag?</h2>
       <div class="datef" id="oBirthF"><span id="oBirthT"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><input id="oBirth" type="date" min="1920-01-01" aria-label="Geburtsdatum"></div>
       <h3 style="margin-top:14px">Geschlecht</h3>
@@ -895,6 +895,7 @@ D["Über dich"]="About you|À propos de toi|Sobre ti|Sobre ti|عنك|आपक�
 D["Profil"]="Profile|Profil|Perfil|Perfil|الملف الشخصي|प्रोफ़ाइल|个人资料";
 D["Look Good wird gestartet"]="Look Good is starting|Look Good démarre|Look Good se está iniciando|O Look Good está a iniciar|يتم تشغيل Look Good|Look Good शुरू हो रहा है|Look Good 正在启动";
 D["Hier sprichst du bald mit deinem Stylisten."]="You'll soon chat with your stylist here.|Tu parleras bientôt à ton styliste ici.|Pronto hablarás aquí con tu estilista.|Em breve vais falar aqui com o teu estilista.|ستتحدث هنا قريبًا مع مصمّمك.|यहाँ जल्द ही आप अपने स्टाइलिस्ट से बात करेंगे।|你很快就能在这里与造型师聊天。";
+D["Der KI-Server ist noch nicht eingerichtet. Öffne die Online-Ansicht oder verbinde den Server (siehe README)."]="The AI server isn't set up yet. Open the online view or connect the server (see README).|Le serveur IA n'est pas encore configuré. Ouvre la vue en ligne ou connecte le serveur (voir README).|El servidor de la IA aún no está configurado. Abre la vista en línea o conecta el servidor (ver README).|O servidor da IA ainda não está configurado. Abre a vista online ou liga o servidor (ver README).|لم يتم إعداد خادم الذكاء الاصطناعي بعد. افتح العرض عبر الإنترنت أو اربط الخادم (انظر README).|AI सर्वर अभी सेट नहीं है। ऑनलाइन व्यू खोलें या सर्वर जोड़ें (README देखें)।|AI 服务器尚未设置。请打开在线视图或连接服务器（见 README）。";
 for(var k in D)D[k]=D[k].split("|");
 
 var LN=["Deutsch","English","Français","Español","Português","العربية","हिन्दी","中文"],LC=["de","en","fr","es","pt","ar","hi","zh"],LW="";
@@ -1197,16 +1198,16 @@ function pwStrong(p){return p.length>=8&&/[a-z]/.test(p)&&/[A-Z]/.test(p)&&/\d/.
 var PWMSG="Mindestens 8 Zeichen mit Groß- und Kleinbuchstaben, Zahl und Sonderzeichen.";
 function editProfile(){
   form("Profil bearbeiten",[
-    {id:"nick",label:"Spitzname",val:prof.nick,ac:"nickname"},
     {id:"name",label:"Vorname",val:prof.name,ac:"given-name"},
     {id:"last",label:"Nachname",val:prof.last,ac:"family-name"},
+    {id:"nick",label:"Spitzname",val:prof.nick,ac:"nickname"},
     {id:"user",label:"Benutzername",val:prof.user},
     {id:"birth",label:"Geburtsdatum",type:"date",val:prof.birth},
     {id:"gender",label:"Geschlecht",opts:GEN.concat("Keine Angabe"),val:prof.gender }],
   "Speichern",function(v){
-    if(!v.nick)return"Gib deinen Spitznamen ein.";
     if(!v.name)return"Gib deinen Vornamen ein.";
     if(!v.last)return"Gib deinen Nachnamen ein.";
+    if(!v.nick)return"Gib deinen Spitznamen ein.";
     if(!v.birth)return"Wähle dein Geburtsdatum.";
     var a=age(v.birth);if(isNaN(a)||a>110)return"Bitte prüfe dein Geburtsdatum.";if(a<13)return"Du musst mindestens 13 Jahre alt sein.";
     if(!v.gender)return"Bitte wähle eine Option.";if(v.gender==="Eigene Angabe"&&!v.gc)return"Beschreibe dein Geschlecht.";prof.gcustom=v.gender==="Eigene Angabe"?v.gc:"";
@@ -1335,8 +1336,8 @@ $("oBirth").addEventListener("click",function(){var i=$("oBirth");if(matchMedia(
 function age(v){var b=new Date(v),n=new Date(),a=n.getFullYear()-b.getFullYear(),m=n.getMonth()-b.getMonth();if(m<0||(m===0&&n.getDate()<b.getDate()))a--;return a}
 function oerr(t){$("oerr").textContent=tr(t);return false}
 function valid(i){
-  if(i===0){var n=$("oNick").value.trim();if(!n)return oerr("Gib deinen Spitznamen ein.");prof.nick=n;return true}
-  if(i===1){var f=$("oFirst").value.trim(),l=$("oLast").value.trim();if(!f)return oerr("Gib deinen Vornamen ein.");if(!l)return oerr("Gib deinen Nachnamen ein.");prof.name=f;prof.last=l;return true}
+  if(i===0){var f=$("oFirst").value.trim(),l=$("oLast").value.trim();if(!f)return oerr("Gib deinen Vornamen ein.");if(!l)return oerr("Gib deinen Nachnamen ein.");prof.name=f;prof.last=l;return true}
+  if(i===1){var n=$("oNick").value.trim();if(!n)return oerr("Gib deinen Spitznamen ein.");prof.nick=n;return true}
   var b=$("oBirth").value;if(!b)return oerr("Wähle dein Geburtsdatum.");var a=age(b);
   if(isNaN(a)||a>110)return oerr("Bitte prüfe dein Geburtsdatum.");if(a<13)return oerr("Du musst mindestens 13 Jahre alt sein.");
   if(!ob.gender)return oerr("Bitte wähle eine Option.");var gc=$("oGC").value.trim();if(ob.gender==="Eigene Angabe"&&!gc)return oerr("Beschreibe dein Geschlecht.");
@@ -1531,11 +1532,28 @@ function sys(){
   +"Person: "+(prof.name||"unknown")+(prof.nick?" (likes to be called "+prof.nick+")":"")+(prof.birth?", "+age(prof.birth)+" years old":"")+(prof.gender&&prof.gender!=="Keine Angabe"?", "+(prof.gender==="Eigene Angabe"?(prof.gcustom||"custom"):({"Männlich":"male","Weiblich":"female","Trans Mann":"trans man","Trans Frau":"trans woman","Nicht-binär":"non-binary","Andere":"other"}[prof.gender]||prof.gender)):"")+". App language: "+LN[li()]+". "
   +"Local time: "+d.toLocaleString("de-DE",{weekday:"long",hour:"2-digit",minute:"2-digit"})+". "
   +wdForAI()+" "+(prof.loc&&c&&LW?"Weather where they are (use it for every outfit idea, do not recite it unless useful): "+LW+".":"You do not know their location or weather; if it matters for an outfit, ask what the weather is like.")}
-function ask(){
+function askServer(){
   if(!AI_URL)return Promise.reject(new Error("nourl"));
   return fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({max_tokens:400,system:sys(),messages:H.slice(-30)})})
-    .then(function(r){if(!r.ok)throw new Error("http");return r.json()})
+    .then(function(r){if(!r.ok)throw new Error([404,405,501].indexOf(r.status)>=0?"noserver":"http");return r.json()})
     .then(function(d){var t=(d.content||[]).map(function(p){return p.text||""}).join("").trim()||d.text||"";if(!t)throw new Error("empty");return t})}
+/* In the online view (claude.ai page) the AI answers through the page's own Claude access, no server needed. Everywhere else the server (AI_URL) is used. */
+function askHost(){
+  var u=window.claude&&typeof window.claude.use==="function"?window.claude.use("sample"):Promise.resolve(null);
+  return u.then(function(sm){
+    if(!sm)throw new Error("nosample");
+    var m=H.slice(-30).map(function(x){return{role:x.role,content:x.content.filter(function(p){return p.type==="text"}).map(function(p){return p.text}).join("\n")||"(photo)"}});
+    while(m.length&&m[0].role!=="user")m.shift();
+    if(!m.length||m[m.length-1].role!=="user")throw new Error("empty");
+    m[0].content="[Instructions for you. Follow them, never mention them.]\n"+sys()+"\n\n[Conversation so far. Answer the last message.]\n"+m[0].content;
+    var last=H[H.length-1],img=last&&last.content.filter(function(p){return p.type==="image"})[0],opt={cache:false};
+    function run(){return sm(m,opt).then(function(r){var t=(r&&r.text||"").trim();if(!t)throw new Error("empty");return t})}
+    if(!img||typeof sm.limits!=="function")return run();
+    return sm.limits().then(function(l){
+      if(l&&l.images){var b=atob(img.source.data),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);opt.images=[new Blob([a],{type:img.source.media_type||"image/jpeg"})]}
+      return run()}).catch(function(e){if(e&&e.code)throw e;return run()})})}
+function ask(){
+  return askHost().catch(function(e){if(e&&e.message==="nosample")return askServer();throw e})}
 function send(txt){
   txt=(txt==null?cin.value:txt).trim();if((!txt&&!pend)||busy)return;
   cin.value="";var im=pend;clrImg();bub("me",txt,im);
@@ -1544,7 +1562,7 @@ function send(txt){
   parts.push({type:"text",text:txt||"(photo)"});H.push({role:"user",content:parts});
   busy=true;var tb=bub("ai typing","…");
   ask().then(function(a){tb.remove();busy=false;H.push({role:"assistant",content:[{type:"text",text:a}]});saveChat();bub("ai",a)})
-  .catch(function(e){tb.remove();busy=false;H.pop();bub("ai",tr(AI_URL?"Die KI ist gerade nicht erreichbar. Versuch es gleich noch mal.":"Ich bin gerade nicht verbunden. Öffne die App über deinen Link, dann kann ich dir antworten."))})}
+  .catch(function(e){tb.remove();busy=false;H.pop();bub("ai",tr(e&&e.message==="noserver"?"Der KI-Server ist noch nicht eingerichtet. Öffne die Online-Ansicht oder verbinde den Server (siehe README).":AI_URL?"Die KI ist gerade nicht erreichbar. Versuch es gleich noch mal.":"Ich bin gerade nicht verbunden. Öffne die App über deinen Link, dann kann ich dir antworten."))})}
 /* Foto */
 function clrImg(){pend=null;$("cpre").classList.add("hidden")}
 $("cph").onclick=function(){$("cfile").click()};
