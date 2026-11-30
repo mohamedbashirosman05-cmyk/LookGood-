@@ -19,6 +19,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const social = require("./social");
 
 const ENV = process.env;
 const PORT = ENV.PORT || 3000;
@@ -27,7 +28,7 @@ const MODEL = ENV.AI_MODEL || "claude-opus-5-5"; // chosen here, never by the br
 const STRICT = ENV.STRICT_AUTH === "1";
 const MAIL_OK = !!(ENV.RESEND_API_KEY && ENV.MAIL_FROM);
 const SMS_OK = !!(ENV.TWILIO_SID && ENV.TWILIO_TOKEN && ENV.TWILIO_FROM);
-const MAX_BODY = 8 * 1024 * 1024; // photos are sent as base64
+const MAX_BODY = 11 * 1024 * 1024; // photos and short videos are sent as base64
 const LIMIT = 30, WINDOW = 60 * 1000; // 30 AI messages per minute per visitor
 
 if (!KEY) console.warn("WARNING: ANTHROPIC_API_KEY is not set. The AI will not answer.");
@@ -93,9 +94,12 @@ async function dbInit() {
     create table if not exists items(
       user_id text not null references users(id) on delete cascade, id text not null, item jsonb not null,
       updated_at timestamptz not null default now(), primary key(user_id, id));`);
+  await social.init(q);
+  setInterval(() => social.cleanup(q).catch(e => console.error("cleanup", e.message)), 3600e3).unref();
   console.log("Database ready.");
 }
 const q = (sql, args) => db.query(sql, args);
+let socialRoute = null;
 
 /* ---------- codes (e-mail / SMS) ---------- */
 async function deliver(kind, to, code) {
@@ -301,6 +305,8 @@ async function api(req, res, url) {
       await q("update users set pw_hash = $1 where id = $2", [pwHash(b.password), me.uid]);
       return send(res, 200, { ok: true });
     }
+    if (!socialRoute) socialRoute = social.makeRoute(q, send, limited);
+    if (await socialRoute(req, res, url, M, b, me)) return;
     if (M === "DELETE" && url === "/api/me") { await q("delete from users where id = $1", [me.uid]); return send(res, 200, { ok: true }); }
     return send(res, 404, { error: "not_found" });
   } catch (e) {
