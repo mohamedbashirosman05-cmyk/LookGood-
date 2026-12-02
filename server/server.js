@@ -343,6 +343,15 @@ const server = http.createServer((req, res) => {
     return send(res, 200, { ok: true, chat: !!KEY, db: !!db, mail: MAIL_OK, sms: SMS_OK, google: ENV.GOOGLE_CLIENT_ID || null, apple: !!ENV.APPLE_CLIENT_ID, strict: STRICT });
   if (req.method === "POST" && url === "/api/chat") return chat(req, res);
   if (url.startsWith("/api/")) return api(req, res, url).catch(e => { console.error(e); send(res, 500, { error: "server" }); });
+  // App-Dateien für den Home-Bildschirm (Symbol, Manifest) und Benachrichtigungen (Service Worker)
+  const STATIC = { "/sw.js": "application/javascript", "/manifest.webmanifest": "application/manifest+json", "/icon-192.png": "image/png", "/icon-512.png": "image/png", "/apple-touch-icon.png": "image/png" };
+  if (req.method === "GET" && STATIC[url]) {
+    return fs.readFile(path.join(__dirname, "public", url.slice(1)), (err, data) => {
+      if (err) return send(res, 404, { error: "not found" });
+      res.writeHead(200, { "Content-Type": STATIC[url], "Cache-Control": url === "/sw.js" ? "no-cache" : "public, max-age=86400", ...(url === "/sw.js" ? { "Service-Worker-Allowed": "/" } : {}) });
+      res.end(data);
+    });
+  }
   if (req.method === "GET" && (url === "/" || url === "/index.html" || url === "/LookGood.html")) {
     return fs.readFile(path.join(__dirname, "index.html"), (err, html) => {
       if (err) return send(res, 500, { error: "index.html missing" });

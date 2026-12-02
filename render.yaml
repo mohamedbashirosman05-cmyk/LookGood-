@@ -1,0 +1,19 @@
+# Render Blueprint für LOOK GOOD (kostenloser Tarif).
+# Schlüssel und Datenbank-Adresse werden beim Einrichten in Render eingetragen, nie hier.
+services:
+  - type: web
+    name: look-good
+    runtime: node
+    plan: free
+    rootDir: server
+    branch: claude/wardrobe-feature-planning-m0w8o1
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: NODE_VERSION
+        value: "22"

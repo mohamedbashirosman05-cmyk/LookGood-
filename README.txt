@@ -30,6 +30,16 @@ Mit Server liegen Konten und alle Daten in der Datenbank: Abmelden, App löschen
 4. "Create Web Service". Nach 2-3 Minuten bekommst du einen Link wie https://look-good.onrender.com
    Test: https://DEIN-LINK/api/health  -> dort muss "db":true stehen (und "chat":true für die KI).
 5. Die App ab jetzt über diesen Link öffnen. In Safari: Teilen -> "Zum Home-Bildschirm".
+   Wichtig fürs iPhone: Benachrichtigungen (neue Nachricht, Freundschaftsanfrage) kommen nur,
+   wenn LOOK GOOD auf dem Home-Bildschirm liegt und von dort geöffnet wird (Regel von Apple).
+   Danach im Chat-Tab "Einschalten" tippen und erlauben.
+6. Chat, Freunde, Flash und Benachrichtigungen laufen nur über diesen Render-Link,
+   nicht über die GitHub-Seite (die hat keinen Server).
+
+KOSTEN: neon.tech (Datenbank) und render.com (Server) sind im kostenlosen Tarif gratis.
+Der kostenlose Render-Server schläft nach 15 Minuten ohne Nutzung; die erste Anfrage dauert dann ca. 30-50 Sekunden.
+Die Benachrichtigungen (Web Push) sind kostenlos. Geld kosten nur: KI-Nachrichten (Anthropic), später SMS-Codes,
+die Bilder-KI (Google) und das Apple-Entwicklerkonto (99 $ pro Jahr) für den App Store.
 
 SPÄTER, VOR DER VERÖFFENTLICHUNG (jeweils als Environment Variable auf render.com)
 - Echte E-Mail-Codes: resend.com -> RESEND_API_KEY und MAIL_FROM (z. B. LOOK GOOD <code@deine-domain.de>)
