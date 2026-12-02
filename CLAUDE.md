@@ -61,7 +61,7 @@ Keep `server/index.html` an exact copy of `LookGood.html` (`cp LookGood.html ser
   - **Parked (owner: "comes with an update, don't forget"): group chats.**
 - `render.yaml` (Render Blueprint, free plan, root `server`, branch `claude/wardrobe-feature-planning-m0w8o1`, env `DATABASE_URL` + `ANTHROPIC_API_KEY` entered in Render). README has the step-by-step deploy (Neon + Render). I cannot create accounts on Render/Neon for the owner; he has to click through it (free).
 
-## 3. What is DONE and approved by the owner## 3. What is DONE and approved by the owner (do not change unless asked)
+## 3. What is DONE and approved by the owner (do not change unless asked)
 1. **Start animation** and logo (LOOK GOOD wordmark, the two "OO" are pink eyes).
 2. **Welcome screen + sign-in** (reworked Nov 2026): "Create account" / "Log in". Methods: Apple, Google (system-style confirmation sheet), email + password (password rules checklist, email verification code, "forgot password" via code), phone number with country picker + 6-digit SMS code (resend timer, code boxes, wrong-code shake). Prototype: the account lives only on this device (`prof.acc` = {t,id,pw-hash}); codes are shown as an in-app iOS-style notification banner (tap fills the code). Logging in with unknown details shows "No account found → create one". **Stays logged in** (`prof.session`): after the splash the app goes straight to Home; "Log out" clears the session.
 3. **Onboarding** (3 steps): first name, last name → **username** (`prof.user`, unique, 3–20 chars a–z 0–9 . _) + optional **nickname** (`prof.nick`) → date of birth (age is calculated, minimum 13 years), gender (Male / Female / Other / Prefer not to say), then "Let's go".
