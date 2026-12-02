@@ -3,7 +3,7 @@ LOOK GOOD - Paket für Claude Code
 WAS IST DRIN
 - CLAUDE.md          Projektbeschreibung für Claude Code (zuerst lesen lassen)
 - LookGood.html Die App. Per Doppelklick im Browser öffnen.
-- server/            Kleiner Server für die KI (server.js, package.json, index.html)
+- server/            Server für KI, Konten, Freunde, Chat und Flash (server.js, social.js, package.json, index.html). Alle Dateien mit hochladen.
 
 SO GEHST DU VOR
 1. Entpacke den Ordner.

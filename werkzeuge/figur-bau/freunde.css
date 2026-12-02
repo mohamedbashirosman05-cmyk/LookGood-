@@ -1,0 +1,14 @@
+/* ---- Freunde, Chat, Flash: neue Regeln (30.11.2026) ---- */
+.tab.flash .fb{background:var(--accent);box-shadow:0 6px 16px color-mix(in srgb,var(--accent) 38%,transparent)}
+.tab.flash .fb svg{stroke:#fff}
+.tab.flash span:last-child{color:var(--muted)}
+.tab .tbadge{top:6px}
+.savi{background-color:color-mix(in srgb,var(--accent) 15%,var(--card));color:var(--accent);border:0;font-weight:800;font-size:calc(var(--s)*.42);letter-spacing:-.02em}
+.sav.hasst{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--accent)}
+.stb .sav{margin:3px}
+.cround.cam{background:var(--accent);color:#fff}
+.cround.mic{touch-action:none}
+.v-friends,#v-friends{padding-bottom:12px}
+.srow{gap:14px}
+.sav{box-shadow:none}
+.sstat .typing{color:var(--accent);font-weight:700}
