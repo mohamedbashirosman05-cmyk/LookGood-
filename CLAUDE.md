@@ -11,6 +11,18 @@ Read this file first. It describes what exists, how it is built, what is deliber
 - Ask one short question when a request is genuinely ambiguous; otherwise just build.
 - Never put API keys in the HTML or in git. Keys live in server environment variables.
 
+## 1b. Owner's standing instructions (2 Dec 2026) – READ BEFORE EVERY TASK
+The owner wrote this on purpose so it is applied every time (summary, his words in German below):
+- From now on: more work, more focus, fewer errors. Build every feature as if LOOK GOOD were the best app a person can make – professional, complete, for adults. Not colourful/childish, not gimmicky; creative but calm and grown-up.
+- His job: the idea and roughly how it should look. My job: take it over, implement it in the best possible form, and make it feel premium.
+- He is not a professional. If something he asks for would make the app look childish, strange or incomplete, do NOT build it that way: explain why and say how it would be done better.
+- If anything is unclear, ask BEFORE building (all questions at once), and at the end give an honest opinion on his points.
+- He puts his trust and his money in this – be honest about costs, limits and what is really tested.
+Original (German, shortened): "Ich erwarte von dir, dass du es so gestaltest, als wäre das das beste App, was ein Mensch erschaffen kann … nicht so bunt … eher kreativ, etwas, was Erwachsene nutzen können … Idee und wie es aussehen soll ist mein Job, deine ist zu übernehmen und einzusetzen … Ich bin nicht Profi; wenn ich etwas sage, was die App kindisch, komisch oder unvollständig wirken lässt, dann mach es nicht, frag mich, warum und wie du es besser machst … diese Nachricht speicherst du und schaust sie dir an, bevor du etwas machst, immer."
+
+### Parked (owner asked: do not forget)
+- **Photo characters + 1:1 virtual try-on with Google Gemini image models** (like his TikTok video: not 3D, AI photos). Plan: 12 photoreal characters (man/woman × white [brown hair / woman red hair], black, brown, light skin, Asian, albino [white-blond hair, light-blue eyes]); men buzz cut/fade, women long hair; same pose/light/light-grey studio, base outfit white tee + grey trousers + white sneakers; first image = reference for the rest. Try-on: garment photos + character photo → Gemini image edit, cached per outfit. Script: scratchpad `gen.py` (model `gemini-3-pro-image`, 2:3, 1K). **Blocked: his Google AI Studio project has no billing → all image models return 429 "free tier limit 0".** He will add money later. His key was pasted in chat (never store it in git/HTML; recommend a new key via the secure credential form or as `GEMINI_API_KEY` on Render).
+
 ## 2. What the app is
 **LOOK GOOD** – a mobile-first personal-stylist app (a "personal stylist, every day"). One self-contained file, `LookGood.html` (vanilla HTML/CSS/JS, no framework, no build step, about 10 MB because the 3D figure engine and its MakeHuman data are embedded). It is a prototype: sign-in and profile are stored only in the browser (`localStorage`), nothing is connected to a user database yet.
 
