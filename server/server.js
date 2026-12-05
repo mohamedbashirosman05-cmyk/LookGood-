@@ -309,7 +309,7 @@ async function api(req, res, url) {
       await q("update users set pw_hash = $1 where id = $2", [pwHash(b.password), me.uid]);
       return send(res, 200, { ok: true });
     }
-    if (url === "/api/tryon") { if (limited("try:" + me.uid, 6, 60e3)) return send(res, 429, { error: "slow_down" }); if (await tryon.route(q, req, res, url, M, b, me, send)) return; }
+    if (url.startsWith("/api/tryon")) { if (limited("try:" + me.uid, 6, 60e3)) return send(res, 429, { error: "slow_down" }); if (await tryon.route(q, req, res, url, M, b, me, send)) return; }
     if (!socialRoute) socialRoute = social.makeRoute(q, send, limited);
     if (await socialRoute(req, res, url, M, b, me)) return;
     if (M === "DELETE" && url === "/api/me") { await q("delete from users where id = $1", [me.uid]); return send(res, 200, { ok: true }); }

@@ -30,6 +30,7 @@ Mit Server liegen Konten und alle Daten in der Datenbank: Abmelden, App löschen
      GEMINI_API_KEY     = dein Google-Schlüssel von aistudio.google.com (für das Anziehen in der Garderobe)
                           Am besten einen NEUEN Schlüssel erstellen (der alte stand im Chat) und dort Guthaben laden.
                           Ein angezogenes Outfit kostet ca. 4-7 Cent. Grenze pro Person: 25 pro Tag (TRYON_PER_USER_DAY).
+                          Ein 360°-Dreh-Video kostet ca. 0,60 €. Grenze pro Person: 3 pro Tag (TURN_PER_USER_DAY), alle zusammen 30 pro Tag (TURN_DAILY_MAX).
 4. "Create Web Service". Nach 2-3 Minuten bekommst du einen Link wie https://look-good.onrender.com
    Test: https://DEIN-LINK/api/health  -> dort muss "db":true stehen (und "chat":true für die KI).
 5. Die App ab jetzt über diesen Link öffnen. In Safari: Teilen -> "Zum Home-Bildschirm".

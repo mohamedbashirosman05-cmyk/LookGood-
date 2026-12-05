@@ -9,18 +9,24 @@ const crypto = require("crypto");
 const KEY = process.env.GEMINI_API_KEY || "";
 const MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-3.1-flash-image";
 const PER_USER_DAY = +process.env.TRYON_PER_USER_DAY || 25;
+const VIDEO_MODEL = process.env.GEMINI_VIDEO_MODEL || "gemini-omni-1.1-flash";
+const TURN_PER_USER_DAY = +process.env.TURN_PER_USER_DAY || 3;   // 360°-Videos kosten ca. 0,60 € pro Stück
+const TURN_DAILY_MAX = +process.env.TURN_DAILY_MAX || 30;
 const ALL_DAY = +process.env.TRYON_DAILY_MAX || 300;
 const CHARS = ["m1", "m2", "m3", "m4", "m5", "m6", "w1", "w2", "w3", "w4", "w5", "w6"];
 const IMG_RE = /^data:(image\/(png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/;
 const base = {};
-let today = "", todayN = 0;
+let today = "", todayN = 0, turnN = 0;
 
 function charImg(c) { if (!base[c]) base[c] = fs.readFileSync(path.join(__dirname, "chars", c + ".jpg")).toString("base64"); return base[c]; }
 
 async function init(q) {
   await q(`create table if not exists tryons(
     user_id text not null references users(id) on delete cascade, key text not null, data text not null,
-    created_at timestamptz not null default now(), primary key(user_id, key));`);
+    created_at timestamptz not null default now(), primary key(user_id, key));
+    create table if not exists turns(
+      user_id text not null references users(id) on delete cascade, key text not null, data text not null,
+      created_at timestamptz not null default now(), primary key(user_id, key));`);
 }
 
 // Kategorie und Art (deutsch in der App) → Beschreibung für die Bild-KI
@@ -72,16 +78,91 @@ async function generate(char, items) {
   return "data:" + (id.mimeType || id.mime_type || "image/png") + ";base64," + id.data;
 }
 
+async function imageEdit(parts) {
+  const body = { contents: [{ role: "user", parts }], generationConfig: { responseModalities: ["IMAGE"], imageConfig: { aspectRatio: "2:3", imageSize: "1K" } } };
+  const r = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${MODEL}:generateContent`, {
+    method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": KEY }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok) { console.error("Gemini error:", r.status, JSON.stringify(d).slice(0, 400)); throw { code: r.status === 429 ? 429 : 502, error: r.status === 429 ? "ai_busy" : "ai_failed" }; }
+  const c = ((d.candidates || [])[0] || {}).content, p = c && (c.parts || []).find(x => x.inlineData || x.inline_data);
+  if (!p) throw { code: 422, error: "no_image" };
+  const id = p.inlineData || p.inline_data;
+  return "data:" + (id.mimeType || id.mime_type || "image/png") + ";base64," + id.data;
+}
+const GREEN = "Edit this photo: replace ONLY the background with a perfectly flat, uniform chroma-key green (#00B140) everywhere behind and around the person, including the floor. No floor shadow, no gradient, no vignette, no reflections on the green. Keep the person, face, hair, clothes, shoes, pose, framing and size in the frame exactly identical. Keep the soft even studio lighting on the person. No text, no logo.";
+const TURN = "A 6-second fashion turntable video made from this photo. The person stands on the spot and slowly turns the whole body around exactly once, 360 degrees, in one smooth continuous rotation at constant speed: front, one side, back, the other side, and ends facing the camera again exactly like the first frame. Arms relaxed at the sides, feet turning in small steps, calm neutral face. The clothes move naturally with the turn (fabric folds, hair, hood, straps and loose parts swing slightly). Keep the same person, the same clothes and shoes, the same lighting. The camera is completely static, locked off, same framing; the whole body from hair to shoes stays visible. The background stays a perfectly flat uniform chroma-key green the entire time, no shadow, no floor line, nothing else in the scene. No text, no music, no talking.";
+async function video(greenDataUrl) {
+  const m = IMG_RE.exec(greenDataUrl);
+  const body = { model: VIDEO_MODEL, input: [{ type: "image", data: m[3], mime_type: m[1] }, { type: "text", text: TURN }],
+    response_modalities: ["video"], generation_config: { video_config: { task: "image_to_video" } } };
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/interactions", {
+    method: "POST", headers: { "content-type": "application/json", "x-goog-api-key": KEY }, body: JSON.stringify(body) });
+  const d = await r.json().catch(() => ({}));
+  if (!r.ok || d.error) { console.error("Video error:", r.status, JSON.stringify(d).slice(0, 400)); throw { code: r.status === 429 ? 429 : 502, error: r.status === 429 ? "ai_busy" : "ai_failed" }; }
+  const v = (d.steps || []).flatMap(s => s.content || []).find(c => c.type === "video" && c.data);
+  if (!v) { console.error("Video: none", JSON.stringify(d).slice(0, 300)); throw { code: 422, error: "no_video" }; }
+  return "data:" + (v.mime_type || "video/mp4") + ";base64," + v.data;
+}
+// Schlüssel einer Ansicht: Charakter + Teile (oder nur Charakter)
+function viewKey(char, items) {
+  return crypto.createHash("sha256").update(char + "|" + (items.length ? items.map(it => String(it.id) + ":" + crypto.createHash("sha1").update(it.img).digest("hex").slice(0, 12)).sort().join(",") : "base")).digest("hex").slice(0, 32);
+}
+async function quota(q, me, n) {
+  const d = new Date().toISOString().slice(0, 10);
+  if (d !== today) { today = d; todayN = 0; turnN = 0; }
+  const used = (await q("select count(*)::int as n from tryons where user_id = $1 and created_at > now() - interval '24 hours'", [me.uid])).rows[0].n;
+  return used < PER_USER_DAY && todayN + n <= ALL_DAY;
+}
+// Grüne Version (für eigene Hintergründe) und 360°-Video
+async function view(q, req, res, url, M, b, me, send) {
+  const char = String(b.char || "");
+  if (!CHARS.includes(char)) { send(res, 400, { error: "bad_char" }); return true; }
+  const items = (Array.isArray(b.items) ? b.items : []).filter(it => it && it.cat !== "under").slice(0, 8);
+  for (const it of items) if (typeof it.img !== "string" || it.img.length > 3e6 || !IMG_RE.test(it.img)) { send(res, 400, { error: "bad_image" }); return true; }
+  const vk = viewKey(char, items), tk = items.length ? keyOf(char, items) : "";
+  // Ausgangsbild: angezogenes Foto (muss es schon geben) oder der Charakter selbst
+  let src = "data:image/jpeg;base64," + charImg(char);
+  if (items.length) {
+    const hit = (await q("select data from tryons where user_id = $1 and key = $2", [me.uid, tk])).rows[0];
+    if (!hit) { send(res, 409, { error: "try_first" }); return true; }
+    src = hit.data;
+  }
+  let green = (await q("select data from tryons where user_id = $1 and key = $2", [me.uid, "g:" + vk])).rows[0];
+  if (!green) {
+    if (!(await quota(q, me, 1))) { send(res, 429, { error: "limit" }); return true; }
+    todayN++;
+    const m = IMG_RE.exec(src);
+    const g = await imageEdit([{ inline_data: { mime_type: m[1], data: m[3] } }, { text: GREEN }]);
+    await q("insert into tryons(user_id, key, data) values($1,$2,$3) on conflict(user_id, key) do update set data = excluded.data", [me.uid, "g:" + vk, g]);
+    green = { data: g };
+  }
+  if (url === "/api/tryon/green") { send(res, 200, { img: green.data, key: vk }); return true; }
+  const hitV = (await q("select data from turns where user_id = $1 and key = $2", [me.uid, vk])).rows[0];
+  if (hitV) { send(res, 200, { video: hitV.data, key: vk, cached: true }); return true; }
+  const n = (await q("select count(*)::int as n from turns where user_id = $1 and created_at > now() - interval '24 hours'", [me.uid])).rows[0].n;
+  if (n >= TURN_PER_USER_DAY || turnN >= TURN_DAILY_MAX) { send(res, 429, { error: "limit" }); return true; }
+  turnN++;
+  const vid = await video(green.data);
+  await q("insert into turns(user_id, key, data) values($1,$2,$3) on conflict(user_id, key) do update set data = excluded.data, created_at = now()", [me.uid, vk, vid]);
+  await q("delete from turns where user_id = $1 and key not in (select key from turns where user_id = $1 order by created_at desc limit 8)", [me.uid]);
+  send(res, 200, { video: vid, key: vk, cached: false });
+  return true;
+}
+function keyOf(char, items) {
+  return crypto.createHash("sha256").update(char + "|" + items.map(it => String(it.id) + ":" + crypto.createHash("sha1").update(it.img).digest("hex").slice(0, 12)).sort().join(",")).digest("hex").slice(0, 32);
+}
+
 // POST /api/tryon {char, items:[{id, cat, sub, name, img}]}  → {img, key, cached}
 async function route(q, req, res, url, M, b, me, send) {
-  if (url !== "/api/tryon" || M !== "POST") return false;
+  if (M !== "POST" || !/^\/api\/tryon(\/(green|turn))?$/.test(url)) return false;
   if (!KEY) { send(res, 503, { error: "no_ai" }); return true; }
+  if (url !== "/api/tryon") return view(q, req, res, url, M, b, me, send);
   const char = String(b.char || "");
   if (!CHARS.includes(char)) { send(res, 400, { error: "bad_char" }); return true; }
   const items = (Array.isArray(b.items) ? b.items : []).filter(it => it && it.cat !== "under").slice(0, 8);
   if (!items.length) { send(res, 400, { error: "no_items" }); return true; }
   for (const it of items) if (typeof it.img !== "string" || it.img.length > 3e6 || !IMG_RE.test(it.img)) { send(res, 400, { error: "bad_image" }); return true; }
-  const key = crypto.createHash("sha256").update(char + "|" + items.map(it => String(it.id) + ":" + crypto.createHash("sha1").update(it.img).digest("hex").slice(0, 12)).sort().join(",")).digest("hex").slice(0, 32);
+  const key = keyOf(char, items);
   const hit = (await q("select data from tryons where user_id = $1 and key = $2", [me.uid, key])).rows[0];
   if (hit) { send(res, 200, { img: hit.data, key, cached: true }); return true; }
   const d = new Date().toISOString().slice(0, 10);
