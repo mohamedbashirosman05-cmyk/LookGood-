@@ -14,12 +14,15 @@
 //   GOOGLE_CLIENT_ID    real "Sign in with Google" (Google Cloud console)
 //   APPLE_CLIENT_ID     real "Sign in with Apple" (Apple Developer, Services ID)
 //   STRICT_AUTH=1       for the store release: no test codes, no test Apple/Google logins
+//   GEMINI_API_KEY      Google AI Studio key: puts the user's clothes on the photo characters (Anprobe, server/tryon.js)
+//   GEMINI_IMAGE_MODEL  optional, default gemini-3.1-flash-image; TRYON_PER_USER_DAY (25), TRYON_DAILY_MAX (300)
 "use strict";
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 const social = require("./social");
+const tryon = require("./tryon");
 
 const ENV = process.env;
 const PORT = ENV.PORT || 3000;
@@ -95,6 +98,7 @@ async function dbInit() {
       user_id text not null references users(id) on delete cascade, id text not null, item jsonb not null,
       updated_at timestamptz not null default now(), primary key(user_id, id));`);
   await social.init(q);
+  await tryon.init(q);
   setInterval(() => social.cleanup(q).catch(e => console.error("cleanup", e.message)), 3600e3).unref();
   console.log("Database ready.");
 }
@@ -305,6 +309,7 @@ async function api(req, res, url) {
       await q("update users set pw_hash = $1 where id = $2", [pwHash(b.password), me.uid]);
       return send(res, 200, { ok: true });
     }
+    if (url === "/api/tryon") { if (limited("try:" + me.uid, 6, 60e3)) return send(res, 429, { error: "slow_down" }); if (await tryon.route(q, req, res, url, M, b, me, send)) return; }
     if (!socialRoute) socialRoute = social.makeRoute(q, send, limited);
     if (await socialRoute(req, res, url, M, b, me)) return;
     if (M === "DELETE" && url === "/api/me") { await q("delete from users where id = $1", [me.uid]); return send(res, 200, { ok: true }); }
@@ -340,7 +345,7 @@ async function chat(req, res) {
 const server = http.createServer((req, res) => {
   const url = req.url.split("?")[0];
   if (req.method === "GET" && url === "/api/health")
-    return send(res, 200, { ok: true, chat: !!KEY, db: !!db, mail: MAIL_OK, sms: SMS_OK, google: ENV.GOOGLE_CLIENT_ID || null, apple: !!ENV.APPLE_CLIENT_ID, strict: STRICT });
+    return send(res, 200, { ok: true, chat: !!KEY, db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), google: ENV.GOOGLE_CLIENT_ID || null, apple: !!ENV.APPLE_CLIENT_ID, strict: STRICT });
   if (req.method === "POST" && url === "/api/chat") return chat(req, res);
   if (url.startsWith("/api/")) return api(req, res, url).catch(e => { console.error(e); send(res, 500, { error: "server" }); });
   // App-Dateien für den Home-Bildschirm (Symbol, Manifest) und Benachrichtigungen (Service Worker)
