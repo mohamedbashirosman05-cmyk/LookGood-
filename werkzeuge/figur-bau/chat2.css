@@ -112,6 +112,12 @@
 .unst{font-size:.84rem;color:var(--muted);margin:-2px 2px 0;min-height:1.2em}
 .unst.ok{color:#2f8f5b}
 .unst.bad{color:var(--accent)}
+.unalt{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:6px 2px 2px}
+.unalt.hidden{display:none}
+.snote.stip{padding:2px 6px 10px;font-size:.8rem;text-align:start}
+.unalt small{color:var(--muted);font-size:.8rem;margin-inline-end:2px}
+.unalt button{height:32px;padding:0 13px;border-radius:999px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.86rem;font-weight:600;cursor:pointer}
+.unalt button:active{transform:scale(.97)}
 .step .unf{margin-top:0}
 /* 1-zu-1-Chat */
 .chtop{gap:6px}

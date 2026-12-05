@@ -48,18 +48,20 @@ function unCheck(v,cb){if(!unOk(v))return cb({valid:false});if(!SRV||!ls("lg_tok
   soApi("/api/users/check?u="+encodeURIComponent(v)).then(function(j){if(j.status===200){UNC[v]=j;cb(j)}else cb({valid:true,available:null})})}
 function unSuggest(){var b=unNorm(prof.nick||prof.name||"").replace(/[._]/g,"");if(b.length<3)b=(b+"style").slice(0,8);return b}
 /* Eingabefeld mit @ und Live-Prüfung. st = Statuszeile */
-function unWire(inp,st,onState){var tm=0,stamp=0;function show(t,c){st.textContent=t?tr(t):"";st.className="unst"+(c?" "+c:"")}
+function unWire(inp,st,onState){var tm=0,stamp=0,al=el("div","unalt hidden");if(st.parentNode)st.parentNode.insertBefore(al,st.nextSibling);
+  function show(t,c,alt){st.textContent=t?tr(t):"";st.className="unst"+(c?" "+c:"");al.textContent="";al.classList.toggle("hidden",!(alt&&alt.length));
+    if(alt&&alt.length){al.appendChild(el("small","","Noch frei:"));alt.forEach(function(a){var b=el("button","");b.type="button";b.textContent="@"+a;b.onclick=function(){inp.value=a;run();inp.focus()};al.appendChild(b)})}}
   function run(){var v=unNorm(inp.value);if(inp.value!==v){var p=inp.selectionStart;inp.value=v;try{inp.setSelectionRange(p,p)}catch(e){}}
     if(!v){show("So finden dich deine Freunde.");if(onState)onState(false);return}
     if(!unOk(v)){show("3–20 Zeichen: a–z, 0–9, Punkt oder Unterstrich.","bad");if(onState)onState(false);return}
     if(v===prof.user){show("Das ist dein Benutzername.","ok");if(onState)onState(true);return}
     show("Wird geprüft …");var my=++stamp;clearTimeout(tm);tm=setTimeout(function(){unCheck(v,function(r){if(my!==stamp)return;
-      if(r.available)show("✓ Verfügbar","ok");else if(r.available===false)show("Schon vergeben. Versuch einen anderen.","bad");else show("");if(onState)onState(!!r.available)})},300)}
+      if(r.available)show("✓ Verfügbar","ok");else if(r.available===false)show("Schon vergeben. Füg etwas hinzu, z. B. eine Zahl.","bad",r.alt);else show("");if(onState)onState(!!r.available)})},300)}
   inp.addEventListener("input",run);run();return run}
 function unField(val){var w=el("label","unf");w.appendChild(el("span","at","@"));var i=el("input");i.type="text";i.autocapitalize="none";i.autocomplete="username";i.spellcheck=false;i.maxLength=20;i.value=val||"";i.setAttribute("aria-label",tr("Benutzername"));w.appendChild(i);return{wrap:w,input:i}}
 function soUserSheet(after){panel.className="panel";sheet.classList.remove("wsh");panel.textContent="";panel.appendChild(el("h3","","Wähle deinen Benutzernamen"));
   panel.appendChild(el("p","fine","Damit finden dich deine Freunde und können dich hinzufügen."));
-  var f=unField(prof.user||unSuggest());panel.appendChild(f.wrap);var st=el("p","unst");panel.appendChild(st);var ok=false;
+  var f=unField(prof.user||"");panel.appendChild(f.wrap);var st=el("p","unst");panel.appendChild(st);var ok=false;
   var b=el("button","btn primary","Speichern");b.type="button";var er=el("p","err");unWire(f.input,st,function(v){ok=v;b.disabled=!v});
   b.onclick=function(){var v=unNorm(f.input.value);if(!ok)return;b.disabled=true;soApi("/api/me/profile","PUT",soProfData({user:v})).then(function(j){b.disabled=false;
     if(j.status===200){prof.user=v;saveProf();soPS="";paintProf();closeSheet();say("Gespeichert");if(after)after()}else er.textContent=tr(j.status===409?"Schon vergeben. Versuch einen anderen.":"Keine Verbindung zum Server. Versuch es gleich noch mal.")})};
@@ -161,6 +163,7 @@ function soSearch(){var q=SOS.q.trim();if(q.replace(/^@/,"").length<2){SOS.res=[
   soApi("/api/users/search?q="+encodeURIComponent(q)).then(function(j){if(q!==SOS.q.trim())return;SOS.res=j.users||[];SOS.err=j.status!==200;soAddPaint()})}
 function soAddPaint(){var b=$("sfrl");if(!b)return;b.textContent="";var q=SOS.q.trim();
   if(q.replace(/^@/,"").length>=2){if(!SOS.res.length)b.appendChild(el("p","fine snote",SOS.err?"Keine Verbindung zum Server. Versuch es gleich noch mal.":"Niemand gefunden. Prüfe die Schreibweise oder schick deinem Freund deinen Einladungslink."));
+    if(SOS.res.length>3&&!/^@/.test(q))b.appendChild(el("p","fine snote stip","Tipp: Mit dem @Benutzernamen findest du genau die richtige Person."));
     SOS.res.forEach(function(u){b.appendChild(soUserRow(u,function(){soAddPaint()}))});return}
   var c=el("div","qrcard");if(prof.user){var qr=el("div","qr");qr.innerHTML=soQR(soInvite());c.appendChild(qr);var un=el("b","qun");un.textContent="@"+prof.user;c.appendChild(un);
     c.appendChild(el("p","fine","Freunde scannen den Code mit ihrer Handy-Kamera oder öffnen deinen Link."));var bs=el("div","qbtns");
@@ -171,9 +174,12 @@ function soAddPaint(){var b=$("sfrl");if(!b)return;b.textContent="";var q=SOS.q.
   b.appendChild(c);
   soApi("/api/friends").then(function(L){if(L.status!==200||!$("sfrl")||SOS.q.trim().replace(/^@/,"").length>=2)return;
     if(L.sent.length){b.appendChild(el("h4","sh2","Gesendete Anfragen"));L.sent.forEach(function(u){u.rel="sent";b.appendChild(soUserRow(u,soAddPaint))})}
-    if(L.blocked.length){b.appendChild(el("h4","sh2","Blockiert"));L.blocked.forEach(function(u){u.rel="blocked";b.appendChild(soUserRow(u,soAddPaint))})}})}
+    if(L.blocked.length){b.appendChild(el("h4","sh2 blk","Blockiert"));L.blocked.forEach(function(u){u.rel="blocked";b.appendChild(soUserRow(u,soAddPaint))})}
+    soApi("/api/users/suggest").then(function(G){if(G.status!==200||!(G.users||[]).length||!$("sfrl")||SOS.q.trim().replace(/^@/,"").length>=2)return;
+      var bl=b.querySelector(".sh2.blk");var h=el("h4","sh2","Leute, die du kennen könntest");var box=el("div","");G.users.forEach(function(u){box.appendChild(soUserRow(u,soAddPaint))});
+      if(bl){b.insertBefore(h,bl);b.insertBefore(box,bl)}else{b.appendChild(h);b.appendChild(box)}})})}
 function soUserRow(u,after){var r=el("div","arow");var ab=el("button","cav2");ab.type="button";ab.appendChild(soAv(u,48));ab.onclick=function(){soProfile(u.id,u)};r.appendChild(ab);
-  var t=el("button","sti tap");t.type="button";var nm=el("b");nm.textContent=soFull(u);t.appendChild(nm);var sm=el("small");sm.textContent=u.user?"@"+u.user:(u.nick||"");t.appendChild(sm);t.onclick=function(){soProfile(u.id,u)};r.appendChild(t);
+  var t=el("button","sti tap");t.type="button";var nm=el("b");nm.textContent=soFull(u);t.appendChild(nm);var sm=el("small");sm.textContent=(u.user?"@"+u.user:(u.nick||""))+(u.mutual?" · "+(u.mutual===1?tr("1 gemeinsamer Freund"):tr("# gemeinsame Freunde").replace("#",u.mutual)):"");t.appendChild(sm);t.onclick=function(){soProfile(u.id,u)};r.appendChild(t);
   var lab={friend:"Freunde",sent:"Angefragt",incoming:"Annehmen",none:"Hinzufügen",blocked:"Entblocken"}[u.rel]||"Hinzufügen";
   var bt=el("button","fbtn"+(u.rel==="friend"||u.rel==="sent"||u.rel==="blocked"?" ghost":""),lab);bt.type="button";
   bt.onclick=function(){if(u.rel==="friend")return soChat(u);if(u.rel==="sent")return soConfirm(tr("Anfrage an # zurückziehen?").replace("#",soNm(u)),"","Zurückziehen",function(){soApi("/api/friends/"+u.id,"DELETE").then(function(){u.rel="none";after()})});

@@ -171,7 +171,19 @@ function makeRoute(q, send, limited) {
       const un = clip(qs.get("u") || "", 30).toLowerCase();
       if (!USER_RE.test(un) || RESERVED.has(un)) { send(res, 200, { valid: false, available: false }); return true; }
       const t = (await q("select id from users where lower(username) = $1", [un])).rows[0];
-      send(res, 200, { valid: true, available: !t || t.id === me.uid }); return true;
+      const available = !t || t.id === me.uid; let alt = [];
+      if (!available) {
+        // freie Vorschläge: momo2 … momo9, momo_47, momo.318 (nur was es wirklich noch nicht gibt)
+        const base = un.replace(/[._]+$/, "").slice(0, 16), rnd = (a, b) => a + Math.floor(Math.random() * (b - a));
+        const seq = [2, 3, 4, 5, 6, 7, 8, 9].map(n => base + n), mix = [];
+        for (let i = 0; i < 4; i++) { mix.push(base + "_" + rnd(10, 100)); mix.push(base + "." + rnd(100, 1000)); }
+        const cand = seq.concat(mix).filter(x => x.length <= 20 && USER_RE.test(x) && !RESERVED.has(x));
+        const used = new Set((await q("select lower(username) as u from users where lower(username) = any($1::text[])", [cand])).rows.map(r => r.u));
+        const free = cand.filter(x => !used.has(x)), a1 = free.find(x => seq.includes(x));
+        const a2 = free.find(x => x.indexOf("_", base.length) >= 0), a3 = free.find(x => x.indexOf(".", base.length) >= 0);
+        alt = [a1, a2, a3].filter(Boolean);
+      }
+      send(res, 200, { valid: true, available, alt }); return true;
     }
     // Profil ansehen (über Einladungslink per Benutzername oder per ID)
     if (M === "GET" && ((m = /^\/api\/users\/by\/([\w.]{1,30})$/.exec(url)) || (m = /^\/api\/users\/([\w-]{1,40})\/profile$/.exec(url)))) {
@@ -192,16 +204,33 @@ function makeRoute(q, send, limited) {
 
     /* ----- search ----- */
     if (M === "GET" && url === "/api/users/search") {
-      const t = clip(qs.get("q") || "", 40).trim().toLowerCase().replace(/[\\%_]/g, c => "\\" + c);
+      const raw = clip(qs.get("q") || "", 40).trim().toLowerCase(), at = raw.startsWith("@");
+      const t = raw.replace(/^@/, "").replace(/[\\%_]/g, c => "\\" + c);
       if (t.length < 2) { send(res, 200, { users: [] }); return true; }
-      const rows = (await q(`select ${USERCOLS} from users u where u.id <> $1 and u.findable
-          and (lower(coalesce(u.first,'') || ' ' || coalesce(u.last,'')) like $2 or lower(coalesce(u.nick,'')) like $2 or lower(coalesce(u.last,'') || ' ' || coalesce(u.first,'')) like $2
-               or lower(coalesce(u.username,'')) like $3)
+      // Reihenfolge: genauer Benutzername → Benutzername beginnt so → gemeinsame Freunde → Name beginnt so → Rest
+      const rows = (await q(`with mine as (select case when lo = $1 then hi else lo end as id from friendships where (lo = $1 or hi = $1) and status = 'accepted')
+        select ${USERCOLS},
+          (select count(*) from friendships f where f.status = 'accepted' and ((f.lo = u.id and f.hi in (select id from mine)) or (f.hi = u.id and f.lo in (select id from mine))))::int as mutual
+        from users u where u.id <> $1 and u.findable
+          and (lower(coalesce(u.username,'')) like $3 or (not $5 and (lower(coalesce(u.first,'') || ' ' || coalesce(u.last,'')) like $2 or lower(coalesce(u.nick,'')) like $2 or lower(coalesce(u.last,'') || ' ' || coalesce(u.first,'')) like $2)))
           and not exists(select 1 from blocks k where (k.blocker = $1 and k.blocked = u.id) or (k.blocker = u.id and k.blocked = $1))
-          order by (lower(coalesce(u.username,'')) = $4) desc, u.first limit 20`, [me.uid, "%" + t + "%", t.replace(/^@/, "") + "%", t.replace(/^@/, "")])).rows;
+        order by (lower(coalesce(u.username,'')) = $4) desc, (lower(coalesce(u.username,'')) like $3) desc, mutual desc,
+          (lower(coalesce(u.nick,'')) like $6 or lower(coalesce(u.first,'')) like $6) desc, u.first limit 25`,
+        [me.uid, "%" + t + "%", t + "%", t, at, t + "%"])).rows;
       const out = [];
-      for (const u of rows) out.push(Object.assign(pub(u), { rel: await relation(me.uid, u.id) }));
+      for (const u of rows) out.push(Object.assign(pub(u), { rel: await relation(me.uid, u.id), mutual: u.mutual }));
       send(res, 200, { users: out }); return true;
+    }
+    // Leute, die du kennen könntest: Freunde von Freunden, sortiert nach gemeinsamen Freunden
+    if (M === "GET" && url === "/api/users/suggest") {
+      const rows = (await q(`with mine as (select case when lo = $1 then hi else lo end as id from friendships where (lo = $1 or hi = $1) and status = 'accepted'),
+          fof as (select case when f.lo = m.id then f.hi else f.lo end as id from friendships f join mine m on (f.lo = m.id or f.hi = m.id) where f.status = 'accepted')
+        select ${USERCOLS}, count(*)::int as mutual from fof join users u on u.id = fof.id
+        where u.id <> $1 and u.findable and u.id not in (select id from mine)
+          and not exists(select 1 from friendships x where ((x.lo = $1 and x.hi = u.id) or (x.hi = $1 and x.lo = u.id)))
+          and not exists(select 1 from blocks k where (k.blocker = $1 and k.blocked = u.id) or (k.blocker = u.id and k.blocked = $1))
+        group by u.id, u.first, u.last, u.nick, u.username, u.photo_ver order by mutual desc, u.first limit 10`, [me.uid])).rows;
+      send(res, 200, { users: rows.map(u => Object.assign(pub(u), { rel: "none", mutual: u.mutual })) }); return true;
     }
 
     /* ----- friends ----- */
