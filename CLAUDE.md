@@ -42,7 +42,7 @@ Original (German, shortened): "Ich erwarte von dir, dass du es so gestaltest, al
 10. **Tested with 2 phones (works, owner happy):** second account, "already taken" for Momo, add friend → request arrived → accept → chat, typing indicator ("schreibt gerade") – "super wichtig", keep it.
 11. **Send delay ~1–2 s** after pressing send → make it faster (show my bubble instantly = optimistic send, confirm in background; receiving side: faster polling or live connection SSE/WebSocket; Render free plan + Neon add latency).
 12. **Chat composer:** remove the extra photo/camera button in the chat bar completely. Only the **+** button; its menu has only **"Photo from gallery"** and **"Take photo" (open camera)**. Remove "Share outfit" and "Send weather tip" for now (owner unsure about them; my opinion to tell him: outfit sharing is what makes the chat special for a stylist app – could come back later as a nicer feature).
-13. Owner is testing voice messages now – ask how they arrived (sound quality, delay).
+13. **Voice messages did NOT work** in the owner's 2-phone test (5 Dec evening). Unknown yet: not recorded / not sent / arrived without sound; which phones (iPhone records mp4, Chrome/Android webm – cross-playback was never tested). Ask, then fix and test.
 
 ## 2. What the app is
 **LOOK GOOD** – a mobile-first personal-stylist app (a "personal stylist, every day"). One self-contained file, `LookGood.html` (vanilla HTML/CSS/JS, no framework, no build step, about 10 MB because the 3D figure engine and its MakeHuman data are embedded). It is a prototype: sign-in and profile are stored only in the browser (`localStorage`), nothing is connected to a user database yet.
