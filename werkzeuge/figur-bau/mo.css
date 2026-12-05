@@ -1,0 +1,41 @@
+/* ---- Mo: Kopf, Liste der Gespräche (rechts), Tipp-Punkte (5.12.2026) ---- */
+.chead{gap:12px;padding:2px 0 4px}
+.cav{width:46px;height:46px;font-size:1.45rem;border:1.5px solid var(--line);background:var(--card)}
+.cht{flex:1;min-width:0}
+.cht small{display:block;color:var(--muted);font-size:.82rem}
+.chb{width:42px;height:42px;border-radius:50%;border:0;background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none;padding:0;transition:background .15s}
+.chb:active,.chb[aria-expanded="true"]{background:var(--card)}
+.chb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chdr{position:absolute;inset:0;z-index:8;overflow:hidden}
+.chdr-bg{position:absolute;inset:0;background:rgba(20,10,30,.34);opacity:0;transition:opacity .25s}
+.chdr.on .chdr-bg{opacity:1}
+.chdr-p{position:absolute;top:0;bottom:0;inset-inline-end:0;width:min(86%,350px);background:var(--bg);border-inline-start:1px solid var(--line);box-shadow:-16px 0 48px rgba(20,10,30,.16);display:flex;flex-direction:column;gap:12px;padding:max(14px,env(safe-area-inset-top)) 14px max(10px,env(safe-area-inset-bottom));transform:translateX(104%);transition:transform .26s cubic-bezier(.2,.8,.2,1)}
+[dir=rtl] .chdr-p{transform:translateX(-104%);box-shadow:16px 0 48px rgba(20,10,30,.16)}
+.chdr.on .chdr-p{transform:none}
+.chdr-h{display:flex;align-items:center;justify-content:space-between;padding-inline-start:4px}
+.chdr-h b{font-size:1.15rem;font-weight:800;letter-spacing:-.01em}
+.chdr-new{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 14px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;color:var(--ink)}
+.chdr-new:active{transform:scale(.99)}
+.chdr-new svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.chdr-s{display:flex;align-items:center;gap:8px;min-height:42px;padding:0 12px;border-radius:12px;background:var(--card);border:1px solid var(--line)}
+.chdr-s svg{width:18px;height:18px;fill:none;stroke:var(--muted);stroke-width:1.8;stroke-linecap:round;flex:none}
+.chdr-s input{flex:1;min-width:0;border:0;background:transparent;font-size:.95rem;outline:none;color:var(--ink);min-height:40px;padding:0}
+.chdr-l{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;gap:2px;margin:0 -6px;padding:0 6px 8px;overscroll-behavior:contain}
+.chdr-g{margin:14px 0 4px;padding:0 10px;font-size:.72rem;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.07em}
+.chdr-g:first-child{margin-top:2px}
+.chdr-r{display:flex;align-items:center;border-radius:12px}
+.chdr-r.on{background:var(--card)}
+.chdr-t{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:46px;padding:0 4px 0 10px;border:0;background:transparent;text-align:start;cursor:pointer;color:var(--ink);-webkit-user-select:none;user-select:none}
+.chdr-t span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.95rem}
+.chdr-r.on .chdr-t span{font-weight:700}
+.chdr-t small{flex:none;color:var(--muted);font-size:.75rem}
+.chdr-o{width:36px;height:36px;border:0;border-radius:50%;background:transparent;color:var(--muted);display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.chdr-o svg{width:18px;height:18px;fill:currentColor}
+.chdr-e{color:var(--muted);font-size:.92rem;line-height:1.45;padding:8px 10px;margin:0}
+.btn.danger{background:#C0392B;border-color:#C0392B;color:#fff}
+.m.typing{opacity:1;display:flex;gap:5px;align-items:center;min-height:40px;padding:0 16px}
+.m.typing i{width:7px;height:7px;border-radius:50%;background:var(--muted);animation:mdot 1.2s infinite ease-in-out}
+.m.typing i:nth-child(2){animation-delay:.15s}.m.typing i:nth-child(3){animation-delay:.3s}
+@keyframes mdot{0%,60%,100%{opacity:.3;transform:translateY(0)}30%{opacity:1;transform:translateY(-3px)}}
+.m.err{color:var(--muted);font-size:.92rem;background:transparent;border-style:dashed}
+@media (prefers-reduced-motion:reduce){.chdr-p,.chdr-bg{transition:none}.m.typing i{animation:none;opacity:.6}}

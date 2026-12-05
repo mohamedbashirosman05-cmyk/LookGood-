@@ -15,6 +15,8 @@
 //   APPLE_CLIENT_ID     real "Sign in with Apple" (Apple Developer, Services ID)
 //   STRICT_AUTH=1       for the store release: no test codes, no test Apple/Google logins
 //   GEMINI_API_KEY      Google AI Studio key: puts the user's clothes on the photo characters (Anprobe, server/tryon.js)
+//   GEMINI_TEXT_MODEL   optional, default gemini-flash-latest: Mo answers with Google when ANTHROPIC_API_KEY is missing
+//                       (or when Anthropic fails). AI_PROVIDER=gemini forces Google for the chat.
 //   GEMINI_IMAGE_MODEL  optional, default gemini-3.1-flash-image; TRYON_PER_USER_DAY (25), TRYON_DAILY_MAX (300)
 "use strict";
 const http = require("http");
@@ -26,15 +28,18 @@ const tryon = require("./tryon");
 
 const ENV = process.env;
 const PORT = ENV.PORT || 3000;
-const KEY = ENV.ANTHROPIC_API_KEY;
+const KEY = ENV.AI_PROVIDER === "gemini" ? "" : ENV.ANTHROPIC_API_KEY;
 const MODEL = ENV.AI_MODEL || "claude-opus-5-5"; // chosen here, never by the browser
+const GKEY = ENV.GEMINI_API_KEY || "";
+const GMODEL = ENV.GEMINI_TEXT_MODEL || "gemini-flash-latest";
 const STRICT = ENV.STRICT_AUTH === "1";
 const MAIL_OK = !!(ENV.RESEND_API_KEY && ENV.MAIL_FROM);
 const SMS_OK = !!(ENV.TWILIO_SID && ENV.TWILIO_TOKEN && ENV.TWILIO_FROM);
 const MAX_BODY = 11 * 1024 * 1024; // photos and short videos are sent as base64
 const LIMIT = 30, WINDOW = 60 * 1000; // 30 AI messages per minute per visitor
 
-if (!KEY) console.warn("WARNING: ANTHROPIC_API_KEY is not set. The AI will not answer.");
+if (!KEY && !GKEY) console.warn("WARNING: neither ANTHROPIC_API_KEY nor GEMINI_API_KEY is set. Mo (the AI chat) will not answer.");
+else if (!KEY) console.warn("NOTE: ANTHROPIC_API_KEY is not set. Mo answers with Google (" + GMODEL + ").");
 if (!ENV.DATABASE_URL) console.warn("WARNING: DATABASE_URL is not set. Accounts stay on the device only.");
 if (!MAIL_OK) console.warn("NOTE: no e-mail service set (RESEND_API_KEY, MAIL_FROM). E-mail codes are shown in the app (test mode).");
 if (!SMS_OK) console.warn("NOTE: no SMS service set (TWILIO_*). SMS codes are shown in the app (test mode).");
@@ -321,31 +326,71 @@ async function api(req, res, url) {
   }
 }
 
-/* ---------- AI chat ---------- */
+/* ---------- AI chat (Mo) ----------
+   Anthropic when ANTHROPIC_API_KEY is set, otherwise (or if Anthropic fails) Google Gemini with GEMINI_API_KEY.
+   The browser always sends and receives the Anthropic Messages format. */
+async function askAnthropic(system, messages) {
+  const r = await fetch("https://api.anthropic.com/v1/messages", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-api-key": KEY, "anthropic-version": "2023-06-01" },
+    body: JSON.stringify({ model: MODEL, max_tokens: 600, system, messages })
+  });
+  const out = await r.json().catch(() => ({}));
+  if (!r.ok) { console.error("Anthropic error:", r.status, JSON.stringify(out).slice(0, 400)); const e = new Error(/credit/i.test(JSON.stringify(out)) ? "no_credit" : "upstream"); throw e; }
+  return out.content;
+}
+function toGemini(messages) {
+  const out = [];
+  for (const m of messages) {
+    const role = m.role === "assistant" ? "model" : "user";
+    const list = Array.isArray(m.content) ? m.content : [{ type: "text", text: String(m.content || "") }];
+    const parts = list.map(p => p && p.type === "image" && p.source && p.source.data
+      ? { inline_data: { mime_type: p.source.media_type || "image/jpeg", data: p.source.data } }
+      : { text: String((p && p.text) || "") }).filter(p => p.inline_data || p.text);
+    if (!parts.length) continue;
+    const last = out[out.length - 1];
+    if (last && last.role === role) last.parts.push(...parts); else out.push({ role, parts });
+  }
+  while (out.length && out[0].role !== "user") out.shift();
+  return out;
+}
+async function askGemini(system, messages) {
+  const contents = toGemini(messages);
+  if (!contents.length) throw new Error("bad");
+  const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(GMODEL) + ":generateContent", {
+    method: "POST",
+    headers: { "content-type": "application/json", "x-goog-api-key": GKEY },
+    body: JSON.stringify({ system_instruction: { parts: [{ text: system }] }, contents, generationConfig: { maxOutputTokens: 2048, temperature: 0.9 } })
+  });
+  const out = await r.json().catch(() => ({}));
+  if (!r.ok) { console.error("Gemini chat error:", r.status, JSON.stringify(out).slice(0, 400)); throw new Error(r.status === 402 || /prepay|credit|billing/i.test(JSON.stringify(out)) ? "no_credit" : "upstream"); }
+  const c = out.candidates && out.candidates[0];
+  const text = ((c && c.content && c.content.parts) || []).filter(p => !p.thought).map(p => p.text || "").join("").trim();
+  if (!text) { console.error("Gemini chat: empty answer", c && c.finishReason); throw new Error("upstream"); }
+  return [{ type: "text", text }];
+}
 async function chat(req, res) {
-  if (!KEY) return send(res, 500, { error: "no_key" });
+  if (!KEY && !GKEY) return send(res, 500, { error: "no_key" });
   if (limited("chat:" + ipOf(req), LIMIT, WINDOW)) return send(res, 429, { error: "slow down" });
   const data = await json(req);
   if (!data) return send(res, 400, { error: "bad request" });
   if (!Array.isArray(data.messages) || !data.messages.length || data.messages.length > 40) return send(res, 400, { error: "bad messages" });
-  const system = typeof data.system === "string" ? data.system.slice(0, 6000) : "";
+  const system = typeof data.system === "string" ? data.system.slice(0, 14000) : "";
   try {
-    const r = await fetch("https://api.anthropic.com/v1/messages", {
-      method: "POST",
-      headers: { "content-type": "application/json", "x-api-key": KEY, "anthropic-version": "2023-06-01" },
-      body: JSON.stringify({ model: MODEL, max_tokens: 600, system, messages: data.messages })
-    });
-    const out = await r.json();
-    if (!r.ok) { console.error("Anthropic error:", JSON.stringify(out)); return send(res, 502, { error: "upstream" }); }
-    send(res, 200, { content: out.content });
-  } catch (e) { console.error(e); send(res, 502, { error: "upstream" }); }
+    let content;
+    if (KEY) {
+      try { content = await askAnthropic(system, data.messages); }
+      catch (e) { if (!GKEY) throw e; console.error("Anthropic failed, using Google for this answer."); content = await askGemini(system, data.messages); }
+    } else content = await askGemini(system, data.messages);
+    send(res, 200, { content });
+  } catch (e) { send(res, 502, { error: e && e.message === "no_credit" ? "no_credit" : "upstream" }); }
 }
 
 /* ---------- start ---------- */
 const server = http.createServer((req, res) => {
   const url = req.url.split("?")[0];
   if (req.method === "GET" && url === "/api/health")
-    return send(res, 200, { ok: true, chat: !!KEY, db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), google: ENV.GOOGLE_CLIENT_ID || null, apple: !!ENV.APPLE_CLIENT_ID, strict: STRICT });
+    return send(res, 200, { ok: true, chat: !!(KEY || GKEY), db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), google: ENV.GOOGLE_CLIENT_ID || null, apple: !!ENV.APPLE_CLIENT_ID, strict: STRICT });
   if (req.method === "POST" && url === "/api/chat") return chat(req, res);
   if (url.startsWith("/api/")) return api(req, res, url).catch(e => { console.error(e); send(res, 500, { error: "server" }); });
   // App-Dateien für den Home-Bildschirm (Symbol, Manifest) und Benachrichtigungen (Service Worker)
