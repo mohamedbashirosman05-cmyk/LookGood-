@@ -1,0 +1,33 @@
+/* ---- Garderobe v3: schwarzes Studio, Drehen mit dem Finger (5.12.2026 Nacht) ---- */
+.wstage,.wph{background:#050505}
+.wstage{touch-action:pan-y;-webkit-user-select:none;user-select:none}
+.wbgl,.wbgl.native{background:#050505}
+.wbgl.plate img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.wstage .wwx{display:none!important}
+.wshadow{background:radial-gradient(closest-side,rgba(255,255,255,.06),rgba(255,255,255,0))}
+.wspin{position:absolute;inset:0;width:100%;height:100%;z-index:2;opacity:0;pointer-events:none;transition:opacity .35s}
+.wstage.spinning .wspin{opacity:1}
+.wstage.spinning .wph{opacity:0}
+.wstage.spinready{cursor:grab}
+.wstage.spinready:active{cursor:grabbing}
+.wgl{pointer-events:none!important}
+.wphint{display:flex;align-items:center;gap:8px;top:auto;bottom:74px;transform:translateX(-50%);background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.22);color:#fff;font-weight:600;letter-spacing:.01em;transition:opacity .4s}
+.wphint svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.wphint:not(.hidden){animation:whint 3.2s ease both}
+@keyframes whint{0%{opacity:0;transform:translate(-50%,6px)}12%,80%{opacity:1;transform:translate(-50%,0)}100%{opacity:0}}
+.wptry{background:#fff;color:#111}
+.wpbusy{background:rgba(20,20,22,.78);color:#fff;border:1px solid rgba(255,255,255,.12)}
+.wpbusy .spin{border-color:rgba(255,255,255,.25);border-top-color:#fff}
+.wtools .wpchar{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.18);box-shadow:none}
+.chc{background:#050505}
+.chc.nl img{object-position:50% 6%}
+/* Neues Teil: KI-Freistellen */
+.wprev{position:relative;overflow:hidden}
+.wprev.clean{background:#fff}
+.wpvshim{position:absolute;inset:0;pointer-events:none;opacity:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.6) 50%,transparent 65%);background-size:250% 100%}
+.wprev.busy img{filter:saturate(.7) blur(1px)}
+.wprev.busy .wpvshim{opacity:1;animation:wshim 1.6s linear infinite}
+.wit.cl{background:#fff}
+.wit.cl img{max-height:84%}
+.wit.cl small{color:#666}
+@media (prefers-reduced-motion:reduce){.wprev.busy .wpvshim{animation:none}.wphint:not(.hidden){animation:none}}
