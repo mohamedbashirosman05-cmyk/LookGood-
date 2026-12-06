@@ -1,0 +1,21 @@
+/* ---- Face ID / Passkeys + Code-Gültigkeit (6.12.2026) ---- */
+.btn.face{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.btn.face svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3.6;stroke-linecap:round;stroke-linejoin:round}
+#bOldA{align-self:center;font-size:.85rem}
+.cvalid{margin:10px 0 0;font-size:.86rem;color:var(--muted);font-variant-numeric:tabular-nums}
+.cvalid.old{color:#C0392B;font-weight:600}
+:root[data-theme="dark"] .cvalid.old{color:#FF8A80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .cvalid.old{color:#FF8A80}}
+.panel.pkoffer{text-align:center;align-items:stretch}
+.pkic{width:72px;height:72px;margin:4px auto 2px;border-radius:22px;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 7%,transparent);color:var(--ink)}
+.pkic svg{width:42px;height:42px;fill:none;stroke:currentColor;stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round}
+.pklist.empty{padding:6px 16px}
+.pkrow{cursor:default;min-height:62px}
+.pkrow .pkfi{width:24px;height:24px;stroke-width:3.4}
+.pkrow .sti{flex:1;min-width:0;display:flex;flex-direction:column}
+.pkrow .sti b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkrow small{color:var(--muted);font-weight:500;font-size:.8rem}
+.pkdel{width:40px;height:40px;border:0;border-radius:50%;background:none;color:#C0392B;display:grid;place-items:center;cursor:pointer;flex:none}
+.pkdel svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:root[data-theme="dark"] .pkdel{color:#FF8A80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pkdel{color:#FF8A80}}

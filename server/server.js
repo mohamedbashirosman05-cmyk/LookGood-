@@ -25,6 +25,7 @@ const path = require("path");
 const crypto = require("crypto");
 const social = require("./social");
 const tryon = require("./tryon");
+const passkey = require("./passkey");
 
 const ENV = process.env;
 const PORT = ENV.PORT || 3000;
@@ -103,6 +104,7 @@ async function dbInit() {
       user_id text not null references users(id) on delete cascade, id text not null, item jsonb not null,
       updated_at timestamptz not null default now(), primary key(user_id, id));`);
   await social.init(q);
+  await passkey.init(q);
   await tryon.init(q);
   setInterval(() => social.cleanup(q).catch(e => console.error("cleanup", e.message)), 3600e3).unref();
   setInterval(() => social.streakTick(q).catch(e => console.error("streak", e.message)), 900e3).unref();
@@ -130,10 +132,11 @@ async function deliver(kind, to, code) {
   }
   return false;
 }
+const CODE_TTL = Math.max(60, Number(process.env.CODE_TTL) || 120);   // Codes gelten 2 Minuten
 async function makeCode(target, kind) {
   const code = String(crypto.randomInt(100000, 1000000));
-  await q(`insert into codes(target, code_hash, expires_at, tries) values($1,$2, now() + interval '10 minutes', 0)
-           on conflict(target) do update set code_hash = excluded.code_hash, expires_at = excluded.expires_at, tries = 0`, [target, sha(target + "|" + code)]);
+  await q(`insert into codes(target, code_hash, expires_at, tries) values($1,$2, now() + make_interval(secs => $3), 0)
+           on conflict(target) do update set code_hash = excluded.code_hash, expires_at = excluded.expires_at, tries = 0`, [target, sha(target + "|" + code), CODE_TTL]);
   const sent = await deliver(kind, target, code);
   if (!sent && STRICT) throw new Error("no_delivery");
   return sent ? null : code; // without e-mail/SMS service the code is shown in the app (test mode)
@@ -141,7 +144,8 @@ async function makeCode(target, kind) {
 async function useCode(target, code) {
   const r = await q("select code_hash, expires_at, tries from codes where target = $1", [target]);
   const c = r.rows[0];
-  if (!c || c.expires_at < new Date() || c.tries >= 5) return false;
+  if (c && c.expires_at < new Date()) throw { code: 401, error: "code_expired" };
+  if (!c || c.tries >= 5) return false;
   if (sha(target + "|" + String(code || "")) !== c.code_hash) { await q("update codes set tries = tries + 1 where target = $1", [target]); return false; }
   await q("delete from codes where target = $1", [target]);
   return true;
@@ -225,6 +229,7 @@ async function api(req, res, url) {
   const b = M === "GET" || M === "DELETE" ? {} : await json(req);
   if (b === null) return send(res, 400, { error: "bad_request" });
   try {
+    if (url.startsWith("/api/passkey")) return passkey.route({ req, res, url, M, b, q, send, session, payload, newId, userOf, limited, ip });
     // Is this e-mail / number / Apple ID already in use?
     if (M === "POST" && url === "/api/auth/check") {
       const id = await identity(b), o = await ownerOf(id.key);
@@ -236,7 +241,7 @@ async function api(req, res, url) {
       if (b.method !== "email" && b.method !== "phone") return send(res, 400, { error: "bad_method" });
       if (limited("code:" + id.target, 5, 3600e3) || limited("codeip:" + ip, 20, 3600e3)) return send(res, 429, { error: "slow_down" });
       const dev = await makeCode(id.target, b.method === "phone" ? "sms" : "email");
-      return send(res, 200, dev ? { sent: false, dev } : { sent: true });
+      return send(res, 200, dev ? { sent: false, dev, ttl: CODE_TTL } : { sent: true, ttl: CODE_TTL });
     }
     // Create an account or log in
     if (M === "POST" && url === "/api/auth") {
@@ -282,7 +287,7 @@ async function api(req, res, url) {
     if (M === "PUT" && url === "/api/me/data") {
       if (!b.data || typeof b.data !== "object") return send(res, 400, { error: "bad_data" });
       const clean = {};
-      for (const k of ["lg_prof", "lg_cities", "lg_avatar", "lg_outfit", "lg_looks", "lg_aichat"]) if (typeof b.data[k] === "string") clean[k] = b.data[k];
+      for (const k of ["lg_prof", "lg_cities", "lg_avatar", "lg_outfit", "lg_looks", "lg_aichat", "lg_aichats"]) if (typeof b.data[k] === "string") clean[k] = b.data[k];
       const r = await q("update users set data = $1, ver = ver + 1, updated_at = now() where id = $2 returning ver", [clean, me.uid]);
       return send(res, 200, { ver: r.rows[0].ver });
     }
@@ -391,7 +396,7 @@ async function chat(req, res) {
 const server = http.createServer((req, res) => {
   const url = req.url.split("?")[0];
   if (req.method === "GET" && url === "/api/health")
-    return send(res, 200, { ok: true, chat: !!(KEY || GKEY), db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), google: ENV.GOOGLE_CLIENT_ID || null, apple: !!ENV.APPLE_CLIENT_ID, strict: STRICT });
+    return send(res, 200, { ok: true, chat: !!(KEY || GKEY), db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), google: ENV.GOOGLE_CLIENT_ID || null, apple: !!ENV.APPLE_CLIENT_ID, passkey: true, codeTtl: CODE_TTL, strict: STRICT });
   if (req.method === "POST" && url === "/api/chat") return chat(req, res);
   if (url.startsWith("/api/")) return api(req, res, url).catch(e => { console.error(e); send(res, 500, { error: "server" }); });
   // App-Dateien für den Home-Bildschirm (Symbol, Manifest) und Benachrichtigungen (Service Worker)
