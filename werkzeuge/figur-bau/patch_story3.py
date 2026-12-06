@@ -31,7 +31,7 @@ function camMime(){if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)retu
 ''' + s[b:]
 # Auslöser: weißer Punkt, beim Halten roter Ring läuft rundherum + Zeit
 rep('''sh.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="sring"/><circle cx="50" cy="50" r="44" class="sprog" id="fprog"/></svg>';bot.appendChild(sh);''',
-    '''sh.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="sring"/><circle cx="50" cy="50" r="44" class="sprog" id="fprog"/></svg><i class="sdot"></i>';bot.appendChild(sh);var ctm=el("span","ctime");ctm.id="ctime";bot.appendChild(ctm);''')
+    '''sh.innerHTML='<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="44" class="sring"/><circle cx="50" cy="50" r="44" class="sprog" id="fprog"/></svg><i class="sdot"></i>';bot.appendChild(sh);var ctm=el("span","crtime");ctm.id="ctime";bot.appendChild(ctm);''')
 rep('''var go=function(stream){chunks=[];try{rec=new MediaRecorder(stream,{videoBitsPerSecond:1500000})}catch(e){''',
     '''var go=function(stream){chunks=[];var mt=camMime();try{rec=new MediaRecorder(stream,mt?{mimeType:mt,videoBitsPerSecond:2500000,audioBitsPerSecond:96000}:{videoBitsPerSecond:2500000})}catch(e){''')
 rep('''rec.onstop=function(){clearInterval(tick);b.classList.remove("rec");$("fprog").style.strokeDashoffset="";''',

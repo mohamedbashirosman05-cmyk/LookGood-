@@ -1,0 +1,47 @@
+/* ---- Profil 3 + Serie (6.12.2026) ---- */
+/* Serie: feine Linien-Flamme + Zahl, ruhig; wärmer mit mehr Tagen, in den letzten Stunden kleiner und blasser */
+.stk{display:inline-flex;align-items:center;gap:3px;flex:none;color:var(--muted);font-size:.76rem;line-height:1;transition:transform .4s,opacity .4s}
+.stk svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transform-origin:50% 90%}
+.stk b{font-weight:700;font-variant-numeric:tabular-nums}
+.stk.l2{color:#B8692A}
+.stk.l3{color:#B3402A}
+.stk.l2 svg,.stk.l3 svg{fill:color-mix(in srgb,currentColor 16%,transparent);animation:stkb 3.6s ease-in-out infinite}
+.stk.l3 svg{fill:color-mix(in srgb,currentColor 26%,transparent)}
+@keyframes stkb{0%,100%{filter:drop-shadow(0 0 0 transparent);transform:scale(1)}50%{filter:drop-shadow(0 0 3px color-mix(in srgb,currentColor 45%,transparent));transform:scale(1.06)}}
+.stk.w1{opacity:.85}.stk.w1 svg{transform:scale(.9)}
+.stk.w2{opacity:.68}.stk.w2 svg{transform:scale(.8)}
+.stk.w3{opacity:.5}.stk.w3 svg{transform:scale(.7)}
+.stk.w1 svg,.stk.w2 svg,.stk.w3 svg{animation:none}
+.stk.stkl{font-size:.95rem}.stk.stkl svg{width:20px;height:20px}.stk.stkl b{display:none}
+:root[data-theme="dark"] .stk.l2{color:#E6A062}:root[data-theme="dark"] .stk.l3{color:#F07A55}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .stk.l2{color:#E6A062}:root:not([data-theme="light"]) .stk.l3{color:#F07A55}}
+.ctop2 .stk{margin-inline-start:auto;padding-inline-start:8px}
+.ctop2 .stk b{font-size:.78rem;font-weight:700;overflow:visible}
+.ctop2 .stk+.ctime{margin-inline-start:0;padding-inline-start:6px}
+/* Aktions-Blatt mit Kopf */
+.psheet .pshd{display:flex;align-items:center;gap:12px;padding:0 4px 8px}
+.psheet .pshd .sti{flex:1;min-width:0;display:flex;flex-direction:column;text-align:start}
+.psheet .pshd b{font-size:1.05rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psheet .pshd small{color:var(--muted);font-size:.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.psheet .pshd .stk{font-size:.85rem}
+.psheet .mlist2+.mlist2{margin-top:2px}
+/* Profil: zwei klare Knöpfe, Infos darunter */
+.pmore{margin-inline-start:auto}
+.pacts{margin-top:20px}
+.pbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:14px;font-weight:650;min-height:46px;padding:0 14px;background:var(--card);border:1.5px solid var(--line);color:var(--ink)}
+.pbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.pbtn.ink{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.pbtn[aria-pressed="true"]{color:var(--muted)}
+.pbtn span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pinfo{width:100%;max-width:360px;margin-top:22px;border-radius:18px;background:var(--card);border:1.5px solid var(--line);overflow:hidden;text-align:start}
+.pinf{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line)}
+.pinf:last-child{border-bottom:0}
+.pinic{width:38px;height:38px;border-radius:50%;flex:none;display:grid;place-items:center;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--ink)}
+.pinic>svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.pinf .sti{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pinf b{font-size:.95rem;color:var(--ink)}
+.pinf small{color:var(--muted);font-size:.8rem;line-height:1.35;white-space:normal;overflow:visible;text-overflow:clip}
+.pinf.warn small{color:#B8692A}
+:root[data-theme="dark"] .pinf.warn small{color:#E6A062}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pinf.warn small{color:#E6A062}}
+@media (prefers-reduced-motion:reduce){.stk svg{animation:none!important}}

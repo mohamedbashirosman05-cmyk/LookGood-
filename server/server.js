@@ -105,6 +105,7 @@ async function dbInit() {
   await social.init(q);
   await tryon.init(q);
   setInterval(() => social.cleanup(q).catch(e => console.error("cleanup", e.message)), 3600e3).unref();
+  setInterval(() => social.streakTick(q).catch(e => console.error("streak", e.message)), 900e3).unref();
   console.log("Database ready.");
 }
 const q = (sql, args) => db.query(sql, args);

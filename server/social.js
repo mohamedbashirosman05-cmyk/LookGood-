@@ -97,6 +97,7 @@ const PT = {
   weather:["☀️ Wetter-Tipp", "☀️ Weather tip", "☀️ Conseil météo", "☀️ Consejo del tiempo", "☀️ Dica do tempo", "☀️ نصيحة الطقس", "☀️ मौसम टिप", "☀️ 天气提示"],
   req:    ["möchte dein Freund sein", "wants to be your friend", "veut être ton ami", "quiere ser tu amigo", "quer ser teu amigo", "يريد أن يكون صديقك", "आपका दोस्त बनना चाहता है", "想加你为好友"],
   acc:    ["hat deine Anfrage angenommen", "accepted your friend request", "a accepté ta demande", "aceptó tu solicitud", "aceitou o teu pedido", "قبل طلب صداقتك", "ने आपकी फ़्रेंड रिक्वेस्ट स्वीकार की", "接受了你的好友请求"],
+  streak: ["Eure Serie endet heute um Mitternacht. Schreib kurz, dann läuft sie weiter.", "Your streak ends tonight at midnight. Send a quick message to keep it going.", "Votre série se termine ce soir à minuit. Envoie un petit message pour la garder.", "Vuestra racha termina esta noche a medianoche. Escribe algo para mantenerla.", "A vossa série termina hoje à meia-noite. Escreve algo para a manter.", "تنتهي سلسلتكما الليلة عند منتصف الليل. أرسل رسالة قصيرة لتستمر.", "आपकी स्ट्रीक आज रात 12 बजे खत्म हो जाएगी। इसे जारी रखने के लिए एक छोटा मैसेज भेजें।", "你们的连续记录今晚午夜结束。发条消息让它继续吧。"],
   react:  ["hat reagiert", "reacted", "a réagi", "reaccionó", "reagiu", "تفاعل", "ने प्रतिक्रिया दी", "回应了"],
 };
 const LNAMES = ["Deutsch", "English", "Français", "Español", "Português", "العربية", "हिन्दी", "中文"];
@@ -122,6 +123,58 @@ const USERCOLS = "u.id, u.first, u.last, u.nick, u.username, u.photo_ver";
 const USER_RE = /^(?![._])(?!.*[._]{2})[a-z0-9._]{3,20}(?<![._])$/;
 const RESERVED = new Set(["admin", "lookgood", "look.good", "support", "help", "team", "official", "system", "root", "moderator"]);
 const nameOf = u => (u && (u.nick || u.first)) || "LOOK GOOD";
+
+/* ---- Serie (ruhig): Tage am Stück, an denen BEIDE einander geschrieben haben. Tag = Kalendertag in STREAK_TZ.
+   Läuft weiter, solange heute oder gestern ein gemeinsamer Tag war; endet um Mitternacht nach dem letzten offenen Tag. ---- */
+const STREAK_TZ = process.env.STREAK_TZ || "Europe/Berlin";
+async function streaksOf(q, uid, other) {
+  const args = other ? [uid, STREAK_TZ, other] : [uid, STREAK_TZ];
+  const r = await q(`with d as (
+      select case when sender = $1 then rcpt else sender end as f, (created_at at time zone $2)::date as day,
+             bool_or(sender = $1) as a, bool_or(sender <> $1) as b
+      from messages where (sender = $1 or rcpt = $1) ${other ? "and (sender = $3 or rcpt = $3)" : ""} and created_at > now() - interval '400 days'
+      group by 1, 2)
+    select f, array_agg(to_char(day, 'YYYY-MM-DD') order by day desc) as days,
+      to_char((now() at time zone $2)::date, 'YYYY-MM-DD') as today,
+      ((((now() at time zone $2)::date + 1)::timestamp) at time zone $2) as eod
+    from d where a and b group by f`, args);
+  const out = new Map();
+  for (const row of r.rows) {
+    const days = row.days, today = row.today, t0 = Date.parse(today + "T00:00:00Z");
+    const dayN = s => Math.round((t0 - Date.parse(s + "T00:00:00Z")) / 864e5);   // 0 = heute, 1 = gestern
+    if (!days.length || dayN(days[0]) > 1) continue;
+    let n = 1;
+    for (let i = 1; i < days.length && dayN(days[i]) === dayN(days[i - 1]) + 1; i++) n++;
+    const done = dayN(days[0]) === 0, eod = new Date(row.eod).getTime();
+    out.set(row.f, { n, done, ends: new Date(done ? eod + 864e5 : eod).toISOString() });
+  }
+  return out;
+}
+// einmal am Abend erinnern (3 Std. vor Mitternacht), nur ab 3 Tagen, nur wer Serien nicht ausgeschaltet hat
+async function streakTick(q, force) {
+  const left = (await q(`select extract(epoch from ((((now() at time zone $1)::date + 1)::timestamp) at time zone $1) - now()) as s,
+      to_char((now() at time zone $1)::date, 'YYYY-MM-DD') as today`, [STREAK_TZ])).rows[0];
+  if (!left || (!force && (left.s > 3 * 3600 || left.s < 600))) return;
+  const pairs = (await q(`with d as (select least(sender, rcpt) as lo, greatest(sender, rcpt) as hi, (created_at at time zone $1)::date as day,
+        bool_or(sender < rcpt) as x, bool_or(sender > rcpt) as y from messages where created_at > now() - interval '3 days' group by 1, 2, 3)
+      select v.lo, v.hi from d v join friendships f on f.lo = v.lo and f.hi = v.hi and f.status = 'accepted'
+      where v.day = (now() at time zone $1)::date - 1 and v.x and v.y
+        and not exists(select 1 from d t where t.lo = v.lo and t.hi = v.hi and t.day = (now() at time zone $1)::date and t.x and t.y)`, [STREAK_TZ])).rows;
+  for (const p of pairs) {
+    const key = "sr:" + p.lo + ":" + p.hi + ":" + left.today;
+    const ins = await q("insert into kv(k, v) values($1, 'true') on conflict do nothing", [key]);
+    if (!ins.rowCount) continue;
+    const st = (await streaksOf(q, p.lo, p.hi)).get(p.hi);
+    if (!st || st.n < 3) continue;
+    const us = (await q("select id, first, nick, data->>'lg_prof' as pr from users where id in ($1, $2)", [p.lo, p.hi])).rows;
+    const off = u => { try { return JSON.parse(u.pr || "{}").stk === false; } catch (e) { return false; } };
+    for (const u of us) {
+      const o = us.find(x => x.id !== u.id); if (!o || off(u)) continue;
+      pushTo(q, u.id, T => ({ title: nameOf(o), body: T("streak"), tag: "streak-" + o.id, url: "/?chat=" + o.id }), o.id);
+    }
+  }
+  await q("delete from kv where k like 'sr:%' and right(k, 10) < to_char((now() at time zone $1)::date - 2, 'YYYY-MM-DD')", [STREAK_TZ]).catch(() => {});
+}
 
 function makeRoute(q, send, limited) {
   async function relation(me, other) {
@@ -217,7 +270,8 @@ function makeRoute(q, send, limited) {
       const [lo, hi] = pairOf(me.uid, u.id);
       const f = (await q("select accepted_at, created_at from friendships where lo = $1 and hi = $2", [lo, hi])).rows[0];
       const pr = (await q("select muted from chat_prefs where uid = $1 and other = $2", [me.uid, u.id])).rows[0];
-      send(res, 200, { user: Object.assign(pub(u), { bio: u.bio || "", rel, since: f && (f.accepted_at || f.created_at), muted: !!(pr && pr.muted) }) }); return true;
+      const sk = rel === "friend" ? (await streaksOf(q, me.uid, u.id)).get(u.id) : null;
+      send(res, 200, { user: Object.assign(pub(u), { bio: u.bio || "", rel, since: f && (f.accepted_at || f.created_at), muted: !!(pr && pr.muted), streak: sk || null }) }); return true;
     }
     if (M === "GET" && (m = /^\/api\/users\/([\w-]{1,40})\/photo$/.exec(url))) {
       const r = (await q("select photo, photo_ver from users where id = $1", [m[1]])).rows[0];
@@ -356,7 +410,7 @@ function makeRoute(q, send, limited) {
           from stories s where s.created_at > now() - interval '24 hours' group by s.owner`, [me.uid])).rows;
       const mine = (await q(`select s.id, (select count(*) from story_views v where v.story_id = s.id)::int as views from stories s
           where s.owner = $1 and s.created_at > now() - interval '24 hours' order by s.created_at`, [me.uid])).rows;
-      const now = Date.now();
+      const now = Date.now(), sks = await streaksOf(q, me.uid).catch(e => { console.error("streak", e.message); return new Map(); });
       const friends = [];
       for (const u of fr.filter(r => r.status === "accepted")) {
         const l = last.find(x => (x.sender === me.uid ? x.rcpt : x.sender) === u.id), un = unread.find(x => x.sender === u.id), st = stories.find(x => x.owner === u.id);
@@ -364,7 +418,7 @@ function makeRoute(q, send, limited) {
           lm: l ? { id: l.id, mine: l.sender === me.uid, kind: l.kind, body: l.body, at: l.created_at, read: !!l.read_at, gone: !!(l.meta && l.meta.gone) } : null,
           newFlash: un ? un.fl : 0, newText: un ? un.tx : 0, muted: !!(prefs.find(x => x.other === u.id) || {}).muted,
           typing: (now - (typing.get(u.id + ">" + me.uid) || 0)) < 5000,
-          story: st ? { n: st.n, unseen: st.unseen } : null
+          story: st ? { n: st.n, unseen: st.unseen } : null, streak: sks.get(u.id) || null
         }));
       }
       send(res, 200, {
@@ -552,4 +606,4 @@ async function cleanup(q) {
            and not exists(select 1 from stories s where s.media_id = m.id) and m.created_at < now() - interval '1 hour'`);
 }
 
-module.exports = { init, makeRoute, cleanup };
+module.exports = { init, makeRoute, cleanup, streakTick, streaksOf };
