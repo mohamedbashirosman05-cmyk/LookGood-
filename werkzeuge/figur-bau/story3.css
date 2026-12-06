@@ -1,0 +1,55 @@
+/* ---- Storys 3 + Kamera (6.12.2026) ---- */
+.vmore{position:absolute!important;top:calc(16px + env(safe-area-inset-top,0px));right:64px;z-index:4}
+[dir=rtl] .vmore{right:auto;left:64px}
+.vmore svg{fill:#fff;stroke:none}
+.vfoot.friend{flex-direction:column;align-items:stretch;gap:10px;flex-wrap:nowrap}
+.vrx{display:flex;justify-content:space-between;gap:4px;padding:0 6px}
+.vrx button{width:46px;height:46px;border:0;border-radius:50%;background:rgba(20,20,28,.28);font-size:1.5rem;line-height:1;cursor:pointer;display:grid;place-items:center;padding:0;transition:transform .12s;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.vrx button:active{transform:scale(1.25)}
+.vrow{display:flex;align-items:center;gap:8px}
+.vreply{min-width:0}
+.vreply:focus,.vreply:focus-visible{outline:none;border-color:#fff;background:rgba(0,0,0,.45)}
+.vsend,.vlike{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;flex:none;padding:0}
+.vsend{background:#fff;color:#111}
+.vsend svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.vlike{background:transparent;color:#fff}
+.vlike svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;transition:fill .15s,stroke .15s}
+.vlike.on svg{fill:#FF3B5C;stroke:#FF3B5C}
+.vlike.pop svg{animation:vpop .38s ease-out}
+@keyframes vpop{0%{transform:scale(1)}40%{transform:scale(1.32)}100%{transform:scale(1)}}
+.vfly{position:absolute;z-index:7;font-size:2.2rem;line-height:1;pointer-events:none;transform:translate(-50%,0);animation:vfly 1.1s ease-out forwards}
+@keyframes vfly{0%{opacity:0;transform:translate(-50%,0) scale(.6)}15%{opacity:1;transform:translate(-50%,-20px) scale(1.15)}100%{opacity:0;transform:translate(-50%,-180px) scale(1)}}
+.vfoot.own{justify-content:flex-start}
+.vact{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 16px;border-radius:999px;border:0;background:rgba(20,20,28,.45);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);color:#fff;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.vact svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vact svg+span{margin-inline-end:6px}
+.vact span:last-child{margin:0}
+/* Aktivität: Angesehen / Gefällt */
+.vacts .vah h3{margin:0}
+.vtabs{display:flex;gap:8px}
+.vtab{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font-weight:600;cursor:pointer;color:var(--ink)}
+.vtab b{font-variant-numeric:tabular-nums}
+.vtab svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vtab[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.valist{display:flex;flex-direction:column;min-height:140px;max-height:48vh;overflow-y:auto}
+.varow{display:flex;align-items:center;gap:12px;padding:8px 2px;border-bottom:1px solid var(--line)}
+.varow:last-child{border-bottom:0}
+.varow .sti{flex:1;min-width:0;display:flex;flex-direction:column}
+.varow .sti b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.varow small{color:var(--muted);font-size:.8rem}
+.vahrt svg{width:18px;height:18px;fill:#E5484D;stroke:none;display:block}
+.vaempty{text-align:center;padding:28px 0}
+/* Kamera-Auslöser: weißer Punkt; beim Halten roter Ring rundherum + Zeit */
+.shut{position:relative;transition:transform .2s}
+.shut svg{transform:rotate(-90deg);display:block}
+.shut .sdot{position:absolute;inset:14px;border-radius:50%;background:#fff;transition:inset .2s,border-radius .2s,background .2s;pointer-events:none}
+.sprog{stroke:#E5484D}
+.shut.rec{transform:scale(1.14)}
+.shut.rec .sring{fill:rgba(0,0,0,.22);stroke:rgba(255,255,255,.45)}
+.shut.rec .sdot{inset:31px;border-radius:7px;background:#E5484D}
+.ctime{position:absolute;left:50%;bottom:calc(128px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);display:none;align-items:center;gap:7px;padding:5px 12px;border-radius:999px;background:rgba(0,0,0,.5);color:#fff;font-weight:700;font-size:.88rem;font-variant-numeric:tabular-nums}
+.ctime::before{content:"";width:8px;height:8px;border-radius:50%;background:#E5484D}
+.recording .ctime{display:inline-flex}
+.recording .chint{opacity:0}
+.recording .cbot>.cglass{opacity:0;pointer-events:none}
+@media (prefers-reduced-motion:reduce){.vfly,.vlike.pop svg{animation:none}.shut,.shut .sdot{transition:none}}

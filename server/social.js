@@ -46,7 +46,10 @@ async function init(q) {
     create index if not exists stories_owner on stories(owner, created_at);
     create table if not exists story_views(
       story_id text not null references stories(id) on delete cascade, viewer text not null references users(id) on delete cascade,
-      at timestamptz not null default now(), primary key(story_id, viewer));`);
+      at timestamptz not null default now(), primary key(story_id, viewer));
+    create table if not exists story_likes(
+      story_id text not null references stories(id) on delete cascade, uid text not null references users(id) on delete cascade,
+      at timestamptz not null default now(), primary key(story_id, uid));`);
   await q(`
     alter table users add column if not exists username text;
     alter table users add column if not exists bio text;
@@ -89,6 +92,7 @@ const PT = {
   photo:  ["📷 Foto", "📷 Photo", "📷 Photo", "📷 Foto", "📷 Foto", "📷 صورة", "📷 फ़ोटो", "📷 照片"],
   voice:  ["🎤 Sprachnachricht", "🎤 Voice message", "🎤 Message vocal", "🎤 Mensaje de voz", "🎤 Mensagem de voz", "🎤 رسالة صوتية", "🎤 वॉइस मैसेज", "🎤 语音消息"],
   flash:  ["Neuer Flash", "New Flash", "Nouveau Flash", "Nuevo Flash", "Novo Flash", "Flash جديد", "नया Flash", "新 Flash"],
+  slike:  ["❤️ gefällt deine Story", "❤️ liked your story", "❤️ a aimé ta story", "❤️ le gustó tu historia", "❤️ gostou da tua story", "❤️ أعجبته قصتك", "❤️ को आपकी स्टोरी पसंद आई", "❤️ 赞了你的快拍"],
   outfit: ["👕 Hat ein Outfit geteilt", "👕 Shared an outfit", "👕 A partagé une tenue", "👕 Compartió un outfit", "👕 Partilhou um outfit", "👕 شارك إطلالة", "👕 एक आउटफ़िट शेयर किया", "👕 分享了一套穿搭"],
   weather:["☀️ Wetter-Tipp", "☀️ Weather tip", "☀️ Conseil météo", "☀️ Consejo del tiempo", "☀️ Dica do tempo", "☀️ نصيحة الطقس", "☀️ मौसम टिप", "☀️ 天气提示"],
   req:    ["möchte dein Freund sein", "wants to be your friend", "veut être ton ami", "quiere ser tu amigo", "quer ser teu amigo", "يريد أن يكون صديقك", "आपका दोस्त बनना चाहता है", "想加你为好友"],
@@ -500,19 +504,36 @@ function makeRoute(q, send, limited) {
       if (!own && !(await isFriend(me.uid, m[1]))) { send(res, 403, { error: "not_friends" }); return true; }
       const rows = (await q(`select s.id, s.media_id, s.meta, s.created_at,
           exists(select 1 from story_views v where v.story_id = s.id and v.viewer = $2) as seen,
+          exists(select 1 from story_likes l where l.story_id = s.id and l.uid = $2) as liked,
+          (select count(*) from story_likes l where l.story_id = s.id)::int as likes,
           (select count(*) from story_views v where v.story_id = s.id)::int as views from stories s
           where s.owner = $1 and s.created_at > now() - interval '24 hours' order by s.created_at`, [m[1], me.uid])).rows;
-      send(res, 200, { items: rows.map(r => ({ id: r.id, media: r.media_id, meta: r.meta, at: r.created_at, seen: r.seen, views: own ? r.views : undefined })) }); return true;
+      send(res, 200, { items: rows.map(r => ({ id: r.id, media: r.media_id, meta: r.meta, at: r.created_at, seen: r.seen, liked: r.liked, views: own ? r.views : undefined, likes: own ? r.likes : undefined })) }); return true;
     }
     if (M === "POST" && (m = /^\/api\/stories\/item\/([\w-]{1,20})\/view$/.exec(url))) {
       const s = (await q("select owner from stories where id = $1", [m[1]])).rows[0];
       if (s && s.owner !== me.uid && (await isFriend(me.uid, s.owner))) await q("insert into story_views(story_id, viewer) values($1,$2) on conflict do nothing", [m[1], me.uid]);
       send(res, 200, { ok: true }); return true;
     }
+    if (M === "POST" && (m = /^\/api\/stories\/item\/([\w-]{1,20})\/like$/.exec(url))) {
+      const st = (await q("select owner from stories where id = $1 and created_at > now() - interval '24 hours'", [m[1]])).rows[0];
+      if (!st || st.owner === me.uid || !(await isFriend(me.uid, st.owner))) { send(res, 404, { error: "gone" }); return true; }
+      const on = b.on !== false;
+      if (on) {
+        const r = await q("insert into story_likes(story_id, uid) values($1,$2) on conflict do nothing", [m[1], me.uid]);
+        await q("insert into story_views(story_id, viewer) values($1,$2) on conflict do nothing", [m[1], me.uid]);
+        if (r.rowCount) { const meU = (await q("select nick, first from users where id = $1", [me.uid])).rows[0];
+          pushTo(q, st.owner, T => ({ title: nameOf(meU), body: T("slike"), tag: "slike-" + m[1], url: "/" })); }
+      } else { await q("delete from story_likes where story_id = $1 and uid = $2", [m[1], me.uid]); bump(st.owner); }
+      send(res, 200, { liked: on }); return true;
+    }
     if (M === "GET" && (m = /^\/api\/stories\/item\/([\w-]{1,20})\/viewers$/.exec(url))) {
-      const rows = (await q(`select ${USERCOLS}, v.at from story_views v join stories s on s.id = v.story_id join users u on u.id = v.viewer
-          where v.story_id = $1 and s.owner = $2 order by v.at`, [m[1], me.uid])).rows;
-      send(res, 200, { viewers: rows.map(pub) }); return true;
+      const rows = (await q(`select ${USERCOLS}, v.at, exists(select 1 from story_likes l where l.story_id = v.story_id and l.uid = v.viewer) as liked
+          from story_views v join stories s on s.id = v.story_id join users u on u.id = v.viewer
+          where v.story_id = $1 and s.owner = $2 order by v.at desc`, [m[1], me.uid])).rows;
+      const lk = (await q(`select ${USERCOLS}, l.at from story_likes l join stories s on s.id = l.story_id join users u on u.id = l.uid
+          where l.story_id = $1 and s.owner = $2 order by l.at desc`, [m[1], me.uid])).rows;
+      send(res, 200, { viewers: rows.map(r => Object.assign(pub(r), { at: r.at, liked: r.liked })), likes: lk.map(r => Object.assign(pub(r), { at: r.at })) }); return true;
     }
     if (M === "DELETE" && (m = /^\/api\/stories\/item\/([\w-]{1,20})$/.exec(url))) {
       const r = (await q("delete from stories where id = $1 and owner = $2 returning media_id", [m[1], me.uid])).rows[0];
