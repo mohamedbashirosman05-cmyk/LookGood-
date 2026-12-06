@@ -1002,6 +1002,9 @@ video.mirror{transform:scaleX(-1)}
 .pkdel svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 :root[data-theme="dark"] .pkdel{color:#FF8A80}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pkdel{color:#FF8A80}}
+
+/* Vorschau + Nachrichten: Text in der eigenen Richtung (Deutsch in arabischer App) */
+.cpv,.mt,.pbio,.vreply,.cin2{unicode-bidi:plaintext}
 </style>
 </head>
 <body>
@@ -2762,7 +2765,9 @@ var APPFACTS="APP FACTS (LOOK GOOD; use only these, never invent buttons or feat
   +"Own @username, nickname, bio and profile photo: Chats tab, tap your own picture, then Edit. Usernames are unique; if one is taken, add a number. "
   +"Wardrobe: tap a category button (tops, trousers, shoes, jackets, accessories and more), then + to photograph a piece from the front, best on a calm background. The AI cuts it out, recognises what it is and numbers it (#1, #2). Tap a piece to put it on or take it off. The 'Try on' button dresses the character with an AI photo; after that, drag with one finger to turn the character all the way around. The person button on the stage changes the character; the camera+ button photographs a piece and tries it on straight away. "
   +"Friends: Chats tab, person+ icon at the top right: search by @username or name, or share your QR code or invite link. Requests and accepted requests appear under the bell. In a chat: long press a message to reply, react, copy or delete it for everyone; swipe a message to the right to reply. Muted chats send no notifications. Block or report someone from their profile or the chat menu. "
-  +"Stories: take a photo or video with the middle camera button and send it to 'My story'; friends can see it for 24 hours. "
+  +"Sign-in: Face ID or fingerprint works with a passkey: on the login screen tap 'Sign in with Face ID'; to set it up go to Profile, Face ID and passkeys (the face is only checked on the phone, LOOK GOOD never sees it). Codes by e-mail or SMS are valid for 2 minutes; after that tap 'Send new code'. "+
+  "Chats: tap the microphone once to record a voice message (bin = delete, middle = stop and listen, arrow = send). Long press a friend in the chat list for profile, mute, clear chat, block or report; the three dots on a profile hold the rest. The small flame with a number is your streak: days in a row you both wrote; it can be switched off in Settings, Streaks. "+
+  "Stories: take a photo or video with the middle camera button and send it to 'My story'; friends can see it for 24 hours. "
   +"Chats with you: the list icon at the top right of this screen shows all earlier chats with Mo; the pen icon starts a new chat. "
   +"iPhone: push notifications only work after adding LOOK GOOD to the Home Screen (Safari: Share, then Add to Home Screen). "
   +"If the answer is not in these facts, say honestly that you are not sure. You cannot change settings, reset passwords, see other people's data or contact the team yourself; never pretend you did, explain the steps instead. ";

@@ -45,3 +45,5 @@
 :root[data-theme="dark"] .pinf.warn small{color:#E6A062}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .pinf.warn small{color:#E6A062}}
 @media (prefers-reduced-motion:reduce){.stk svg{animation:none!important}}
+/* Vorschau + Nachrichten: Text in der eigenen Richtung (Deutsch in arabischer App) */
+.cpv,.mt,.pbio,.vreply,.cin2{unicode-bidi:plaintext}
