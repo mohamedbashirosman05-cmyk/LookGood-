@@ -1,0 +1,40 @@
+/* ---- Chat 3: Senden-Status, Sprachnachricht (6.12.2026) ---- */
+.mrow.local .mb{opacity:.92}
+.mrow.failed .mb{opacity:.6}
+.mfail{display:block;margin:4px 6px 0;margin-inline-start:auto;border:0;background:none;color:#C0392B;font-size:.74rem;font-weight:600;cursor:pointer;padding:2px 0}
+:root[data-theme="dark"] .mfail{color:#FF8A80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .mfail{color:#FF8A80}}
+.cround.mic svg{stroke-width:1.8}
+/* Aufnahme: oben Zeit + Live-Welle, unten links Löschen, Mitte Stopp/Anhören, rechts Senden */
+.vrec{display:flex;flex-direction:column;gap:10px;padding:12px 14px calc(12px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);background:var(--bg);animation:vrin .18s ease-out}
+@keyframes vrin{from{opacity:0;transform:translateY(8px)}}
+.vrtop{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:22px;background:var(--card);border:1.5px solid var(--line)}
+.vrdot{width:9px;height:9px;border-radius:50%;background:#D93A3A;flex:none;opacity:.35}
+.vrec.live .vrdot{opacity:1;animation:vrdot 1.2s ease-in-out infinite}
+.vrec.done .vrdot{background:var(--muted);opacity:.6}
+@keyframes vrdot{50%{opacity:.25}}
+.vrtime{font-variant-numeric:tabular-nums;font-weight:600;font-size:.95rem;min-width:38px;color:var(--ink)}
+.vrwave{flex:1;min-width:0;height:30px;color:var(--ink)}
+.vrrow{display:flex;align-items:center;justify-content:space-between;padding:0 4px}
+.vrb{width:48px;height:48px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;flex:none;padding:0;background:var(--card);color:var(--ink);transition:transform .12s}
+.vrb:active{transform:scale(.94)}
+.vrb svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.vrb.del{color:#C0392B}
+.vrb.mid{width:56px;height:56px;border:1.5px solid var(--line)}
+.vrb.mid svg{fill:#D93A3A;stroke:none;width:22px;height:22px}
+.vrec.done .vrb.mid svg{fill:var(--ink)}
+.vrb.send{background:var(--ink);color:var(--bg)}
+.vrb.send svg{width:20px;height:20px}
+:root[data-theme="dark"] .vrb.del{color:#FF8A80}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .vrb.del{color:#FF8A80}}
+/* Sprachnachricht in der Blase */
+.mb.voice.v3{position:relative;gap:10px;min-width:232px;padding:8px 14px 22px 8px}
+.mb.voice.v3 .vplay svg{width:16px;height:16px;fill:var(--card);stroke:none}
+.mrow.me .mb.voice.v3 .vplay svg{fill:var(--ink)}
+.vwave{display:flex;align-items:center;gap:2px;height:30px;flex:1;min-width:0;cursor:pointer;touch-action:manipulation}
+.vwave i{display:block;flex:1;max-width:3px;min-width:2px;border-radius:2px;background:currentColor;opacity:.38;transition:opacity .08s}
+.vwave i.on{opacity:1}
+.mb.voice.v3 .vdur{position:absolute;bottom:4px;inset-inline-start:52px;margin:0;font-size:.72rem;opacity:.75;font-variant-numeric:tabular-nums}
+.mb.voice.v3 .mtime{bottom:4px}
+.mrow.loading .vplay{opacity:.6}
+@media (prefers-reduced-motion:reduce){.vrec{animation:none}.vrec.live .vrdot{animation:none}}

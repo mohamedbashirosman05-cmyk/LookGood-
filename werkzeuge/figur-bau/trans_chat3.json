@@ -1,0 +1,14 @@
+{
+"Sprachnachricht aufnehmen": "Record voice message|Enregistrer un message vocal|Grabar mensaje de voz|Gravar mensagem de voz|تسجيل رسالة صوتية|वॉइस मैसेज रिकॉर्ड करें|录制语音消息",
+"Maximal 2 Minuten pro Sprachnachricht.": "Up to 2 minutes per voice message.|2 minutes maximum par message vocal.|Máximo 2 minutos por mensaje de voz.|Máximo de 2 minutos por mensagem de voz.|حد أقصى دقيقتان لكل رسالة صوتية.|हर वॉइस मैसेज अधिकतम 2 मिनट।|每条语音消息最长 2 分钟。",
+"Mikrofon nicht erlaubt. Erlaube es in den Einstellungen deines Handys.": "Microphone not allowed. Allow it in your phone's settings.|Micro non autorisé. Autorise-le dans les réglages de ton téléphone.|Micrófono no permitido. Permítelo en los ajustes del móvil.|Microfone não permitido. Permite-o nas definições do telemóvel.|الميكروفون غير مسموح. اسمح به في إعدادات هاتفك.|माइक्रोफ़ोन की अनुमति नहीं है। फ़ोन की सेटिंग में अनुमति दें।|未允许使用麦克风。请在手机设置中允许。",
+"Aufnahme stoppen": "Stop recording|Arrêter l'enregistrement|Detener grabación|Parar gravação|إيقاف التسجيل|रिकॉर्डिंग रोकें|停止录音",
+"Anhören": "Listen|Écouter|Escuchar|Ouvir|استماع|सुनें|试听",
+"Zu kurz. Tippe aufs Mikrofon und sprich.": "Too short. Tap the microphone and speak.|Trop court. Touche le micro et parle.|Demasiado corto. Toca el micrófono y habla.|Demasiado curto. Toca no microfone e fala.|قصير جدًا. اضغط على الميكروفون وتحدث.|बहुत छोटा। माइक पर टैप करके बोलें।|太短了。点按麦克风后说话。",
+"Pause": "Pause|Pause|Pausa|Pausa|إيقاف مؤقت|रोकें|暂停",
+"Die Sprachnachricht kann auf diesem Gerät nicht abgespielt werden.": "This voice message can't be played on this device.|Ce message vocal ne peut pas être lu sur cet appareil.|Este mensaje de voz no se puede reproducir en este dispositivo.|Esta mensagem de voz não pode ser reproduzida neste dispositivo.|لا يمكن تشغيل هذه الرسالة الصوتية على هذا الجهاز.|यह वॉइस मैसेज इस डिवाइस पर नहीं चल सकता।|此语音消息无法在该设备上播放。",
+"Nicht gesendet · Tippen zum Wiederholen": "Not sent · Tap to retry|Non envoyé · Touche pour réessayer|No enviado · Toca para reintentar|Não enviada · Toca para tentar de novo|لم تُرسل · اضغط لإعادة المحاولة|नहीं भेजा गया · दोबारा भेजने के लिए टैप करें|未发送 · 点按重试",
+"Sende-Ton": "Send sound|Son d'envoi|Sonido de envío|Som de envio|صوت الإرسال|भेजने की आवाज़|发送提示音",
+"Kurzer Ton, wenn deine Nachricht rausgeht": "A short sound when your message goes out|Un petit son quand ton message part|Un sonido corto al enviar tu mensaje|Um som curto quando a tua mensagem sai|صوت قصير عند إرسال رسالتك|मैसेज भेजने पर छोटी-सी आवाज़|消息发出时的简短提示音",
+"wird gesendet …": "sending …|envoi …|enviando …|a enviar …|جارٍ الإرسال …|भेजा जा रहा है …|发送中 …"
+}

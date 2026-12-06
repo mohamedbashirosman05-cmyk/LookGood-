@@ -5,9 +5,15 @@ const crypto = require("crypto");
 let webpush = null; try { webpush = require("web-push"); } catch (e) { console.warn("web-push missing: no push notifications"); }
 
 const MAX_MEDIA = 7 * 1024 * 1024;           // one photo / video as data URL
-const MEDIA_RE = /^data:(image\/(jpeg|png|webp)|video\/(webm|mp4|quicktime)|audio\/(webm|mp4|mpeg|ogg|x-m4a|aac))(;codecs=[^;]+)?;base64,[A-Za-z0-9+/=]+$/;
+const MEDIA_RE = /^data:(image\/(jpeg|png|webp)|video\/(webm|mp4|quicktime)|audio\/(webm|mp4|mpeg|ogg|x-m4a|aac|wav))(;codecs=[^;]+)?;base64,[A-Za-z0-9+/=]+$/;
 const typing = new Map();                      // "from>to" -> time
 const nid = () => crypto.randomBytes(9).toString("base64url");
+
+/* ---- live updates: a phone asks "anything new since version v?" and the answer comes the moment something
+   happens for this user (message, typing, seen, reaction, request …) or after 25 s. One server instance (Render) is enough. ---- */
+const LIVE = new Map();                         // uid -> { v, waiters:Set }
+function liveOf(uid) { let l = LIVE.get(uid); if (!l) { l = { v: 1, waiters: new Set() }; LIVE.set(uid, l); } return l; }
+function bump(uid) { if (!uid) return; const l = liveOf(uid); l.v++; for (const w of l.waiters) w(); l.waiters.clear(); }
 
 async function init(q) {
   await q(`
@@ -91,6 +97,7 @@ const PT = {
 };
 const LNAMES = ["Deutsch", "English", "Français", "Español", "Português", "العربية", "हिन्दी", "中文"];
 async function pushTo(q, uid, build, fromUid) {
+  bump(uid);
   if (!webpush || !VAPID) return;
   try {
     if (fromUid) { const m = (await q("select muted from chat_prefs where uid = $1 and other = $2", [uid, fromUid])).rows[0]; if (m && m.muted) return; }
@@ -140,10 +147,21 @@ function makeRoute(q, send, limited) {
 
   return async function route(req, res, url, M, b, me) {
     const qs = new URLSearchParams((req.url.split("?")[1]) || "");
-    if (!/^\/api\/(me\/profile|users|friends|blocks|inbox|chat|messages|flash|stories|media|typing|activity|reports|push)/.test(url)) return false;
+    if (!/^\/api\/(me\/profile|users|friends|blocks|inbox|chat|messages|flash|stories|media|typing|activity|reports|push|live)/.test(url)) return false;
     if (limited("soc:" + me.uid, 600, 60e3)) { send(res, 429, { error: "slow_down" }); return true; }
     let m;
 
+    /* ----- live updates (see bump) ----- */
+    if (M === "GET" && url === "/api/live") {
+      const l = liveOf(me.uid), v = +qs.get("v") || 0;
+      if (v !== l.v) { send(res, 200, { v: l.v }); return true; }
+      await new Promise(done => {
+        let t = null; const w = () => { clearTimeout(t); l.waiters.delete(w); done(); };
+        t = setTimeout(w, 25000); l.waiters.add(w); req.on("close", w);
+      });
+      if (!res.writableEnded && !res.destroyed) send(res, 200, { v: l.v });
+      return true;
+    }
     /* ----- my public profile (name, nickname, photo) ----- */
     if (M === "PUT" && url === "/api/me/profile") {
       const first = clip(b.first, 40).trim(), last = clip(b.last, 40).trim(), nick = clip(b.nick, 30).trim();
@@ -356,7 +374,7 @@ function makeRoute(q, send, limited) {
     if (M === "GET" && (m = /^\/api\/chat\/([\w-]{1,40})$/.exec(url))) {
       const other = m[1];
       if (!(await isFriend(me.uid, other))) { send(res, 403, { error: "not_friends" }); return true; }
-      if (qs.get("open") === "1") await q("update messages set read_at = now() where rcpt = $1 and sender = $2 and read_at is null and kind <> 'flash'", [me.uid, other]);
+      if (qs.get("open") === "1") { const ur = await q("update messages set read_at = now() where rcpt = $1 and sender = $2 and read_at is null and kind <> 'flash'", [me.uid, other]); if (ur.rowCount) bump(other); }
       const pr = (await q("select muted, cleared_id from chat_prefs where uid = $1 and other = $2", [me.uid, other])).rows[0] || { muted: false, cleared_id: 0 };
       const rows = (await q(`select id, sender, kind, body, media_id, meta, created_at, read_at, saved from (
           select * from messages where ((sender = $1 and rcpt = $2) or (sender = $2 and rcpt = $1)) and id > $3 order by id desc limit 120) t order by id`, [me.uid, other, pr.cleared_id])).rows;
@@ -391,10 +409,11 @@ function makeRoute(q, send, limited) {
         }
         if (kind === "outfit") meta.o = { names: Array.isArray(b.meta.names) ? b.meta.names.slice(0, 12).map(x => clip(String(x), 40)) : [], city: clip(b.meta.city, 60), temp: clip(String(b.meta.temp || ""), 8) };
         if (kind === "weather") meta.w = { city: clip(b.meta.city, 60), temp: clip(String(b.meta.temp), 8), cond: clip(b.meta.cond, 40), tip: clip(b.meta.tip, 160) };
-        if (kind === "voice") meta.sec = Math.min(120, Math.max(0, +b.meta.sec || 0));
+        if (kind === "voice") { meta.sec = Math.min(180, Math.max(0, +b.meta.sec || 0));
+          if (Array.isArray(b.meta.wave)) meta.wave = b.meta.wave.slice(0, 64).map(x => Math.max(0, Math.min(100, Math.round(+x || 0)))); }
       }
       const r = (await q("insert into messages(sender, rcpt, kind, body, media_id, meta) values($1,$2,$3,$4,$5,$6) returning id", [me.uid, other, kind, body, mid, meta])).rows[0];
-      typing.delete(me.uid + ">" + other);
+      typing.delete(me.uid + ">" + other); bump(me.uid); bump(other);
       const meU = (await q("select nick, first from users where id = $1", [me.uid])).rows[0];
       pushTo(q, other, T => ({ title: nameOf(meU), body: kind === "text" ? clip(body, 120) : T(kind), tag: "chat-" + me.uid, url: "/?chat=" + me.uid }), me.uid);
       send(res, 200, { id: String(r.id) }); return true;
@@ -411,15 +430,18 @@ function makeRoute(q, send, limited) {
         if (msg.sender !== me.uid) { const meU = (await q("select nick, first from users where id = $1", [me.uid])).rows[0];
           pushTo(q, other, T => ({ title: nameOf(meU), body: T("react") + " " + e, tag: "chat-" + me.uid, url: "/?chat=" + me.uid }), me.uid); }
       }
+      bump(msg.sender); bump(msg.rcpt);
       send(res, 200, { ok: true }); return true;
     }
-    if (M === "POST" && url === "/api/typing") { typing.set(me.uid + ">" + String(b.to || ""), Date.now()); send(res, 200, { ok: true }); return true; }
+    if (M === "POST" && url === "/api/typing") { const to = String(b.to || ""); typing.set(me.uid + ">" + to, Date.now()); if (await isFriend(me.uid, to)) bump(to); send(res, 200, { ok: true }); return true; }
     if (M === "POST" && (m = /^\/api\/messages\/(\d{1,18})\/(save)$/.exec(url))) {
-      await q("update messages set saved = not saved where id = $1 and (sender = $2 or rcpt = $2)", [m[1], me.uid]);
+      const sv = (await q("update messages set saved = not saved where id = $1 and (sender = $2 or rcpt = $2) returning sender, rcpt", [m[1], me.uid])).rows[0];
+      if (sv) { bump(sv.sender); bump(sv.rcpt); }
       send(res, 200, { ok: true }); return true;
     }
     if (M === "DELETE" && (m = /^\/api\/messages\/(\d{1,18})$/.exec(url))) {
-      const old = (await q("select media_id, kind from messages where id = $1 and sender = $2", [m[1], me.uid])).rows[0];
+      const old = (await q("select media_id, kind, rcpt from messages where id = $1 and sender = $2", [m[1], me.uid])).rows[0];
+      if (old) { bump(old.rcpt); bump(me.uid); }
       if (old && old.kind === "flash") { await q("delete from messages where id = $1", [m[1]]); await gcMedia(old.media_id); }
       else if (old) {
         await q("update messages set kind = 'deleted', body = '', media_id = null, meta = '{}'::jsonb where id = $1", [m[1]]);
