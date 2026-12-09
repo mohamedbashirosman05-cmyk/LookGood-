@@ -54,9 +54,19 @@ function limited(key, max, win) {
   return list.length > max;
 }
 setInterval(() => { const now = Date.now(); for (const [k, l] of hits) if (!l.some(t => now - t < 3600e3)) hits.delete(k); }, 600e3).unref();
+/* Sicherheits-Protokoll: fehlgeschlagene Anmeldungen werden mitgeschrieben; viele in kurzer Zeit = ALARM im Server-Log */
+function secLog(ev, o) { console.log("SECURITY " + ev + " " + JSON.stringify(Object.assign({ at: new Date().toISOString() }, o || {}))); }
+const fails = new Map();
+function failed(kind, who, ip) {
+  const now = Date.now(), k = kind + ":" + who, l = (fails.get(k) || []).filter(t => now - t < 60e3); l.push(now); fails.set(k, l);
+  secLog("login_failed", { kind, who: String(who).slice(0, 60), ip });
+  if (l.length === 5) console.warn("SECURITY ALARM: " + l.length + " failed " + kind + " attempts in " + Math.round((now - l[0]) / 1000) + " s for " + String(who).slice(0, 60) + " (ip " + ip + ")");
+}
+setInterval(() => { const now = Date.now(); for (const [k, l] of fails) if (!l.some(t => now - t < 60e3)) fails.delete(k); }, 300e3).unref();
 function ipOf(req) { return (req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim(); }
 function send(res, code, obj) {
-  res.writeHead(code, { "Content-Type": "application/json", "Cache-Control": "no-store" });
+  if (res.headersSent) return res.end();
+  res.writeHead(code, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
   res.end(JSON.stringify(obj));
 }
 function readBody(req) {
@@ -144,8 +154,8 @@ async function makeCode(target, kind) {
 async function useCode(target, code) {
   const r = await q("select code_hash, expires_at, tries from codes where target = $1", [target]);
   const c = r.rows[0];
-  if (c && c.expires_at < new Date()) throw { code: 401, error: "code_expired" };
   if (!c || c.tries >= 5) return false;
+  if (c.expires_at < new Date()) { await q("delete from codes where target = $1", [target]); throw { code: 401, error: "code_expired" }; }
   if (sha(target + "|" + String(code || "")) !== c.code_hash) { await q("update codes set tries = tries + 1 where target = $1", [target]); return false; }
   await q("delete from codes where target = $1", [target]);
   return true;
@@ -216,7 +226,9 @@ async function payload(uid, token) {
 async function userOf(req) {
   const m = /^Bearer (.+)$/.exec(req.headers.authorization || "");
   if (!m) return null;
-  const r = await q("update sessions set last_seen = now() where token_hash = $1 returning user_id", [sha(m[1])]);
+  if (m[1].length > 100) return null;
+  const r = await q(`update sessions set last_seen = now() where token_hash = $1
+      and last_seen > now() - interval '60 days' and created_at > now() - interval '365 days' returning user_id`, [sha(m[1])]);
   return r.rows[0] ? { uid: r.rows[0].user_id, th: sha(m[1]) } : null;
 }
 
@@ -262,9 +274,10 @@ async function api(req, res, url) {
         if (b.method === "email") {
           if (!o.pw_hash) return send(res, 409, { error: "uses_other", login: o.login });
           if (limited("pw:" + o.id, 10, 900e3)) return send(res, 429, { error: "slow_down" });
-          if (!pwCheck(b.password, o.pw_hash)) return send(res, 401, { error: "wrong_password" });
+          if (!pwCheck(b.password, o.pw_hash)) { failed("password", o.id, ip); return send(res, 401, { error: "wrong_password" }); }
         }
-        if (b.method === "phone" && !(await useCode(id.target, b.code))) return send(res, 401, { error: "bad_code" });
+        if (b.method === "phone" && !(await useCode(id.target, b.code))) { failed("code", id.target, ip); return send(res, 401, { error: "bad_code" }); }
+        secLog("login", { uid: o.id, method: b.method, ip });
         return send(res, 200, await payload(o.id, await session(o.id)));
       }
       return send(res, 400, { error: "bad_mode" });
@@ -274,8 +287,9 @@ async function api(req, res, url) {
       const id = await identity({ method: "email", email: b.email }), o = await ownerOf(id.key);
       if (!o) return send(res, 404, { error: "no_account" });
       if (!pwStrong(b.password)) return send(res, 400, { error: "weak_password" });
-      if (!(await useCode(id.target, b.code))) return send(res, 401, { error: "bad_code" });
+      if (!(await useCode(id.target, b.code))) { failed("reset_code", id.target, ip); return send(res, 401, { error: "bad_code" }); }
       await q("update users set pw_hash = $1 where id = $2", [pwHash(b.password), o.id]);
+      secLog("password_reset", { uid: o.id, ip });
       await q("delete from sessions where user_id = $1", [o.id]);
       return send(res, 200, await payload(o.id, await session(o.id)));
     }
@@ -287,13 +301,17 @@ async function api(req, res, url) {
     if (M === "PUT" && url === "/api/me/data") {
       if (!b.data || typeof b.data !== "object") return send(res, 400, { error: "bad_data" });
       const clean = {};
-      for (const k of ["lg_prof", "lg_cities", "lg_avatar", "lg_outfit", "lg_looks", "lg_aichat", "lg_aichats"]) if (typeof b.data[k] === "string") clean[k] = b.data[k];
+      let total = 0;
+      for (const k of ["lg_prof", "lg_cities", "lg_avatar", "lg_outfit", "lg_looks", "lg_aichat", "lg_aichats"]) if (typeof b.data[k] === "string") { clean[k] = b.data[k]; total += b.data[k].length; }
+      if (total > 4 * 1024 * 1024) return send(res, 413, { error: "too_big" });
       const r = await q("update users set data = $1, ver = ver + 1, updated_at = now() where id = $2 returning ver", [clean, me.uid]);
       return send(res, 200, { ver: r.rows[0].ver });
     }
     let m = /^\/api\/me\/items\/([\w-]{1,40})$/.exec(url);
     if (m && M === "PUT") {
-      if (!b.item || b.item.id !== m[1]) return send(res, 400, { error: "bad_item" });
+      if (!b.item || typeof b.item !== "object" || Array.isArray(b.item) || b.item.id !== m[1]) return send(res, 400, { error: "bad_item" });
+      if (JSON.stringify(b.item).length > 3 * 1024 * 1024) return send(res, 413, { error: "too_big" });
+      for (const f of ["img", "photo", "cut", "src"]) if (b.item[f] != null && (typeof b.item[f] !== "string" || (b.item[f] && !/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(b.item[f])))) return send(res, 400, { error: "bad_item" });
       const n = (await q("select count(*)::int as n from items where user_id = $1", [me.uid])).rows[0].n;
       if (n >= 500) return send(res, 400, { error: "too_many" });
       await q(`insert into items(user_id, id, item) values($1,$2,$3) on conflict(user_id, id) do update set item = excluded.item, updated_at = now()`, [me.uid, m[1], b.item]);
@@ -315,9 +333,13 @@ async function api(req, res, url) {
     }
     if (M === "PUT" && url === "/api/me/password") {
       const u = (await q("select pw_hash from users where id = $1", [me.uid])).rows[0];
-      if (u.pw_hash && !pwCheck(b.old, u.pw_hash)) return send(res, 401, { error: "wrong_password" });
+      if (limited("pw:" + me.uid, 10, 900e3)) return send(res, 429, { error: "slow_down" });
+      if (u.pw_hash && !pwCheck(b.old, u.pw_hash)) { failed("pw_change", me.uid, ip); return send(res, 401, { error: "wrong_password" }); }
       if (!pwStrong(b.password)) return send(res, 400, { error: "weak_password" });
       await q("update users set pw_hash = $1 where id = $2", [pwHash(b.password), me.uid]);
+      // neues Passwort: alle anderen Geräte werden abgemeldet (dieses bleibt angemeldet)
+      await q("delete from sessions where user_id = $1 and token_hash <> $2", [me.uid, me.th]);
+      secLog("password_changed", { uid: me.uid, ip });
       return send(res, 200, { ok: true });
     }
     if (url.startsWith("/api/tryon")) { if (limited("try:" + me.uid, 6, 60e3)) return send(res, 429, { error: "slow_down" }); if (await tryon.route(q, req, res, url, M, b, me, send)) return; }
@@ -378,6 +400,12 @@ async function askGemini(system, messages) {
 async function chat(req, res) {
   if (!KEY && !GKEY) return send(res, 500, { error: "no_key" });
   if (limited("chat:" + ipOf(req), LIMIT, WINDOW)) return send(res, 429, { error: "slow down" });
+  // Mo nur für angemeldete Nutzer (sonst könnte jeder im Internet auf deine Kosten mit der KI schreiben)
+  if (db) {
+    const me = await userOf(req).catch(() => null);
+    if (!me) return send(res, 401, { error: "login_required" });
+    if (limited("chatu:" + me.uid, 20, 60e3) || limited("chatd:" + me.uid, +ENV.CHAT_PER_DAY || 300, 864e5)) return send(res, 429, { error: "slow down" });
+  }
   const data = await json(req);
   if (!data) return send(res, 400, { error: "bad request" });
   if (!Array.isArray(data.messages) || !data.messages.length || data.messages.length > 40) return send(res, 400, { error: "bad messages" });
@@ -393,8 +421,30 @@ async function chat(req, res) {
 }
 
 /* ---------- start ---------- */
+/* Sicherheits-Header für jede Antwort (Schutz gegen fremde Skripte, Einbetten in fremde Seiten, MIME-Tricks) */
+const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:", "img-src 'self' data: blob: https:", "media-src 'self' data: blob:",
+  "connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://photon.komoot.io https://images.unsplash.com https://accounts.google.com https://appleid.apple.com",
+  "frame-src https://accounts.google.com https://appleid.apple.com", "worker-src 'self' blob:", "manifest-src 'self'",
+  "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'"].join("; ");
+function secHeaders(res) {
+  res.setHeader("Content-Security-Policy", CSP);
+  res.setHeader("X-Frame-Options", "DENY");
+  res.setHeader("X-Content-Type-Options", "nosniff");
+  res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+  res.setHeader("Permissions-Policy", "camera=(self), microphone=(self), geolocation=(self), payment=(), usb=(), interest-cohort=()");
+  res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
+  res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
+  if (ENV.RENDER || ENV.FORCE_HTTPS === "1") res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+}
 const server = http.createServer((req, res) => {
   const url = req.url.split("?")[0];
+  secHeaders(res);
+  // nur verschlüsselt (https): wer über http kommt, wird umgeleitet
+  if ((ENV.RENDER || ENV.FORCE_HTTPS === "1") && req.headers["x-forwarded-proto"] === "http") {
+    res.writeHead(301, { Location: "https://" + String(req.headers.host || "").replace(/[^\w.:-]/g, "") + req.url }); return res.end();
+  }
+  if (!/^(GET|POST|PUT|DELETE|HEAD)$/.test(req.method)) return send(res, 405, { error: "method" });
   if (req.method === "GET" && url === "/api/health")
     return send(res, 200, { ok: true, chat: !!(KEY || GKEY), db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), google: ENV.GOOGLE_CLIENT_ID || null, apple: !!ENV.APPLE_CLIENT_ID, passkey: true, codeTtl: CODE_TTL, strict: STRICT });
   if (req.method === "POST" && url === "/api/chat") return chat(req, res);

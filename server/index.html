@@ -2792,7 +2792,8 @@ function setOn(id,b){$(id).classList.toggle("on",b);$(id).setAttribute("aria-pre
 function chatTab(k){if(k==="chat")msgs.scrollTop=msgs.scrollHeight}
 function askServer(hh){
   if(!AI_URL)return Promise.reject(new Error("nourl"));
-  return fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({max_tokens:400,system:sys(),messages:(hh||H).slice(-30)})})
+  var hd={"Content-Type":"application/json"},tk=ls("lg_tok");if(tk)hd.Authorization="Bearer "+tk;
+  return fetch(AI_URL,{method:"POST",headers:hd,body:JSON.stringify({max_tokens:400,system:sys(),messages:(hh||H).slice(-30)})})
     .then(function(r){if(!r.ok){if([404,405,501].indexOf(r.status)>=0)throw new Error("noserver");return r.json().catch(function(){return{}}).then(function(j){throw new Error(j&&j.error==="no_key"?"nokey":j&&j.error==="no_credit"?"nocredit":r.status===429?"slow":"http")})}return r.json()})
     .then(function(d){var t=(d.content||[]).map(function(p){return p.text||""}).join("").trim()||d.text||"";if(!t)throw new Error("empty");return t})}
 /* In the online view (claude.ai page) the AI answers through the page's own Claude access, no server needed. Everywhere else the server (AI_URL) is used. */

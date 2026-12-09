@@ -6,6 +6,21 @@ let webpush = null; try { webpush = require("web-push"); } catch (e) { console.w
 
 const MAX_MEDIA = 7 * 1024 * 1024;           // one photo / video as data URL
 const MEDIA_RE = /^data:(image\/(jpeg|png|webp)|video\/(webm|mp4|quicktime)|audio\/(webm|mp4|mpeg|ogg|x-m4a|aac|wav))(;codecs=[^;]+)?;base64,[A-Za-z0-9+/=]+$/;
+// Inhalt prüfen, nicht nur den Namen: die ersten Bytes müssen wirklich zu Bild / Video / Ton passen
+function realMedia(d) {
+  const i = d.indexOf(","); if (i < 0) return false;
+  const h = Buffer.from(d.slice(i + 1, i + 1 + 64), "base64"), t = d.slice(5, d.indexOf(";"));
+  const hex = h.toString("hex"), asc = h.toString("latin1");
+  if (t === "image/jpeg") return hex.startsWith("ffd8ff");
+  if (t === "image/png") return hex.startsWith("89504e47");
+  if (t === "image/webp") return asc.startsWith("RIFF") && asc.slice(8, 12) === "WEBP";
+  if (t === "audio/wav") return asc.startsWith("RIFF") && asc.slice(8, 12) === "WAVE";
+  if (/webm/.test(t)) return hex.startsWith("1a45dfa3");
+  if (/ogg/.test(t)) return asc.startsWith("OggS");
+  if (/mp4|quicktime|x-m4a|aac/.test(t)) return /^(ftyp|wide|mdat|moov|free|skip)$/.test(asc.slice(4, 8)) || /^fff[1-9]/.test(hex) || asc.startsWith("ID3");
+  if (t === "audio/mpeg") return asc.startsWith("ID3") || /^fff[2-9a-f]/.test(hex);
+  return false;
+}
 const typing = new Map();                      // "from>to" -> time
 const nid = () => crypto.randomBytes(9).toString("base64url");
 
@@ -274,7 +289,8 @@ function makeRoute(q, send, limited) {
       send(res, 200, { user: Object.assign(pub(u), { bio: u.bio || "", rel, since: f && (f.accepted_at || f.created_at), muted: !!(pr && pr.muted), streak: sk || null }) }); return true;
     }
     if (M === "GET" && (m = /^\/api\/users\/([\w-]{1,40})\/photo$/.exec(url))) {
-      const r = (await q("select photo, photo_ver from users where id = $1", [m[1]])).rows[0];
+      const r = (await q("select photo, photo_ver, findable from users where id = $1", [m[1]])).rows[0];
+      if (r && m[1] !== me.uid) { const rel = await relation(me.uid, m[1]); if (rel === "blockedby" || (!r.findable && rel === "none")) { send(res, 404, { error: "no_user" }); return true; } }
       send(res, 200, { photo: (r && r.photo) || "", pv: r ? r.photo_ver : 0 }); return true;
     }
 
@@ -371,6 +387,7 @@ function makeRoute(q, send, limited) {
     }
     /* ----- Chat-Einstellungen: stumm, leeren ----- */
     if (M === "POST" && (m = /^\/api\/chat\/([\w-]{1,40})\/(mute|clear)$/.exec(url))) {
+      if (!(await q("select 1 from users where id = $1", [m[1]])).rows.length) { send(res, 404, { error: "no_user" }); return true; }
       if (m[2] === "mute") await q(`insert into chat_prefs(uid, other, muted) values($1,$2,$3) on conflict(uid, other) do update set muted = excluded.muted`, [me.uid, m[1], !!b.on]);
       else await q(`insert into chat_prefs(uid, other, cleared_id) values($1,$2,(select coalesce(max(id),0) from messages)) on conflict(uid, other) do update set cleared_id = excluded.cleared_id`, [me.uid, m[1]]);
       send(res, 200, { ok: true }); return true;
@@ -453,7 +470,7 @@ function makeRoute(q, send, limited) {
       let body = clip(b.body, 2000), mid = null;
       if (kind === "text" && !body.trim()) { send(res, 400, { error: "empty" }); return true; }
       if (kind === "photo" || kind === "voice" || kind === "outfit") {
-        if (typeof b.media !== "string" || b.media.length > MAX_MEDIA || !MEDIA_RE.test(b.media)) { send(res, 400, { error: "bad_media" }); return true; }
+        if (typeof b.media !== "string" || b.media.length > MAX_MEDIA || !MEDIA_RE.test(b.media) || !realMedia(b.media)) { send(res, 400, { error: "bad_media" }); return true; }
         mid = await putMedia(me.uid, b.media);
       }
       const meta = {};
@@ -532,7 +549,7 @@ function makeRoute(q, send, limited) {
     /* ----- send a Flash to friends and / or my story ----- */
     if (M === "POST" && url === "/api/flash") {
       if (limited("flash:" + me.uid, 40, 60e3)) { send(res, 429, { error: "slow_down" }); return true; }
-      if (typeof b.media !== "string" || b.media.length > MAX_MEDIA || !MEDIA_RE.test(b.media) || /^data:audio/.test(b.media)) { send(res, 400, { error: "bad_media" }); return true; }
+      if (typeof b.media !== "string" || b.media.length > MAX_MEDIA || !MEDIA_RE.test(b.media) || !realMedia(b.media) || /^data:audio/.test(b.media)) { send(res, 400, { error: "bad_media" }); return true; }
       const to = Array.isArray(b.to) ? b.to.map(String).slice(0, 50) : [];
       if (!to.length && !b.story) { send(res, 400, { error: "no_target" }); return true; }
       const timer = [3, 5, 10, 0].includes(+b.timer) ? +b.timer : 5;
