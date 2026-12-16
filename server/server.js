@@ -190,14 +190,24 @@ async function identity(b) {
   if (b.method === "email") { const e = String(b.email || "").trim().toLowerCase(); if (!mailOk(e)) throw { code: 400, error: "bad_email" }; return { key: "mail:" + e, target: e, email: e }; }
   if (b.method === "phone") { const t = String(b.phone || "").replace(/[^\d+]/g, ""); if (!phoneOk(t)) throw { code: 400, error: "bad_phone" }; return { key: "tel:" + t, target: t }; }
   if (b.method === "google") {
+    /* echtes Google-Fenster (Google Identity Services, Token-Client): das Zugangs-Token wird direkt bei Google geprüft –
+       es muss für UNSERE Client-ID ausgestellt sein, noch gültig sein und die E-Mail muss von Google bestätigt sein */
+    if (ENV.GOOGLE_CLIENT_ID && typeof b.accessToken === "string") {
+      if (!/^[\w.\-~+/=]{20,4096}$/.test(b.accessToken)) throw { code: 401, error: "bad_token" };
+      const t = await fetch("https://oauth2.googleapis.com/tokeninfo?access_token=" + encodeURIComponent(b.accessToken), { signal: AbortSignal.timeout(8000) })
+        .then(r => r.ok ? r.json() : null).catch(() => null);
+      const cid = ENV.GOOGLE_CLIENT_ID;
+      if (!t || (t.aud !== cid && t.azp !== cid) || !t.email || String(t.email_verified) !== "true" || !(+t.expires_in > 0)) throw { code: 401, error: "bad_token" };
+      const e = String(t.email).toLowerCase();
+      return { key: "mail:" + e, email: e, verified: true };
+    }
     if (ENV.GOOGLE_CLIENT_ID && b.idToken) {
       const t = await verifyJwt(b.idToken, "https://www.googleapis.com/oauth2/v3/certs", ["accounts.google.com", "https://accounts.google.com"], ENV.GOOGLE_CLIENT_ID).catch(() => null);
       if (!t || !t.email || t.email_verified === false) throw { code: 401, error: "bad_token" };
       return { key: "mail:" + t.email.toLowerCase(), email: t.email.toLowerCase(), verified: true };
     }
-    if (STRICT) throw { code: 401, error: "bad_token" };
-    const e = String(b.email || "").trim().toLowerCase(); if (!mailOk(e)) throw { code: 400, error: "bad_email" };
-    return { key: "mail:" + e, email: e, verified: true }; // test mode
+    /* früher: Testmodus mit getippter E-Mail – entfernt (16.12.2026), sonst könnte sich jeder in fremde Google-Konten einloggen */
+    throw { code: 401, error: "bad_token" };
   }
   if (b.method === "apple") {
     if (ENV.APPLE_CLIENT_ID && b.idToken) {
@@ -422,9 +432,9 @@ async function chat(req, res) {
 
 /* ---------- start ---------- */
 /* Sicherheits-Header für jede Antwort (Schutz gegen fremde Skripte, Einbetten in fremde Seiten, MIME-Tricks) */
-const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline'", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style",
   "font-src 'self' https://fonts.gstatic.com data:", "img-src 'self' data: blob: https:", "media-src 'self' data: blob:",
-  "connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://photon.komoot.io https://images.unsplash.com https://accounts.google.com https://appleid.apple.com",
+  "connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://photon.komoot.io https://images.unsplash.com https://accounts.google.com https://www.googleapis.com https://appleid.apple.com",
   "frame-src https://accounts.google.com https://appleid.apple.com", "worker-src 'self' blob:", "manifest-src 'self'",
   "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'"].join("; ");
 function secHeaders(res) {
@@ -433,7 +443,7 @@ function secHeaders(res) {
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
   res.setHeader("Permissions-Policy", "camera=(self), microphone=(self), geolocation=(self), payment=(), usb=(), interest-cohort=()");
-  res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
+  res.setHeader("Cross-Origin-Opener-Policy", "same-origin-allow-popups"); // Google-Fenster (Pop-up) muss antworten dürfen
   res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
   if (ENV.RENDER || ENV.FORCE_HTTPS === "1") res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
 }

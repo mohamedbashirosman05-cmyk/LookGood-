@@ -137,7 +137,7 @@ const pub = u => ({ id: u.id, first: u.first || "", last: u.last || "", nick: u.
 const USERCOLS = "u.id, u.first, u.last, u.nick, u.username, u.photo_ver";
 const USER_RE = /^(?![._])(?!.*[._]{2})[a-z0-9._]{3,20}(?<![._])$/;
 const RESERVED = new Set(["admin", "lookgood", "look.good", "support", "help", "team", "official", "system", "root", "moderator"]);
-const nameOf = u => (u && (u.nick || u.first)) || "LOOK GOOD";
+const nameOf = u => (u && (u.first || u.nick)) || "LOOK GOOD";
 
 /* ---- Serie (ruhig): Tage am Stück, an denen BEIDE einander geschrieben haben. Tag = Kalendertag in STREAK_TZ.
    Läuft weiter, solange heute oder gestern ein gemeinsamer Tag war; endet um Mitternacht nach dem letzten offenen Tag. ---- */

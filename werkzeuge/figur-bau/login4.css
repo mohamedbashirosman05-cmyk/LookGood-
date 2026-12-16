@@ -1,0 +1,14 @@
+/* Login 4: Telefonnummer oben, Google und Apple mit Logo (ruhig, wie große Apps) */
+#am{gap:12px}
+#am .fl small{color:var(--ink);font-size:.9rem}
+#am .btn{border-radius:999px}
+#am .btn.primary:disabled{background:var(--line);border-color:var(--line);color:var(--muted);cursor:default;transform:none}
+#am .or{margin:4px 0}
+.btn.sso{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:600}
+.btn.sso svg.gl{width:20px;height:20px;stroke:none}
+.btn.sso svg.al{width:18px;height:20px;fill:currentColor;stroke:none;margin-top:-2px}
+.btn.sso .ssoi{display:inline-flex}
+.btn.sso .ssoi svg:not(.al){width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3.6}
+.link.mini{font-size:.85rem;color:var(--muted);font-weight:500;align-self:center;padding:2px 0}
+#am .phone input{border:0;background:none;padding:0 2px;min-height:48px;border-radius:0}
+#am #err:empty{display:none}

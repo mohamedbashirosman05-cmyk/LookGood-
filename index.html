@@ -33,7 +33,7 @@ h3{margin:0 0 8px;font-size:.95rem;font-weight:600;opacity:.8}
 .logo .row{display:block;white-space:nowrap}
 .logo .ch{display:inline-block;position:relative;opacity:0;transform:translateY(60%) rotate(-8deg);animation:drop .6s cubic-bezier(.2,.9,.3,1.2) forwards;animation-delay:calc(var(--i)*110ms + 200ms)}
 .logo .o{color:var(--accent)}
-.logo .o::before{content:"";position:absolute;left:50%;top:52%;width:.08em;height:.08em;border-radius:50%;background:var(--ink);box-shadow:.17em 0 0 var(--ink);transform:translate(-.125em,-.04em)}
+
 @keyframes drop{to{opacity:1;transform:none}}
 .skip{position:absolute;bottom:calc(24px + env(safe-area-inset-bottom,0px));color:var(--muted);font-size:.9rem;background:none;border:0;padding:8px 12px;cursor:pointer}
 
@@ -1005,6 +1005,20 @@ video.mirror{transform:scaleX(-1)}
 
 /* Vorschau + Nachrichten: Text in der eigenen Richtung (Deutsch in arabischer App) */
 .cpv,.mt,.pbio,.vreply,.cin2{unicode-bidi:plaintext}
+/* Login 4: Telefonnummer oben, Google und Apple mit Logo (ruhig, wie große Apps) */
+#am{gap:12px}
+#am .fl small{color:var(--ink);font-size:.9rem}
+#am .btn{border-radius:999px}
+#am .btn.primary:disabled{background:var(--line);border-color:var(--line);color:var(--muted);cursor:default;transform:none}
+#am .or{margin:4px 0}
+.btn.sso{background:var(--card);color:var(--ink);border-color:var(--line);font-weight:600}
+.btn.sso svg.gl{width:20px;height:20px;stroke:none}
+.btn.sso svg.al{width:18px;height:20px;fill:currentColor;stroke:none;margin-top:-2px}
+.btn.sso .ssoi{display:inline-flex}
+.btn.sso .ssoi svg:not(.al){width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:3.6}
+.link.mini{font-size:.85rem;color:var(--muted);font-weight:500;align-self:center;padding:2px 0}
+#am .phone input{border:0;background:none;padding:0 2px;min-height:48px;border-radius:0}
+#am #err:empty{display:none}
 </style>
 </head>
 <body>
@@ -1020,22 +1034,19 @@ video.mirror{transform:scaleX(-1)}
     <div class="astep" id="am">
       <h2 id="hTitle">Konto erstellen</h2>
       <p class="sub" id="hSub"></p>
-      <button class="btn face hidden" type="button" id="bFace"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 20v-8a6 6 0 0 1 6-6h8M44 6h8a6 6 0 0 1 6 6v8M58 44v8a6 6 0 0 1-6 6h-8M20 58h-8a6 6 0 0 1-6-6v-8M22 23v6M42 23v6M33 23v13h-3M23 43c5 5 13 5 18 0"/></svg><span id="tFace">Mit Face ID anmelden</span></button>
-      <button class="btn apple hidden" type="button" data-go="Apple">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.37 12.6c0-2.2 1.8-3.3 1.9-3.4-1-1.5-2.6-1.7-3.2-1.7-1.4-.1-2.6.8-3.3.8-.7 0-1.7-.8-2.8-.7-1.4 0-2.8.8-3.5 2.1-1.5 2.6-.4 6.4 1.1 8.5.7 1 1.6 2.2 2.7 2.1 1.1 0 1.5-.7 2.8-.7s1.7.7 2.8.7c1.2 0 1.9-1 2.6-2.1.8-1.2 1.2-2.3 1.2-2.4 0 0-2.3-.9-2.3-3.2zM14.2 6.1c.6-.7 1-1.7.9-2.7-.9 0-1.9.6-2.5 1.3-.5.6-1 1.6-.9 2.6 1 .1 1.9-.5 2.5-1.2z"/></svg>
-        <span id="tApple">Mit Apple fortfahren</span>
-      </button>
-      <button class="btn" type="button" data-go="Google"><span class="g" aria-hidden="true">G</span><span id="tGoogle">Mit Google fortfahren</span></button>
-      <button class="btn" type="button" id="tMail"><svg viewBox="0 0 24 24" aria-hidden="true" class="st"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg><span>Mit E-Mail fortfahren</span></button>
-      <div class="or">oder mit Telefonnummer</div>
-      <label class="phone"><select id="cc" aria-label="Land"></select><input id="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="Telefonnummer" aria-label="Telefonnummer"></label>
+      <div class="fl"><small>Telefonnummer</small>
+      <label class="phone"><select id="cc" aria-label="Land"></select><input id="tel" type="tel" inputmode="tel" autocomplete="tel-national" aria-label="Telefonnummer"></label></div>
       <p class="err" id="err" role="alert"></p>
-      <button class="btn primary" id="pgo" type="button">Code per SMS senden</button>
+      <button class="btn primary" id="pgo" type="button" disabled>Weiter</button>
+      <div class="or">oder</div>
+      <button class="btn sso" type="button" data-go="Google"><svg class="gl" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span id="tGoogle">Mit Google registrieren</span></button>
+      <button class="btn sso" type="button" id="bApple" data-go="Apple"><span class="ssoi" id="iApple"><svg class="al" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg></span><span id="tApple">Mit Apple registrieren</span></button>
       <p class="fine" style="text-align:center"><span id="swText"></span> <button class="link" id="swMode" type="button"></button></p>
-      <button class="link hidden" id="bOldA" type="button">Früher mit Apple angemeldet? Hier weiter</button>
+      <button class="link mini hidden" id="tMail" type="button">Mit E-Mail registriert? Hier anmelden</button>
+      <button class="link mini hidden" id="bOldA" type="button">Früher mit Apple angemeldet? Hier weiter</button>
       <p class="fine terms" style="margin-top:auto">Mit dem Fortfahren stimmst du unseren Nutzungsbedingungen und der Datenschutzerklärung zu.</p>
     </div>
-    <div class="astep hidden" id="ae">
+<div class="astep hidden" id="ae">
       <h2 id="eTitle"></h2>
       <p class="sub" id="eSub"></p>
       <label class="fl"><small>E-Mail-Adresse</small><input id="email" type="email" inputmode="email" autocomplete="email" placeholder="du@beispiel.de"></label>
@@ -1084,8 +1095,7 @@ video.mirror{transform:scaleX(-1)}
     <div class="step" data-s="0"><h2>Wie heißt du?</h2>
       <label>Vorname<input id="oFirst" type="text" autocomplete="given-name" maxlength="30"></label>
       <label>Nachname<input id="oLast" type="text" autocomplete="family-name" maxlength="40"></label></div>
-    <div class="step hidden" data-s="1"><h2>Wie sollen wir dich nennen?</h2><p class="sub">So spricht dich dein Stylist an.</p>
-      <label>Spitzname<input id="oNick" type="text" autocomplete="nickname" maxlength="20"></label>
+    <div class="step hidden" data-s="1"><h2>Dein Benutzername</h2><p class="sub">Damit finden dich deine Freunde und können dich hinzufügen.</p>
       <label for="oUser">Benutzername</label><span class="unf"><span class="at">@</span><input id="oUser" type="text" autocapitalize="none" autocomplete="username" spellcheck="false" maxlength="20" aria-label="Benutzername"></span><p class="unst" id="oUserSt"></p></div>
     <div class="step hidden" data-s="2"><h2>Wann hast du Geburtstag?</h2>
       <div class="datef" id="oBirthF"><span id="oBirthT"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg><input id="oBirth" type="date" min="1920-01-01" aria-label="Geburtsdatum"></div>
@@ -1178,6 +1188,22 @@ var toast=$("toast"),tt;
 function say(m){toast.textContent=tr(m);toast.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("show")},2600)}
 
 var D={
+"oder":"or|ou|o|ou|أو|या|或",
+"Dein Benutzername":"Your username|Ton nom d’utilisateur|Tu nombre de usuario|Seu nome de usuário|اسم المستخدم الخاص بك|आपका यूज़रनेम|你的用户名",
+"Wie möchtest du dich registrieren?":"How would you like to sign up?|Comment veux-tu t’inscrire ?|¿Cómo quieres registrarte?|Como você quer se cadastrar?|كيف تريد التسجيل؟|आप कैसे साइन अप करना चाहेंगे?|你想如何注册？",
+"Schön, dass du wieder da bist.":"Good to see you again.|Content de te revoir.|Qué bueno verte de nuevo.|Que bom te ver de novo.|سعداء برؤيتك مجددًا.|आपको फिर से देखकर अच्छा लगा।|欢迎回来。",
+"Mit E-Mail registriert? Hier anmelden":"Signed up with email? Log in here|Inscrit avec un e-mail ? Connecte-toi ici|¿Te registraste con correo? Inicia sesión aquí|Cadastrou com e-mail? Entre aqui|سجّلت بالبريد الإلكتروني؟ سجّل الدخول هنا|ईमेल से साइन अप किया था? यहाँ लॉग इन करें|用邮箱注册的？在这里登录",
+"Abgebrochen oder kein Konto gefunden. Noch kein Konto? Tippe unten auf „Registrieren“.":"Cancelled or no account found. No account yet? Tap “Sign up” below.|Annulé ou aucun compte trouvé. Pas encore de compte ? Touche « S’inscrire » en bas.|Cancelado o no se encontró ninguna cuenta. ¿Aún no tienes cuenta? Toca «Registrarse» abajo.|Cancelado ou nenhuma conta encontrada. Ainda não tem conta? Toque em “Cadastrar” abaixo.|تم الإلغاء أو لم يُعثر على حساب. ليس لديك حساب بعد؟ اضغط على «إنشاء حساب» في الأسفل.|रद्द किया गया या कोई खाता नहीं मिला। अभी खाता नहीं है? नीचे “साइन अप” पर टैप करें।|已取消或未找到账户。还没有账户？点按下方的“注册”。",
+"Damit wurde schon ein Konto erstellt. Pro Telefonnummer, Google- und Apple-Konto gibt es nur ein Konto.":"An account was already created with this. There is only one account per phone number, Google account and Apple account.|Un compte a déjà été créé avec ceci. Il n’y a qu’un compte par numéro de téléphone, compte Google et compte Apple.|Ya se creó una cuenta con esto. Solo hay una cuenta por número de teléfono, cuenta de Google y cuenta de Apple.|Já foi criada uma conta com isso. Só existe uma conta por número de telefone, conta Google e conta Apple.|تم إنشاء حساب بهذا بالفعل. يوجد حساب واحد فقط لكل رقم هاتف وحساب Google وحساب Apple.|इससे पहले ही एक खाता बनाया जा चुका है। हर फ़ोन नंबर, Google खाते और Apple खाते पर सिर्फ़ एक खाता होता है।|已经用它创建过账户。每个手机号、Google 账户和 Apple 账户只能有一个账户。",
+"Das Google-Fenster wurde blockiert. Erlaube Pop-ups für LOOK GOOD und tippe noch mal.":"The Google window was blocked. Allow pop-ups for LOOK GOOD and tap again.|La fenêtre Google a été bloquée. Autorise les pop-ups pour LOOK GOOD et touche à nouveau.|Se bloqueó la ventana de Google. Permite las ventanas emergentes para LOOK GOOD y vuelve a tocar.|A janela do Google foi bloqueada. Permita pop-ups para o LOOK GOOD e toque de novo.|تم حظر نافذة Google. اسمح بالنوافذ المنبثقة لـ LOOK GOOD واضغط مرة أخرى.|Google विंडो ब्लॉक हो गई। LOOK GOOD के लिए पॉप-अप की अनुमति दें और फिर से टैप करें।|Google 窗口被拦截了。请允许 LOOK GOOD 的弹出窗口，然后再点一次。",
+"Die Anmeldung mit Apple braucht den LOOK GOOD-Server. Öffne die App über deinen Render-Link.":"Signing in with Apple needs the LOOK GOOD server. Open the app via your Render link.|La connexion avec Apple nécessite le serveur LOOK GOOD. Ouvre l’app via ton lien Render.|Iniciar sesión con Apple necesita el servidor de LOOK GOOD. Abre la app desde tu enlace de Render.|Entrar com Apple precisa do servidor do LOOK GOOD. Abra o app pelo seu link do Render.|تسجيل الدخول عبر Apple يحتاج إلى خادم LOOK GOOD. افتح التطبيق عبر رابط Render الخاص بك.|Apple से साइन इन के लिए LOOK GOOD सर्वर चाहिए। ऐप को अपने Render लिंक से खोलें।|使用 Apple 登录需要 LOOK GOOD 服务器。请通过你的 Render 链接打开应用。",
+"Die Anmeldung mit Google hat nicht geklappt. Versuch es noch mal.":"Signing in with Google didn’t work. Please try again.|La connexion avec Google n’a pas fonctionné. Réessaie.|No se pudo iniciar sesión con Google. Inténtalo de nuevo.|Não deu para entrar com o Google. Tente de novo.|لم ينجح تسجيل الدخول عبر Google. حاول مرة أخرى.|Google से साइन इन नहीं हो पाया। फिर से कोशिश करें।|使用 Google 登录失败，请再试一次。",
+"Die Anmeldung mit Google wird gerade eingerichtet. Bis dahin melde dich bitte mit deiner Telefonnummer an.":"Signing in with Google is being set up. Until then, please use your phone number.|La connexion avec Google est en cours de configuration. En attendant, utilise ton numéro de téléphone.|El inicio de sesión con Google se está configurando. Mientras tanto, usa tu número de teléfono.|O login com Google está sendo configurado. Até lá, use seu número de telefone.|يجري الآن إعداد تسجيل الدخول عبر Google. حتى ذلك الحين، استخدم رقم هاتفك.|Google से साइन इन अभी सेट किया जा रहा है। तब तक अपने फ़ोन नंबर का उपयोग करें।|Google 登录正在设置中。在此之前，请使用你的手机号。",
+"Dieses # gehört zu keinem LOOK GOOD-Konto mehr. Melde dich mit Telefonnummer oder Google an.":"This # no longer belongs to a LOOK GOOD account. Log in with your phone number or Google.|Ce # n’appartient plus à aucun compte LOOK GOOD. Connecte-toi avec ton numéro de téléphone ou Google.|Este # ya no pertenece a ninguna cuenta de LOOK GOOD. Inicia sesión con tu número de teléfono o Google.|Este # não pertence mais a nenhuma conta LOOK GOOD. Entre com seu número de telefone ou Google.|لم يعد # هذا مرتبطًا بأي حساب LOOK GOOD. سجّل الدخول برقم هاتفك أو Google.|यह # अब किसी LOOK GOOD खाते से जुड़ा नहीं है। फ़ोन नंबर या Google से लॉग इन करें।|此 # 已不属于任何 LOOK GOOD 账户。请用手机号或 Google 登录。",
+"Einen Moment …":"One moment …|Un instant …|Un momento …|Um momento …|لحظة …|एक पल …|请稍候……",
+"Google wird geladen … Tippe gleich noch mal.":"Loading Google … Tap again in a moment.|Chargement de Google … Touche à nouveau dans un instant.|Cargando Google … Vuelve a tocar en un momento.|Carregando o Google … Toque de novo em instantes.|جارٍ تحميل Google … اضغط مرة أخرى بعد لحظة.|Google लोड हो रहा है … एक पल में फिर से टैप करें।|正在加载 Google……稍后再点一次。",
+"Mit diesem Google-Konto gibt es noch kein LOOK GOOD-Konto.":"There is no LOOK GOOD account with this Google account yet.|Il n’existe pas encore de compte LOOK GOOD avec ce compte Google.|Aún no hay una cuenta de LOOK GOOD con esta cuenta de Google.|Ainda não existe uma conta LOOK GOOD com esta conta Google.|لا يوجد حساب LOOK GOOD بهذا الحساب على Google بعد.|इस Google खाते से अभी कोई LOOK GOOD खाता नहीं है।|此 Google 账户还没有 LOOK GOOD 账户。",
+"Mit diesem Google-Konto gibt es schon ein LOOK GOOD-Konto.":"There is already a LOOK GOOD account with this Google account.|Il existe déjà un compte LOOK GOOD avec ce compte Google.|Ya existe una cuenta de LOOK GOOD con esta cuenta de Google.|Já existe uma conta LOOK GOOD com esta conta Google.|يوجد بالفعل حساب LOOK GOOD بهذا الحساب على Google.|इस Google खाते से पहले से एक LOOK GOOD खाता है।|此 Google 账户已有 LOOK GOOD 账户。",
 "Fingerabdruck":"Fingerprint|Empreinte digitale|Huella dactilar|Impressão digital|بصمة الإصبع|फ़िंगरप्रिंट|指纹",
 "Passkey":"Passkey|Clé d'accès|Llave de acceso|Chave de acesso|مفتاح المرور|पासकी|通行密钥",
 "Abgebrochen. Ist auf diesem Gerät noch kein # für LOOK GOOD eingerichtet, melde dich mit E-Mail oder Telefonnummer an.":"Cancelled. If # isn't set up for LOOK GOOD on this device yet, sign in with email or phone number.|Annulé. Si # n'est pas encore configuré pour LOOK GOOD sur cet appareil, connecte-toi avec ton e-mail ou ton numéro de téléphone.|Cancelado. Si # aún no está configurado para LOOK GOOD en este dispositivo, inicia sesión con correo o número de teléfono.|Cancelado. Se # ainda não estiver configurado para o LOOK GOOD neste dispositivo, entra com e-mail ou número de telefone.|تم الإلغاء. إذا لم يكن # مُعدًّا لـ LOOK GOOD على هذا الجهاز بعد، سجّل الدخول بالبريد الإلكتروني أو رقم الهاتف.|रद्द किया गया। अगर इस डिवाइस पर LOOK GOOD के लिए # अभी सेट नहीं है, तो ईमेल या फ़ोन नंबर से साइन इन करें।|已取消。如果此设备上还没有为 LOOK GOOD 设置 #，请用邮箱或手机号登录。",
@@ -2102,23 +2128,26 @@ function pkRun(kind){var go=function(o){PK.opt[kind]=null;var p=pkPub(o);return 
     if(kind==="login"){b.authenticatorData=b2u(r.authenticatorData);b.signature=b2u(r.signature);if(r.userHandle)b.userHandle=b2u(r.userHandle)}else b.attestationObject=b2u(r.attestationObject);
     return api("/api/passkey/finish","POST",b)})}
 function pkErr(e,kind){setTimeout(function(){pkPrep(kind)},300);if(e&&e.srv)return offline();var n=e&&e.name,N=tr(pkName());
-  if(n==="NotAllowedError"||n==="AbortError")return say(kind==="login"?tr("Abgebrochen. Ist auf diesem Gerät noch kein # für LOOK GOOD eingerichtet, melde dich mit E-Mail oder Telefonnummer an.").replace("#",N):tr("Abgebrochen."));
+  if(n==="NotAllowedError"||n==="AbortError")return say(kind==="login"?tr("Abgebrochen oder kein Konto gefunden. Noch kein Konto? Tippe unten auf „Registrieren“."):tr("Abgebrochen."));
   if(n==="InvalidStateError")return say(tr("# ist auf diesem Gerät schon eingerichtet.").replace("#",N));
   say(tr("# geht in diesem Browser nicht. Öffne LOOK GOOD in Safari oder Chrome.").replace("#",N))}
 /* Anmelden / Registrieren mit Face ID */
 function pkAuth(){if(PK.busy)return;var kind=mode==="signup"?"signup":"login";PK.busy=true;
   pkRun(kind).then(function(j){PK.busy=false;if(j.status===200){ls("lg_pkask",Date.now());say("Konto wird geladen …");return srvIn(j,pkName())}
     pkPrep(kind);var N=tr(pkName());
-    if(j.error==="unknown_passkey")return say(tr("Dieses # gehört zu keinem LOOK GOOD-Konto mehr. Melde dich mit E-Mail oder Telefonnummer an.").replace("#",N));
+    if(j.error==="unknown_passkey")return say(tr("Dieses # gehört zu keinem LOOK GOOD-Konto mehr. Melde dich mit Telefonnummer oder Google an.").replace("#",N));
     if(j.error==="expired")return say("Das hat zu lange gedauert. Tippe noch mal.");
     if(j.error==="not_verified")return say(tr("# wurde nicht bestätigt. Versuch es noch mal.").replace("#",N));
     if(j.status===429)return slow();say("Das hat nicht geklappt. Versuch es noch mal.")})
   .catch(function(e){PK.busy=false;pkErr(e,kind)})}
 /* Anmelde-Seite: echter Face-ID-Knopf statt des alten Apple-Fensters */
-function pkShow(){var b=$("bFace"),old=$("bOldA"),s=mode==="signup",ok=pkCan(),N=tr(pkName());
-  if(b){b.classList.toggle("hidden",!ok);$("tFace").textContent=tr(s?"Mit # registrieren":"Mit # anmelden").replace("#",N)}
-  if(old){var legacy=!s&&(SRV?!!ls("lg_dev")&&!SRV.strict:!!owner(AID));old.classList.toggle("hidden",!legacy)}
-  if(ok)pkPrep(s?"signup":"login")}
+function pkShow(){var s=mode==="signup",ap=isApple(),ok=pkCan(),N=tr(pkName()),B=$("bApple");
+  $("iApple").innerHTML=ap?ALOGO:FID;
+  $("tApple").textContent=ap?ts(s,"Mit Apple registrieren","Mit Apple anmelden"):tr(s?"Mit # registrieren":"Mit # anmelden").replace("#",N);
+  B.classList.toggle("hidden",!ap&&!ok);
+  var old=$("bOldA"),legacy=!s&&(SRV?!!ls("lg_dev")&&!SRV.strict:!!owner(AID));old.classList.toggle("hidden",!legacy);
+  $("tMail").classList.toggle("hidden",s);
+  if(ok)pkPrep(s?"signup":"login");gInit()}
 function pkOldApple(){var A=SRV?{t:"apple",id:devId()}:AID;chk(A,function(c){if(!c.exists)return noAcc(null);auth(A,"Apple")})}
 /* Nach dem Anmelden einmal anbieten: nächstes Mal mit Face ID */
 function pkOffer(force){if(!pkCan()||!prof.done||!prof.session)return;if(!force&&ls("lg_pkask"))return;
@@ -2201,16 +2230,51 @@ function closeO(){$("osheet").classList.add("hidden")}
 $("osheet").addEventListener("click",function(e){if(e.target===this)closeO()});
 function noAcc(go){osheet(function(P){P.appendChild(el("h3","","Kein Konto gefunden"));P.appendChild(el("p","fine","Mit diesen Daten gibt es noch kein Konto. Möchtest du eins erstellen?"));
   var b=el("button","btn primary","Konto erstellen");b.type="button";b.onclick=function(){closeO();var ast=astep;showAuth("signup");if(ast==="ae")openMail();if(go)go()};P.appendChild(b)})}
-function hasAcc(go){osheet(function(P){P.appendChild(el("h3","","Du hast schon ein Konto"));P.appendChild(el("p","fine","Damit wurde schon ein Konto erstellt. Pro Apple-ID, E-Mail-Adresse und Telefonnummer gibt es nur ein Konto."));
+function hasAcc(go){osheet(function(P){P.appendChild(el("h3","","Du hast schon ein Konto"));P.appendChild(el("p","fine","Damit wurde schon ein Konto erstellt. Pro Telefonnummer, Google- und Apple-Konto gibt es nur ein Konto."));
   var b=el("button","btn primary","Anmelden");b.type="button";b.onclick=function(){closeO();var ast=astep;showAuth("login");if(ast==="ae")openMail();if(go)go()};P.appendChild(b)})}
 /* Apple / Google: Systemfenster wie auf dem Handy */
 var FID='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 20v-8a6 6 0 0 1 6-6h8M44 6h8a6 6 0 0 1 6 6v8M58 44v8a6 6 0 0 1-6 6h-8M20 58h-8a6 6 0 0 1-6-6v-8M22 23v6M42 23v6M33 23v13h-3M23 43c5 5 13 5 18 0"/></svg>',
     FOK='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><path d="M20 33l8 8 16-17"/></svg>';
 function sysHead(P,p,title,text){var box=el("div","sysbox"),lg=el("div","lg");
   if(p==="Apple"){lg.innerHTML=document.querySelector(".btn.apple svg").outerHTML;lg.style.background="#000";lg.style.color="#fff";lg.firstChild.style.cssText="width:34px;height:34px;fill:#fff;stroke:none"}
-  else{lg.innerHTML='<span class="g" style="font-size:2.2rem">G</span>';lg.style.background="#fff";lg.style.border="1.5px solid var(--line)"}
+  else{lg.innerHTML=GLOGO;lg.firstChild.style.cssText="width:34px;height:34px";lg.style.background="#fff";lg.style.border="1.5px solid var(--line)"}
   box.appendChild(lg);box.appendChild(el("h3","",title));if(text)box.appendChild(el("p","fine",text));P.appendChild(box)}
-function provider(p){if(p==="Google")gPick();else appleSheet()}
+function provider(p){if(p==="Google")gTap();else aTap()}
+/* ---------- Login 4 (16.12.2026): echtes Google, Apple-Knopf = echter Face-ID-Dialog, Telefonnummer prüfen ---------- */
+var GLOGO='<svg class="gl" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="M6.3 14.7l6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg>',ALOGO='<svg class="al" viewBox="0 0 384 512" aria-hidden="true"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg>';
+function isApple(){return /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)}
+/* Google: echtes Google-Fenster („Konto auswählen“) über Google Identity Services, sobald GOOGLE_CLIENT_ID auf dem Server steht.
+   Der Server prüft das Google-Token selbst bei Google (Absender = unsere Client-ID, E-Mail bestätigt). */
+var GG={tc:null,ld:0};
+function gInit(){if(!SRV||!SRV.google||GG.tc||GG.ld)return;GG.ld=1;var sc=document.createElement("script");sc.src="https://accounts.google.com/gsi/client";sc.async=true;
+  sc.onload=function(){try{GG.tc=google.accounts.oauth2.initTokenClient({client_id:SRV.google,scope:"openid email profile",prompt:"select_account",callback:gTok,error_callback:gErr})}catch(e){GG.ld=0}};
+  sc.onerror=function(){GG.ld=0};document.head.appendChild(sc)}
+function gTap(){if(!SRV||!SRV.google)return gSoon();if(!GG.tc){gInit();return say("Google wird geladen … Tippe gleich noch mal.")}
+  try{GG.tc.requestAccessToken({prompt:"select_account"})}catch(e){gErr()}}
+function gErr(e){if(e&&e.type==="popup_closed")return;if(e&&e.type==="popup_failed_to_open")return say("Das Google-Fenster wurde blockiert. Erlaube Pop-ups für LOOK GOOD und tippe noch mal.");say("Die Anmeldung mit Google hat nicht geklappt. Versuch es noch mal.")}
+function gTok(r){if(!r||r.error||!r.access_token){if(r&&r.error==="access_denied")return;return gErr(r)}var tok=r.access_token;
+  fetch("https://www.googleapis.com/oauth2/v3/userinfo",{headers:{Authorization:"Bearer "+tok}}).then(function(x){return x.json()}).catch(function(){return{}}).then(function(u){gAuth(tok,u||{},mode)})}
+function gAuth(tok,u,md){say("Einen Moment …");
+  api("/api/auth","POST",{method:"google",accessToken:tok,mode:md}).then(function(j){
+    if(j.status===200){say("Konto wird geladen …");return srvIn(j,"Google",function(){if(!prof.email&&u.email)prof.email=String(u.email);if(!prof.done){if(u.given_name&&!prof.name)prof.name=String(u.given_name).slice(0,30);if(u.family_name&&!prof.last)prof.last=String(u.family_name).slice(0,40)}})}
+    if(j.error==="exists")return osheet(function(P){P.appendChild(el("h3","","Du hast schon ein Konto"));P.appendChild(el("p","fine",tr("Mit diesem Google-Konto gibt es schon ein LOOK GOOD-Konto.")+(u.email?" ("+u.email+")":"")));
+      var b=el("button","btn primary","Anmelden");b.type="button";b.onclick=function(){closeO();showAuth("login");gAuth(tok,u,"login")};P.appendChild(b)});
+    if(j.error==="no_account")return osheet(function(P){P.appendChild(el("h3","","Kein Konto gefunden"));P.appendChild(el("p","fine",tr("Mit diesem Google-Konto gibt es noch kein LOOK GOOD-Konto.")+(u.email?" ("+u.email+")":"")));
+      var b=el("button","btn primary","Konto erstellen");b.type="button";b.onclick=function(){closeO();showAuth("signup");gAuth(tok,u,"signup")};P.appendChild(b)});
+    if(j.status===429)return slow();
+    if(j.error==="bad_token")return say("Die Anmeldung mit Google hat nicht geklappt. Versuch es noch mal.");
+    offline()}).catch(offline)}
+function gSoon(){osheet(function(P){sysHead(P,"Google",ts(mode==="signup","Mit Google registrieren","Mit Google anmelden"),"Die Anmeldung mit Google wird gerade eingerichtet. Bis dahin melde dich bitte mit deiner Telefonnummer an.")})}
+/* Apple: auf iPhone, iPad und Mac öffnet der Knopf den echten Face-ID-Dialog des Geräts (Passkey im iCloud-Schlüsselbund).
+   Ohne Face ID oder Gerätecode geht es nicht weiter. Den Namen der Apple-ID gibt es erst mit dem Apple-Entwicklerkonto. */
+function aTap(){if(!SRV)return say("Die Anmeldung mit Apple braucht den LOOK GOOD-Server. Öffne die App über deinen Render-Link.");
+  if(!pkCan())return say(tr("# geht in diesem Browser nicht. Öffne LOOK GOOD in Safari oder Chrome.").replace("#",tr(pkName())));
+  pkAuth()}
+/* Telefonnummer: „Weiter“ erst, wenn die Nummer stimmt (Länge je Land; Deutschland: Handynummer 015…, 016…, 017…) */
+var TL={"+49":[10,11,/^1[567]/],"+43":[10,13],"+41":[9,9],"+31":[9,9],"+32":[9,9],"+352":[9,9],"+33":[9,9],"+34":[9,9],"+39":[9,10],"+351":[9,9],"+44":[10,10],"+353":[9,9],"+1":[10,10],"+90":[10,10],"+48":[9,9],"+46":[9,9],"+45":[8,8],"+47":[8,8],"+358":[7,10],"+30":[10,10],"+971":[9,9],"+966":[9,9],"+974":[8,8],"+20":[10,10],"+212":[9,9],"+216":[8,8],"+213":[9,9],"+252":[7,9],"+251":[9,9],"+254":[9,9],"+234":[10,10],"+233":[9,9],"+91":[10,10],"+92":[10,10],"+86":[11,11],"+55":[10,11]};
+function telDigits(){return $("tel").value.replace(/\D/g,"").replace(/^0+/,"")}
+function telOk(){var d=telDigits(),r=TL[$("cc").value]||[6,14];return d.length>=r[0]&&d.length<=r[1]&&(!r[2]||r[2].test(d))}
+function telPaint(){var ok=telOk();$("pgo").disabled=!ok;if(ok)$("err").textContent=""}
 /* Apple: die Apple-ID dieses Geräts, bestätigt mit Face ID oder Passwort */
 var AID={t:"apple",id:"device"};
 function appleSheet(){var A=SRV?{t:"apple",id:devId()}:AID;chk(A,function(c){
@@ -2248,17 +2312,17 @@ function gConsent(m){var a={t:"google",id:m};
       setTimeout(function(){var L=gList().filter(function(x){return x!==m});L.unshift(m);ls("lg_gacc",L.slice(0,5));closeO();auth(a,"Google",function(){if(!prof.email)prof.email=m})},900)};
     P.appendChild(b)})}
 document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){provider(b.dataset.go)}});
-$("bFace").onclick=pkAuth;$("bOldA").onclick=pkOldApple;
+$("bOldA").onclick=pkOldApple;
 /* Telefonnummer + SMS-Code */
 function submitPhone(){
-  var d=$("tel").value.replace(/\D/g,"").replace(/^0+/,""),cc=$("cc").value;
-  if(d.length<6||d.length>14){$("err").textContent=tr("Gib eine gültige Telefonnummer ein.");return false}
+  var d=telDigits(),cc=$("cc").value;
+  if(!telOk()){$("err").textContent=tr("Gib eine gültige Telefonnummer ein.");return false}
   $("err").textContent="";var a={t:"phone",id:cc+d};
   chk(a,function(c){
   if(mode==="login"&&!c.exists)return noAcc(submitPhone);
   if(mode==="signup"&&c.exists)return hasAcc(submitPhone);
   sendCode({sms:true,to:cc+" "+d,a:aBody(a),ok:function(v){auth(a,"Telefonnummer",function(){prof.phone=d;prof.cc=cc},{code:v})}})});return true}
-$("pgo").onclick=submitPhone;
+$("pgo").onclick=submitPhone;["input","change"].forEach(function(t){$("tel").addEventListener(t,telPaint);$("cc").addEventListener(t,telPaint)});
 $("tel").addEventListener("keydown",function(e){if(e.key==="Enter")submitPhone()});
 /* E-Mail + Passwort */
 var RU=[["Mindestens 8 Zeichen",function(p){return p.length>=8}],["Groß- und Kleinbuchstaben",function(p){return/[a-z]/.test(p)&&/[A-Z]/.test(p)}],["Eine Zahl",function(p){return/\d/.test(p)}],["Ein Sonderzeichen",function(p){return/[^\w\s]/.test(p)}]];
@@ -2375,20 +2439,18 @@ function editProfile(){
   form("Profil bearbeiten",[
     {id:"name",label:"Vorname",val:prof.name,ac:"given-name"},
     {id:"last",label:"Nachname",val:prof.last,ac:"family-name"},
-    {id:"nick",label:"Spitzname",val:prof.nick,ac:"nickname"},
     {id:"user",label:"Benutzername",val:prof.user},
     {id:"birth",label:"Geburtsdatum",type:"date",val:prof.birth},
     {id:"gender",label:"Geschlecht",opts:GEN.concat("Keine Angabe"),val:prof.gender }],
   "Speichern",function(v){
     if(!v.name)return"Gib deinen Vornamen ein.";
     if(!v.last)return"Gib deinen Nachnamen ein.";
-    if(!v.nick)return"Gib deinen Spitznamen ein.";
     if(v.user&&!unOk(unNorm(v.user)))return"Der Benutzername braucht 3–20 Zeichen: a–z, 0–9, Punkt oder Unterstrich.";
     if(v.user&&UNC[unNorm(v.user)]&&UNC[unNorm(v.user)].available===false&&unNorm(v.user)!==prof.user)return"Dieser Benutzername ist schon vergeben.";
     if(!v.birth)return"Wähle dein Geburtsdatum.";
     var a=age(v.birth);if(isNaN(a)||a>110)return"Bitte prüfe dein Geburtsdatum.";if(a<13)return"Du musst mindestens 13 Jahre alt sein.";
     if(!v.gender)return"Bitte wähle eine Option.";if(v.gender==="Eigene Angabe"&&!v.gc)return"Beschreibe dein Geschlecht.";prof.gcustom=v.gender==="Eigene Angabe"?v.gc:"";
-    prof.nick=v.nick.slice(0,20);prof.name=v.name;prof.last=v.last;prof.user=unNorm(v.user);prof.birth=v.birth;prof.gender=v.gender;
+    prof.nick="";prof.name=v.name;prof.last=v.last;prof.user=unNorm(v.user);prof.birth=v.birth;prof.gender=v.gender;
     saveProf();paintProf();say("Profil gespeichert");return""})}
 function loginSheet(){
   menu("Login-Daten",(prof.login?tr("Angemeldet mit")+" "+tr(prof.login)+(prof.phone?" ("+(prof.cc||"+49")+" "+prof.phone+"). ":". "):"")+(prof.email?tr("E-Mail:")+" "+prof.email+".":tr("Noch keine E-Mail hinterlegt.")),[
@@ -2456,10 +2518,10 @@ function renderSets(){
     H.appendChild(L)})}
 function paintProf(){
   $("avatar").setAttribute("aria-label",tr("Profil öffnen"));
-  var nm=prof.nick||prof.name,ini=nm?nm.charAt(0).toUpperCase():tr("Du");
+  var nm=prof.name||prof.nick,ini=nm?nm.charAt(0).toUpperCase():tr("Du");
   [$("avatar"),$("big")].forEach(function(x){x.style.backgroundImage=prof.photo?"url("+prof.photo+")":""});
   $("avatar").textContent=prof.photo?"":ini;$("bigtxt").textContent=prof.photo?"":ini;
-  $("pname").textContent=prof.nick||prof.name||tr("Dein Name");$("puser").textContent=prof.user?"@"+prof.user:"@"+tr("benutzername");
+  $("pname").textContent=((prof.name||"")+" "+(prof.last||"")).trim()||tr("Dein Name");$("puser").textContent=prof.user?"@"+prof.user:"@"+tr("benutzername");
   $("pinfo").textContent=prof.phone?(prof.cc||"+49")+" "+prof.phone:(prof.email||(prof.login?tr("Angemeldet mit")+" "+tr(prof.login):""));
   chatHead();renderSets()}
 $("avatar").onclick=function(){paintProf();$("profile").classList.remove("hidden");$("profile").scrollTop=0};
@@ -2491,17 +2553,16 @@ app.addEventListener("touchend",function(e){
 var mode="signup",step=0,ob={};
 function showAuth(m){mode=m;var s=m==="signup";
   welcome.classList.add("hidden");login.classList.remove("hidden");
-  $("hTitle").textContent=ts(s,"Konto erstellen","Willkommen zurück");
-  $("hSub").textContent=ts(s,"Wähle, wie du dich registrieren möchtest.","Melde dich mit deinem Konto an.");
-  $("tApple").textContent=ts(s,"Mit Apple registrieren","Mit Apple anmelden");
+  $("hTitle").textContent=ts(s,"Konto erstellen","Anmelden");
+  $("hSub").textContent=ts(s,"Wie möchtest du dich registrieren?","Schön, dass du wieder da bist.");
   $("tGoogle").textContent=ts(s,"Mit Google registrieren","Mit Google anmelden");
-  $("swText").textContent=ts(s,"Schon ein Konto?","Noch kein Konto?");$("swMode").textContent=ts(s,"Anmelden","Registrieren");$("err").textContent="";$("pgo").textContent=tr("Code per SMS senden");$("cc").value=prof.cc||$("cc").value;showA("am");pkShow()}
+  $("swText").textContent=ts(s,"Schon ein Konto?","Noch kein Konto?");$("swMode").textContent=ts(s,"Anmelden","Registrieren");$("err").textContent="";$("pgo").textContent=tr("Weiter");$("cc").value=prof.cc||$("cc").value;telPaint();showA("am");pkShow()}
 $("wSign").onclick=function(){showAuth("signup")};
 $("wLogin").onclick=function(){showAuth("login")};
 $("swMode").onclick=function(){showAuth(mode==="signup"?"login":"signup")};
 $("aback").onclick=function(){if(astep==="am"){login.classList.add("hidden");welcome.classList.remove("hidden")}else{clearInterval(cTimer);hideSms();showA(astep==="ac"&&cCtx&&!cCtx.sms?"ae":"am")}};
 var onb=$("onb");
-function startOnb(){onb.classList.remove("hidden");$("oNick").value=prof.nick||"";$("oUser").value=prof.user||"";oUEd=!!prof.user;$("oFirst").value=prof.name||"";$("oLast").value=prof.last||"";showStep(0)}
+function startOnb(){onb.classList.remove("hidden");$("oUser").value=prof.user||"";oUEd=!!prof.user;$("oFirst").value=prof.name||"";$("oLast").value=prof.last||"";showStep(0)}
 function showStep(i){step=i;
   document.querySelectorAll("#onb .step").forEach(function(x){x.classList.toggle("hidden",+x.dataset.s!==i)});
   $("pbar").style.width=Math.round((i+1)/3*100)+"%";$("oerr").textContent="";$("onext").textContent=tr(i===2?"Los geht’s":"Weiter");
@@ -2516,7 +2577,7 @@ function age(v){var b=new Date(v),n=new Date(),a=n.getFullYear()-b.getFullYear()
 function oerr(t){$("oerr").textContent=tr(t);return false}
 function valid(i){
   if(i===0){var f=$("oFirst").value.trim(),l=$("oLast").value.trim();if(!f)return oerr("Gib deinen Vornamen ein.");if(!l)return oerr("Gib deinen Nachnamen ein.");prof.name=f;prof.last=l;return true}
-  if(i===1){var n=$("oNick").value.trim();if(!n)return oerr("Gib deinen Spitznamen ein.");prof.nick=n;
+  if(i===1){prof.nick="";
     var u=unNorm($("oUser").value);if(!unOk(u))return oerr("Der Benutzername braucht 3–20 Zeichen: a–z, 0–9, Punkt oder Unterstrich.");
     if(SRV&&ls("lg_tok")&&u!==prof.user){var c=UNC[u];if(!c||c.available==null){$("oerr").textContent=tr("Wird geprüft …");unCheck(u,function(r){if(r.available)nextStep();else oerr(r.available===false?"Dieser Benutzername ist schon vergeben.":"Keine Verbindung zum Server. Versuch es gleich noch mal.")});return false}
       if(!c.available)return oerr("Dieser Benutzername ist schon vergeben.")}
@@ -2781,7 +2842,7 @@ function sys(){
   +"OUTFIT HELP: before you suggest an outfit, first ask ONE short question about their day (where they go, what they do, which vibe), unless they already told you. Then give a concrete outfit in 1-2 sentences that fits their day AND the weather below, from their own wardrobe when it fits. Be specific (colours, pieces, shoes), not generic. "
   +"You know fashion, colours, fits, body types, occasions, care and shopping very well, and you can talk about anything else too, always short and smart. Remember what the person tells you in this chat (style, sizes, budget, routine) and use it. If they send a photo, react like a friend: say concretely what works and what you would change, in 1-2 sentences. "
   +"APP HELP: you know LOOK GOOD inside out. If someone asks how something works or has a problem with the app, give the exact steps in one or two short sentences, in their language. "+APPFACTS
-  +"Person: "+(prof.name||"unknown")+(prof.nick?" (likes to be called "+prof.nick+")":"")+(prof.birth?", "+age(prof.birth)+" years old":"")+(prof.gender&&prof.gender!=="Keine Angabe"?", "+(prof.gender==="Eigene Angabe"?(prof.gcustom||"custom"):({"Männlich":"male","Weiblich":"female","Trans Mann":"trans man","Trans Frau":"trans woman","Nicht-binär":"non-binary","Andere":"other"}[prof.gender]||prof.gender)):"")+". App language: "+LN[li()]+". "
+  +"Person: "+(prof.name||"unknown")+""+(prof.birth?", "+age(prof.birth)+" years old":"")+(prof.gender&&prof.gender!=="Keine Angabe"?", "+(prof.gender==="Eigene Angabe"?(prof.gcustom||"custom"):({"Männlich":"male","Weiblich":"female","Trans Mann":"trans man","Trans Frau":"trans woman","Nicht-binär":"non-binary","Andere":"other"}[prof.gender]||prof.gender)):"")+". App language: "+LN[li()]+". "
   +"Local time: "+d.toLocaleString("de-DE",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"})+". "
   +wdForAI()+" "+(prof.loc&&c&&LW?"Weather where they are (use it for every outfit idea, do not recite it unless useful): "+LW+".":"You do not know their location or weather; if it matters for an outfit, ask what the weather is like.")}
 function bub(cls,txt,im){var b=el("div","m "+cls);
@@ -3406,7 +3467,7 @@ var SOMED={};          // geladene Medien (Chatfotos, Sprachnachrichten, Outfit-
 var RX=["❤️","😂","😮","😢","🔥","👍"];
 function soOn(){return !!(SRV&&ls("lg_tok")&&prof.session)}
 function soApi(p,m,b){return api(p,m,b).catch(function(){return{status:0}})}
-function soNm(u){return u.nick||u.first||(u.user?"@"+u.user:"?")}
+function soNm(u){return u.first||u.nick||(u.user?"@"+u.user:"?")}
 function soFull(u){var n=((u.first||"")+" "+(u.last||"")).trim();return n||soNm(u)}
 function soAv(u,s){var a=el("span","sav");a.style.setProperty("--s",s+"px");var i=el("span","savi");i.textContent=(soNm(u).replace(/^@/,"").charAt(0)||"?").toUpperCase();a.appendChild(i);
   if(u.id==="me"){if(prof.photo){i.textContent="";i.style.backgroundImage="url("+prof.photo+")"}return a}
@@ -3442,13 +3503,13 @@ function unOk(v){return /^[a-z0-9._]{3,20}$/.test(v)&&!/^[._]|[._]$|[._]{2}/.tes
 var UNC={};
 function unCheck(v,cb){if(!unOk(v))return cb({valid:false});if(!SRV||!ls("lg_tok"))return cb({valid:true,available:true});if(UNC[v])return cb(UNC[v]);
   soApi("/api/users/check?u="+encodeURIComponent(v)).then(function(j){if(j.status===200){UNC[v]=j;cb(j)}else cb({valid:true,available:null})})}
-function unSuggest(){var b=unNorm(prof.nick||prof.name||"").replace(/[._]/g,"");if(b.length<3)b=(b+"style").slice(0,8);return b}
+function unSuggest(){var b=unNorm(prof.name||"").replace(/[._]/g,"");if(b.length<3)b=(b+"style").slice(0,8);return b}
 /* Eingabefeld mit @ und Live-Prüfung. st = Statuszeile */
 function unWire(inp,st,onState){var tm=0,stamp=0,al=el("div","unalt hidden");if(st.parentNode)st.parentNode.insertBefore(al,st.nextSibling);
   function show(t,c,alt){st.textContent=t?tr(t):"";st.className="unst"+(c?" "+c:"");al.textContent="";al.classList.toggle("hidden",!(alt&&alt.length));
     if(alt&&alt.length){al.appendChild(el("small","","Noch frei:"));alt.forEach(function(a){var b=el("button","");b.type="button";b.textContent="@"+a;b.onclick=function(){inp.value=a;run();inp.focus()};al.appendChild(b)})}}
   function run(){var v=unNorm(inp.value);if(inp.value!==v){var p=inp.selectionStart;inp.value=v;try{inp.setSelectionRange(p,p)}catch(e){}}
-    if(!v){show("So finden dich deine Freunde.");if(onState)onState(false);return}
+    if(!v){show("3–20 Zeichen: a–z, 0–9, Punkt oder Unterstrich.");if(onState)onState(false);return}
     if(!unOk(v)){show("3–20 Zeichen: a–z, 0–9, Punkt oder Unterstrich.","bad");if(onState)onState(false);return}
     if(v===prof.user){show("Das ist dein Benutzername.","ok");if(onState)onState(true);return}
     show("Wird geprüft …");var my=++stamp;clearTimeout(tm);tm=setTimeout(function(){unCheck(v,function(r){if(my!==stamp)return;
@@ -3464,7 +3525,7 @@ function soUserSheet(after){panel.className="panel";sheet.classList.remove("wsh"
   panel.appendChild(er);panel.appendChild(b);var c=el("button","link","Abbrechen");c.type="button";c.onclick=closeSheet;panel.appendChild(c);sheet.classList.remove("hidden");setTimeout(function(){f.input.focus()},60)}
 /* ---------- Profil für Suche und Profilansicht an den Server melden ---------- */
 var soPS="";
-function soProfData(x){return Object.assign({first:prof.name||"",last:prof.last||"",nick:prof.nick||"",photo:prof.photo||"",vis:prof.vis,user:prof.user||"",bio:prof.bio||"",lang:prof.lang||"English"},x||{})}
+function soProfData(x){return Object.assign({first:prof.name||"",last:prof.last||"",nick:"",photo:prof.photo||"",vis:prof.vis,user:prof.user||"",bio:prof.bio||"",lang:prof.lang||"English"},x||{})}
 function soProfSync(){if(!soOn())return;var d=soProfData(),sg=sig(JSON.stringify(d));if(sg===soPS)return;
   soApi("/api/me/profile","PUT",d).then(function(j){if(j.status===200)soPS=sg;else if(j.status===409||j.error==="bad_username"){prof.user="";saveProf();soPS="";say("Dein Benutzername ist schon vergeben. Bitte wähle einen neuen.");if(cur==="friends"&&!document.querySelector(".sover"))soPaint()}})}
 /* ---------- Posteingang + Aktivität ---------- */
@@ -3584,12 +3645,11 @@ function soUserRow(u,after){var r=el("div","arow");var ab=el("button","cav2");ab
 /* eigenes Profil bearbeiten: Foto, Spitzname, Benutzername, Bio */
 function soEditMe(after){panel.className="panel";sheet.classList.remove("wsh");panel.textContent="";panel.appendChild(el("h3","","Profil bearbeiten"));
   var ph=el("button","pephoto");ph.type="button";ph.appendChild(soAv(soMe(),84));ph.appendChild(el("span","","Foto ändern"));ph.onclick=function(){closeSheet();$("pfile").click()};panel.appendChild(ph);
-  var l1=el("label","fl");l1.appendChild(el("small","","Spitzname"));var ni=el("input");ni.type="text";ni.maxLength=20;ni.value=prof.nick||"";l1.appendChild(ni);panel.appendChild(l1);
-  var l2=el("label","fl");l2.appendChild(el("small","","Benutzername"));var f=unField(prof.user||"");l2.appendChild(f.wrap);panel.appendChild(l2);var st=el("p","unst");panel.appendChild(st);var uok=true;
+    var l2=el("label","fl");l2.appendChild(el("small","","Benutzername"));var f=unField(prof.user||"");l2.appendChild(f.wrap);panel.appendChild(l2);var st=el("p","unst");panel.appendChild(st);var uok=true;
   var l3=el("label","fl");l3.appendChild(el("small","","Über mich"));var bi=document.createElement("textarea");bi.maxLength=150;bi.rows=3;bi.value=prof.bio||"";bi.className="pbioin";l3.appendChild(bi);var cnt=el("small","cnt");l3.appendChild(cnt);panel.appendChild(l3);
   function c(){cnt.textContent=bi.value.length+"/150"}bi.oninput=c;c();
   var er=el("p","err");panel.appendChild(er);var b=el("button","btn primary","Speichern");b.type="button";unWire(f.input,st,function(v){uok=v});
-  b.onclick=function(){var nk=ni.value.trim(),u=unNorm(f.input.value),bio=bi.value.trim();if(!nk){er.textContent=tr("Gib deinen Spitznamen ein.");return}if(!uok){er.textContent=tr("Prüfe deinen Benutzernamen.");return}
+  b.onclick=function(){var nk="",u=unNorm(f.input.value),bio=bi.value.trim();if(!uok){er.textContent=tr("Prüfe deinen Benutzernamen.");return}
     b.disabled=true;soApi("/api/me/profile","PUT",soProfData({nick:nk,user:u,bio:bio})).then(function(j){b.disabled=false;
       if(j.status===200){prof.nick=nk;prof.user=u;prof.bio=bio;saveProf();soPS="";paintProf();closeSheet();say("Profil gespeichert");if(after)after()}
       else er.textContent=tr(j.status===409?"Schon vergeben. Versuch einen anderen.":"Keine Verbindung zum Server. Versuch es gleich noch mal.")})};
@@ -3968,7 +4028,7 @@ function soProfile(id,hint,byName){var o=soOver("sprof"),top=el("div","otop clea
   function paint(u){cur=u;box.textContent="";var me=u.rel==="me";mb.style.visibility=!me&&u.rel?"visible":"hidden";
     var av=soAv(me?soMe():u,112);box.appendChild(av);
     var nm=el("h2");nm.textContent=soFull(me?soMe():u);box.appendChild(nm);if(u.user){var un=el("p","puser2");un.textContent="@"+u.user;box.appendChild(un)}
-    if(u.nick&&u.first&&u.nick!==u.first){var nk=el("p","pnick");nk.textContent=tr("Spitzname")+": "+u.nick;box.appendChild(nk)}
+    
     if(u.bio){var bi=el("p","pbio");bi.textContent=u.bio;box.appendChild(bi)}
     var A=el("div","pacts");
     var rq=function(){soApi("/api/friends/request","POST",{to:u.id}).then(function(j){if(j.status===200){u.rel=j.rel;if(j.rel==="friend")u.since=new Date().toISOString();paint(u);soInbox()}})};
