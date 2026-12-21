@@ -120,6 +120,7 @@ h3{margin:0 0 8px;font-size:.95rem;font-weight:600;opacity:.8}
 .pen svg{width:18px;height:18px}
 .pname{font-size:1.6rem;font-weight:800;letter-spacing:-.02em}
 .puser,.pinfo{color:var(--muted)}
+#profile #pinfo{display:none}
 .list{border:1.5px solid var(--line);border-radius:22px;background:var(--card);overflow:hidden}
 .set{display:flex;align-items:center;gap:12px;width:100%;padding:14px 16px;border:0;border-top:1px solid var(--line);background:none;text-align:left;cursor:pointer}
 .set:first-child{border-top:0}
@@ -228,7 +229,7 @@ h3.sh{margin:12px 4px 4px;font-size:.76rem;text-transform:uppercase;letter-spaci
 .wcb svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .wcb[data-k=more] svg{fill:currentColor;stroke:none}
 .wcb.on{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
-.wcb span{overflow-wrap:anywhere;hyphens:auto;max-width:100%}
+.wcb span{display:block;overflow-wrap:normal;word-break:normal;hyphens:manual;max-width:100%}
 .wstage{position:relative;border-radius:22px;overflow:hidden;background:#141418;touch-action:pan-y}
 .wcv{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab}
 .wwx{position:absolute;top:10px;inset-inline-start:10px;z-index:2;max-width:calc(100% - 20px);padding:6px 10px;border-radius:999px;background:rgba(10,12,20,.45);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);color:#fff;font-size:.72rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -1022,6 +1023,28 @@ video.mirror{transform:scaleX(-1)}
 .link.mini{font-size:.85rem;color:var(--muted);font-weight:500;align-self:center;padding:2px 0}
 #am .phone input{border:0;background:none;padding:0 2px;min-height:48px;border-radius:0}
 #am #err:empty{display:none}
+.ncard{flex-wrap:wrap;align-items:flex-start;row-gap:10px}
+.ncard .nic{margin-top:1px}
+.ncard .sti{flex:1 1 calc(100% - 60px);padding-inline-end:26px}
+.ncard .sti b,.ncard .sti small{white-space:normal;overflow:visible}
+.ncard .fbtn{margin-inline-start:50px}
+.ncard .nx{position:absolute;top:6px;inset-inline-end:6px}
+.nx{position:relative}.nx::after{content:"";position:absolute;inset:-7px;border-radius:50%}
+.wx::after{content:"";position:absolute;inset:-9px;border-radius:50%}
+.wsm{position:relative}.wsm::after{content:"";position:absolute;inset:-7px -3px}
+.link.mini{padding:8px 0;margin-block:-6px}
+#cWrong{padding:8px 0;margin:-14px 0 6px}
+#splash.quick,#splash.quick *{animation:none!important;transition:none!important}
+#splash.quick{opacity:0}
+.pver{align-self:center;margin:2px 0 8px;font-size:.74rem;color:var(--muted);opacity:.8}
+.fbta{width:100%;min-height:120px;resize:vertical;padding:12px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:1rem;line-height:1.4}
+.fbta:focus{outline:2px solid var(--accent);outline-offset:1px}
+.blkl{display:flex;flex-direction:column;gap:4px;max-height:50vh;overflow:auto}
+.blk0{text-align:center;color:var(--muted);font-size:.9rem;padding:14px 0}
+.set .seg button{padding:7px 11px}
+#swMode{padding:8px 6px;margin:-8px -6px}
+@media (min-width:700px){#schat,#sfr,#sprof{padding-inline:max(0px,calc((100% - 720px)/2))}
+#fview{max-width:min(600px,calc(100vh*.62));margin-inline:auto;box-shadow:0 0 0 100vmax #07060a}}
 </style>
 </head>
 <body>
@@ -1173,6 +1196,7 @@ video.mirror{transform:scaleX(-1)}
       <div id="sets"></div>
       <button class="btn" id="pout" type="button"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Abmelden</button>
       <button class="link" id="pdel" type="button" style="align-self:center;color:var(--muted)">Konto löschen</button>
+      <p class="pver" id="pver"></p>
     </div>
   </div>
   <div id="sheet" class="sheet hidden"><div class="panel" id="panel"></div></div>
@@ -1194,6 +1218,35 @@ var toast=$("toast"),tt;
 function say(m){toast.textContent=tr(m);toast.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("show")},2600)}
 
 var D={
+"Blockierte Personen":"Blocked people|Personnes bloquées|Personas bloqueadas|Pessoas bloqueadas|الأشخاص المحظورون|ब्लॉक किए गए लोग|已屏蔽的人",
+"Wen du blockiert hast":"People you've blocked|Les personnes que tu as bloquées|Las personas que has bloqueado|As pessoas que bloqueaste|الأشخاص الذين حظرتهم|जिन्हें तुमने ब्लॉक किया है|你屏蔽的人",
+"Blockierte Personen können dich nicht finden und dir nicht schreiben. Sie erfahren nicht, dass du sie blockiert hast.":"Blocked people can't find you or message you. They aren't told that you blocked them.|Les personnes bloquées ne peuvent ni te trouver ni t'écrire. Elles ne sont pas averties que tu les as bloquées.|Las personas bloqueadas no pueden encontrarte ni escribirte. No se les avisa de que las has bloqueado.|As pessoas bloqueadas não te podem encontrar nem escrever-te. Não são avisadas de que as bloqueaste.|لا يمكن للأشخاص المحظورين العثور عليك أو مراسلتك. ولا يتم إخبارهم بأنك حظرتهم.|ब्लॉक किए गए लोग तुम्हें ढूँढ या मैसेज नहीं कर सकते। उन्हें नहीं बताया जाता कि तुमने उन्हें ब्लॉक किया है।|被屏蔽的人无法找到你，也无法给你发消息。他们不会收到你屏蔽了他们的通知。",
+"Du hast niemanden blockiert.":"You haven't blocked anyone.|Tu n'as bloqué personne.|No has bloqueado a nadie.|Não bloqueaste ninguém.|لم تحظر أي شخص.|तुमने किसी को ब्लॉक नहीं किया है।|你还没有屏蔽任何人。",
+"Hilfe und Info":"Help and info|Aide et infos|Ayuda e información|Ajuda e informações|المساعدة والمعلومات|मदद और जानकारी|帮助与信息",
+"Hilfe":"Help|Aide|Ayuda|Ajuda|المساعدة|मदद|帮助",
+"Frag Mo – Mo kennt die App":"Ask Mo – Mo knows the app|Demande à Mo – Mo connaît l'app|Pregunta a Mo – Mo conoce la app|Pergunta ao Mo – o Mo conhece a app|اسأل Mo – Mo يعرف التطبيق|Mo से पूछो – Mo ऐप को जानता है|问问 Mo – Mo 了解这个 App",
+"Problem melden":"Report a problem|Signaler un problème|Informar de un problema|Reportar um problema|الإبلاغ عن مشكلة|समस्या बताओ|报告问题",
+"Etwas klappt nicht? Schreib es uns":"Something not working? Tell us|Quelque chose ne marche pas ? Dis-le-nous|¿Algo no funciona? Cuéntanoslo|Algo não funciona? Conta-nos|هل هناك شيء لا يعمل؟ أخبرنا|कुछ काम नहीं कर रहा? हमें बताओ|有问题？告诉我们",
+"Meine Daten herunterladen":"Download my data|Télécharger mes données|Descargar mis datos|Transferir os meus dados|تنزيل بياناتي|मेरा डेटा डाउनलोड करो|下载我的数据",
+"Eine Kopie von allem, was gespeichert ist":"A copy of everything that's stored|Une copie de tout ce qui est enregistré|Una copia de todo lo que está guardado|Uma cópia de tudo o que está guardado|نسخة من كل ما هو محفوظ|जो कुछ भी सेव है उसकी एक कॉपी|已保存内容的完整副本",
+"Beschreib kurz, was passiert ist und wo. Wir lesen jede Nachricht.":"Briefly describe what happened and where. We read every message.|Décris brièvement ce qui s'est passé et où. Nous lisons chaque message.|Describe brevemente qué pasó y dónde. Leemos cada mensaje.|Descreve resumidamente o que aconteceu e onde. Lemos todas as mensagens.|صف باختصار ما حدث وأين. نقرأ كل رسالة.|संक्षेप में बताओ क्या हुआ और कहाँ। हम हर संदेश पढ़ते हैं।|简单描述一下发生了什么、在哪里。每条消息我们都会看。",
+"Was ist passiert?":"What happened?|Que s'est-il passé ?|¿Qué ha pasado?|O que aconteceu?|ماذا حدث؟|क्या हुआ?|发生了什么？",
+"Schreib bitte ein paar Worte mehr.":"Please write a few more words.|Écris quelques mots de plus, s'il te plaît.|Escribe unas palabras más, por favor.|Escreve mais algumas palavras, por favor.|اكتب بضع كلمات أخرى من فضلك.|कृपया थोड़ा और लिखो।|请再多写几个字。",
+"Danke! Deine Nachricht ist angekommen.":"Thanks! Your message has arrived.|Merci ! Ton message est bien arrivé.|¡Gracias! Tu mensaje ha llegado.|Obrigado! A tua mensagem chegou.|شكرًا! وصلت رسالتك.|धन्यवाद! तुम्हारा संदेश पहुँच गया।|谢谢！你的消息已收到。",
+"Du bekommst eine Datei mit deinem Profil, deiner Kleidung, deinen Freunden, deinen Nachrichten und deinen Gesprächen mit Mo.":"You'll get a file with your profile, your clothes, your friends, your messages and your conversations with Mo.|Tu reçois un fichier avec ton profil, tes vêtements, tes amis, tes messages et tes conversations avec Mo.|Recibirás un archivo con tu perfil, tu ropa, tus amigos, tus mensajes y tus conversaciones con Mo.|Vais receber um ficheiro com o teu perfil, a tua roupa, os teus amigos, as tuas mensagens e as tuas conversas com o Mo.|ستحصل على ملف يحتوي على ملفك الشخصي وملابسك وأصدقائك ورسائلك ومحادثاتك مع Mo.|तुम्हें एक फ़ाइल मिलेगी जिसमें तुम्हारी प्रोफ़ाइल, कपड़े, दोस्त, संदेश और Mo के साथ बातचीत होगी।|你会收到一个文件，包含你的资料、衣服、好友、消息以及和 Mo 的对话。",
+"Datei erstellen":"Create file|Créer le fichier|Crear archivo|Criar ficheiro|إنشاء الملف|फ़ाइल बनाओ|生成文件",
+"Wird erstellt …":"Creating …|Création …|Creando …|A criar …|جارٍ الإنشاء …|बन रही है …|正在生成 …",
+"Deine Daten sind heruntergeladen.":"Your data has been downloaded.|Tes données ont été téléchargées.|Tus datos se han descargado.|Os teus dados foram transferidos.|تم تنزيل بياناتك.|तुम्हारा डेटा डाउनलोड हो गया।|你的数据已下载。",
+"Version":"Version|Version|Versión|Versão|الإصدار|संस्करण|版本",
+"Sonnenbrillen":"Sunglasses|Lunettes de soleil|Gafas de sol|Óculos de sol|نظارات شمسية|धूप के चश्मे|太阳镜",
+"Mach ein Foto von deinem ersten Teil. Die App stellt es frei und sortiert es ein.":"Take a photo of your first item. The app cuts it out and files it for you.|Prends en photo ta première pièce. L'app la détoure et la range pour toi.|Haz una foto de tu primera prenda. La app la recorta y la ordena por ti.|Tira uma foto da tua primeira peça. A app recorta-a e arruma-a por ti.|صوّر أول قطعة لديك. التطبيق يقصّها ويرتّبها لك.|अपनी पहली चीज़ की फ़ोटो लो। ऐप उसे काटकर सही जगह रख देता है।|给你的第一件单品拍张照。App 会自动抠图并帮你归类。",
+"Der Code an # konnte nicht gesendet werden.":"We couldn't send the code to #.|Impossible d'envoyer le code au #.|No pudimos enviar el código a #.|Não conseguimos enviar o código para #.|تعذّر إرسال الرمز إلى #.|# पर कोड नहीं भेजा जा सका।|无法将验证码发送到 #。",
+"Der Code konnte nicht gesendet werden. Prüf die Nummer und versuch es noch mal.":"The code couldn't be sent. Check the number and try again.|Le code n'a pas pu être envoyé. Vérifie le numéro et réessaie.|No se pudo enviar el código. Revisa el número y vuelve a intentarlo.|Não foi possível enviar o código. Verifica o número e tenta de novo.|تعذّر إرسال الرمز. تحقّق من الرقم وحاول مرة أخرى.|कोड नहीं भेजा जा सका। नंबर जाँचो और फिर से कोशिश करो।|验证码发送失败。请检查号码后重试。",
+"Der Code konnte nicht gesendet werden. Prüf die E-Mail-Adresse und versuch es noch mal.":"The code couldn't be sent. Check the email address and try again.|Le code n'a pas pu être envoyé. Vérifie l'adresse e-mail et réessaie.|No se pudo enviar el código. Revisa el correo electrónico y vuelve a intentarlo.|Não foi possível enviar o código. Verifica o e-mail e tenta de novo.|تعذّر إرسال الرمز. تحقّق من البريد الإلكتروني وحاول مرة أخرى.|कोड नहीं भेजा जा सका। ईमेल पता जाँचो और फिर से कोशिश करो।|验证码发送失败。请检查邮箱地址后重试。",
+"Abmelden?":"Log out?|Se déconnecter ?|¿Cerrar sesión?|Terminar sessão?|تسجيل الخروج؟|लॉग आउट करें?|要退出登录吗？",
+"Deine Daten bleiben gespeichert. Du kannst dich jederzeit wieder anmelden.":"Your data stays saved. You can log back in any time.|Tes données restent enregistrées. Tu peux te reconnecter à tout moment.|Tus datos se quedan guardados. Puedes volver a iniciar sesión cuando quieras.|Seus dados continuam salvos. Você pode entrar de novo quando quiser.|تبقى بياناتك محفوظة. يمكنك تسجيل الدخول مرة أخرى في أي وقت.|आपका डेटा सेव रहता है। आप कभी भी फिर से लॉग इन कर सकते हैं।|你的数据会保留。你可以随时重新登录。",
+"Dein Konto wird endgültig gelöscht – mit Profil, Kleidung, Chats und Freunden. Das kann nicht rückgängig gemacht werden.":"Your account will be deleted for good – with your profile, clothes, chats and friends. This can’t be undone.|Ton compte sera supprimé définitivement – avec ton profil, tes vêtements, tes discussions et tes amis. C’est irréversible.|Tu cuenta se eliminará para siempre, con tu perfil, ropa, chats y amigos. No se puede deshacer.|Sua conta será excluída de vez – com perfil, roupas, conversas e amigos. Isso não pode ser desfeito.|سيُحذف حسابك نهائيًا – مع ملفك الشخصي وملابسك ومحادثاتك وأصدقائك. لا يمكن التراجع عن ذلك.|आपका खाता हमेशा के लिए हट जाएगा – प्रोफ़ाइल, कपड़े, चैट और दोस्तों के साथ। इसे वापस नहीं किया जा सकता।|你的账户将被永久删除——包括资料、衣物、聊天和好友。此操作无法撤销。",
+"Wetter gerade nicht erreichbar":"Weather unavailable right now|Météo indisponible pour le moment|El tiempo no está disponible ahora|Tempo indisponível no momento|الطقس غير متاح الآن|मौसम अभी उपलब्ध नहीं है|天气暂时无法获取",
 "Link kopieren":"Copy link|Copier le lien|Copiar enlace|Copiar link|نسخ الرابط|लिंक कॉपी करें|复制链接",
 "Mit # angemeldet? Hier weiter":"Signed in with #? Continue here|Connecté avec # ? Continuer ici|¿Iniciaste sesión con #? Continúa aquí|Entrou com #? Continue aqui|سجّلت الدخول باستخدام #؟ تابع من هنا|# से साइन इन किया था? यहाँ जारी रखें|用 # 登录过？在这里继续",
 "Apple wird geladen … Tippe gleich noch mal.":"Loading Apple … Tap again in a moment.|Chargement d’Apple … Touche à nouveau dans un instant.|Cargando Apple … Vuelve a tocar en un momento.|Carregando Apple … Toque de novo em instantes.|جارٍ تحميل Apple … اضغط مرة أخرى بعد لحظة.|Apple लोड हो रहा है … थोड़ी देर में फिर टैप करें।|正在加载 Apple … 请稍后再点一次。",
@@ -1699,7 +1752,7 @@ var D={
 "Login-Daten":"Login details|Identifiants|Datos de acceso|Dados de acesso|بيانات الدخول|लॉगिन विवरण|登录信息",
 "E-Mail, Passwort, Anmeldung":"Email, password, sign-in|E-mail, mot de passe, connexion|Correo, contraseña, acceso|E-mail, palavra-passe, acesso|البريد وكلمة المرور والدخول|ईमेल, पासवर्ड, साइन-इन|邮箱、密码、登录",
 "Wer sieht dein Profil":"Who sees your profile|Qui voit ton profil|Quién ve tu perfil|Quem vê o teu perfil|من يرى ملفك|आपकी प्रोफ़ाइल कौन देखे|谁可以看到你的资料",
-"Alle":"Everyone|Tout le monde|Todos|Todos|الجميع|सभी|所有人",
+"Alle":"All|Tous|Todos|Todos|الكل|सभी|全部",
 "Nur Freunde":"Friends only|Amis uniquement|Solo amigos|Só amigos|الأصدقاء فقط|केवल दोस्त|仅好友",
 "Niemand":"Nobody|Personne|Nadie|Ninguém|لا أحد|कोई नहीं|不公开",
 "Chat mit Mo oder Sarah":"Chat with Mo or Sarah|Chat avec Mo ou Sarah|Chat con Mo o Sarah|Chat com Mo ou Sarah|دردشة مع Mo أو Sarah|Mo या Sarah से चैट|与 Mo 或 Sarah 聊天",
@@ -1717,6 +1770,7 @@ var D={
 "Die KI darf deine Stadt für Vorschläge nutzen":"The AI may use your city for suggestions|L'IA peut utiliser ta ville pour ses suggestions|La IA puede usar tu ciudad para sugerencias|A IA pode usar a tua cidade para sugestões|يمكن للذكاء استخدام مدينتك للاقتراحات|AI सुझावों के लिए आपके शहर का उपयोग कर सकता है|AI可使用你的城市给出建议",
 "App":"App|Application|Aplicación|Aplicação|التطبيق|ऐप|应用",
 "Erscheinungsbild":"Appearance|Apparence|Apariencia|Aparência|المظهر|दिखावट|外观",
+"Darstellung":"Appearance|Apparence|Apariencia|Aparência|المظهر|दिखावट|外观",
 "Hell oder dunkel":"Light or dark|Clair ou sombre|Claro u oscuro|Claro ou escuro|فاتح أو داكن|हल्का या गहरा|浅色或深色",
 "Hell":"Light|Clair|Claro|Claro|فاتح|हल्का|浅色",
 "Dunkel":"Dark|Sombre|Oscuro|Escuro|داكن|गहरा|深色",
@@ -2054,7 +2108,10 @@ var logo=$("logo"),n=0;
 var splash=$("splash"),login=$("login"),app=$("app"),welcome=$("welcome"),done=false;
 var RST=0;
 function finish(){if(done)return;if(RST&&Date.now()-RST<4000){setTimeout(finish,150);return}done=true;if(prof.session&&prof.done)goHome();else if(prof.session&&prof.uid){paintProf();startOnb()}else welcome.classList.remove("hidden");splash.classList.add("out");setTimeout(function(){splash.classList.add("hidden")},550)}
-setTimeout(finish,matchMedia("(prefers-reduced-motion: reduce)").matches?900:2900);
+window.reloadQ=function(){try{sessionStorage.setItem("lg_quick","1")}catch(e){}location.reload()};
+var QUICK=false;try{QUICK=sessionStorage.getItem("lg_quick")==="1";sessionStorage.removeItem("lg_quick")}catch(e){}
+if(QUICK)splash.classList.add("quick");
+setTimeout(finish,QUICK?40:matchMedia("(prefers-reduced-motion: reduce)").matches?900:2900);
 $("skip").onclick=finish;
 
 /* Anmeldung: Apple, Google, E-Mail (mit Passwort) oder Telefonnummer (mit SMS-Code).
@@ -2112,7 +2169,7 @@ function srvIn(p,label,apply){SYNC_OFF=true;ls("lg_tok",p.token);var keep={lang:
   return wipe().then(function(){var d=p.data||{};Object.keys(d).forEach(function(k){try{localStorage.setItem(k,d[k])}catch(e){}});
     return idbDo("readwrite",function(st){(p.items||[]).forEach(function(it){st.put(it)});return null})}).then(function(){
     var saved=ls("lg_prof");prof=Object.assign({},DEF,saved?{}:keep,saved||{});prof.uid=p.uid;if(apply)apply();prof.login=label||prof.login;prof.pw=p.hasPw?"srv":"";prof.session=true;
-    ls("lg_sync",{ver:p.ver,data:sig(JSON.stringify(dataNow())),items:itemSigs(p.items)});saveProf();location.reload()})}
+    ls("lg_sync",{ver:p.ver,data:sig(JSON.stringify(dataNow())),items:itemSigs(p.items)});saveProf();reloadQ()})}
 function srvAuth(a,label,apply,x){var b=Object.assign(aBody(a),{mode:mode},x||{});
   return api("/api/auth","POST",b).then(function(j){
     if(j.status===200){say("Konto wird geladen …");return srvIn(j,label,apply)}
@@ -2203,8 +2260,14 @@ function cOld(){return cExp&&Date.now()>cExp}
 function codeOld(){codeReset();showA("ac");cExp=1;paintRe();$("cerr").textContent=tr("Der Code ist abgelaufen. Lass dir einen neuen schicken.");boxes().forEach(function(b){b.value=""})}
 function codeNote(c,sms){notify(sms?"Nachrichten":"Mail",tr("# ist dein LOOK GOOD Code. Teile ihn mit niemandem.").replace("#",c))}
 /* Code anfordern. Ohne E-Mail-/SMS-Dienst auf dem Server kommt der Code (Testbetrieb) als Nachricht in der App. */
-function srvCode(body,sms,cb){api("/api/auth/code","POST",body).then(function(j){if(j.status===429)return slow();if(j.status!==200)return offline();
-  if(j.ttl){CODE_MS=j.ttl*1000;cExp=Date.now()+CODE_MS}if(j.dev){if(cb)cb(j.dev);setTimeout(function(){codeNote(j.dev,sms)},400)}}).catch(offline)}
+function srvCode(body,sms,cb,fail){var no=function(m,f){if(fail)fail(m);else f()};
+  api("/api/auth/code","POST",body).then(function(j){if(j.status===429)return no("Zu viele Versuche. Warte kurz und versuch es noch mal.",slow);
+  if(j.error==="send_failed"||j.status===400){var m=sms?"Der Code konnte nicht gesendet werden. Prüf die Nummer und versuch es noch mal.":"Der Code konnte nicht gesendet werden. Prüf die E-Mail-Adresse und versuch es noch mal.";return no(m,function(){say(m)})}
+  if(j.status!==200)return no("Keine Verbindung zum Server. Versuch es gleich noch mal.",offline);
+  if(j.ttl){CODE_MS=j.ttl*1000;cExp=Date.now()+CODE_MS}if(j.dev){if(cb)cb(j.dev);setTimeout(function(){codeNote(j.dev,sms)},400)}}).catch(function(){no("Keine Verbindung zum Server. Versuch es gleich noch mal.",offline)})}
+function cFail(ctx,m){if(cCtx!==ctx)return;clearInterval(cTimer);try{otpStop()}catch(e){}
+  $("cSub").textContent=tr("Der Code an # konnte nicht gesendet werden.").replace("#","\u2066"+ctx.to+"\u2069");
+  $("cerr").textContent=tr(m);cLeft=0;cExp=1;paintRe();var v=$("cvalid");if(v){v.textContent="";v.classList.remove("old")}}
 /* Änderungen hochladen: Daten + Kleidung (nur was sich geändert hat) */
 var pushing=false;
 function push(){if(!SRV||SYNC_OFF||pushing||!ls("lg_tok")||!prof.session)return Promise.resolve();
@@ -2226,10 +2289,10 @@ var losing=false;
 function lost(){if(losing)return;losing=true;restore().then(function(j){
     if(j.status===200&&j.token){if(j.uid!==prof.uid)return srvIn(j,j.login);ls("lg_tok",j.token);losing=false;return}
     if(j.status===0){losing=false;return}
-    SYNC_OFF=true;try{localStorage.removeItem("lg_tok")}catch(e){}prof.session=false;saveProf();location.reload()})}
+    SYNC_OFF=true;try{localStorage.removeItem("lg_tok")}catch(e){}prof.session=false;saveProf();reloadQ()})}
 /* Abmelden / Konto löschen mit Server: erst alles hochladen, dann das Gerät leeren */
 function srvOut(del){var go=function(){SYNC_OFF=true;tClear();var keep={lang:prof.lang,theme:prof.theme,langSet:prof.langSet};
-    return wipe().then(function(){try{localStorage.removeItem("lg_tok");localStorage.removeItem("lg_sync")}catch(e){}prof=Object.assign({},DEF,keep);saveProf();setTimeout(function(){location.reload()},del?150:900)})};
+    return wipe().then(function(){try{localStorage.removeItem("lg_tok");localStorage.removeItem("lg_sync")}catch(e){}prof=Object.assign({},DEF,keep);saveProf();setTimeout(function(){reloadQ()},del?150:900)})};
   if(del)return api("/api/me","DELETE").then(function(j){if(j.status!==200&&j.status!==401)return offline();go()}).catch(offline);
   pushing=false;return push().then(function(){return api("/api/auth/logout","POST")}).catch(function(){}).then(go)}
 /* Beim Start: Server da? Dann neueste Daten holen (z. B. Änderungen vom anderen Handy) */
@@ -2237,7 +2300,7 @@ function srvStart(){if(!/^https?:$/.test(location.protocol))return;
   fetch("/api/health").then(function(r){return r.json()}).then(function(h){if(!h||!h.db)return;SRV=h;
     if(!ls("lg_tok")){RST=Date.now();return restore().then(function(j){
       if(j.status===200&&j.token){say("Konto wird geladen …");return srvIn(j,j.login)}RST=0;
-      if(prof.session&&j.status!==0){prof.session=false;saveProf();location.reload()}})}
+      if(prof.session&&j.status!==0){prof.session=false;saveProf();reloadQ()}})}
     pushing=false;push().then(function(){return api("/api/me")}).then(function(p){if(p.status===401)return lost();if(p.status!==200)return;
       api("/api/auth/remember","POST").catch(function(){});keepData();
       var S=ls("lg_sync")||{};if(p.ver>(S.ver||0)){p.token=ls("lg_tok");srvIn(p,prof.login)}})}).catch(function(){RST=0})}
@@ -2247,13 +2310,13 @@ function auth(a,label,apply,x){if(SRV)return srvAuth(a,label,apply,x);var uid=ow
   if(!uid)return create(a,label,apply);
   if(uid===prof.uid){if(apply)apply();prof.login=label;prof.session=true;saveProf();paintProf();return enter()}
   say("Konto wird geladen …");
-  stash().then(function(){return unstash(uid)}).then(function(){prof=Object.assign({},DEF,ls("lg_prof")||{});if(apply)apply();prof.login=label;prof.session=true;saveProf();location.reload()})}
+  stash().then(function(){return unstash(uid)}).then(function(){prof=Object.assign({},DEF,ls("lg_prof")||{});if(apply)apply();prof.login=label;prof.session=true;saveProf();reloadQ()})}
 function create(a,label,apply){
   var mk=function(){prof=Object.assign({},DEF,{lang:prof.lang,theme:prof.theme,langSet:prof.langSet});prof.uid=newUid();prof.acc={t:a.t,id:a.id};if(a.pw)prof.pw=a.pw;
     regId(idk(a),prof.uid);if(apply)apply();if(prof.email)regId("mail:"+prof.email.toLowerCase(),prof.uid);prof.login=label;prof.session=true;saveProf()};
   if(!prof.uid){mk();paintProf();return enter()}
   say("Konto wird geladen …");
-  (prof.done?stash():dropAcc(prof.uid)).then(wipe).then(function(){mk();location.reload()})}
+  (prof.done?stash():dropAcc(prof.uid)).then(wipe).then(function(){mk();reloadQ()})}
 function osheet(build,closeTxt){var P=$("opanel");P.textContent="";build(P);
   var c=el("button","link",closeTxt||"Abbrechen");c.type="button";c.onclick=closeO;P.appendChild(c);$("osheet").classList.remove("hidden")}
 function closeO(){$("osheet").classList.add("hidden")}
@@ -2433,7 +2496,7 @@ function buildOtp(){var O=$("otp");O.textContent="";
       if(d.length>1){fillCode(d);return}x.value=d;if(d&&i<5)boxes()[i+1].focus();if(boxes().every(function(b){return b.value}))verify()});
     x.addEventListener("keydown",function(e){if(e.key==="Backspace"&&!x.value&&i>0)boxes()[i-1].focus();if(e.key==="Enter")verify()})})}
 function fillCode(d){var B=boxes();d=d.replace(/\D/g,"").slice(0,6);B.forEach(function(b,i){b.value=d[i]||""});B[Math.min(d.length,5)].focus();if(d.length===6)verify()}
-function sendCode(ctx){cCtx=ctx;code=SRV?"":String(Math.floor(100000+Math.random()*900000));if(SRV)srvCode(ctx.a,ctx.sms,function(c){code=c});
+function sendCode(ctx){cCtx=ctx;code=SRV?"":String(Math.floor(100000+Math.random()*900000));if(SRV)srvCode(ctx.a,ctx.sms,function(c){code=c},function(m){cFail(ctx,m)});
   $("cSub").textContent=tr("Wir haben dir einen 6-stelligen Code an # geschickt.").replace("#","\u2066"+ctx.to+"\u2069");
   $("cWrong").textContent=tr(ctx.sms?"Falsche Nummer?":"Falsche E-Mail?");otpAuto(ctx.sms);
   buildOtp();$("cerr").textContent="";$("cgo").disabled=false;$("cgo").textContent=tr("Bestätigen");showA("ac");setTimeout(function(){boxes()[0].focus()},50);
@@ -2476,6 +2539,7 @@ if(prof.done&&!prof.acc&&prof.login){prof.acc=prof.login==="Telefonnummer"?{t:"p
 if(prof.acc&&!prof.uid){prof.uid=newUid();if(prof.acc.pw&&!prof.pw)prof.pw=prof.acc.pw;regId(idk(prof.acc),prof.uid);if(prof.email)regId("mail:"+prof.email.toLowerCase(),prof.uid);saveProf()}
 var GEN=["Männlich","Weiblich","Nicht-binär"];
 function fem(){return prof.gender==="Weiblich"||prof.gender==="Trans Frau"}
+if(prof.theme&&prof.theme!=="light"&&prof.theme!=="dark")prof.theme="";
 if(prof.theme)document.documentElement.setAttribute("data-theme",prof.theme);
 function info(title,text){panel.textContent="";panel.appendChild(el("h3","",title));if(text)panel.appendChild(el("p","fine",text));var c=el("button","link","Schließen");c.type="button";c.onclick=closeSheet;panel.appendChild(c);sheet.classList.remove("hidden")}
 function menu(title,text,items){
@@ -2522,8 +2586,8 @@ function editProfile(){
     prof.nick="";prof.name=v.name;prof.last=v.last;prof.user=unNorm(v.user);prof.birth=v.birth;prof.gender=v.gender;
     saveProf();paintProf();say("Profil gespeichert");return""})}
 function loginSheet(){
-  menu("Login-Daten",(prof.login?tr("Angemeldet mit")+" "+tr(prof.login)+(prof.phone?" ("+(prof.cc||"+49")+" "+prof.phone+"). ":". "):"")+(prof.email?tr("E-Mail:")+" "+prof.email+".":tr("Noch keine E-Mail hinterlegt.")),[
-    {t:prof.email?"E-Mail ändern":"E-Mail hinzufügen",fn:emailSheet},{t:prof.pw?"Passwort ändern":"Passwort festlegen",fn:pwSheet},{t:"Passwort vergessen?",fn:forgotSheet}])}
+  menu("Login-Daten",(prof.login?tr("Angemeldet mit")+" "+tr(prof.login)+(prof.phone?" ("+telFmt(prof.cc||"+49",prof.phone)+"). ":". "):"")+(prof.email?tr("E-Mail:")+" "+prof.email+".":tr("Noch keine E-Mail hinterlegt.")),[
+    {t:prof.email?"E-Mail ändern":"E-Mail hinzufügen",fn:emailSheet}].concat(prof.email?[{t:prof.pw?"Passwort ändern":"Passwort festlegen",fn:pwSheet}]:[],prof.email&&prof.pw?[{t:"Passwort vergessen?",fn:forgotSheet}]:[]))}
 function emailSheet(){form("E-Mail",[{id:"e",label:"E-Mail-Adresse",type:"email",val:prof.email,ph:"du@beispiel.de",ac:"email"}],"Speichern",function(v){
   var e=v.e.toLowerCase();if(!mailOk(e))return"Gib eine gültige E-Mail-Adresse ein.";
   if(SRV){srvCode({method:"email",email:e},false);setTimeout(function(){form("Code eingeben",[{id:"c",label:"6-stelliger Code"}],"Bestätigen",function(w){
@@ -2562,13 +2626,43 @@ pin:'<path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" c
 moon:'<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>',
 face:'<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M8.5 9v2M15.5 9v2M12.5 9v4.5h-1M8.8 16c1.8 1.6 4.6 1.6 6.4 0"/>',
 globe:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',
-flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>'};
+flame:'<path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/>',
+vol:'<path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/>',
+help:'<circle cx="12" cy="12" r="9"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.2-2.4 3.6M12 17h.01"/>',
+bug:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4M12 14h.01"/>',
+dl:'<path d="M12 3v12M7 10l5 5 5-5M4 19h16"/>',
+ban:'<circle cx="12" cy="12" r="9"/><path d="M5.7 5.7l12.6 12.6"/>'};
 var SETS=[
  ["Konto",[{i:"key",t:"Login-Daten",s:"E-Mail, Passwort, Anmeldung",go:loginSheet},{i:"face",t:"Face ID und Passkeys",s:"Anmelden ohne Passwort und ohne Code",go:function(){pkSheet()}},{i:"eye",t:"Wer sieht dein Profil",s:function(){return prof.vis},go:function(){choose("Wer sieht dein Profil","vis",["Nur Freunde","Niemand"])}}]],
  ["KI",[{i:"clock",t:"Chat-Verlauf",s:"Vergangene Chats mit der KI",go:function(){var on=prof.hist!==false;menu("Chat-Verlauf",on?"Gespräche werden gespeichert":"Gespräche werden nicht gespeichert",[{t:(on?"✓ ":"")+tr("Verlauf speichern"),fn:function(){prof.hist=!on;saveProf();saveChat();say(prof.hist?"Verlauf speichern":"Gespräche werden nicht gespeichert")}},{t:tr("Verlauf löschen"),fn:function(){lgSure("Alle Chats mit Mo löschen?","Das kann nicht rückgängig gemacht werden.","Alle löschen",function(){aiWipe();say("Verlauf gelöscht")})}}])}}]],
- ["Benachrichtigungen",[{i:"bell",t:"Tägliche Wetter-Nachricht",s:"Morgens ein kurzer Hinweis",sw:"nW"},{i:"bell",t:"Freunde und Nachrichten",s:"Wenn dir jemand schreibt",sw:"nF"},{i:"bell",t:"Sende-Ton",s:"Kurzer Ton, wenn deine Nachricht rausgeht",sw:"snd"},{i:"flame",t:"Serien",s:"Tage am Stück, an denen ihr euch schreibt",sw:"stk"}]],
- ["Datenschutz",[{i:"pin",t:"Standort für die KI",s:"Die KI darf deine Stadt für Vorschläge nutzen",sw:"loc"}]],
- ["App",[{i:"moon",t:"Erscheinungsbild",s:"Hell oder dunkel",seg:"theme",o:["Hell","Dunkel"],v:["light","dark"]},{i:"globe",t:"Sprache",s:function(){return prof.lang},go:function(){choose("Sprache","lang",LN,function(){prof.langSet=true;saveProf();applyLang()})}}]]];
+ ["Benachrichtigungen",[{i:"bell",t:"Tägliche Wetter-Nachricht",s:"Morgens ein kurzer Hinweis",sw:"nW"},{i:"bell",t:"Freunde und Nachrichten",s:"Wenn dir jemand schreibt",sw:"nF"},{i:"vol",t:"Sende-Ton",s:"Kurzer Ton, wenn deine Nachricht rausgeht",sw:"snd"},{i:"flame",t:"Serien",s:"Tage am Stück, an denen ihr euch schreibt",sw:"stk"}]],
+ ["Datenschutz",[{i:"pin",t:"Standort für die KI",s:"Die KI darf deine Stadt für Vorschläge nutzen",sw:"loc"},{i:"ban",t:"Blockierte Personen",s:"Wen du blockiert hast",go:function(){blockedSheet()}}]],
+ ["App",[{i:"moon",t:"Darstellung",s:"Hell oder dunkel",seg:"theme",o:["Hell","Dunkel"],v:["light","dark"]},{i:"globe",t:"Sprache",s:function(){return prof.lang},go:function(){choose("Sprache","lang",LN,function(){prof.langSet=true;saveProf();applyLang()})}}]],
+ ["Hilfe und Info",[{i:"help",t:"Hilfe",s:"Frag Mo – Mo kennt die App",go:function(){$("profile").classList.add("hidden");$("t-chat").click()}},
+  {i:"bug",t:"Problem melden",s:"Etwas klappt nicht? Schreib es uns",go:function(){bugSheet()}},
+  {i:"dl",t:"Meine Daten herunterladen",s:"Eine Kopie von allem, was gespeichert ist",go:function(){dataExport()}}]]];
+var APPV="1.0";
+function blockedSheet(){if(!SRV)return say("Dafür braucht die App den Server. Öffne LOOK GOOD über deinen Link.");
+  osheet(function(P){P.appendChild(el("h3","","Blockierte Personen"));P.appendChild(el("p","fine","Blockierte Personen können dich nicht finden und dir nicht schreiben. Sie erfahren nicht, dass du sie blockiert hast."));
+    var box=el("div","blkl");box.appendChild(el("p","fine","Lädt …"));P.appendChild(box);
+    soApi("/api/friends").then(function(L){box.textContent="";if(L.status!==200){box.appendChild(el("p","fine","Keine Verbindung zum Server. Versuch es gleich noch mal."));return}
+      if(!L.blocked.length){box.appendChild(el("p","blk0","Du hast niemanden blockiert."));return}
+      L.blocked.forEach(function(u){u.rel="blocked";box.appendChild(soUserRow(u,function(){blockedSheet()}))})})},"Fertig")}
+function bugSheet(){if(!SRV)return say("Dafür braucht die App den Server. Öffne LOOK GOOD über deinen Link.");
+  osheet(function(P){P.appendChild(el("h3","","Problem melden"));P.appendChild(el("p","fine","Beschreib kurz, was passiert ist und wo. Wir lesen jede Nachricht."));
+    var ta=document.createElement("textarea");ta.className="fbta";ta.maxLength=2000;ta.rows=5;ta.placeholder=tr("Was ist passiert?");ta.setAttribute("aria-label",tr("Was ist passiert?"));P.appendChild(ta);
+    var er=el("p","err");er.setAttribute("role","alert");P.appendChild(er);
+    var b=el("button","btn primary","Senden");b.type="button";b.onclick=function(){var t=ta.value.trim();if(t.length<5){er.textContent=tr("Schreib bitte ein paar Worte mehr.");return}
+      b.disabled=true;er.textContent="";api("/api/feedback","POST",{text:t,info:{v:APPV,lang:prof.lang,ua:navigator.userAgent.slice(0,200),w:innerWidth,h:innerHeight,theme:document.documentElement.getAttribute("data-theme")||""}}).then(function(j){b.disabled=false;
+        if(j.status===200){closeO();say("Danke! Deine Nachricht ist angekommen.")}else er.textContent=tr(j.status===429?"Zu viele Versuche. Warte kurz und versuch es noch mal.":"Keine Verbindung zum Server. Versuch es gleich noch mal.")})
+      .catch(function(){b.disabled=false;er.textContent=tr("Keine Verbindung zum Server. Versuch es gleich noch mal.")})};P.appendChild(b);setTimeout(function(){ta.focus()},250)})}
+function dataExport(){if(!SRV)return say("Dafür braucht die App den Server. Öffne LOOK GOOD über deinen Link.");
+  osheet(function(P){P.appendChild(el("h3","","Meine Daten herunterladen"));P.appendChild(el("p","fine","Du bekommst eine Datei mit deinem Profil, deiner Kleidung, deinen Freunden, deinen Nachrichten und deinen Gesprächen mit Mo."));
+    var b=el("button","btn primary","Datei erstellen");b.type="button";b.onclick=function(){b.disabled=true;b.textContent=tr("Wird erstellt …");
+      fetch("/api/me/export",{headers:{Authorization:"Bearer "+ls("lg_tok")}}).then(function(r){if(r.status===429)throw"slow";if(!r.ok)throw"err";return r.blob()}).then(function(bl){
+        var a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download="lookgood-daten-"+new Date().toISOString().slice(0,10)+".json";document.body.appendChild(a);a.click();
+        setTimeout(function(){URL.revokeObjectURL(a.href);a.remove()},5000);closeO();say("Deine Daten sind heruntergeladen.")})
+      .catch(function(e){b.disabled=false;b.textContent=tr("Datei erstellen");say(e==="slow"?"Zu viele Versuche. Warte kurz und versuch es noch mal.":"Keine Verbindung zum Server. Versuch es gleich noch mal.")})};P.appendChild(b)})}
 function renderSets(){
   var H=$("sets");H.textContent="";
   SETS.forEach(function(g){
@@ -2592,16 +2686,17 @@ function paintProf(){
   $("avatar").textContent=prof.photo?"":ini;$("bigtxt").textContent=prof.photo?"":ini;
   $("pname").textContent=((prof.name||"")+" "+(prof.last||"")).trim()||tr("Dein Name");$("puser").textContent=prof.user?"@"+prof.user:"@"+tr("benutzername");
   $("pinfo").textContent=prof.phone?(prof.cc||"+49")+" "+prof.phone:(prof.email||(prof.login?tr("Angemeldet mit")+" "+tr(prof.login):""));
-  chatHead();renderSets()}
+  chatHead();renderSets();$("pver").textContent="LOOK GOOD · "+tr("Version")+" "+APPV}
 $("avatar").onclick=function(){paintProf();$("profile").classList.remove("hidden");$("profile").scrollTop=0};
 $("pback").onclick=function(){$("profile").classList.add("hidden")};
 $("pen").onclick=function(){$("pfile").click()};
 $("pfile").onchange=function(e){var f=e.target.files[0];e.target.value="";if(!f)return;
   var r=new FileReader();r.onload=function(){var im=new Image();im.onload=function(){var s=Math.min(1,300/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);prof.photo=c.toDataURL("image/jpeg",.85);saveProf();paintProf()};im.src=r.result};r.readAsDataURL(f)};
 $("pedit").onclick=editProfile;
-$("pout").onclick=function(){if(SRV){say("Abgemeldet. Deine Daten bleiben gespeichert.");$("profile").classList.add("hidden");return srvOut()}prof.session=false;saveProf();stash();say("Abgemeldet. Deine Daten bleiben gespeichert.");$("pw").value="";$("profile").classList.add("hidden");app.classList.add("hidden");welcome.classList.remove("hidden");$("tel").value=""};
-$("pdel").onclick=function(){menu("Konto löschen?","Dein Profil und deine Einstellungen werden von diesem Gerät gelöscht. Das kann nicht rückgängig gemacht werden.",[{t:"Endgültig löschen",fn:function(){if(SRV)return srvOut(true);var u=prof.uid,m=(prof.email||"").toLowerCase();ls("lg_gacc",gList().filter(function(x){return x!==m}));
-  (tClear(),u?dropAcc(u):Promise.resolve()).then(wipe).then(function(){try{localStorage.removeItem("lg_prof")}catch(e){}setTimeout(function(){location.reload()},150)})}}])};
+$("pout").onclick=function(){lgSure("Abmelden?","Deine Daten bleiben gespeichert. Du kannst dich jederzeit wieder anmelden.","Abmelden",doLogout)};
+function doLogout(){if(SRV){say("Abgemeldet. Deine Daten bleiben gespeichert.");$("profile").classList.add("hidden");return srvOut()}prof.session=false;saveProf();stash();say("Abgemeldet. Deine Daten bleiben gespeichert.");$("pw").value="";$("profile").classList.add("hidden");app.classList.add("hidden");welcome.classList.remove("hidden");$("tel").value=""}
+$("pdel").onclick=function(){lgSure("Konto löschen?",SRV?"Dein Konto wird endgültig gelöscht – mit Profil, Kleidung, Chats und Freunden. Das kann nicht rückgängig gemacht werden.":"Dein Profil und deine Einstellungen werden von diesem Gerät gelöscht. Das kann nicht rückgängig gemacht werden.","Endgültig löschen",function(){if(SRV)return srvOut(true);var u=prof.uid,m=(prof.email||"").toLowerCase();ls("lg_gacc",gList().filter(function(x){return x!==m}));
+  (tClear(),u?dropAcc(u):Promise.resolve()).then(wipe).then(function(){try{localStorage.removeItem("lg_prof")}catch(e){}setTimeout(function(){reloadQ()},150)})})};
 paintProf();
 
 /* Tabs mit Wischen */
@@ -2729,10 +2824,10 @@ function paint(c,d,err){
   $("cName").textContent=c.n;$("cReg").textContent=c.region||"";
   var P=$("cPills"),H=$("hours"),D=$("days");P.textContent="";H.textContent="";D.textContent="";
   if(!d){
-    $("cTemp").textContent="–";$("cCond").textContent=tr(err?"Live-Wetter nur in der Datei-Version":"Lädt …");
+    $("cTemp").textContent="–";$("cCond").textContent=tr(err?"Wetter gerade nicht erreichbar":"Lädt …");
     for(var z=0;z<5;z++)H.appendChild(slot(z===0?"Jetzt":"+"+z+" "+tr("Std."),null,"–"));
     ["Heute","Morgen","Übermorgen"].forEach(function(n){var r=el("div","day");r.appendChild(el("b","",n));r.appendChild(el("b","","–"));D.appendChild(r)});
-    $("wnote").textContent=err?tr("Diese Vorschau darf keine Wetterdaten abrufen. Öffne die Datei-Version im Browser, dann lädt das echte Wetter."):"";
+    $("wnote").textContent=err&&window.claude?tr("Diese Vorschau darf keine Wetterdaten abrufen. Öffne die Datei-Version im Browser, dann lädt das echte Wetter."):"";
     tipsRender("Schön, dass du da bist 😉",care());return}
   var w=wmo(cur.weather_code,day);WX={k:w.k,night:!day,wind:cur.wind_speed_10m,temp:Math.round(cur.temperature_2m),city:c.n,t:w.t,fog:cur.weather_code===45||cur.weather_code===48,storm:cur.weather_code>=95};wdWeather();
   $("cTemp").textContent=Math.round(cur.temperature_2m)+"°";LW=c.n+": now "+Math.round(cur.temperature_2m)+"°C (feels like "+Math.round(cur.apparent_temperature)+"°C), "+w.t+", wind "+Math.round(cur.wind_speed_10m)+" km/h; today "+Math.round(d.daily.temperature_2m_min[0])+" to "+Math.round(d.daily.temperature_2m_max[0])+"°C, rain chance "+(d.daily.precipitation_probability_max[0]||0)+"%; tomorrow "+Math.round(d.daily.temperature_2m_min[1])+" to "+Math.round(d.daily.temperature_2m_max[1])+"°C, "+wmo(d.daily.weather_code[1],true).t;$("cCond").textContent=tr(w.t);
@@ -2816,7 +2911,7 @@ var ST=[];
     if(SKIP[e.id]||e.closest(skipSel))return;
     ["placeholder","aria-label"].forEach(function(a){var v=e.getAttribute(a);if(v&&D[v])ST.push({e:e,a:a,k:v})});
     Array.prototype.forEach.call(e.childNodes,function(n){if(n.nodeType!==3)return;var k=n.nodeValue.trim();if(k&&D[k])ST.push({n:n,o:n.nodeValue,k:k})})})})();
-function applyLang(){
+function applyLang(){setTimeout(function(){try{wcbFit()}catch(e){}},50);
   var c=LC[li()];document.documentElement.lang=c;document.documentElement.dir=c==="ar"?"rtl":"ltr";
   ST.forEach(function(s){var v=tr(s.k);if(s.a)s.e.setAttribute(s.a,v);else s.n.nodeValue=s.o.replace(s.k,function(){return v})});
   emptyViews();socLang();paintProf();chatRefresh();wdLang();
@@ -3180,11 +3275,15 @@ var wcam=document.createElement("input");wcam.type="file";wcam.accept="image/*";
 var wPick=null;[wfile,wcam].forEach(function(i){i.onchange=function(e){var f=e.target.files[0];e.target.value="";if(f&&wPick)wPick(f)}});
 function pickPhoto(title,text,cb,selfie){wPick=cb;wcam.setAttribute("capture",selfie?"user":"environment");
   menu(title,text,[{t:"Foto aufnehmen",fn:function(){wcam.click()}},{t:"Aus Galerie wählen",fn:function(){wfile.click()}}])}
+function wcbFit(){document.querySelectorAll(".wcb span").forEach(function(s){if(!s.offsetWidth)return;s.style.fontSize="";var f=parseFloat(getComputedStyle(s).fontSize),n=0;
+  while(s.scrollWidth>s.clientWidth+.5&&f>7.5&&n<14){f-=.5;s.style.fontSize=f+"px";n++}})}
+addEventListener("resize",function(){clearTimeout(wcbFit.t);wcbFit.t=setTimeout(wcbFit,150)});
 function wdBuild(){wv.textContent="";
   var g=el("div","wd");var L=el("div","wcol"),Rr=el("div","wcol"),st=el("div","wstage noswipe");st.id="wStage";
   var left=["tops","bottoms","shoes","outer","acc","socks"],right=["jewelry","watch","glasses","bags","under","more"];
   [[L,left],[Rr,right]].forEach(function(x){x[1].forEach(function(k){var c=CATS.filter(function(q){return q.k===k})[0],b=el("button","wcb");b.type="button";b.dataset.k=k;
     b.innerHTML=wico(k);b.appendChild(el("span","",c?c.n:"Mehr"));b.onclick=function(){if(k==="more")wdMore();else catSheet(k)};x[0].appendChild(b)})});
+  setTimeout(wcbFit,0);setTimeout(wcbFit,400);
   var wx=el("div","wwx hidden");wx.id="wWx";st.appendChild(wx);
   var msg=el("div","wmsg hidden");msg.id="wMsg";st.appendChild(msg);
   var tl=el("button","warr");tl.type="button";tl.innerHTML=wico("rl");tl.setAttribute("aria-label",tr("Nach links drehen"));tl.onclick=function(){var v=v3();if(v)v.turn(-Math.PI/4)};
@@ -3226,9 +3325,9 @@ function catSheet(k,keepSub){TRY.auto=false;var c=CATS.filter(function(q){return
   if(c.s.length>1){var ch=el("div","wchips");["Alle"].concat(c.s).forEach(function(s){var b=el("button","",s);b.type="button";b.setAttribute("aria-pressed",String(s===wsub));b.onclick=function(){wsub=s;catSheet(k,true)};ch.appendChild(b)});panel.appendChild(ch)}
   var list=items.filter(function(i){return wsub==="Alle"||i.sub===wsub});
   if(!list.length){var e=el("div","wnone");e.innerHTML=wico(k);e.appendChild(el("b","",items.length?"Hier ist noch nichts.":"Hier ist noch alles leer."));
-    e.appendChild(el("p","",items.length?"Füge ein Teil in dieser Art hinzu.":"Mach ein Foto von deinem ersten Teil. Die App schneidet es aus und erkennt die Farbe."));panel.appendChild(e)}
+    e.appendChild(el("p","",items.length?"Füge ein Teil in dieser Art hinzu.":"Mach ein Foto von deinem ersten Teil. Die App stellt es frei und sortiert es ein."));panel.appendChild(e)}
   else{var gr=el("div","wgrid");list.forEach(function(it){var on=WD.fit[slotOf(it)]===it.id,b=el("button","wit"+(on?" on":"")+(it.clean?" cl":""));b.type="button";
-      var im=document.createElement("img");im.src=it.img;im.alt=itLabel(it);b.appendChild(im);if(it.name||it.no)b.appendChild(el("small","",it.name||"#"+it.no));
+      var im=document.createElement("img");im.src=it.img;im.alt=itLabel(it);b.appendChild(im);if(it.name)b.appendChild(el("small","",it.name));
       if(on&&!WD.edit){var ck=el("span","wck","✓");b.appendChild(ck)}
       if(WD.edit){var dx=el("span","wdel");dx.innerHTML=wico("x");b.appendChild(dx)}
       b.onclick=function(){if(WD.edit){delItem(it);return}var s=slotOf(it);if(WD.fit[s]===it.id)delete WD.fit[s];else WD.fit[s]=it.id;saveFit();catSheet(k,true)};gr.appendChild(b)});panel.appendChild(gr)}
@@ -3756,8 +3855,10 @@ function soChat(u){CH.u=u;CH.sig="";CH.msgs=[];CH.typing=false;CH.reply=null;CH.
 function soChatSub(){var st=$("chst");if(!st||!CH.u)return;st.textContent="";st.className="";
   if(CH.typing){st.textContent=tr("schreibt gerade …");st.className="typing";return}
   if(CH.muted){var m=el("span","cmute");m.innerHTML=soSvg(SOI.bellOff);st.appendChild(m)}st.appendChild(document.createTextNode(CH.u.user?"@"+CH.u.user:""))}
-function soChatMenu(u){menu(soNm(u),"",[{t:"Profil ansehen",fn:function(){soProfile(u.id,u)}},{t:CH.muted?"Stummschaltung aufheben":"Stummschalten",fn:function(){soMute(u,!CH.muted,function(){CH.muted=!CH.muted;soChatSub()})}},
-  {t:"Chat leeren",fn:function(){soClear(u)}},{t:"Blockieren",fn:function(){soBlock(u)}},{t:"Melden",fn:function(){soReport(u)}}])}
+function soChatMenu(u){soSheet(u,[[{i:"user",t:"Profil ansehen",fn:function(){soProfile(u.id,u)}},
+    {i:CH.muted?"bell":"bellOff",t:CH.muted?"Stummschaltung aufheben":"Stummschalten",fn:function(){soMute(u,!CH.muted,function(){CH.muted=!CH.muted;soChatSub()})}}],
+  [{i:"trash",t:"Chat leeren",fn:function(){soClear(u)}}],
+  [{i:"block",t:"Blockieren",fn:function(){soBlock(u)},warn:1},{i:"flag",t:"Melden",fn:function(){soReport(u)},warn:1}]])}
 function soChatClose(){clearInterval(CH.tm);if(VREC)soRecEnd();if(VP.au){VP.au.pause();VP.au=null;VP.id=null}var o=$("schat");if(o)o.remove();CH.u=null;soInbox(soPaint)}
 function soChatPoll(first){if(!CH.u||!soOn()||document.hidden&&!first)return;var id=CH.u.id;CH.pt=Date.now();
   soApi("/api/chat/"+id+"?open=1").then(function(j){if(!CH.u||CH.u.id!==id)return;if(j.status===403){soChatClose();return}if(j.status!==200)return;
@@ -4036,7 +4137,7 @@ function soPlayer(items,onSeen,onEnd){if(!items.length)return;var o=soOver("fvie
   stage.addEventListener("pointerdown",function(e){downY=e.clientY;downX=e.clientX;wasHeld=false;hold=setTimeout(function(){wasHeld=true;paused=true},260)});
   stage.addEventListener("pointerup",function(e){clearTimeout(hold);if(wasHeld){paused=false;return}
     if(inp&&document.activeElement===inp){inp.blur();return}
-    if(e.clientY-downY>90){close();return}var w=window.innerWidth,left=e.clientX<w*.3;if(document.documentElement.dir==="rtl")left=e.clientX>w*.7;show(left?i-1:i+1)});
+    if(e.clientY-downY>90){close();return}var sr=stage.getBoundingClientRect(),w=sr.width||window.innerWidth,x=e.clientX-sr.left,left=x<w*.3;if(document.documentElement.dir==="rtl")left=x>w*.7;show(left?i-1:i+1)});
   show(0);raf=requestAnimationFrame(loop)}
 /* Angesehen / Gefällt (eigene Story) */
 function soStoryActivity(it,after){panel.className="panel vacts";sheet.classList.remove("wsh");panel.textContent="";

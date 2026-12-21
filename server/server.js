@@ -116,7 +116,10 @@ async function dbInit() {
       target text primary key, code_hash text not null, expires_at timestamptz not null, tries integer not null default 0);
     create table if not exists items(
       user_id text not null references users(id) on delete cascade, id text not null, item jsonb not null,
-      updated_at timestamptz not null default now(), primary key(user_id, id));`);
+      updated_at timestamptz not null default now(), primary key(user_id, id));
+    create table if not exists feedback(
+      id bigserial primary key, uid text references users(id) on delete set null, text text not null,
+      info jsonb not null default '{}', created_at timestamptz not null default now());`);
   await social.init(q);
   await passkey.init(q);
   await tryon.init(q);
@@ -165,6 +168,47 @@ async function useCode(target, code) {
   if (sha(target + "|" + String(code || "")) !== c.code_hash) { await q("update codes set tries = tries + 1 where target = $1", [target]); return false; }
   await q("delete from codes where target = $1", [target]);
   return true;
+}
+
+async function exportOf(uid) {
+  const one = async (sql, a) => (await q(sql, a)).rows;
+  const parse = v => { try { return JSON.parse(v); } catch (e) { return v; } };
+  const u = (await one("select * from users where id = $1", [uid]))[0] || {};
+  const data = {};
+  for (const [k, v] of Object.entries(u.data || {})) data[k] = parse(v);
+  if (data.lg_prof && typeof data.lg_prof === "object") { delete data.lg_prof.pw; delete data.lg_prof.acc; }
+  const names = {};
+  const nameOf = async id => {
+    if (!(id in names)) { const r = (await one("select username, first, last from users where id = $1", [id]))[0]; names[id] = r ? { username: r.username || null, name: [r.first, r.last].filter(Boolean).join(" ") || null } : { username: null, name: "(gelöscht)" }; }
+    return names[id];
+  };
+  const friends = [];
+  for (const f of await one("select lo, hi, requester, status, created_at, accepted_at from friendships where lo = $1 or hi = $1", [uid]))
+    friends.push(Object.assign({}, await nameOf(f.lo === uid ? f.hi : f.lo), { status: f.status, requested_by_me: f.requester === uid, since: f.accepted_at || f.created_at }));
+  const messages = [];
+  for (const m of await one("select id, sender, rcpt, kind, body, meta, media_id, created_at, read_at from messages where sender = $1 or rcpt = $1 order by id limit 50000", [uid])) {
+    const other = m.sender === uid ? m.rcpt : m.sender;
+    const meta = Object.assign({}, m.meta || {}); delete meta.wave;
+    messages.push({ with: (await nameOf(other)).username, sent_by_me: m.sender === uid, kind: m.kind, text: m.body || null, has_media: !!m.media_id, meta, at: m.created_at, read_at: m.read_at });
+  }
+  const blocked = [];
+  for (const r of await one("select blocked from blocks where blocker = $1", [uid])) blocked.push((await nameOf(r.blocked)).username);
+  const safe = async (sql, a) => { try { return await one(sql, a); } catch (e) { return []; } };
+  return {
+    about: "LOOK GOOD – deine Daten / your data. Exported " + new Date().toISOString(),
+    account: { id: u.id, created_at: u.created_at, login: u.login, username: u.username || null, first: u.first || null, last: u.last || null, bio: u.bio || null, language: u.lang || null, findable: u.findable,
+      sign_in: (await one("select key, kind, created_at from identities where user_id = $1", [uid])).map(r => ({ type: r.key.split(":")[0], value: /^(mail|tel):/.test(r.key) ? r.key.slice(r.key.indexOf(":") + 1) : "(id)", kind: r.kind, since: r.created_at })),
+      passkeys: (await safe("select created_at from passkeys where user_id = $1", [uid])).map(r => ({ created_at: r.created_at })),
+      devices_logged_in: (await one("select created_at, last_seen from sessions where user_id = $1 order by last_seen desc", [uid])) },
+    profile_photo: u.photo || null,
+    app_data: data,
+    wardrobe: (await one("select item from items where user_id = $1 order by updated_at", [uid])).map(r => r.item),
+    friends, blocked, messages,
+    stories: (await one("select id, meta, created_at from stories where owner = $1", [uid])),
+    reports_made: (await one("select target, reason, created_at from reports where reporter = $1", [uid])),
+    feedback_sent: (await one("select text, created_at from feedback where uid = $1", [uid])),
+    note: "Fotos, Videos und Sprachnachrichten aus Chats sind als has_media markiert. Flashes werden nach dem Öffnen gelöscht, Storys nach 24 Stunden. / Chat photos, videos and voice notes are marked has_media."
+  };
 }
 
 /* ---------- Google / Apple tokens (only used when the client IDs are set) ---------- */
@@ -309,7 +353,9 @@ async function api(req, res, url) {
       const id = await identity(b);
       if (b.method !== "email" && b.method !== "phone") return send(res, 400, { error: "bad_method" });
       if (limited("code:" + id.target, 5, 3600e3) || limited("codeip:" + ip, 20, 3600e3)) return send(res, 429, { error: "slow_down" });
-      const dev = await makeCode(id.target, b.method === "phone" ? "sms" : "email");
+      let dev;
+      try { dev = await makeCode(id.target, b.method === "phone" ? "sms" : "email"); }
+      catch (e) { console.error("CODE send failed:", String(e && e.message || e).slice(0, 300)); return send(res, 502, { error: "send_failed" }); }
       return send(res, 200, dev ? { sent: false, dev, ttl: CODE_TTL } : { sent: true, ttl: CODE_TTL });
     }
     // Create an account or log in
@@ -403,6 +449,25 @@ async function api(req, res, url) {
       await giveRestore(req, res, me.uid);
       secLog("password_changed", { uid: me.uid, ip });
       return send(res, 200, { ok: true });
+    }
+    // "Problem melden" aus den Einstellungen (steht im Server-Log als FEEDBACK und in der Tabelle feedback)
+    if (M === "POST" && url === "/api/feedback") {
+      if (limited("fb:" + me.uid, 5, 3600e3)) return send(res, 429, { error: "slow_down" });
+      const text = String(b.text || "").trim().slice(0, 2000);
+      if (text.length < 5) return send(res, 400, { error: "too_short" });
+      const info = {};
+      if (b.info && typeof b.info === "object") for (const k of ["v", "lang", "ua", "w", "h", "theme"]) if (b.info[k] != null) info[k] = String(b.info[k]).slice(0, 200);
+      await q("insert into feedback(uid, text, info) values($1,$2,$3)", [me.uid, text, info]);
+      console.log("FEEDBACK", JSON.stringify({ uid: me.uid, text: text.slice(0, 500), info }));
+      return send(res, 200, { ok: true });
+    }
+    // "Meine Daten herunterladen" (DSGVO Art. 15 + 20): alles, was über die Person gespeichert ist, als JSON-Datei
+    if (M === "GET" && url === "/api/me/export") {
+      if (limited("export:" + me.uid, 3, 3600e3)) return send(res, 429, { error: "slow_down" });
+      const json = JSON.stringify(await exportOf(me.uid), null, 1);
+      res.writeHead(200, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store",
+        "Content-Disposition": 'attachment; filename="lookgood-daten-' + new Date().toISOString().slice(0, 10) + '.json"' });
+      return res.end(json);
     }
     if (url.startsWith("/api/tryon")) { if (limited("try:" + me.uid, 6, 60e3)) return send(res, 429, { error: "slow_down" }); if (await tryon.route(q, req, res, url, M, b, me, send)) return; }
     if (!socialRoute) socialRoute = social.makeRoute(q, send, limited);
