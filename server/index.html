@@ -138,6 +138,9 @@ div.set{cursor:default}
 .btn svg{fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .logo .o{position:relative;display:inline-block}
 .wtop{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.iab{border:1px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;margin:0 0 14px;font-size:13.5px;line-height:1.45;color:var(--muted)}
+.iab p{margin:0 0 6px}.iab .link{font-size:13.5px;padding:0}
+#cWrong{align-self:flex-start;margin:-6px 0 14px;padding:0}
 .ohead{display:flex;align-items:center;gap:14px;margin:8px 0 18px}
 .prog{flex:1;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
 .prog i{display:block;height:100%;width:25%;background:var(--accent);border-radius:3px;transition:width .3s}
@@ -1044,6 +1047,7 @@ video.mirror{transform:scaleX(-1)}
       <p class="fine" style="text-align:center"><span id="swText"></span> <button class="link" id="swMode" type="button"></button></p>
       <button class="link mini hidden" id="tMail" type="button">Mit E-Mail registriert? Hier anmelden</button>
       <button class="link mini hidden" id="bOldA" type="button">Früher mit Apple angemeldet? Hier weiter</button>
+      <button class="link mini hidden" id="bPk" type="button"></button>
       <p class="fine terms" style="margin-top:auto">Mit dem Fortfahren stimmst du unseren Nutzungsbedingungen und der Datenschutzerklärung zu.</p>
     </div>
 <div class="astep hidden" id="ae">
@@ -1059,6 +1063,7 @@ video.mirror{transform:scaleX(-1)}
     <div class="astep hidden" id="ac">
       <h2>Code eingeben</h2>
       <p class="sub" id="cSub"></p>
+      <button class="link mini" id="cWrong" type="button"></button>
       <div class="otp" id="otp"></div>
       <p class="cvalid" id="cvalid" aria-live="polite"></p>
       <p class="err" id="cerr" role="alert"></p>
@@ -1084,6 +1089,7 @@ video.mirror{transform:scaleX(-1)}
       <h1 class="logo" aria-label="Look Good"><span class="row" aria-hidden="true">L<span class="o">O</span><span class="o">O</span>K</span><span class="row" aria-hidden="true">G<span class="o">O</span><span class="o">O</span>D</span></h1>
       <p class="sub" style="text-align:center;margin:18px auto 0">Dein persönlicher Stylist. Jeden Tag.</p>
     </div>
+    <div class="iab hidden" id="iab" role="note"><p id="iabT"></p><button class="link" id="iabC" type="button">Link kopieren</button></div>
     <button class="btn primary" id="wSign" type="button">Konto erstellen</button>
     <button class="btn" id="wLogin" type="button">Anmelden</button>
   </div>
@@ -1188,6 +1194,19 @@ var toast=$("toast"),tt;
 function say(m){toast.textContent=tr(m);toast.classList.add("show");clearTimeout(tt);tt=setTimeout(function(){toast.classList.remove("show")},2600)}
 
 var D={
+"Link kopieren":"Copy link|Copier le lien|Copiar enlace|Copiar link|نسخ الرابط|लिंक कॉपी करें|复制链接",
+"Mit # angemeldet? Hier weiter":"Signed in with #? Continue here|Connecté avec # ? Continuer ici|¿Iniciaste sesión con #? Continúa aquí|Entrou com #? Continue aqui|سجّلت الدخول باستخدام #؟ تابع من هنا|# से साइन इन किया था? यहाँ जारी रखें|用 # 登录过？在这里继续",
+"Apple wird geladen … Tippe gleich noch mal.":"Loading Apple … Tap again in a moment.|Chargement d’Apple … Touche à nouveau dans un instant.|Cargando Apple … Vuelve a tocar en un momento.|Carregando Apple … Toque de novo em instantes.|جارٍ تحميل Apple … اضغط مرة أخرى بعد لحظة.|Apple लोड हो रहा है … थोड़ी देर में फिर टैप करें।|正在加载 Apple … 请稍后再点一次。",
+"Die Anmeldung mit Apple hat nicht geklappt. Versuch es noch mal.":"Signing in with Apple didn’t work. Please try again.|La connexion avec Apple n’a pas fonctionné. Réessaie.|El inicio de sesión con Apple no funcionó. Inténtalo de nuevo.|O login com a Apple não funcionou. Tente de novo.|لم ينجح تسجيل الدخول باستخدام Apple. حاول مرة أخرى.|Apple से साइन इन नहीं हो पाया। फिर से कोशिश करें।|使用 Apple 登录失败，请重试。",
+"Mit dieser Apple-ID gibt es schon ein LOOK GOOD-Konto.":"There’s already a LOOK GOOD account with this Apple ID.|Il existe déjà un compte LOOK GOOD avec cet identifiant Apple.|Ya hay una cuenta de LOOK GOOD con este ID de Apple.|Já existe uma conta LOOK GOOD com este ID Apple.|يوجد بالفعل حساب LOOK GOOD بمعرّف Apple هذا.|इस Apple ID से पहले से एक LOOK GOOD खाता है।|此 Apple ID 已有 LOOK GOOD 账户。",
+"Mit dieser Apple-ID gibt es noch kein LOOK GOOD-Konto.":"There’s no LOOK GOOD account with this Apple ID yet.|Il n’existe pas encore de compte LOOK GOOD avec cet identifiant Apple.|Todavía no hay una cuenta de LOOK GOOD con este ID de Apple.|Ainda não existe uma conta LOOK GOOD com este ID Apple.|لا يوجد حساب LOOK GOOD بمعرّف Apple هذا بعد.|इस Apple ID से अभी कोई LOOK GOOD खाता नहीं है।|此 Apple ID 还没有 LOOK GOOD 账户。",
+"Die Anmeldung mit Apple wird gerade eingerichtet. Bis dahin melde dich bitte mit deiner Telefonnummer an.":"Sign in with Apple is being set up. Until then, please use your phone number.|La connexion avec Apple est en cours de configuration. En attendant, utilise ton numéro de téléphone.|El inicio de sesión con Apple se está configurando. Mientras tanto, usa tu número de teléfono.|O login com a Apple está sendo configurado. Até lá, use seu número de telefone.|يجري إعداد تسجيل الدخول باستخدام Apple. حتى ذلك الحين، استخدم رقم هاتفك.|Apple से साइन इन अभी सेट किया जा रहा है। तब तक कृपया अपने फ़ोन नंबर से साइन इन करें।|“通过 Apple 登录”正在设置中。在此之前，请使用你的手机号登录。",
+"Diese Nummer wird schon genutzt":"This number is already in use|Ce numéro est déjà utilisé|Este número ya está en uso|Este número já está em uso|هذا الرقم مستخدم بالفعل|यह नंबर पहले से इस्तेमाल हो रहा है|该号码已被使用",
+"Mit # gibt es schon ein LOOK GOOD-Konto. Melde dich an – du bekommst einen Code per SMS.":"There’s already a LOOK GOOD account with #. Log in – you’ll get a code by text message.|Il existe déjà un compte LOOK GOOD avec le #. Connecte-toi – tu recevras un code par SMS.|Ya hay una cuenta de LOOK GOOD con el #. Inicia sesión: recibirás un código por SMS.|Já existe uma conta LOOK GOOD com o #. Entre – você vai receber um código por SMS.|يوجد بالفعل حساب LOOK GOOD بالرقم #. سجّل الدخول – ستصلك رسالة SMS برمز.|# से पहले से एक LOOK GOOD खाता है। लॉग इन करें – आपको SMS से कोड मिलेगा।|# 已有 LOOK GOOD 账户。请登录——你会通过短信收到验证码。",
+"Mit # gibt es noch kein LOOK GOOD-Konto. Möchtest du eins erstellen?":"There’s no LOOK GOOD account with # yet. Do you want to create one?|Il n’existe pas encore de compte LOOK GOOD avec le #. Veux-tu en créer un ?|Todavía no hay una cuenta de LOOK GOOD con el #. ¿Quieres crear una?|Ainda não existe uma conta LOOK GOOD com o #. Quer criar uma?|لا يوجد حساب LOOK GOOD بالرقم # بعد. هل تريد إنشاء حساب؟|# से अभी कोई LOOK GOOD खाता नहीं है। क्या आप एक बनाना चाहते हैं?|# 还没有 LOOK GOOD 账户。要创建一个吗？",
+"Falsche Nummer?":"Wrong number?|Mauvais numéro ?|¿Número equivocado?|Número errado?|رقم خاطئ؟|गलत नंबर?|号码不对？",
+"Falsche E-Mail?":"Wrong email?|Mauvaise adresse e-mail ?|¿Correo equivocado?|E-mail errado?|بريد إلكتروني خاطئ؟|गलत ईमेल?|邮箱不对？",
+"Du öffnest LOOK GOOD gerade in #. Öffne es lieber in Safari – dann bleibst du angemeldet.":"You’re opening LOOK GOOD inside #. Open it in Safari instead – then you’ll stay signed in.|Tu ouvres LOOK GOOD dans #. Ouvre-le plutôt dans Safari – tu resteras connecté.|Estás abriendo LOOK GOOD dentro de #. Ábrelo mejor en Safari: así seguirás con la sesión iniciada.|Você está abrindo o LOOK GOOD dentro do #. Abra no Safari – assim você continua conectado.|أنت تفتح LOOK GOOD داخل #. افتحه في Safari بدلاً من ذلك – وستبقى مسجّلاً الدخول.|आप LOOK GOOD को # के अंदर खोल रहे हैं। इसे Safari में खोलें – तब आप साइन इन रहेंगे।|你正在 # 内打开 LOOK GOOD。请改用 Safari 打开——这样你会保持登录。",
 "oder":"or|ou|o|ou|أو|या|或",
 "Dein Benutzername":"Your username|Ton nom d’utilisateur|Tu nombre de usuario|Seu nome de usuário|اسم المستخدم الخاص بك|आपका यूज़रनेम|你的用户名",
 "Wie möchtest du dich registrieren?":"How would you like to sign up?|Comment veux-tu t’inscrire ?|¿Cómo quieres registrarte?|Como você quer se cadastrar?|كيف تريد التسجيل؟|आप कैसे साइन अप करना चाहेंगे?|你想如何注册？",
@@ -2033,7 +2052,8 @@ var logo=$("logo"),n=0;
 ["LOOK","GOOD"].forEach(function(w){var r=el("span","row");r.setAttribute("aria-hidden","true");
   w.split("").forEach(function(c){var s=el("span","ch"+(c==="O"?" o":""),c);s.style.setProperty("--i",n++);r.appendChild(s)});logo.appendChild(r)});
 var splash=$("splash"),login=$("login"),app=$("app"),welcome=$("welcome"),done=false;
-function finish(){if(done)return;done=true;if(prof.session&&prof.done)goHome();else if(prof.session&&prof.uid){paintProf();startOnb()}else welcome.classList.remove("hidden");splash.classList.add("out");setTimeout(function(){splash.classList.add("hidden")},550)}
+var RST=0;
+function finish(){if(done)return;if(RST&&Date.now()-RST<4000){setTimeout(finish,150);return}done=true;if(prof.session&&prof.done)goHome();else if(prof.session&&prof.uid){paintProf();startOnb()}else welcome.classList.remove("hidden");splash.classList.add("out");setTimeout(function(){splash.classList.add("hidden")},550)}
 setTimeout(finish,matchMedia("(prefers-reduced-motion: reduce)").matches?900:2900);
 $("skip").onclick=finish;
 
@@ -2133,7 +2153,7 @@ function pkErr(e,kind){setTimeout(function(){pkPrep(kind)},300);if(e&&e.srv)retu
   say(tr("# geht in diesem Browser nicht. Öffne LOOK GOOD in Safari oder Chrome.").replace("#",N))}
 /* Anmelden / Registrieren mit Face ID */
 function pkAuth(){if(PK.busy)return;var kind=mode==="signup"?"signup":"login";PK.busy=true;
-  pkRun(kind).then(function(j){PK.busy=false;if(j.status===200){ls("lg_pkask",Date.now());say("Konto wird geladen …");return srvIn(j,pkName())}
+  pkRun(kind).then(function(j){PK.busy=false;if(j.status===200){ls("lg_pkask",Date.now());ls("lg_pkused",1);say("Konto wird geladen …");return srvIn(j,pkName())}
     pkPrep(kind);var N=tr(pkName());
     if(j.error==="unknown_passkey")return say(tr("Dieses # gehört zu keinem LOOK GOOD-Konto mehr. Melde dich mit Telefonnummer oder Google an.").replace("#",N));
     if(j.error==="expired")return say("Das hat zu lange gedauert. Tippe noch mal.");
@@ -2141,13 +2161,12 @@ function pkAuth(){if(PK.busy)return;var kind=mode==="signup"?"signup":"login";PK
     if(j.status===429)return slow();say("Das hat nicht geklappt. Versuch es noch mal.")})
   .catch(function(e){PK.busy=false;pkErr(e,kind)})}
 /* Anmelde-Seite: echter Face-ID-Knopf statt des alten Apple-Fensters */
-function pkShow(){var s=mode==="signup",ap=isApple(),ok=pkCan(),N=tr(pkName()),B=$("bApple");
-  $("iApple").innerHTML=ap?ALOGO:FID;
-  $("tApple").textContent=ap?ts(s,"Mit Apple registrieren","Mit Apple anmelden"):tr(s?"Mit # registrieren":"Mit # anmelden").replace("#",N);
-  B.classList.toggle("hidden",!ap&&!ok);
+function pkShow(){var s=mode==="signup",ok=pkCan();
+  $("iApple").innerHTML=ALOGO;$("tApple").textContent=ts(s,"Mit Apple registrieren","Mit Apple anmelden");$("bApple").classList.remove("hidden");
+  var pk=$("bPk"),pku=!s&&ok&&!!ls("lg_pkused");pk.classList.toggle("hidden",!pku);if(pku){pk.textContent=tr("Mit # angemeldet? Hier weiter").replace("#",tr(pkName()));pkPrep("login")}
   var old=$("bOldA"),legacy=!s&&(SRV?!!ls("lg_dev")&&!SRV.strict:!!owner(AID));old.classList.toggle("hidden",!legacy);
   $("tMail").classList.toggle("hidden",s);
-  if(ok)pkPrep(s?"signup":"login");gInit()}
+  aInit();gInit()}
 function pkOldApple(){var A=SRV?{t:"apple",id:devId()}:AID;chk(A,function(c){if(!c.exists)return noAcc(null);auth(A,"Apple")})}
 /* Nach dem Anmelden einmal anbieten: nächstes Mal mit Face ID */
 function pkOffer(force){if(!pkCan()||!prof.done||!prof.session)return;if(!force&&ls("lg_pkask"))return;
@@ -2161,7 +2180,7 @@ function pkOffer(force){if(!pkCan()||!prof.done||!prof.session)return;if(!force&
       var b=el("button","btn primary",tr("# einrichten").replace("#",N));b.type="button";b.onclick=function(){pkAdd(function(){closeSheet()})};panel.appendChild(b);
       var c=el("button","link","Später");c.type="button";c.onclick=closeSheet;panel.appendChild(c);sheet.classList.remove("hidden")},1800)})}).catch(function(){})}
 function pkAdd(done){if(PK.busy)return;PK.busy=true;
-  pkRun("add").then(function(j){PK.busy=false;if(j.status===200){say(tr("# ist eingerichtet. Ab jetzt kannst du dich damit anmelden.").replace("#",tr(pkName())));if(done)done();return}
+  pkRun("add").then(function(j){PK.busy=false;if(j.status===200){ls("lg_pkused",1);say(tr("# ist eingerichtet. Ab jetzt kannst du dich damit anmelden.").replace("#",tr(pkName())));if(done)done();return}
     pkPrep("add");if(j.error==="exists")return say(tr("# ist auf diesem Gerät schon eingerichtet.").replace("#",tr(pkName())));if(j.error==="expired")return say("Das hat zu lange gedauert. Tippe noch mal.");say("Das hat nicht geklappt. Versuch es noch mal.")})
   .catch(function(e){PK.busy=false;pkErr(e,"add")})}
 /* Einstellungen: Face ID und Passkeys */
@@ -2198,7 +2217,16 @@ function push(){if(!SRV||SYNC_OFF||pushing||!ls("lg_tok")||!prof.session)return 
   return Promise.all(jobs).catch(function(){}).then(function(){if(!SYNC_OFF)ls("lg_sync",S);pushing=false})}
 setInterval(push,3000);
 document.addEventListener("visibilitychange",function(){if(document.hidden)push()});
-function lost(){SYNC_OFF=true;try{localStorage.removeItem("lg_tok")}catch(e){}prof.session=false;saveProf();location.reload()}
+/* Angemeldet bleiben (21.12.2026): fehlt das Zugangs-Token oder ist es abgelaufen, holt die App mit dem Merk-Cookie des Servers
+   still eine neue Sitzung – wie bei TikTok. Abgemeldet wird nur, wer selbst auf „Abmelden“ tippt (oder das Passwort woanders ändert). */
+function restore(){return fetch("/api/auth/restore",{method:"POST",credentials:"same-origin",headers:{"Content-Type":"application/json"},body:"{}"})
+  .then(function(r){return r.json().catch(function(){return{}}).then(function(j){j.status=r.status;return j})}).catch(function(){return{status:0}})}
+function keepData(){try{if(navigator.storage&&navigator.storage.persist&&!/Firefox|FxiOS/.test(navigator.userAgent))navigator.storage.persisted().then(function(y){if(!y)navigator.storage.persist()}).catch(function(){})}catch(e){}}
+var losing=false;
+function lost(){if(losing)return;losing=true;restore().then(function(j){
+    if(j.status===200&&j.token){if(j.uid!==prof.uid)return srvIn(j,j.login);ls("lg_tok",j.token);losing=false;return}
+    if(j.status===0){losing=false;return}
+    SYNC_OFF=true;try{localStorage.removeItem("lg_tok")}catch(e){}prof.session=false;saveProf();location.reload()})}
 /* Abmelden / Konto löschen mit Server: erst alles hochladen, dann das Gerät leeren */
 function srvOut(del){var go=function(){SYNC_OFF=true;tClear();var keep={lang:prof.lang,theme:prof.theme,langSet:prof.langSet};
     return wipe().then(function(){try{localStorage.removeItem("lg_tok");localStorage.removeItem("lg_sync")}catch(e){}prof=Object.assign({},DEF,keep);saveProf();setTimeout(function(){location.reload()},del?150:900)})};
@@ -2207,10 +2235,12 @@ function srvOut(del){var go=function(){SYNC_OFF=true;tClear();var keep={lang:pro
 /* Beim Start: Server da? Dann neueste Daten holen (z. B. Änderungen vom anderen Handy) */
 function srvStart(){if(!/^https?:$/.test(location.protocol))return;
   fetch("/api/health").then(function(r){return r.json()}).then(function(h){if(!h||!h.db)return;SRV=h;
-    if(prof.session&&!ls("lg_tok")){prof.session=false;saveProf();return location.reload()}
-    if(!ls("lg_tok"))return;
+    if(!ls("lg_tok")){RST=Date.now();return restore().then(function(j){
+      if(j.status===200&&j.token){say("Konto wird geladen …");return srvIn(j,j.login)}RST=0;
+      if(prof.session&&j.status!==0){prof.session=false;saveProf();location.reload()}})}
     pushing=false;push().then(function(){return api("/api/me")}).then(function(p){if(p.status===401)return lost();if(p.status!==200)return;
-      var S=ls("lg_sync")||{};if(p.ver>(S.ver||0)){p.token=ls("lg_tok");srvIn(p,prof.login)}else pkOffer()})}).catch(function(){})}
+      api("/api/auth/remember","POST").catch(function(){});keepData();
+      var S=ls("lg_sync")||{};if(p.ver>(S.ver||0)){p.token=ls("lg_tok");srvIn(p,prof.login)}})}).catch(function(){RST=0})}
 srvStart();
 /* Anmelden: gehört der Anmeldeweg schon zu einem Konto, wird genau dieses Konto geöffnet, sonst ein neues erstellt. */
 function auth(a,label,apply,x){if(SRV)return srvAuth(a,label,apply,x);var uid=owner(a);
@@ -2224,8 +2254,8 @@ function create(a,label,apply){
   if(!prof.uid){mk();paintProf();return enter()}
   say("Konto wird geladen …");
   (prof.done?stash():dropAcc(prof.uid)).then(wipe).then(function(){mk();location.reload()})}
-function osheet(build){var P=$("opanel");P.textContent="";build(P);
-  var c=el("button","link","Abbrechen");c.type="button";c.onclick=closeO;P.appendChild(c);$("osheet").classList.remove("hidden")}
+function osheet(build,closeTxt){var P=$("opanel");P.textContent="";build(P);
+  var c=el("button","link",closeTxt||"Abbrechen");c.type="button";c.onclick=closeO;P.appendChild(c);$("osheet").classList.remove("hidden")}
 function closeO(){$("osheet").classList.add("hidden")}
 $("osheet").addEventListener("click",function(e){if(e.target===this)closeO()});
 function noAcc(go){osheet(function(P){P.appendChild(el("h3","","Kein Konto gefunden"));P.appendChild(el("p","fine","Mit diesen Daten gibt es noch kein Konto. Möchtest du eins erstellen?"));
@@ -2236,7 +2266,7 @@ function hasAcc(go){osheet(function(P){P.appendChild(el("h3","","Du hast schon e
 var FID='<svg viewBox="0 0 64 64" aria-hidden="true"><path d="M6 20v-8a6 6 0 0 1 6-6h8M44 6h8a6 6 0 0 1 6 6v8M58 44v8a6 6 0 0 1-6 6h-8M20 58h-8a6 6 0 0 1-6-6v-8M22 23v6M42 23v6M33 23v13h-3M23 43c5 5 13 5 18 0"/></svg>',
     FOK='<svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="26"/><path d="M20 33l8 8 16-17"/></svg>';
 function sysHead(P,p,title,text){var box=el("div","sysbox"),lg=el("div","lg");
-  if(p==="Apple"){lg.innerHTML=document.querySelector(".btn.apple svg").outerHTML;lg.style.background="#000";lg.style.color="#fff";lg.firstChild.style.cssText="width:34px;height:34px;fill:#fff;stroke:none"}
+  if(p==="Apple"){lg.innerHTML=ALOGO;lg.style.background="#000";lg.style.color="#fff";lg.firstChild.style.cssText="width:34px;height:34px;fill:#fff;stroke:none"}
   else{lg.innerHTML=GLOGO;lg.firstChild.style.cssText="width:34px;height:34px";lg.style.background="#fff";lg.style.border="1.5px solid var(--line)"}
   box.appendChild(lg);box.appendChild(el("h3","",title));if(text)box.appendChild(el("p","fine",text));P.appendChild(box)}
 function provider(p){if(p==="Google")gTap();else aTap()}
@@ -2264,12 +2294,30 @@ function gAuth(tok,u,md){say("Einen Moment …");
     if(j.status===429)return slow();
     if(j.error==="bad_token")return say("Die Anmeldung mit Google hat nicht geklappt. Versuch es noch mal.");
     offline()}).catch(offline)}
-function gSoon(){osheet(function(P){sysHead(P,"Google",ts(mode==="signup","Mit Google registrieren","Mit Google anmelden"),"Die Anmeldung mit Google wird gerade eingerichtet. Bis dahin melde dich bitte mit deiner Telefonnummer an.")})}
+function gSoon(){osheet(function(P){sysHead(P,"Google",ts(mode==="signup","Mit Google registrieren","Mit Google anmelden"),"Die Anmeldung mit Google wird gerade eingerichtet. Bis dahin melde dich bitte mit deiner Telefonnummer an.")},"Verstanden")}
 /* Apple: auf iPhone, iPad und Mac öffnet der Knopf den echten Face-ID-Dialog des Geräts (Passkey im iCloud-Schlüsselbund).
    Ohne Face ID oder Gerätecode geht es nicht weiter. Den Namen der Apple-ID gibt es erst mit dem Apple-Entwicklerkonto. */
-function aTap(){if(!SRV)return say("Die Anmeldung mit Apple braucht den LOOK GOOD-Server. Öffne die App über deinen Render-Link.");
-  if(!pkCan())return say(tr("# geht in diesem Browser nicht. Öffne LOOK GOOD in Safari oder Chrome.").replace("#",tr(pkName())));
-  pkAuth()}
+/* Apple (21.12.2026): echtes „Mit Apple anmelden“ (Apple-Fenster mit Apple-ID), sobald APPLE_CLIENT_ID auf dem Server steht.
+   Das gibt es nur mit dem Apple-Entwicklerkonto (99 $/Jahr). Bis dahin sagt der Knopf ehrlich, dass Apple noch eingerichtet wird. */
+var AP={ld:0,ok:0};
+function aInit(){if(!SRV||!SRV.apple||AP.ok||AP.ld)return;AP.ld=1;var sc=document.createElement("script");
+  sc.src="https://appleid.cdn-apple.com/appleauth/static/jsapi/appleid/1/en_US/appleid.auth.js";sc.async=true;
+  sc.onload=function(){try{AppleID.auth.init({clientId:SRV.apple,scope:"name email",redirectURI:SRV.appleRedirect||location.origin+"/",usePopup:true});AP.ok=1}catch(e){AP.ld=0}};
+  sc.onerror=function(){AP.ld=0};document.head.appendChild(sc)}
+function aTap(){if(!SRV||!SRV.apple)return aSoon();if(!AP.ok){aInit();return say("Apple wird geladen … Tippe gleich noch mal.")}
+  var md=mode;try{AppleID.auth.signIn().then(function(r){var a=r&&r.authorization;if(!a||!a.id_token)return aErr();aAuth(a.id_token,(r&&r.user)||{},md)},function(e){if(e&&/closed|cancel/i.test(String(e.error||"")))return;aErr()})}catch(e){aErr()}}
+function aErr(){say("Die Anmeldung mit Apple hat nicht geklappt. Versuch es noch mal.")}
+function aAuth(tok,u,md){say("Einen Moment …");var nm=u.name||{};
+  api("/api/auth","POST",{method:"apple",idToken:tok,mode:md}).then(function(j){
+    if(j.status===200){say("Konto wird geladen …");return srvIn(j,"Apple",function(){if(!prof.email&&u.email)prof.email=String(u.email);if(!prof.done){if(nm.firstName&&!prof.name)prof.name=String(nm.firstName).slice(0,30);if(nm.lastName&&!prof.last)prof.last=String(nm.lastName).slice(0,40)}})}
+    if(j.error==="exists")return osheet(function(P){P.appendChild(el("h3","","Du hast schon ein Konto"));P.appendChild(el("p","fine","Mit dieser Apple-ID gibt es schon ein LOOK GOOD-Konto."));
+      var b=el("button","btn primary","Anmelden");b.type="button";b.onclick=function(){closeO();showAuth("login");aAuth(tok,u,"login")};P.appendChild(b)});
+    if(j.error==="no_account")return osheet(function(P){P.appendChild(el("h3","","Kein Konto gefunden"));P.appendChild(el("p","fine","Mit dieser Apple-ID gibt es noch kein LOOK GOOD-Konto."));
+      var b=el("button","btn primary","Konto erstellen");b.type="button";b.onclick=function(){closeO();showAuth("signup");aAuth(tok,u,"signup")};P.appendChild(b)});
+    if(j.status===429)return slow();
+    if(j.error==="bad_token")return aErr();
+    offline()}).catch(offline)}
+function aSoon(){osheet(function(P){sysHead(P,"Apple",ts(mode==="signup","Mit Apple registrieren","Mit Apple anmelden"),"Die Anmeldung mit Apple wird gerade eingerichtet. Bis dahin melde dich bitte mit deiner Telefonnummer an.")},"Verstanden")}
 /* Telefonnummer: „Weiter“ erst, wenn die Nummer stimmt (Länge je Land; Deutschland: Handynummer 015…, 016…, 017…) */
 var TL={"+49":[10,11,/^1[567]/],"+43":[10,13],"+41":[9,9],"+31":[9,9],"+32":[9,9],"+352":[9,9],"+33":[9,9],"+34":[9,9],"+39":[9,10],"+351":[9,9],"+44":[10,10],"+353":[9,9],"+1":[10,10],"+90":[10,10],"+48":[9,9],"+46":[9,9],"+45":[8,8],"+47":[8,8],"+358":[7,10],"+30":[10,10],"+971":[9,9],"+966":[9,9],"+974":[8,8],"+20":[10,10],"+212":[9,9],"+216":[8,8],"+213":[9,9],"+252":[7,9],"+251":[9,9],"+254":[9,9],"+234":[10,10],"+233":[9,9],"+91":[10,10],"+92":[10,10],"+86":[11,11],"+55":[10,11]};
 function telDigits(){return $("tel").value.replace(/\D/g,"").replace(/^0+/,"")}
@@ -2313,15 +2361,29 @@ function gConsent(m){var a={t:"google",id:m};
     P.appendChild(b)})}
 document.querySelectorAll("[data-go]").forEach(function(b){b.onclick=function(){provider(b.dataset.go)}});
 $("bOldA").onclick=pkOldApple;
+$("bPk").onclick=function(){mode="login";pkAuth()};
 /* Telefonnummer + SMS-Code */
+function telFmt(cc,d){if(cc==="+1"&&d.length===10)return cc+" "+d.slice(0,3)+" "+d.slice(3,6)+" "+d.slice(6);
+  var r=d.slice(3).replace(/(\d{4})(?=\d)/g,"$1 ");return cc+" "+d.slice(0,3)+(r?" "+r:"")}
 function submitPhone(){
   var d=telDigits(),cc=$("cc").value;
   if(!telOk()){$("err").textContent=tr("Gib eine gültige Telefonnummer ein.");return false}
   $("err").textContent="";var a={t:"phone",id:cc+d};
   chk(a,function(c){
-  if(mode==="login"&&!c.exists)return noAcc(submitPhone);
-  if(mode==="signup"&&c.exists)return hasAcc(submitPhone);
-  sendCode({sms:true,to:cc+" "+d,a:aBody(a),ok:function(v){auth(a,"Telefonnummer",function(){prof.phone=d;prof.cc=cc},{code:v})}})});return true}
+  if(mode==="login"&&!c.exists)return telNone(telFmt(cc,d));
+  if(mode==="signup"&&c.exists)return telUsed(telFmt(cc,d));
+  sendCode({sms:true,to:telFmt(cc,d),a:aBody(a),ok:function(v){auth(a,"Telefonnummer",function(){prof.phone=d;prof.cc=cc},{code:v})}})});return true}
+/* Nummer schon benutzt / unbekannt: klar sagen und direkt den richtigen Weg anbieten */
+function telUsed(n){osheet(function(P){P.appendChild(el("h3","","Diese Nummer wird schon genutzt"));
+  P.appendChild(el("p","fine",tr("Mit # gibt es schon ein LOOK GOOD-Konto. Melde dich an – du bekommst einen Code per SMS.").replace("#","\u2066"+n+"\u2069")));
+  var b=el("button","btn primary","Anmelden");b.type="button";b.onclick=function(){closeO();showAuth("login");submitPhone()};P.appendChild(b)})}
+function telNone(n){osheet(function(P){P.appendChild(el("h3","","Kein Konto gefunden"));
+  P.appendChild(el("p","fine",tr("Mit # gibt es noch kein LOOK GOOD-Konto. Möchtest du eins erstellen?").replace("#","\u2066"+n+"\u2069")));
+  var b=el("button","btn primary","Konto erstellen");b.type="button";b.onclick=function(){closeO();showAuth("signup");submitPhone()};P.appendChild(b)})}
+/* Nummer mit Ländervorwahl eingefügt (+49 151 …, 0049 151 …)? Dann das Land automatisch wählen */
+$("tel").addEventListener("input",function(){var v=$("tel").value.replace(/[^\d+]/g,"").replace(/^00/,"+");if(v.charAt(0)!=="+")return;
+  var best="";CC.forEach(function(c){if(v.indexOf(c[1])===0&&c[1].length>best.length)best=c[1]});if(!best)return;
+  $("cc").value=best;$("tel").value=v.slice(best.length);telPaint()});
 $("pgo").onclick=submitPhone;["input","change"].forEach(function(t){$("tel").addEventListener(t,telPaint);$("cc").addEventListener(t,telPaint)});
 $("tel").addEventListener("keydown",function(e){if(e.key==="Enter")submitPhone()});
 /* E-Mail + Passwort */
@@ -2373,6 +2435,7 @@ function buildOtp(){var O=$("otp");O.textContent="";
 function fillCode(d){var B=boxes();d=d.replace(/\D/g,"").slice(0,6);B.forEach(function(b,i){b.value=d[i]||""});B[Math.min(d.length,5)].focus();if(d.length===6)verify()}
 function sendCode(ctx){cCtx=ctx;code=SRV?"":String(Math.floor(100000+Math.random()*900000));if(SRV)srvCode(ctx.a,ctx.sms,function(c){code=c});
   $("cSub").textContent=tr("Wir haben dir einen 6-stelligen Code an # geschickt.").replace("#","\u2066"+ctx.to+"\u2069");
+  $("cWrong").textContent=tr(ctx.sms?"Falsche Nummer?":"Falsche E-Mail?");otpAuto(ctx.sms);
   buildOtp();$("cerr").textContent="";$("cgo").disabled=false;$("cgo").textContent=tr("Bestätigen");showA("ac");setTimeout(function(){boxes()[0].focus()},50);
   if(!SRV)setTimeout(function(){codeNote(code,ctx.sms)},1400);
   cLeft=30;cExp=Date.now()+CODE_MS;paintRe();clearInterval(cTimer);cTimer=setInterval(function(){cLeft--;paintRe();if(cLeft<=0&&cOld())clearInterval(cTimer)},1000)}
@@ -2380,6 +2443,12 @@ function paintRe(){var b=$("cRe"),old=cOld(),left=Math.max(0,Math.ceil((cExp-Dat
   b.textContent=old?tr("Neuen Code senden"):cLeft>0?tr("Code erneut senden in #").replace("#","0:"+String(cLeft).padStart(2,"0")):tr("Code erneut senden");
   if(v){v.textContent=old?tr("Der Code ist abgelaufen."):tr("Der Code gilt noch #.").replace("#",Math.floor(left/60)+":"+String(left%60).padStart(2,"0"));v.classList.toggle("old",old)}
   var g=$("cgo");if(g&&!g.disabled)g.textContent=tr(old?"Neuen Code senden":"Bestätigen")}
+/* Android (Chrome): den Code aus der SMS automatisch einfügen. iPhone macht das über die Tastatur („Aus Nachrichten“). */
+var OTPA=null;
+function otpStop(){if(OTPA){try{OTPA.abort()}catch(e){}OTPA=null}}
+function otpAuto(sms){otpStop();if(!sms||!("OTPCredential" in window)||!navigator.credentials)return;OTPA=new AbortController();
+  navigator.credentials.get({otp:{transport:["sms"]},signal:OTPA.signal}).then(function(o){if(o&&o.code&&astep==="ac")fillCode(o.code)}).catch(function(){})}
+$("cWrong").onclick=function(){clearInterval(cTimer);otpStop();hideSms();var sms=!cCtx||cCtx.sms;showA(sms?"am":"ae");setTimeout(function(){var i=$(sms?"tel":"email");i.focus();try{i.select()}catch(e){}},60)};
 $("cRe").onclick=function(){if((cLeft>0&&!cOld())||!cCtx)return;sendCode(cCtx);say("Neuer Code ist unterwegs.")};
 function verify(){var v=boxes().map(function(b){return b.value}).join(""),g=$("cgo");
   if(cOld()){$("cerr").textContent=tr("Der Code ist abgelaufen. Lass dir einen neuen schicken.");return}
@@ -2557,10 +2626,14 @@ function showAuth(m){mode=m;var s=m==="signup";
   $("hSub").textContent=ts(s,"Wie möchtest du dich registrieren?","Schön, dass du wieder da bist.");
   $("tGoogle").textContent=ts(s,"Mit Google registrieren","Mit Google anmelden");
   $("swText").textContent=ts(s,"Schon ein Konto?","Noch kein Konto?");$("swMode").textContent=ts(s,"Anmelden","Registrieren");$("err").textContent="";$("pgo").textContent=tr("Weiter");$("cc").value=prof.cc||$("cc").value;telPaint();showA("am");pkShow()}
+function inApp(){var u=navigator.userAgent;return /Instagram/.test(u)?"Instagram":/FBAN|FBAV|FB_IAB/.test(u)?"Facebook":/musical_ly|BytedanceWebview|TikTok/i.test(u)?"TikTok":/Snapchat/.test(u)?"Snapchat":/LinkedInApp/.test(u)?"LinkedIn":/Pinterest/.test(u)?"Pinterest":""}
+(function(){var a=inApp();if(!a)return;var ios=/iPhone|iPad|iPod/.test(navigator.userAgent);
+  $("iabT").textContent=tr("Du öffnest LOOK GOOD gerade in #. Öffne es lieber in Safari – dann bleibst du angemeldet.").replace("#",a).replace("Safari",ios?"Safari":"Chrome");
+  $("iab").classList.remove("hidden");$("iabC").onclick=function(){soCopy(location.origin+"/","Link kopiert")}})();
 $("wSign").onclick=function(){showAuth("signup")};
 $("wLogin").onclick=function(){showAuth("login")};
 $("swMode").onclick=function(){showAuth(mode==="signup"?"login":"signup")};
-$("aback").onclick=function(){if(astep==="am"){login.classList.add("hidden");welcome.classList.remove("hidden")}else{clearInterval(cTimer);hideSms();showA(astep==="ac"&&cCtx&&!cCtx.sms?"ae":"am")}};
+$("aback").onclick=function(){otpStop();if(astep==="am"){login.classList.add("hidden");welcome.classList.remove("hidden")}else{clearInterval(cTimer);hideSms();showA(astep==="ac"&&cCtx&&!cCtx.sms?"ae":"am")}};
 var onb=$("onb");
 function startOnb(){onb.classList.remove("hidden");$("oUser").value=prof.user||"";oUEd=!!prof.user;$("oFirst").value=prof.name||"";$("oLast").value=prof.last||"";showStep(0)}
 function showStep(i){step=i;

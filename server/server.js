@@ -108,6 +108,10 @@ async function dbInit() {
     create table if not exists sessions(
       token_hash text primary key, user_id text not null references users(id) on delete cascade,
       created_at timestamptz not null default now(), last_seen timestamptz not null default now());
+    create table if not exists restores(
+      token_hash text primary key, user_id text not null references users(id) on delete cascade,
+      created_at timestamptz not null default now(), last_used timestamptz not null default now());
+    create index if not exists restores_user on restores(user_id);
     create table if not exists codes(
       target text primary key, code_hash text not null, expires_at timestamptz not null, tries integer not null default 0);
     create table if not exists items(
@@ -125,7 +129,7 @@ let socialRoute = null;
 
 /* ---------- codes (e-mail / SMS) ---------- */
 async function deliver(kind, to, code) {
-  const text = code + " ist dein LOOK GOOD Code. Teile ihn mit niemandem. / " + code + " is your LOOK GOOD code. Don't share it.";
+  let text = code + " ist dein LOOK GOOD Code. Teile ihn mit niemandem. / " + code + " is your LOOK GOOD code. Don't share it.";
   if (kind === "email" && MAIL_OK) {
     const r = await fetch("https://api.resend.com/emails", { method: "POST",
       headers: { Authorization: "Bearer " + ENV.RESEND_API_KEY, "Content-Type": "application/json" },
@@ -134,6 +138,8 @@ async function deliver(kind, to, code) {
     return true;
   }
   if (kind === "sms" && SMS_OK) {
+    const host = String(ENV.PUBLIC_HOST || ENV.RENDER_EXTERNAL_HOSTNAME || "").replace(/[^\w.-]/g, "");
+    if (host) text = code + " ist dein LOOK GOOD Code. Teile ihn mit niemandem.\n\n@" + host + " #" + code;
     const r = await fetch("https://api.twilio.com/2010-04-01/Accounts/" + ENV.TWILIO_SID + "/Messages.json", { method: "POST",
       headers: { Authorization: "Basic " + Buffer.from(ENV.TWILIO_SID + ":" + ENV.TWILIO_TOKEN).toString("base64"), "Content-Type": "application/x-www-form-urlencoded" },
       body: new URLSearchParams({ To: to, From: ENV.TWILIO_FROM, Body: text }) });
@@ -238,8 +244,41 @@ async function userOf(req) {
   if (!m) return null;
   if (m[1].length > 100) return null;
   const r = await q(`update sessions set last_seen = now() where token_hash = $1
-      and last_seen > now() - interval '60 days' and created_at > now() - interval '365 days' returning user_id`, [sha(m[1])]);
+      and last_seen > now() - interval '365 days' and created_at > now() - interval '730 days' returning user_id`, [sha(m[1])]);
   return r.rows[0] ? { uid: r.rows[0].user_id, th: sha(m[1]) } : null;
+}
+
+/* ---------- angemeldet bleiben (21.12.2026) ----------
+   Nach jeder Anmeldung bekommt das Gerät ein Merk-Cookie (HttpOnly = für Skripte unsichtbar, SameSite=Strict, nur für /api/auth).
+   Löscht Safari nach 7 Tagen den Website-Speicher oder fehlt das Zugangs-Token, holt die App damit still eine neue Sitzung –
+   man bleibt angemeldet, bis man sich selbst abmeldet. Abmelden, Konto löschen und Passwort ändern machen das Cookie ungültig. */
+const RT_DAYS = 400;
+function cookieOf(req, name) {
+  for (const part of String(req.headers.cookie || "").split(";")) { const i = part.indexOf("="); if (i > 0 && part.slice(0, i).trim() === name) return part.slice(i + 1).trim(); }
+  return "";
+}
+function httpsReq(req) { return req.headers["x-forwarded-proto"] === "https" || !!ENV.RENDER || ENV.FORCE_HTTPS === "1"; }
+function rtCookie(req, val, maxAge) { return "lg_rt=" + val + "; Path=/api/auth; Max-Age=" + maxAge + "; HttpOnly; SameSite=Strict" + (httpsReq(req) ? "; Secure" : ""); }
+async function rtFind(req) {
+  const t = cookieOf(req, "lg_rt");
+  if (!/^[\w-]{40,60}$/.test(t)) return null;
+  const r = await q(`update restores set last_used = now() where token_hash = $1 and last_used > now() - make_interval(days => $2) returning user_id`, [sha(t), RT_DAYS]);
+  return r.rows[0] ? { uid: r.rows[0].user_id, th: sha(t), t } : null;
+}
+async function giveRestore(req, res, uid) {
+  const old = await rtFind(req);
+  let t = old && old.uid === uid ? old.t : "";
+  if (!t) {
+    if (old) await q("delete from restores where token_hash = $1", [old.th]);
+    t = crypto.randomBytes(32).toString("base64url");
+    await q("insert into restores(token_hash, user_id) values($1,$2)", [sha(t), uid]);
+  }
+  res.setHeader("Set-Cookie", rtCookie(req, t, RT_DAYS * 86400));
+}
+async function dropRestore(req, res) {
+  const t = cookieOf(req, "lg_rt");
+  if (t) await q("delete from restores where token_hash = $1", [sha(t)]);
+  res.setHeader("Set-Cookie", rtCookie(req, "", 0));
 }
 
 /* ---------- account routes ---------- */
@@ -250,8 +289,16 @@ async function api(req, res, url) {
   const M = req.method;
   const b = M === "GET" || M === "DELETE" ? {} : await json(req);
   if (b === null) return send(res, 400, { error: "bad_request" });
+  const sendA = async (r2, code, obj) => { if (code === 200 && obj && obj.token && obj.uid) { try { await giveRestore(req, r2, obj.uid); } catch (e) { console.error("restore", e.message); } } return send(r2, code, obj); };
   try {
-    if (url.startsWith("/api/passkey")) return passkey.route({ req, res, url, M, b, q, send, session, payload, newId, userOf, limited, ip });
+    if (url.startsWith("/api/passkey")) return passkey.route({ req, res, url, M, b, q, send: sendA, session, payload, newId, userOf, limited, ip });
+    // Angemeldet bleiben: neue Sitzung über das Merk-Cookie (kein Passwort, kein Code)
+    if (M === "POST" && url === "/api/auth/restore") {
+      const r = await rtFind(req);
+      if (!r) { if (cookieOf(req, "lg_rt")) res.setHeader("Set-Cookie", rtCookie(req, "", 0)); return send(res, 401, { error: "no_restore" }); }
+      secLog("restore", { uid: r.uid, ip });
+      return sendA(res, 200, await payload(r.uid, await session(r.uid)));
+    }
     // Is this e-mail / number / Apple ID already in use?
     if (M === "POST" && url === "/api/auth/check") {
       const id = await identity(b), o = await ownerOf(id.key);
@@ -277,7 +324,7 @@ async function api(req, res, url) {
         try { await q("insert into identities(key, user_id) values($1,$2)", [id.key, uid]); }
         catch { await q("delete from users where id = $1", [uid]); return send(res, 409, { error: "exists" }); }
         if (id.email && id.key !== "mail:" + id.email) await q("insert into identities(key, user_id, kind) values($1,$2,'email') on conflict do nothing", ["mail:" + id.email, uid]);
-        return send(res, 200, await payload(uid, await session(uid)));
+        return sendA(res, 200, await payload(uid, await session(uid)));
       }
       if (b.mode === "login") {
         if (!o) return send(res, 404, { error: "no_account" });
@@ -288,7 +335,7 @@ async function api(req, res, url) {
         }
         if (b.method === "phone" && !(await useCode(id.target, b.code))) { failed("code", id.target, ip); return send(res, 401, { error: "bad_code" }); }
         secLog("login", { uid: o.id, method: b.method, ip });
-        return send(res, 200, await payload(o.id, await session(o.id)));
+        return sendA(res, 200, await payload(o.id, await session(o.id)));
       }
       return send(res, 400, { error: "bad_mode" });
     }
@@ -301,12 +348,15 @@ async function api(req, res, url) {
       await q("update users set pw_hash = $1 where id = $2", [pwHash(b.password), o.id]);
       secLog("password_reset", { uid: o.id, ip });
       await q("delete from sessions where user_id = $1", [o.id]);
-      return send(res, 200, await payload(o.id, await session(o.id)));
+      await q("delete from restores where user_id = $1", [o.id]);
+      return sendA(res, 200, await payload(o.id, await session(o.id)));
     }
 
     const me = await userOf(req);
     if (!me) return send(res, 401, { error: "login_required" });
-    if (M === "POST" && url === "/api/auth/logout") { await q("delete from sessions where token_hash = $1", [me.th]); return send(res, 200, { ok: true }); }
+    if (M === "POST" && url === "/api/auth/logout") { await q("delete from sessions where token_hash = $1", [me.th]); await dropRestore(req, res); return send(res, 200, { ok: true }); }
+    // ältere Anmeldungen (vor dem Merk-Cookie) bekommen es beim nächsten Start
+    if (M === "POST" && url === "/api/auth/remember") { await giveRestore(req, res, me.uid); return send(res, 200, { ok: true }); }
     if (M === "GET" && url === "/api/me") return send(res, 200, await payload(me.uid));
     if (M === "PUT" && url === "/api/me/data") {
       if (!b.data || typeof b.data !== "object") return send(res, 400, { error: "bad_data" });
@@ -349,13 +399,15 @@ async function api(req, res, url) {
       await q("update users set pw_hash = $1 where id = $2", [pwHash(b.password), me.uid]);
       // neues Passwort: alle anderen Geräte werden abgemeldet (dieses bleibt angemeldet)
       await q("delete from sessions where user_id = $1 and token_hash <> $2", [me.uid, me.th]);
+      await q("delete from restores where user_id = $1", [me.uid]);
+      await giveRestore(req, res, me.uid);
       secLog("password_changed", { uid: me.uid, ip });
       return send(res, 200, { ok: true });
     }
     if (url.startsWith("/api/tryon")) { if (limited("try:" + me.uid, 6, 60e3)) return send(res, 429, { error: "slow_down" }); if (await tryon.route(q, req, res, url, M, b, me, send)) return; }
     if (!socialRoute) socialRoute = social.makeRoute(q, send, limited);
     if (await socialRoute(req, res, url, M, b, me)) return;
-    if (M === "DELETE" && url === "/api/me") { await q("delete from users where id = $1", [me.uid]); return send(res, 200, { ok: true }); }
+    if (M === "DELETE" && url === "/api/me") { await dropRestore(req, res); await q("delete from users where id = $1", [me.uid]); return send(res, 200, { ok: true }); }
     return send(res, 404, { error: "not_found" });
   } catch (e) {
     if (e && e.code && e.error) return send(res, e.code, { error: e.error });
@@ -432,7 +484,7 @@ async function chat(req, res) {
 
 /* ---------- start ---------- */
 /* Sicherheits-Header für jede Antwort (Schutz gegen fremde Skripte, Einbetten in fremde Seiten, MIME-Tricks) */
-const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style",
+const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://appleid.cdn-apple.com", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style",
   "font-src 'self' https://fonts.gstatic.com data:", "img-src 'self' data: blob: https:", "media-src 'self' data: blob:",
   "connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://photon.komoot.io https://images.unsplash.com https://accounts.google.com https://www.googleapis.com https://appleid.apple.com",
   "frame-src https://accounts.google.com https://appleid.apple.com", "worker-src 'self' blob:", "manifest-src 'self'",
@@ -456,7 +508,7 @@ const server = http.createServer((req, res) => {
   }
   if (!/^(GET|POST|PUT|DELETE|HEAD)$/.test(req.method)) return send(res, 405, { error: "method" });
   if (req.method === "GET" && url === "/api/health")
-    return send(res, 200, { ok: true, chat: !!(KEY || GKEY), db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), google: ENV.GOOGLE_CLIENT_ID || null, apple: !!ENV.APPLE_CLIENT_ID, passkey: true, codeTtl: CODE_TTL, strict: STRICT });
+    return send(res, 200, { ok: true, chat: !!(KEY || GKEY), db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), google: ENV.GOOGLE_CLIENT_ID || null, apple: ENV.APPLE_CLIENT_ID || null, appleRedirect: ENV.APPLE_REDIRECT_URI || null, passkey: true, codeTtl: CODE_TTL, strict: STRICT });
   if (req.method === "POST" && url === "/api/chat") return chat(req, res);
   if (url.startsWith("/api/")) return api(req, res, url).catch(e => { console.error(e); send(res, 500, { error: "server" }); });
   // App-Dateien für den Home-Bildschirm (Symbol, Manifest) und Benachrichtigungen (Service Worker)
