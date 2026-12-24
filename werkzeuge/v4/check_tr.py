@@ -49,7 +49,8 @@ def ui(t):
 skip = set(json.load(open(os.path.join(HERE, 'skip_tr.json'), encoding='utf-8'))) if os.path.exists(os.path.join(HERE, 'skip_tr.json')) else set()
 miss = []
 for f in sorted(glob.glob(os.path.join(HERE, 'v4_*.js'))):
-    for t in lits(open(f, encoding='utf-8').read()):
+    src = re.sub(r'/\*notr\*/.*?/\*/notr\*/', '', open(f, encoding='utf-8').read(), flags=re.S)
+    for t in lits(src):
         if ui(t) and t not in keys and t not in skip and t not in miss: miss.append(t)
 print(json.dumps(miss, ensure_ascii=False, indent=0))
 print(len(miss), 'fehlen', file=sys.stderr)

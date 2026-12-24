@@ -69,3 +69,30 @@ must('''}).catch(function(){TRY.busy=false;stBusy("");wdPhotoShow();say("Keine V
 /* Teil fotografieren und gleich anprobieren */''')
 must('if(!j.cached)say("Fertig angezogen. Wisch zum Drehen.");return}', 'return}')
 must('tGet(tryKey()).then(function(x){if(!x)tryOn()})}', 'tGet(tryKey()).then(function(x){if(!x&&tryReady())tryOn();else if(!x)tryNote()})}')
+
+# ---- Paket 4: Home/Wetter, Städte, Uhrzeit ----
+must('[["wind",tr("Wind")+" "+Math.round(cur.wind_speed_10m)+" km/h"],["drop",tr("Feuchte")+',
+     '[["wind",tr("Wind")+" "+Math.round(cur.wind_speed_10m)+" km/h"],["drop",tr("Luftfeuchte")+')
+must('H.appendChild(slot(j===0?"Jetzt":t.slice(11,16),wmo(d.hourly.weather_code[i0+j],isD).i,Math.round(d.hourly.temperature_2m[i0+j])+"°",j===0?"now1":""))',
+     'H.appendChild(slot(j===0?"Jetzt":hourLbl(t),wmo(j===0?cur.weather_code:d.hourly.weather_code[i0+j],j===0?day:isD).i,Math.round(j===0?cur.temperature_2m:d.hourly.temperature_2m[i0+j])+"°",j===0?"now1":""))')
+must('r.appendChild(el("b","",["Heute","Morgen","Übermorgen"][n]));', 'r.appendChild(el("b","",dayLbl(x,n)));')
+must('["Heute","Morgen","Übermorgen"].forEach(function(n){var r=el("div","day");r.appendChild(el("b","",n));',
+     '[0,1,2].forEach(function(q){var n=dayLbl(new Date(Date.now()+q*864e5).toISOString().slice(0,10),q);var r=el("div","day");r.appendChild(el("b","",n));')
+must('$("cName").textContent=c.n;$("cReg").textContent=c.region||"";', '$("cName").textContent=cityName(c);$("cReg").textContent=cityRegion(c);')
+must('tipsRender("Schön, dass du da bist 😉",care());return}', 'tipsRender(err?"Das Wetter ist gerade nicht erreichbar.":"Gleich siehst du, was heute zum Wetter passt.","");return}')
+must('tipsRender(wtips(d,cur,w,day,i0),care())}', 'tipsRender(wtips(d,cur,w,day,i0),wtip2(d))}')
+must('b=el("button","",x.n);b.type="button";b.setAttribute("aria-pressed",String(n===sel));', 'b=el("button","",cityName(x));b.type="button";b.setAttribute("aria-pressed",String(n===sel));')
+must('rx.setAttribute("aria-label",tr("Stadt entfernen")+": "+x.n);rx.onclick=function(e){e.stopPropagation();cities.splice(n,1);if(sel>=cities.length)sel=Math.max(0,cities.length-1);else if(n<sel)sel--;save();render()};',
+     'rx.setAttribute("aria-label",tr("Stadt entfernen")+": "+cityName(x));rx.onclick=function(e){e.stopPropagation();cityRemove(n)};')
+must('if(cities.length){var rm=el("button","btn",tr("Stadt entfernen")+": "+cities[sel].n);rm.type="button";rm.onclick=function(){cities.splice(sel,1);sel=0;save();closeSheet();render()};panel.appendChild(rm)}',
+     'if(cities.length){var rm=el("button","btn",tr("Stadt entfernen")+": "+cityName(cities[sel]));rm.type="button";rm.onclick=function(){cityRemove(sel)};panel.appendChild(rm)}')
+must('list.forEach(function(x){var b=el("button","btn",x.n+(x.region?" – "+x.region:""));', 'list.forEach(function(x){var b=el("button","btn",cityName(x)+(cityRegion(x)?" – "+cityRegion(x):""));')
+must('out.push({n:p.name,region:[p.state,p.country].filter(Boolean).join(", "),lat:g[1],lon:g[0]})',
+     'out.push({n:p.name,region:[p.state,p.country].filter(Boolean).join(", "),lat:g[1],lon:g[0],cc:String(p.countrycode||"").toUpperCase(),adm:p.state||"",al:pl()})')
+must('return(j.results||[]).map(function(x){return{n:x.name,region:[x.admin1,x.country].filter(Boolean).join(", "),lat:x.latitude,lon:x.longitude}})',
+     'return(j.results||[]).map(function(x){return{n:x.name,region:[x.admin1,x.country].filter(Boolean).join(", "),lat:x.latitude,lon:x.longitude,cc:String(x.country_code||"").toUpperCase(),adm:x.admin1||"",al:LC[li()]}})')
+must('return a.sort(byName).concat(b.sort(byName)).slice(0,10)}', 'return a.concat(b).slice(0,10)}')
+must('{i:"bell",t:"Tägliche Wetter-Nachricht",s:"Morgens ein kurzer Hinweis",sw:"nW"},', '')
+must('<div class="glass"><h3>Heute, morgen, übermorgen</h3>', '<div class="glass"><h3>Nächste 3 Tage</h3>')
+must('w.toLocaleTimeString(LC[li()]||"en",{hour:"2-digit",minute:"2-digit"})', 'w.toLocaleTimeString(LC[li()]||"en",hFmt(LC[li()]||"en"))')
+must('function soTime(t){return new Date(t).toLocaleTimeString(SOL[li()]||undefined,{hour:"2-digit",minute:"2-digit"})}', 'function soTime(t){return new Date(t).toLocaleTimeString(SOL[li()]||undefined,hFmt(SOL[li()]))}')

@@ -1,0 +1,263 @@
+{
+"Luftfeuchte": [
+"Humidity",
+"Humidité",
+"Humedad",
+"Humidade",
+"الرطوبة",
+"नमी",
+"湿度"
+],
+"Nächste 3 Tage": [
+"Next 3 days",
+"3 prochains jours",
+"Próximos 3 días",
+"Próximos 3 dias",
+"الأيام الثلاثة القادمة",
+"अगले 3 दिन",
+"未来 3 天"
+],
+"Das Wetter ist gerade nicht erreichbar.": [
+"The weather can't be loaded right now.",
+"La météo n'est pas disponible pour le moment.",
+"El tiempo no está disponible ahora.",
+"A meteorologia não está disponível agora.",
+"تعذّر تحميل الطقس الآن.",
+"मौसम अभी लोड नहीं हो पा रहा है।",
+"暂时无法加载天气。"
+],
+"Gleich siehst du, was heute zum Wetter passt.": [
+"In a moment you'll see what suits today's weather.",
+"Dans un instant, tu verras ce qui convient à la météo du jour.",
+"En un momento verás qué va bien con el tiempo de hoy.",
+"Daqui a pouco vês o que combina com o tempo de hoje.",
+"بعد لحظة سترى ما يناسب طقس اليوم.",
+"एक पल में आप देखेंगे कि आज के मौसम के लिए क्या सही है।",
+"稍后你将看到适合今天天气的穿搭。"
+],
+"# entfernen?": [
+"Remove #?",
+"Supprimer # ?",
+"¿Quitar #?",
+"Remover #?",
+"إزالة #؟",
+"# हटाएँ?",
+"移除 #？"
+],
+"Gewitter angesagt. Eine wasserfeste Jacke und ein Plan für drinnen sind heute sinnvoll.": [
+"Thunderstorms expected. A waterproof jacket and an indoor plan make sense today.",
+"Orages annoncés. Une veste imperméable et un plan à l'intérieur sont une bonne idée aujourd'hui.",
+"Se esperan tormentas. Hoy conviene una chaqueta impermeable y un plan bajo techo.",
+"Trovoada prevista. Hoje faz sentido um casaco impermeável e um plano dentro de casa.",
+"عواصف رعدية متوقعة. سترة مقاومة للماء وخطة داخلية فكرة جيدة اليوم.",
+"आज आंधी-तूफ़ान की संभावना है। वॉटरप्रूफ़ जैकेट और घर के अंदर का प्लान ठीक रहेगा।",
+"预计有雷暴。今天适合穿防水外套，并安排室内活动。"
+],
+"Es regnet. Eine wasserfeste Jacke und geschlossene Schuhe sind heute die richtige Wahl.": [
+"It's raining. A waterproof jacket and closed shoes are the right choice today.",
+"Il pleut. Une veste imperméable et des chaussures fermées sont le bon choix aujourd'hui.",
+"Está lloviendo. Hoy lo acertado es una chaqueta impermeable y calzado cerrado.",
+"Está a chover. Um casaco impermeável e sapatos fechados são a escolha certa hoje.",
+"إنها تمطر. سترة مقاومة للماء وحذاء مغلق هما الخيار الصحيح اليوم.",
+"बारिश हो रही है। आज वॉटरप्रूफ़ जैकेट और बंद जूते सही रहेंगे।",
+"正在下雨。今天适合穿防水外套和包头鞋。"
+],
+"Ab # wird Regen erwartet. Nimm eine wasserfeste Jacke mit.": [
+"Rain is expected from #. Take a waterproof jacket.",
+"De la pluie est attendue à partir de #. Prends une veste imperméable.",
+"Se espera lluvia a partir de las #. Llévate una chaqueta impermeable.",
+"Espera-se chuva a partir das #. Leva um casaco impermeável.",
+"يُتوقع المطر ابتداءً من #. خذ معك سترة مقاومة للماء.",
+"# से बारिश की उम्मीद है। वॉटरप्रूफ़ जैकेट साथ रखें।",
+"预计 # 起有雨。带上防水外套。"
+],
+"Es schneit. Warme Schichten und Schuhe mit gutem Profil sind heute wichtig.": [
+"It's snowing. Warm layers and shoes with good grip matter today.",
+"Il neige. Des couches chaudes et des chaussures qui accrochent bien sont importantes aujourd'hui.",
+"Está nevando. Hoy son importantes las capas de abrigo y un calzado con buen agarre.",
+"Está a nevar. Camadas quentes e sapatos com boa aderência são importantes hoje.",
+"إنها تثلج. الطبقات الدافئة والأحذية ذات النعل المانع للانزلاق مهمة اليوم.",
+"बर्फ़ गिर रही है। आज गर्म परतें और अच्छी पकड़ वाले जूते ज़रूरी हैं।",
+"正在下雪。今天要注意多层保暖，并穿防滑的鞋。"
+],
+"Kräftiger Wind. Eine winddichte Jacke ist heute die beste Wahl.": [
+"Strong wind. A windproof jacket is the best choice today.",
+"Vent fort. Une veste coupe-vent est le meilleur choix aujourd'hui.",
+"Viento fuerte. Hoy lo mejor es una chaqueta cortavientos.",
+"Vento forte. Um casaco corta-vento é a melhor escolha hoje.",
+"رياح قوية. سترة مقاومة للرياح هي الخيار الأفضل اليوم.",
+"तेज़ हवा। आज विंडप्रूफ़ जैकेट सबसे अच्छा विकल्प है।",
+"风很大。今天最好穿防风外套。"
+],
+"Sehr warm heute. Leichte, helle Stoffe wie Leinen oder Baumwolle sind angenehm.": [
+"Very warm today. Light, pale fabrics like linen or cotton feel best.",
+"Très chaud aujourd'hui. Des tissus légers et clairs comme le lin ou le coton sont agréables.",
+"Hace mucho calor hoy. Los tejidos ligeros y claros como el lino o el algodón son agradables.",
+"Muito calor hoje. Tecidos leves e claros como linho ou algodão são agradáveis.",
+"الجو حار جدًا اليوم. الأقمشة الخفيفة والفاتحة مثل الكتان أو القطن مريحة.",
+"आज बहुत गर्मी है। लिनन या कॉटन जैसे हल्के, हल्के रंग के कपड़े आरामदायक रहेंगे।",
+"今天很热。亚麻或棉等轻薄浅色面料最舒适。"
+],
+"Frost heute. Warme Schichten, Mütze und Handschuhe halten dich warm.": [
+"Frost today. Warm layers, a hat and gloves will keep you warm.",
+"Gel aujourd'hui. Des couches chaudes, un bonnet et des gants te garderont au chaud.",
+"Hoy hiela. Capas de abrigo, gorro y guantes te mantendrán caliente.",
+"Geada hoje. Camadas quentes, gorro e luvas mantêm-te quente.",
+"صقيع اليوم. الطبقات الدافئة والقبعة والقفازات ستبقيك دافئًا.",
+"आज पाला है। गर्म परतें, टोपी और दस्ताने आपको गर्म रखेंगे।",
+"今天有霜冻。多层保暖、帽子和手套能让你保持温暖。"
+],
+"Kalt heute. Eine warme Jacke und eine zusätzliche Schicht sind sinnvoll.": [
+"Cold today. A warm jacket and an extra layer make sense.",
+"Froid aujourd'hui. Une veste chaude et une couche en plus sont une bonne idée.",
+"Hace frío hoy. Conviene una chaqueta abrigada y una capa extra.",
+"Frio hoje. Um casaco quente e uma camada extra fazem sentido.",
+"الجو بارد اليوم. سترة دافئة وطبقة إضافية فكرة جيدة.",
+"आज ठंड है। गर्म जैकेट और एक अतिरिक्त परत ठीक रहेगी।",
+"今天很冷。穿件保暖外套，再多加一层。"
+],
+"Morgens kühl, später deutlich wärmer. Zieh dich in Schichten an.": [
+"Cool in the morning, much warmer later. Dress in layers.",
+"Frais le matin, nettement plus chaud ensuite. Habille-toi en couches.",
+"Fresco por la mañana, mucho más cálido después. Vístete por capas.",
+"Fresco de manhã, bem mais quente depois. Veste-te em camadas.",
+"بارد صباحًا وأدفأ بكثير لاحقًا. ارتدِ ملابس على طبقات.",
+"सुबह ठंडक, बाद में काफ़ी गर्मी। परतों में कपड़े पहनें।",
+"早上凉，之后明显变暖。建议分层穿搭。"
+],
+"Starke Sonne heute. Sonnenbrille und Sonnenschutz gehören dazu.": [
+"Strong sun today. Sunglasses and sun protection are a must.",
+"Soleil fort aujourd'hui. Lunettes de soleil et protection solaire indispensables.",
+"Sol intenso hoy. Gafas de sol y protección solar imprescindibles.",
+"Sol forte hoje. Óculos de sol e protetor solar são indispensáveis.",
+"شمس قوية اليوم. النظارات الشمسية والواقي من الشمس ضروريان.",
+"आज तेज़ धूप है। धूप का चश्मा और सनस्क्रीन ज़रूरी हैं।",
+"今天阳光强烈。太阳镜和防晒必不可少。"
+],
+"Mild heute. Ein Pullover oder eine leichte Jacke reichen.": [
+"Mild today. A jumper or a light jacket is enough.",
+"Doux aujourd'hui. Un pull ou une veste légère suffisent.",
+"Templado hoy. Basta con un jersey o una chaqueta ligera.",
+"Ameno hoje. Uma camisola ou um casaco leve chegam.",
+"الجو معتدل اليوم. تكفي كنزة أو سترة خفيفة.",
+"आज मौसम सुहाना है। स्वेटर या हल्की जैकेट काफ़ी है।",
+"今天温和。一件毛衣或薄外套就够了。"
+],
+"Angenehm warm. Ein leichtes Outfit passt heute gut.": [
+"Pleasantly warm. A light outfit works well today.",
+"Agréablement chaud. Une tenue légère convient bien aujourd'hui.",
+"Agradablemente cálido. Hoy va bien un outfit ligero.",
+"Agradavelmente quente. Um visual leve fica bem hoje.",
+"دافئ ولطيف. إطلالة خفيفة تناسب اليوم.",
+"सुहानी गर्मी। आज हल्का आउटफ़िट अच्छा रहेगा।",
+"温暖宜人。今天适合轻便的穿搭。"
+],
+"Morgen # bis #°, Regen wahrscheinlich.": [
+"Tomorrow # to #°, rain likely.",
+"Demain # à #°, pluie probable.",
+"Mañana de # a #°, probable lluvia.",
+"Amanhã # a #°, chuva provável.",
+"غدًا من # إلى #°، والمطر مرجّح.",
+"कल # से #°, बारिश की संभावना।",
+"明天 # 至 #°，可能有雨。"
+],
+"Morgen # bis #°.": [
+"Tomorrow # to #°.",
+"Demain # à #°.",
+"Mañana de # a #°.",
+"Amanhã # a #°.",
+"غدًا من # إلى #°.",
+"कल # से #°।",
+"明天 # 至 #°。"
+],
+"Mitteilungen erlauben": [
+"Allow notifications",
+"Autoriser les notifications",
+"Permitir notificaciones",
+"Permitir notificações",
+"السماح بالإشعارات",
+"सूचनाएँ अनुमति दें",
+"允许通知"
+],
+"Jetzt nicht": [
+"Not now",
+"Pas maintenant",
+"Ahora no",
+"Agora não",
+"ليس الآن",
+"अभी नहीं",
+"暂不"
+],
+"Wie soll deine App aussehen?": [
+"How should your app look?",
+"À quoi doit ressembler ton app ?",
+"¿Cómo quieres que se vea tu app?",
+"Como queres que a tua app fique?",
+"كيف تريد أن يبدو تطبيقك؟",
+"आपका ऐप कैसा दिखे?",
+"你希望应用是什么样子？"
+],
+"Du kannst es später in den Einstellungen ändern.": [
+"You can change it later in Settings.",
+"Tu pourras le modifier plus tard dans les réglages.",
+"Puedes cambiarlo después en Ajustes.",
+"Podes mudar isto mais tarde nas definições.",
+"يمكنك تغييره لاحقًا في الإعدادات.",
+"आप इसे बाद में सेटिंग्स में बदल सकते हैं।",
+"之后可以在设置中更改。"
+],
+"Wo bist du meistens?": [
+"Where are you most of the time?",
+"Où es-tu la plupart du temps ?",
+"¿Dónde estás la mayor parte del tiempo?",
+"Onde estás na maior parte do tempo?",
+"أين تكون في أغلب الأوقات؟",
+"आप ज़्यादातर कहाँ रहते हैं?",
+"你平时大多在哪里？"
+],
+"Dann zeigt dir LOOK GOOD das Wetter und was dazu passt.": [
+"LOOK GOOD will then show you the weather and what suits it.",
+"LOOK GOOD te montrera alors la météo et ce qui va avec.",
+"Así LOOK GOOD te mostrará el tiempo y lo que le va bien.",
+"Assim o LOOK GOOD mostra-te o tempo e o que combina com ele.",
+"عندها يعرض لك LOOK GOOD الطقس وما يناسبه.",
+"तब LOOK GOOD आपको मौसम और उसके हिसाब से कपड़े दिखाएगा।",
+"LOOK GOOD 会为你显示天气以及适合的穿搭。"
+],
+"Wähle deine Figur": [
+"Choose your character",
+"Choisis ton personnage",
+"Elige tu personaje",
+"Escolhe a tua personagem",
+"اختر شخصيتك",
+"अपना कैरेक्टर चुनें",
+"选择你的人物"
+],
+"Ihr ziehst du deine Kleidung an. Du kannst sie jederzeit wechseln.": [
+"Your clothes are tried on this character. You can change it any time.",
+"C'est sur ce personnage que tu essaies tes vêtements. Tu peux le changer à tout moment.",
+"En este personaje te pruebas tu ropa. Puedes cambiarlo cuando quieras.",
+"É nesta personagem que experimentas a tua roupa. Podes mudá-la a qualquer momento.",
+"على هذه الشخصية تجرب ملابسك. يمكنك تغييرها في أي وقت.",
+"इसी कैरेक्टर पर आप अपने कपड़े आज़माते हैं। आप इसे कभी भी बदल सकते हैं।",
+"你的衣服会穿在这个人物上，可随时更换。"
+],
+"Keine Nachricht verpassen": [
+"Never miss a message",
+"Ne manque aucun message",
+"No te pierdas ningún mensaje",
+"Não percas nenhuma mensagem",
+"لا تفوّت أي رسالة",
+"कोई मैसेज न छूटे",
+"不错过任何消息"
+],
+"LOOK GOOD meldet sich nur, wenn dir jemand schreibt oder dich als Freund hinzufügt.": [
+"LOOK GOOD only notifies you when someone messages you or adds you as a friend.",
+"LOOK GOOD te prévient seulement quand quelqu'un t'écrit ou t'ajoute en ami.",
+"LOOK GOOD solo te avisa cuando alguien te escribe o te añade como amigo.",
+"O LOOK GOOD só te avisa quando alguém te escreve ou te adiciona como amigo.",
+"يرسل لك LOOK GOOD إشعارًا فقط عندما يراسلك أحد أو يضيفك صديقًا.",
+"LOOK GOOD आपको सिर्फ़ तब सूचना देता है जब कोई आपको मैसेज करे या दोस्त के रूप में जोड़े।",
+"只有在有人给你发消息或添加你为好友时，LOOK GOOD 才会通知你。"
+]
+}
