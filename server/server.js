@@ -26,6 +26,7 @@ const crypto = require("crypto");
 const social = require("./social");
 const tryon = require("./tryon");
 const passkey = require("./passkey");
+const account = require("./account");
 
 const ENV = process.env;
 const PORT = ENV.PORT || 3000;
@@ -122,6 +123,7 @@ async function dbInit() {
       info jsonb not null default '{}', created_at timestamptz not null default now());`);
   await social.init(q);
   await passkey.init(q);
+  await account.init(q);
   await tryon.init(q);
   setInterval(() => social.cleanup(q).catch(e => console.error("cleanup", e.message)), 3600e3).unref();
   setInterval(() => social.streakTick(q).catch(e => console.error("streak", e.message)), 900e3).unref();
@@ -309,13 +311,14 @@ async function rtFind(req) {
   const r = await q(`update restores set last_used = now() where token_hash = $1 and last_used > now() - make_interval(days => $2) returning user_id`, [sha(t), RT_DAYS]);
   return r.rows[0] ? { uid: r.rows[0].user_id, th: sha(t), t } : null;
 }
-async function giveRestore(req, res, uid) {
+async function giveRestore(req, res, uid, th) {
   const old = await rtFind(req);
   let t = old && old.uid === uid ? old.t : "";
+  if (t && th) await q("update restores set th = $1 where token_hash = $2", [th, sha(t)]);
   if (!t) {
     if (old) await q("delete from restores where token_hash = $1", [old.th]);
     t = crypto.randomBytes(32).toString("base64url");
-    await q("insert into restores(token_hash, user_id) values($1,$2)", [sha(t), uid]);
+    await q("insert into restores(token_hash, user_id, th) values($1,$2,$3)", [sha(t), uid, th || null]);
   }
   res.setHeader("Set-Cookie", rtCookie(req, t, RT_DAYS * 86400));
 }
@@ -333,7 +336,13 @@ async function api(req, res, url) {
   const M = req.method;
   const b = M === "GET" || M === "DELETE" ? {} : await json(req);
   if (b === null) return send(res, 400, { error: "bad_request" });
-  const sendA = async (r2, code, obj) => { if (code === 200 && obj && obj.token && obj.uid) { try { await giveRestore(req, r2, obj.uid); } catch (e) { console.error("restore", e.message); } } return send(r2, code, obj); };
+  const sendA = async (r2, code, obj) => {
+    if (code === 200 && obj && obj.token && obj.uid) {
+      try { await giveRestore(req, r2, obj.uid, sha(obj.token)); } catch (e) { console.error("restore", e.message); }
+      try { await account.afterLogin(q, req, obj.uid, sha(obj.token), url === "/api/auth/restore" ? "restore" : "login", social.pushTo); } catch (e) { console.error("afterLogin", e.message); }
+    }
+    return send(r2, code, obj);
+  };
   try {
     if (url.startsWith("/api/passkey")) return passkey.route({ req, res, url, M, b, q, send: sendA, session, payload, newId, userOf, limited, ip });
     // Angemeldet bleiben: neue Sitzung über das Merk-Cookie (kein Passwort, kein Code)
@@ -395,14 +404,18 @@ async function api(req, res, url) {
       secLog("password_reset", { uid: o.id, ip });
       await q("delete from sessions where user_id = $1", [o.id]);
       await q("delete from restores where user_id = $1", [o.id]);
+      await q("delete from push_subs where uid = $1", [o.id]);
       return sendA(res, 200, await payload(o.id, await session(o.id)));
     }
 
+    const AX = { q, req, res, url, M, b, send, limited, ip, ENV, identity, ownerOf, useCode, pushTo: social.pushTo };
+    if ((url === "/api/legal" || url === "/api/recovery") && await account.route(Object.assign({ me: null }, AX))) return;
     const me = await userOf(req);
     if (!me) return send(res, 401, { error: "login_required" });
-    if (M === "POST" && url === "/api/auth/logout") { await q("delete from sessions where token_hash = $1", [me.th]); await dropRestore(req, res); return send(res, 200, { ok: true }); }
+    if ((url.startsWith("/api/me/sessions") || url.startsWith("/api/me/alerts") || url.startsWith("/api/me/methods")) && await account.route(Object.assign({ me }, AX))) return;
+    if (M === "POST" && url === "/api/auth/logout") { await account.dropSession(q, me.uid, me.th); await dropRestore(req, res); return send(res, 200, { ok: true }); }
     // ältere Anmeldungen (vor dem Merk-Cookie) bekommen es beim nächsten Start
-    if (M === "POST" && url === "/api/auth/remember") { await giveRestore(req, res, me.uid); return send(res, 200, { ok: true }); }
+    if (M === "POST" && url === "/api/auth/remember") { await giveRestore(req, res, me.uid, me.th); return send(res, 200, { ok: true }); }
     if (M === "GET" && url === "/api/me") return send(res, 200, await payload(me.uid));
     if (M === "PUT" && url === "/api/me/data") {
       if (!b.data || typeof b.data !== "object") return send(res, 400, { error: "bad_data" });
@@ -446,7 +459,8 @@ async function api(req, res, url) {
       // neues Passwort: alle anderen Geräte werden abgemeldet (dieses bleibt angemeldet)
       await q("delete from sessions where user_id = $1 and token_hash <> $2", [me.uid, me.th]);
       await q("delete from restores where user_id = $1", [me.uid]);
-      await giveRestore(req, res, me.uid);
+      await q("delete from push_subs where uid = $1 and th is not null and th <> $2", [me.uid, me.th]);
+      await giveRestore(req, res, me.uid, me.th);
       secLog("password_changed", { uid: me.uid, ip });
       return send(res, 200, { ok: true });
     }
@@ -549,8 +563,8 @@ async function chat(req, res) {
 
 /* ---------- start ---------- */
 /* Sicherheits-Header für jede Antwort (Schutz gegen fremde Skripte, Einbetten in fremde Seiten, MIME-Tricks) */
-const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://appleid.cdn-apple.com", "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://accounts.google.com/gsi/style",
-  "font-src 'self' https://fonts.gstatic.com data:", "img-src 'self' data: blob: https:", "media-src 'self' data: blob:",
+const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://appleid.cdn-apple.com", "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
+  "font-src 'self' data:", "img-src 'self' data: blob: https:", "media-src 'self' data: blob:",
   "connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://photon.komoot.io https://images.unsplash.com https://accounts.google.com https://www.googleapis.com https://appleid.apple.com",
   "frame-src https://accounts.google.com https://appleid.apple.com", "worker-src 'self' blob:", "manifest-src 'self'",
   "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'"].join("; ");

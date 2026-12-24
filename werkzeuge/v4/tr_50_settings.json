@@ -1,0 +1,722 @@
+{
+"Einstellungen": [
+"Settings",
+"Réglages",
+"Ajustes",
+"Definições",
+"الإعدادات",
+"सेटिंग्स",
+"设置"
+],
+"Kein Zugriff mehr auf dein Konto?": [
+"Can't access your account?",
+"Tu n'as plus accès à ton compte ?",
+"¿Ya no puedes acceder a tu cuenta?",
+"Já não consegues aceder à tua conta?",
+"لا يمكنك الوصول إلى حسابك؟",
+"अपने अकाउंट तक नहीं पहुँच पा रहे?",
+"无法访问你的账号？"
+],
+"Telefon": [
+"Phone",
+"Téléphone",
+"Teléfono",
+"Telefone",
+"الهاتف",
+"फ़ोन",
+"手机"
+],
+"Anmeldemethoden, Geräte, deine Daten": [
+"Sign-in methods, devices, your data",
+"Méthodes de connexion, appareils, tes données",
+"Métodos de inicio de sesión, dispositivos, tus datos",
+"Métodos de início de sessão, dispositivos, os teus dados",
+"طرق تسجيل الدخول، الأجهزة، بياناتك",
+"लॉग-इन के तरीके, डिवाइस, तुम्हारा डेटा",
+"登录方式、设备、你的数据"
+],
+"Datenschutz und Sicherheit": [
+"Privacy and security",
+"Confidentialité et sécurité",
+"Privacidad y seguridad",
+"Privacidade e segurança",
+"الخصوصية والأمان",
+"गोपनीयता और सुरक्षा",
+"隐私与安全"
+],
+"Profil, blockierte Personen, Standort": [
+"Profile, blocked people, location",
+"Profil, personnes bloquées, position",
+"Perfil, personas bloqueadas, ubicación",
+"Perfil, pessoas bloqueadas, localização",
+"الملف الشخصي، المحظورون، الموقع",
+"प्रोफ़ाइल, ब्लॉक किए गए लोग, लोकेशन",
+"个人资料、已屏蔽的人、位置"
+],
+"Lesebestätigungen, Sende-Ton, Verlauf mit Mo": [
+"Read receipts, send sound, history with Mo",
+"Confirmations de lecture, son d'envoi, historique avec Mo",
+"Confirmaciones de lectura, sonido de envío, historial con Mo",
+"Confirmações de leitura, som de envio, histórico com Mo",
+"إشعارات القراءة، صوت الإرسال، السجل مع Mo",
+"रीड रसीद, भेजने की आवाज़, Mo के साथ इतिहास",
+"已读回执、发送提示音、与 Mo 的记录"
+],
+"Mitteilungen": [
+"Notifications",
+"Notifications",
+"Notificaciones",
+"Notificações",
+"الإشعارات",
+"सूचनाएँ",
+"通知"
+],
+"Nachrichten und Freundschaftsanfragen": [
+"Messages and friend requests",
+"Messages et demandes d'ami",
+"Mensajes y solicitudes de amistad",
+"Mensagens e pedidos de amizade",
+"الرسائل وطلبات الصداقة",
+"मैसेज और फ़्रेंड रिक्वेस्ट",
+"消息和好友请求"
+],
+"Frag Mo, Problem melden": [
+"Ask Mo, report a problem",
+"Demande à Mo, signale un problème",
+"Pregunta a Mo, informa de un problema",
+"Pergunta ao Mo, reporta um problema",
+"اسأل Mo، أبلغ عن مشكلة",
+"Mo से पूछो, समस्या बताओ",
+"问 Mo、报告问题"
+],
+"Rechtliches": [
+"Legal",
+"Mentions légales",
+"Información legal",
+"Informação legal",
+"المعلومات القانونية",
+"कानूनी जानकारी",
+"法律信息"
+],
+"Datenschutz, Nutzungsbedingungen, Impressum": [
+"Privacy, terms of use, legal notice",
+"Confidentialité, conditions d'utilisation, mentions légales",
+"Privacidad, términos de uso, aviso legal",
+"Privacidade, termos de utilização, aviso legal",
+"الخصوصية، شروط الاستخدام، بيانات الناشر",
+"गोपनीयता, उपयोग की शर्तें, कानूनी सूचना",
+"隐私、使用条款、法律声明"
+],
+"Anmeldemethoden": [
+"Sign-in methods",
+"Méthodes de connexion",
+"Métodos de inicio de sesión",
+"Métodos de início de sessão",
+"طرق تسجيل الدخول",
+"लॉग-इन के तरीके",
+"登录方式"
+],
+"Geräte": [
+"Devices",
+"Appareils",
+"Dispositivos",
+"Dispositivos",
+"الأجهزة",
+"डिवाइस",
+"设备"
+],
+"Wo du angemeldet bist": [
+"Where you're signed in",
+"Où tu es connecté",
+"Dónde has iniciado sesión",
+"Onde tens sessão iniciada",
+"أين سجّلت الدخول",
+"तुम कहाँ लॉग-इन हो",
+"你在哪些设备上登录"
+],
+"Endgültig, mit allen Daten": [
+"Permanently, with all data",
+"Définitivement, avec toutes les données",
+"Para siempre, con todos los datos",
+"Definitivamente, com todos os dados",
+"نهائيًا، مع كل البيانات",
+"हमेशा के लिए, सारे डेटा के साथ",
+"永久删除，包括所有数据"
+],
+"Lesebestätigungen": [
+"Read receipts",
+"Confirmations de lecture",
+"Confirmaciones de lectura",
+"Confirmações de leitura",
+"إشعارات القراءة",
+"रीड रसीद",
+"已读回执"
+],
+"Zeigt, wann ihr Nachrichten gelesen habt. Aus heißt: in beide Richtungen aus.": [
+"Shows when messages have been read. Off means off both ways.",
+"Indique quand les messages ont été lus. Désactivé, c'est dans les deux sens.",
+"Muestra cuándo se han leído los mensajes. Desactivado significa en ambos sentidos.",
+"Mostra quando as mensagens foram lidas. Desligado vale nos dois sentidos.",
+"تُظهر متى قُرئت الرسائل. الإيقاف يعني في الاتجاهين.",
+"दिखाता है कि मैसेज कब पढ़े गए। बंद करने पर दोनों तरफ़ बंद।",
+"显示消息何时被读过。关闭后双方都看不到。"
+],
+"Verlauf mit Mo": [
+"History with Mo",
+"Historique avec Mo",
+"Historial con Mo",
+"Histórico com Mo",
+"السجل مع Mo",
+"Mo के साथ इतिहास",
+"与 Mo 的记录"
+],
+"Wenn dir jemand schreibt oder dich hinzufügt": [
+"When someone messages or adds you",
+"Quand quelqu'un t'écrit ou t'ajoute",
+"Cuando alguien te escribe o te añade",
+"Quando alguém te escreve ou te adiciona",
+"عندما يراسلك أحد أو يضيفك",
+"जब कोई तुम्हें मैसेज करे या जोड़े",
+"有人给你发消息或添加你时"
+],
+"Auf dem iPhone kommen Mitteilungen nur, wenn LOOK GOOD auf dem Home-Bildschirm ist: Teilen → „Zum Home-Bildschirm“.": [
+"On iPhone, notifications only arrive when LOOK GOOD is on your Home Screen: Share → “Add to Home Screen”.",
+"Sur iPhone, les notifications n'arrivent que si LOOK GOOD est sur l'écran d'accueil : Partager → « Sur l'écran d'accueil ».",
+"En iPhone, las notificaciones solo llegan si LOOK GOOD está en la pantalla de inicio: Compartir → «Añadir a pantalla de inicio».",
+"No iPhone, as notificações só chegam se o LOOK GOOD estiver no ecrã principal: Partilhar → «Adicionar ao ecrã principal».",
+"على iPhone تصل الإشعارات فقط إذا كان LOOK GOOD على الشاشة الرئيسية: مشاركة ← «إضافة إلى الشاشة الرئيسية».",
+"iPhone पर सूचनाएँ तभी आती हैं जब LOOK GOOD होम स्क्रीन पर हो: शेयर → “होम स्क्रीन में जोड़ें”।",
+"在 iPhone 上，只有把 LOOK GOOD 添加到主屏幕后才能收到通知：分享 → “添加到主屏幕”。"
+],
+"Die ganze App wechselt sofort, auch Länder und Städte.": [
+"The whole app switches right away, including countries and cities.",
+"Toute l'app change tout de suite, y compris les pays et les villes.",
+"Toda la app cambia al instante, también países y ciudades.",
+"Toda a app muda de imediato, incluindo países e cidades.",
+"يتغيّر التطبيق كله فورًا، حتى أسماء الدول والمدن.",
+"पूरा ऐप तुरंत बदल जाता है, देश और शहर भी।",
+"整个应用会立即切换，包括国家和城市名称。"
+],
+"Frag Mo": [
+"Ask Mo",
+"Demande à Mo",
+"Pregunta a Mo",
+"Pergunta ao Mo",
+"اسأل Mo",
+"Mo से पूछो",
+"问 Mo"
+],
+"Mo kennt die App und hilft dir sofort": [
+"Mo knows the app and helps right away",
+"Mo connaît l'app et t'aide tout de suite",
+"Mo conoce la app y te ayuda al momento",
+"O Mo conhece a app e ajuda-te logo",
+"Mo يعرف التطبيق ويساعدك فورًا",
+"Mo ऐप को जानता है और तुरंत मदद करता है",
+"Mo 了解这个应用，马上帮你"
+],
+"Mit jeder verbundenen Methode meldest du dich im selben Konto an. Eine Methode bleibt immer verbunden.": [
+"Every connected method signs you in to the same account. At least one method always stays connected.",
+"Chaque méthode connectée t'ouvre le même compte. Au moins une méthode reste toujours connectée.",
+"Con cada método conectado entras en la misma cuenta. Siempre queda al menos un método conectado.",
+"Cada método ligado abre a mesma conta. Pelo menos um método fica sempre ligado.",
+"كل طريقة مرتبطة تفتح الحساب نفسه. تبقى طريقة واحدة على الأقل مرتبطة دائمًا.",
+"हर जुड़े तरीके से तुम उसी अकाउंट में लॉग-इन करते हो। कम से कम एक तरीका हमेशा जुड़ा रहता है।",
+"每种已关联的方式都会登录同一个账号。至少会保留一种方式。"
+],
+"Nicht verbunden": [
+"Not connected",
+"Non connecté",
+"No conectado",
+"Não ligado",
+"غير مرتبط",
+"जुड़ा नहीं",
+"未关联"
+],
+"Verbinden": [
+"Connect",
+"Connecter",
+"Conectar",
+"Ligar",
+"ربط",
+"जोड़ो",
+"关联"
+],
+"Nummer ändern": [
+"Change number",
+"Changer de numéro",
+"Cambiar número",
+"Mudar de número",
+"تغيير الرقم",
+"नंबर बदलो",
+"更换号码"
+],
+"ohne Passwort": [
+"no password",
+"sans mot de passe",
+"sin contraseña",
+"sem palavra-passe",
+"بدون كلمة مرور",
+"बिना पासवर्ड",
+"未设密码"
+],
+"Verbunden": [
+"Connected",
+"Connecté",
+"Conectado",
+"Ligado",
+"مرتبط",
+"जुड़ा है",
+"已关联"
+],
+"Eine entfernte Nummer oder E-Mail ist danach frei und kann für ein neues Konto genutzt werden.": [
+"A removed number or e-mail becomes free and can be used for a new account.",
+"Un numéro ou un e-mail retiré redevient libre et peut servir à un nouveau compte.",
+"Un número o correo quitado queda libre y se puede usar para una cuenta nueva.",
+"Um número ou e-mail removido fica livre e pode ser usado numa nova conta.",
+"الرقم أو البريد المُزال يصبح متاحًا ويمكن استخدامه لحساب جديد.",
+"हटाया गया नंबर या ईमेल फिर से खाली हो जाता है और नए अकाउंट में इस्तेमाल हो सकता है।",
+"移除的号码或邮箱会被释放，可以用来注册新账号。"
+],
+"Das ist deine einzige Anmeldemethode. Verbinde zuerst eine andere, dann kannst du diese entfernen.": [
+"This is your only sign-in method. Connect another one first, then you can remove this one.",
+"C'est ta seule méthode de connexion. Connecte d'abord une autre méthode, puis tu pourras retirer celle-ci.",
+"Es tu único método de inicio de sesión. Conecta otro primero y luego podrás quitar este.",
+"Este é o teu único método de início de sessão. Liga outro primeiro e depois podes remover este.",
+"هذه طريقتك الوحيدة لتسجيل الدخول. اربط طريقة أخرى أولًا، ثم يمكنك إزالة هذه.",
+"यह तुम्हारा अकेला लॉग-इन तरीका है। पहले कोई दूसरा जोड़ो, फिर इसे हटा सकते हो।",
+"这是你唯一的登录方式。请先关联另一种方式，再移除它。"
+],
+"Danach kannst du dich nicht mehr mit dieser Nummer anmelden. Sie ist dann frei für ein neues Konto.": [
+"You won't be able to sign in with this number any more. It will then be free for a new account.",
+"Tu ne pourras plus te connecter avec ce numéro. Il sera alors libre pour un nouveau compte.",
+"Ya no podrás iniciar sesión con este número. Quedará libre para una cuenta nueva.",
+"Deixas de poder iniciar sessão com este número. Fica livre para uma nova conta.",
+"لن تتمكن بعدها من تسجيل الدخول بهذا الرقم، وسيصبح متاحًا لحساب جديد.",
+"इसके बाद तुम इस नंबर से लॉग-इन नहीं कर पाओगे। यह नए अकाउंट के लिए खाली हो जाएगा।",
+"之后将无法再用这个号码登录，它可以用于注册新账号。"
+],
+"Danach kannst du dich nicht mehr mit dieser E-Mail anmelden. Sie ist dann frei für ein neues Konto.": [
+"You won't be able to sign in with this e-mail any more. It will then be free for a new account.",
+"Tu ne pourras plus te connecter avec cet e-mail. Il sera alors libre pour un nouveau compte.",
+"Ya no podrás iniciar sesión con este correo. Quedará libre para una cuenta nueva.",
+"Deixas de poder iniciar sessão com este e-mail. Fica livre para uma nova conta.",
+"لن تتمكن بعدها من تسجيل الدخول بهذا البريد، وسيصبح متاحًا لحساب جديد.",
+"इसके बाद तुम इस ईमेल से लॉग-इन नहीं कर पाओगे। यह नए अकाउंट के लिए खाली हो जाएगा।",
+"之后将无法再用这个邮箱登录，它可以用于注册新账号。"
+],
+"Danach kannst du dich damit nicht mehr anmelden.": [
+"You won't be able to sign in with it any more.",
+"Tu ne pourras plus te connecter avec.",
+"Ya no podrás iniciar sesión con este método.",
+"Deixas de poder iniciar sessão com este método.",
+"لن تتمكن بعدها من تسجيل الدخول بها.",
+"इसके बाद तुम इससे लॉग-इन नहीं कर पाओगे।",
+"之后将无法再用它登录。"
+],
+"Neuer Code gesendet": [
+"New code sent",
+"Nouveau code envoyé",
+"Código nuevo enviado",
+"Novo código enviado",
+"تم إرسال رمز جديد",
+"नया कोड भेजा गया",
+"新验证码已发送"
+],
+"Das gehört schon zu einem anderen Konto.": [
+"This already belongs to another account.",
+"Ceci appartient déjà à un autre compte.",
+"Esto ya pertenece a otra cuenta.",
+"Isto já pertence a outra conta.",
+"هذا مرتبط بحساب آخر بالفعل.",
+"यह पहले से किसी दूसरे अकाउंट का है।",
+"它已属于另一个账号。"
+],
+"Telefonnummer verbinden": [
+"Connect phone number",
+"Connecter un numéro",
+"Conectar número de teléfono",
+"Ligar número de telefone",
+"ربط رقم الهاتف",
+"फ़ोन नंबर जोड़ो",
+"关联手机号"
+],
+"Deine neue Nummer bekommt einen Code per SMS. Dein Konto, deine Chats und Freunde bleiben, wie sie sind.": [
+"Your new number gets a code by text. Your account, chats and friends stay exactly as they are.",
+"Ton nouveau numéro reçoit un code par SMS. Ton compte, tes discussions et tes amis restent comme ils sont.",
+"Tu número nuevo recibe un código por SMS. Tu cuenta, tus chats y tus amigos se quedan como están.",
+"O teu novo número recebe um código por SMS. A tua conta, as conversas e os amigos ficam como estão.",
+"سيصل رمز برسالة SMS إلى رقمك الجديد. يبقى حسابك ومحادثاتك وأصدقاؤك كما هم.",
+"तुम्हारे नए नंबर पर SMS से कोड आएगा। तुम्हारा अकाउंट, चैट और दोस्त वैसे ही रहेंगे।",
+"新号码会收到短信验证码。你的账号、聊天和好友都保持不变。"
+],
+"Wir schicken dir einen Code per SMS.": [
+"We'll send you a code by text.",
+"Nous t'envoyons un code par SMS.",
+"Te enviaremos un código por SMS.",
+"Vamos enviar-te um código por SMS.",
+"سنرسل إليك رمزًا برسالة SMS.",
+"हम तुम्हें SMS से एक कोड भेजेंगे।",
+"我们会通过短信发送验证码。"
+],
+"Das ist schon deine Nummer.": [
+"That's already your number.",
+"C'est déjà ton numéro.",
+"Ese ya es tu número.",
+"Esse já é o teu número.",
+"هذا رقمك بالفعل.",
+"यह पहले से तुम्हारा नंबर है।",
+"这已经是你的号码。"
+],
+"Telefonnummer gespeichert": [
+"Phone number saved",
+"Numéro enregistré",
+"Número guardado",
+"Número guardado",
+"تم حفظ رقم الهاتف",
+"फ़ोन नंबर सेव हो गया",
+"手机号已保存"
+],
+"Diese E-Mail ist schon über Google verbunden.": [
+"This e-mail is already connected through Google.",
+"Cet e-mail est déjà connecté via Google.",
+"Este correo ya está conectado mediante Google.",
+"Este e-mail já está ligado através da Google.",
+"هذا البريد مرتبط بالفعل عبر Google.",
+"यह ईमेल पहले से Google के ज़रिए जुड़ा है।",
+"这个邮箱已通过 Google 关联。"
+],
+"Das ist schon deine E-Mail-Adresse.": [
+"That's already your e-mail address.",
+"C'est déjà ton adresse e-mail.",
+"Ese ya es tu correo.",
+"Esse já é o teu e-mail.",
+"هذا بريدك الإلكتروني بالفعل.",
+"यह पहले से तुम्हारा ईमेल है।",
+"这已经是你的邮箱。"
+],
+"Google ist verbunden": [
+"Google is connected",
+"Google est connecté",
+"Google está conectado",
+"A Google está ligada",
+"تم ربط Google",
+"Google जुड़ गया",
+"已关联 Google"
+],
+"Die Anmeldung mit Google wird gerade eingerichtet.": [
+"Sign-in with Google is being set up.",
+"La connexion avec Google est en cours de configuration.",
+"El inicio de sesión con Google se está configurando.",
+"O início de sessão com a Google está a ser configurado.",
+"تسجيل الدخول عبر Google قيد الإعداد.",
+"Google से लॉग-इन अभी सेट हो रहा है।",
+"Google 登录正在设置中。"
+],
+"Gerade aktiv": [
+"Active now",
+"Actif à l'instant",
+"Activo ahora",
+"Ativo agora",
+"نشط الآن",
+"अभी सक्रिय",
+"刚刚活跃"
+],
+"Hier ist dein Konto gerade angemeldet. Kennst du ein Gerät nicht, melde es ab.": [
+"Your account is signed in here. If you don't recognise a device, sign it out.",
+"Ton compte est connecté ici. Si tu ne reconnais pas un appareil, déconnecte-le.",
+"Tu cuenta tiene la sesión iniciada aquí. Si no reconoces un dispositivo, ciérrale la sesión.",
+"A tua conta tem sessão iniciada aqui. Se não reconheces um dispositivo, termina a sessão nele.",
+"حسابك مسجَّل الدخول على هذه الأجهزة. إن لم تعرف جهازًا فسجّل خروجه.",
+"तुम्हारा अकाउंट इन जगहों पर लॉग-इन है। कोई डिवाइस अनजान लगे तो उसे लॉग-आउट करो।",
+"你的账号在这些设备上已登录。如果有不认识的设备，请将其退出。"
+],
+"Browser": [
+"Browser",
+"Navigateur",
+"Navegador",
+"Navegador",
+"متصفح",
+"ब्राउज़र",
+"浏览器"
+],
+"Dieses Gerät": [
+"This device",
+"Cet appareil",
+"Este dispositivo",
+"Este dispositivo",
+"هذا الجهاز",
+"यह डिवाइस",
+"此设备"
+],
+"Zuletzt aktiv: #": [
+"Last active: #",
+"Dernière activité : #",
+"Última actividad: #",
+"Última atividade: #",
+"آخر نشاط: #",
+"आख़िरी बार सक्रिय: #",
+"上次活跃：#"
+],
+"# abmelden?": [
+"Sign out #?",
+"Déconnecter # ?",
+"¿Cerrar sesión en #?",
+"Terminar sessão em #?",
+"تسجيل خروج #؟",
+"# को लॉग-आउट करें?",
+"退出 #？"
+],
+"Das Gerät muss sich danach neu anmelden.": [
+"The device will have to sign in again.",
+"L'appareil devra se reconnecter.",
+"El dispositivo tendrá que volver a iniciar sesión.",
+"O dispositivo terá de iniciar sessão de novo.",
+"سيتعيّن على الجهاز تسجيل الدخول من جديد.",
+"उस डिवाइस को फिर से लॉग-इन करना होगा।",
+"该设备需要重新登录。"
+],
+"Das Gerät wurde abgemeldet.": [
+"The device has been signed out.",
+"L'appareil a été déconnecté.",
+"Se cerró la sesión en el dispositivo.",
+"A sessão no dispositivo foi terminada.",
+"تم تسجيل خروج الجهاز.",
+"डिवाइस लॉग-आउट हो गया।",
+"该设备已退出登录。"
+],
+"Auf allen anderen Geräten abmelden": [
+"Sign out of all other devices",
+"Se déconnecter de tous les autres appareils",
+"Cerrar sesión en todos los demás dispositivos",
+"Terminar sessão em todos os outros dispositivos",
+"تسجيل الخروج من كل الأجهزة الأخرى",
+"बाकी सभी डिवाइस से लॉग-आउट करो",
+"退出所有其他设备"
+],
+"Auf allen anderen Geräten abmelden?": [
+"Sign out of all other devices?",
+"Se déconnecter de tous les autres appareils ?",
+"¿Cerrar sesión en todos los demás dispositivos?",
+"Terminar sessão em todos os outros dispositivos?",
+"تسجيل الخروج من كل الأجهزة الأخرى؟",
+"बाकी सभी डिवाइस से लॉग-आउट करें?",
+"退出所有其他设备？"
+],
+"Du bleibst nur auf diesem Gerät angemeldet.": [
+"You'll stay signed in on this device only.",
+"Tu resteras connecté uniquement sur cet appareil.",
+"Solo seguirás con la sesión iniciada en este dispositivo.",
+"Só ficas com sessão iniciada neste dispositivo.",
+"ستبقى مسجّل الدخول على هذا الجهاز فقط.",
+"तुम सिर्फ़ इसी डिवाइस पर लॉग-इन रहोगे।",
+"你只会在此设备上保持登录。"
+],
+"Alle anderen Geräte wurden abgemeldet.": [
+"All other devices have been signed out.",
+"Tous les autres appareils ont été déconnectés.",
+"Se cerró la sesión en todos los demás dispositivos.",
+"A sessão foi terminada em todos os outros dispositivos.",
+"تم تسجيل خروج كل الأجهزة الأخرى.",
+"बाकी सभी डिवाइस लॉग-आउट हो गए।",
+"所有其他设备已退出登录。"
+],
+"Du bist nur auf diesem Gerät angemeldet.": [
+"You're only signed in on this device.",
+"Tu n'es connecté que sur cet appareil.",
+"Solo tienes la sesión iniciada en este dispositivo.",
+"Só tens sessão iniciada neste dispositivo.",
+"أنت مسجّل الدخول على هذا الجهاز فقط.",
+"तुम सिर्फ़ इसी डिवाइस पर लॉग-इन हो।",
+"你只在此设备上登录。"
+],
+"Neue Anmeldung": [
+"New sign-in",
+"Nouvelle connexion",
+"Nuevo inicio de sesión",
+"Novo início de sessão",
+"تسجيل دخول جديد",
+"नया लॉग-इन",
+"新的登录"
+],
+"Warst du das nicht? Dann melde das Gerät ab und prüfe deine Anmeldemethoden.": [
+"Wasn't you? Then sign the device out and check your sign-in methods.",
+"Ce n'était pas toi ? Déconnecte l'appareil et vérifie tes méthodes de connexion.",
+"¿No fuiste tú? Cierra la sesión en ese dispositivo y revisa tus métodos de inicio de sesión.",
+"Não foste tu? Termina a sessão nesse dispositivo e verifica os teus métodos de início de sessão.",
+"لم تكن أنت؟ سجّل خروج الجهاز وراجع طرق تسجيل الدخول.",
+"यह तुम नहीं थे? तो उस डिवाइस को लॉग-आउट करो और अपने लॉग-इन तरीके जाँचो।",
+"不是你本人？请退出该设备并检查你的登录方式。"
+],
+"Das war ich": [
+"That was me",
+"C'était moi",
+"Fui yo",
+"Fui eu",
+"هذا أنا",
+"यह मैं था",
+"是我"
+],
+"Das war ich nicht": [
+"That wasn't me",
+"Ce n'était pas moi",
+"No fui yo",
+"Não fui eu",
+"لم أكن أنا",
+"यह मैं नहीं था",
+"不是我"
+],
+"Konto wiederherstellen": [
+"Recover account",
+"Récupérer le compte",
+"Recuperar cuenta",
+"Recuperar conta",
+"استعادة الحساب",
+"अकाउंट वापस पाओ",
+"找回账号"
+],
+"Du kommst weder mit deiner Nummer noch auf anderem Weg in dein Konto? Schick uns eine Anfrage. Wir prüfen, ob das Konto dir gehört, und melden uns bei dir.": [
+"Can't get into your account with your number or any other way? Send us a request. We'll check that the account is yours and get back to you.",
+"Tu n'arrives plus à entrer dans ton compte, ni avec ton numéro ni autrement ? Envoie-nous une demande. Nous vérifions que le compte t'appartient et nous te recontactons.",
+"¿No puedes entrar en tu cuenta ni con tu número ni de otra forma? Envíanos una solicitud. Comprobaremos que la cuenta es tuya y te contestaremos.",
+"Não consegues entrar na tua conta nem com o número nem de outra forma? Envia-nos um pedido. Verificamos se a conta é tua e entramos em contacto contigo.",
+"لا يمكنك الدخول إلى حسابك برقمك ولا بأي طريقة أخرى؟ أرسل إلينا طلبًا. سنتحقق من أن الحساب لك ثم نتواصل معك.",
+"न नंबर से, न किसी और तरीके से अकाउंट खुल रहा है? हमें रिक्वेस्ट भेजो। हम जाँचेंगे कि अकाउंट तुम्हारा है और फिर तुमसे संपर्क करेंगे।",
+"用号码或其他方式都无法进入账号？给我们发送申请。我们会核实账号是否属于你，然后联系你。"
+],
+"Dein Benutzername (falls du ihn weißt)": [
+"Your username (if you know it)",
+"Ton nom d'utilisateur (si tu le connais)",
+"Tu nombre de usuario (si lo sabes)",
+"O teu nome de utilizador (se o souberes)",
+"اسم المستخدم (إن كنت تعرفه)",
+"तुम्हारा यूज़रनेम (अगर याद हो)",
+"你的用户名（如果记得）"
+],
+"E-Mail oder Telefonnummer, unter der wir dich erreichen": [
+"E-mail or phone number where we can reach you",
+"E-mail ou numéro où te joindre",
+"Correo o teléfono donde podamos contactarte",
+"E-mail ou telefone onde te podemos contactar",
+"بريد أو رقم هاتف نتواصل معك عليه",
+"ईमेल या फ़ोन नंबर जिस पर हम तुमसे संपर्क कर सकें",
+"可以联系到你的邮箱或手机号"
+],
+"Anfrage senden": [
+"Send request",
+"Envoyer la demande",
+"Enviar solicitud",
+"Enviar pedido",
+"إرسال الطلب",
+"रिक्वेस्ट भेजो",
+"发送申请"
+],
+"Gib an, wie wir dich erreichen können.": [
+"Tell us how we can reach you.",
+"Indique comment te joindre.",
+"Indica cómo podemos contactarte.",
+"Indica como te podemos contactar.",
+"أخبرنا كيف نتواصل معك.",
+"बताओ कि हम तुमसे कैसे संपर्क करें।",
+"请告诉我们如何联系你。"
+],
+"Danke. Wir prüfen, ob das Konto dir gehört, und melden uns bei dir. Das kann ein paar Tage dauern.": [
+"Thank you. We'll check that the account is yours and get back to you. This can take a few days.",
+"Merci. Nous vérifions que le compte t'appartient et nous te recontactons. Cela peut prendre quelques jours.",
+"Gracias. Comprobaremos que la cuenta es tuya y te contestaremos. Puede tardar unos días.",
+"Obrigado. Verificamos se a conta é tua e entramos em contacto contigo. Pode demorar alguns dias.",
+"شكرًا. سنتحقق من أن الحساب لك ثم نتواصل معك. قد يستغرق ذلك بضعة أيام.",
+"धन्यवाद। हम जाँचेंगे कि अकाउंट तुम्हारा है और फिर संपर्क करेंगे। इसमें कुछ दिन लग सकते हैं।",
+"谢谢。我们会核实账号是否属于你并联系你，可能需要几天时间。"
+],
+"Keine Verbindung": [
+"No connection",
+"Pas de connexion",
+"Sin conexión",
+"Sem ligação",
+"لا يوجد اتصال",
+"कनेक्शन नहीं है",
+"无网络连接"
+],
+"Verbindung wird hergestellt …": [
+"Connecting …",
+"Connexion …",
+"Conectando …",
+"A ligar …",
+"جارٍ الاتصال …",
+"कनेक्ट हो रहा है …",
+"正在连接 …"
+],
+"Datenschutzerklärung": [
+"Privacy Policy",
+"Politique de confidentialité",
+"Política de privacidad",
+"Política de Privacidade",
+"سياسة الخصوصية",
+"गोपनीयता नीति",
+"隐私政策"
+],
+"Nutzungsbedingungen": [
+"Terms of Use",
+"Conditions d'utilisation",
+"Términos de uso",
+"Termos de Utilização",
+"شروط الاستخدام",
+"उपयोग की शर्तें",
+"使用条款"
+],
+"Impressum": [
+"Legal notice",
+"Mentions légales",
+"Aviso legal",
+"Aviso legal",
+"بيانات الناشر",
+"कानूनी सूचना",
+"法律声明"
+],
+"Lizenzen": [
+"Licences",
+"Licences",
+"Licencias",
+"Licenças",
+"التراخيص",
+"लाइसेंस",
+"许可"
+],
+"Die Angaben zum Anbieter werden gerade ergänzt.": [
+"The provider details are being added.",
+"Les informations sur l'éditeur sont en cours d'ajout.",
+"Los datos del proveedor se están completando.",
+"Os dados do fornecedor estão a ser acrescentados.",
+"تتم الآن إضافة بيانات مقدّم الخدمة.",
+"प्रदाता की जानकारी अभी जोड़ी जा रही है।",
+"提供者信息正在补充中。"
+],
+"Diese Seite gibt es auf Deutsch und Englisch. Verbindlich ist die deutsche Fassung.": [
+"This page is available in German and English. The German version is binding.",
+"Cette page existe en allemand et en anglais. La version allemande fait foi.",
+"Esta página está en alemán e inglés. La versión alemana es la vinculante.",
+"Esta página existe em alemão e inglês. A versão alemã é a vinculativa.",
+"هذه الصفحة متوفرة بالألمانية والإنجليزية. النسخة الألمانية هي المعتمدة.",
+"यह पेज जर्मन और अंग्रेज़ी में है। जर्मन संस्करण ही मान्य है।",
+"本页面提供德语和英语版本，以德语版本为准。"
+],
+"Mit dem Fortfahren stimmst du den {T} zu. Wie wir mit deinen Daten umgehen, steht in der {P}.": [
+"By continuing, you agree to the {T}. How we handle your data is explained in the {P}.",
+"En continuant, tu acceptes les {T}. La façon dont nous traitons tes données est décrite dans la {P}.",
+"Al continuar, aceptas los {T}. Cómo tratamos tus datos se explica en la {P}.",
+"Ao continuar, aceitas os {T}. A forma como tratamos os teus dados está na {P}.",
+"بالمتابعة، أنت توافق على {T}. طريقة تعاملنا مع بياناتك موضّحة في {P}.",
+"जारी रखकर तुम {T} से सहमत होते हो। हम तुम्हारे डेटा के साथ क्या करते हैं, यह {P} में लिखा है।",
+"继续即表示你同意{T}。我们如何处理你的数据，请见{P}。"
+],
+"Dein Konto wurde auf einem anderen Gerät angemeldet.": [
+"Your account was signed in on another device.",
+"Ton compte a été connecté sur un autre appareil.",
+"Se inició sesión en tu cuenta en otro dispositivo.",
+"Foi iniciada sessão na tua conta noutro dispositivo.",
+"تم تسجيل الدخول إلى حسابك على جهاز آخر.",
+"तुम्हारा अकाउंट किसी दूसरे डिवाइस पर लॉग-इन हुआ।",
+"你的账号在另一台设备上登录了。"
+]
+}

@@ -35,6 +35,8 @@ async function waitApp(p){for(let i=0;i<40;i++){await p.waitForTimeout(400);try{
  await pa.fill('#oFirst','Mohamed');await pa.fill('#oLast','Test');await pa.click('#onext');await pa.waitForTimeout(400);
  const un='mo'+String(Date.now()).slice(-7);await pa.fill('#oUser',un);await pa.waitForTimeout(1200);await pa.click('#onext');await pa.waitForTimeout(1500);
  await pa.evaluate(()=>{const i=document.getElementById('oBirth');i.value='1999-04-04';i.dispatchEvent(new Event('change'))});await pa.click('#oGender [data-v="Männlich"]');await pa.click('#onext');
+ // seit v4: Onboarding hat danach noch Aussehen, Stadt, Figur (+ Mitteilungen) – alle mit „Überspringen“
+ for(let i=0;i<6;i++){await pa.waitForTimeout(500);if(await vis(pa,'#oskip'))await pa.click('#oskip');else break}
  ok(await waitApp(pa),'A: Home nach Onboarding');
  // Zustand setzen: Stadt, Charakter, Outfit + warten bis hochgeladen
  const uidA=await pa.evaluate(()=>{const p=JSON.parse(localStorage.lg_prof);p.char='m3';localStorage.lg_prof=JSON.stringify(p);localStorage.lg_cities=JSON.stringify([{name:'Frankfurt am Main',lat:50.11,lon:8.68}]);localStorage.lg_outfit=JSON.stringify({tops:'it1'});return p.uid});
@@ -84,7 +86,7 @@ async function waitApp(p){for(let i=0;i<40;i++){await p.waitForTimeout(400);try{
  const tokA2=await pa.evaluate(()=>{try{return JSON.parse(localStorage.lg_tok)}catch(e){return null}});
  ok(tokA2&&tokA2!==tokA&&await vis(pa,'#app'),'A: abgelaufene Sitzung → neues Token, weiter in der App');
  // ---------- 10) Abmelden über Einstellungen (echter Knopf) ----------
- await pa.click('#avatar');await pa.waitForTimeout(700);await pa.click('#pout');await pa.waitForTimeout(800);if(await vis(pa,'#sheet .btn.danger, #sheet .btn.primary'))await pa.click('#sheet .btn.danger, #sheet .btn.primary').catch(()=>{});await pa.waitForTimeout(3500);
+ await pa.evaluate(()=>{const o=document.getElementById('osheet');if(!o.classList.contains('hidden')){const x=[...o.querySelectorAll('button.link')].pop();if(x)x.click()}});await pa.waitForTimeout(300);await pa.click('#avatar');await pa.waitForTimeout(700);await pa.click('#pgear');await pa.waitForTimeout(600);await pa.click('.subpg .sout');await pa.waitForTimeout(800);await pa.click('#panel .btn.danger').catch(()=>{});await pa.waitForTimeout(3500);
  ok(await vis(pa,'#welcome'),'A: Abmelden-Knopf → Willkommen');await pa.reload();await pa.waitForTimeout(4500);ok(await vis(pa,'#welcome')&&!(await vis(pa,'#app')),'A: bleibt abgemeldet nach Neustart');
  // ---------- 11) Gerät mit Face-ID-Konto sieht den kleinen Link, andere nicht ----------
  await pc.evaluate(()=>localStorage.lg_pkused='1');await pc.reload();await pc.waitForTimeout(3600);await pc.click('#wLogin');await pc.waitForTimeout(400);

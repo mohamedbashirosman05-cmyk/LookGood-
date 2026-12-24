@@ -113,15 +113,17 @@ const PT = {
   req:    ["möchte dein Freund sein", "wants to be your friend", "veut être ton ami", "quiere ser tu amigo", "quer ser teu amigo", "يريد أن يكون صديقك", "आपका दोस्त बनना चाहता है", "想加你为好友"],
   acc:    ["hat deine Anfrage angenommen", "accepted your friend request", "a accepté ta demande", "aceptó tu solicitud", "aceitou o teu pedido", "قبل طلب صداقتك", "ने आपकी फ़्रेंड रिक्वेस्ट स्वीकार की", "接受了你的好友请求"],
   streak: ["Eure Serie endet heute um Mitternacht. Schreib kurz, dann läuft sie weiter.", "Your streak ends tonight at midnight. Send a quick message to keep it going.", "Votre série se termine ce soir à minuit. Envoie un petit message pour la garder.", "Vuestra racha termina esta noche a medianoche. Escribe algo para mantenerla.", "A vossa série termina hoje à meia-noite. Escreve algo para a manter.", "تنتهي سلسلتكما الليلة عند منتصف الليل. أرسل رسالة قصيرة لتستمر.", "आपकी स्ट्रीक आज रात 12 बजे खत्म हो जाएगी। इसे जारी रखने के लिए एक छोटा मैसेज भेजें।", "你们的连续记录今晚午夜结束。发条消息让它继续吧。"],
+  newlogin: ["Neue Anmeldung bei LOOK GOOD", "New login to LOOK GOOD", "Nouvelle connexion à LOOK GOOD", "Nuevo inicio de sesión en LOOK GOOD", "Novo início de sessão no LOOK GOOD", "تسجيل دخول جديد إلى LOOK GOOD", "LOOK GOOD में नया लॉगिन", "LOOK GOOD 有新的登录"],
+  newlogin2: ["Warst du das nicht? Tippe hier.", "Wasn't you? Tap here.", "Ce n'était pas toi ? Touche ici.", "¿No fuiste tú? Toca aquí.", "Não foste tu? Toca aqui.", "لم تكن أنت؟ اضغط هنا.", "यह आप नहीं थे? यहाँ टैप करें।", "不是你本人？点这里。"],
   react:  ["hat reagiert", "reacted", "a réagi", "reaccionó", "reagiu", "تفاعل", "ने प्रतिक्रिया दी", "回应了"],
 };
 const LNAMES = ["Deutsch", "English", "Français", "Español", "Português", "العربية", "हिन्दी", "中文"];
-async function pushTo(q, uid, build, fromUid) {
+async function pushTo(q, uid, build, fromUid, exceptTh) {
   bump(uid);
   if (!webpush || !VAPID) return;
   try {
     if (fromUid) { const m = (await q("select muted from chat_prefs where uid = $1 and other = $2", [uid, fromUid])).rows[0]; if (m && m.muted) return; }
-    const subs = (await q("select s.endpoint, s.keys, u.lang from push_subs s join users u on u.id = s.uid where s.uid = $1", [uid])).rows;
+    const subs = (await q("select s.endpoint, s.keys, u.lang from push_subs s join users u on u.id = s.uid where s.uid = $1 and ($2::text is null or s.th is null or s.th <> $2)", [uid, exceptTh || null])).rows;
     for (const sub of subs) {
       const li = Math.max(0, LNAMES.indexOf(sub.lang || "English"));
       const payload = JSON.stringify(build(k => PT[k][li] || PT[k][1]));
@@ -404,7 +406,7 @@ function makeRoute(q, send, limited) {
     if (M === "POST" && url === "/api/push/sub") {
       const sub = b.sub || {};
       if (typeof sub.endpoint !== "string" || !/^https:\/\//.test(sub.endpoint) || sub.endpoint.length > 1000 || !sub.keys || typeof sub.keys.p256dh !== "string" || typeof sub.keys.auth !== "string") { send(res, 400, { error: "bad_sub" }); return true; }
-      await q(`insert into push_subs(endpoint, uid, keys) values($1,$2,$3) on conflict(endpoint) do update set uid = excluded.uid, keys = excluded.keys`, [sub.endpoint, me.uid, { p256dh: sub.keys.p256dh, auth: sub.keys.auth }]);
+      await q(`insert into push_subs(endpoint, uid, keys, th) values($1,$2,$3,$4) on conflict(endpoint) do update set uid = excluded.uid, keys = excluded.keys, th = excluded.th`, [sub.endpoint, me.uid, { p256dh: sub.keys.p256dh, auth: sub.keys.auth }, me.th || null]);
       send(res, 200, { ok: true }); return true;
     }
     if (M === "DELETE" && url === "/api/push/sub") { await q("delete from push_subs where uid = $1 and ($2 = '' or endpoint = $2)", [me.uid, String(b.endpoint || "")]); send(res, 200, { ok: true }); return true; }
@@ -623,4 +625,4 @@ async function cleanup(q) {
            and not exists(select 1 from stories s where s.media_id = m.id) and m.created_at < now() - interval '1 hour'`);
 }
 
-module.exports = { init, makeRoute, cleanup, streakTick, streaksOf };
+module.exports = { init, makeRoute, cleanup, streakTick, streaksOf, pushTo };

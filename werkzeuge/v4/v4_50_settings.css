@@ -1,0 +1,58 @@
+/* ===== Paket 5: Profil + Einstellungen ===== */
+#profile #sets,#profile #pout,#profile #pdel,#profile #pver{display:none}
+#profile .ptop{justify-content:space-between}
+.pbtns{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:340px;margin-top:12px}
+.pbtns .btn{margin:0;padding:11px 12px;font-size:.92rem;min-height:44px}
+.pbio{margin:6px 0 0;max-width:340px;font-size:.95rem;line-height:1.4;white-space:pre-line;color:var(--ink);overflow-wrap:anywhere}
+/* Unterseiten (von rechts, wie iOS) */
+.subpg{position:absolute;inset:0;z-index:9;background:var(--bg);overflow-y:auto;padding:0 20px calc(28px + env(safe-area-inset-bottom,0px));transform:translateX(100%);transition:transform .26s cubic-bezier(.2,.8,.25,1);-webkit-overflow-scrolling:touch}
+body>.subpg{position:fixed}
+.subpg.in{transform:none}.subpg.out{transform:translateX(100%)}
+[dir=rtl] .subpg,[dir=rtl] .subpg.out{transform:translateX(-100%)}[dir=rtl] .subpg.in{transform:none}
+@media (prefers-reduced-motion:reduce){.subpg{transition:none}}
+.subpg .ptop{gap:10px;position:sticky;top:0;z-index:2;background:var(--bg);padding-top:calc(8px + env(safe-area-inset-top,0px))}
+.subpg .stt{margin:0;font-size:1.25rem;font-weight:800;letter-spacing:-.01em;flex:1;min-width:0;overflow-wrap:anywhere}
+.subb{display:flex;flex-direction:column;gap:10px;padding-top:4px}
+.subb>h3.sh{margin:10px 4px 0}
+.subin{margin:0 4px;line-height:1.45}
+[dir=rtl] .subpg .back svg,[dir=rtl] .set .chev{transform:scaleX(-1)}
+.set{min-height:60px}
+button.set:active{background:color-mix(in srgb,var(--ink) 6%,transparent)}
+.set .ic svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.set .tx b{font-weight:600;overflow-wrap:anywhere}
+.set .tx small{display:block;margin-top:2px;font-size:.84rem;line-height:1.3;overflow-wrap:anywhere}
+.set .chev{width:18px;height:18px;flex:none;fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;opacity:.8}
+.set .spill{flex:none;font-size:.84rem;font-weight:700;color:var(--ink);padding:7px 12px;border-radius:99px;border:1.5px solid var(--line);white-space:nowrap}
+.set.warn b,.set.warn .ic{color:#d64545}
+.set.curdev small{color:var(--ink);font-weight:600}
+.set.lrow .tx b{font-weight:500}
+.set.lrow.on .tx b{font-weight:700}
+.set .tick{width:20px;height:20px;flex:none;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.btn.sout{display:flex;align-items:center;justify-content:center;gap:8px;margin-top:8px}
+.btn.sout svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.btn.warn{color:#d64545}
+.btn.sall{margin-top:4px}
+.subb .apbox{border:1.5px solid var(--line);border-radius:22px;background:var(--card);padding:16px}
+/* Telefonnummer verbinden */
+label.phone.tlink{display:flex;gap:8px;align-items:center;margin:4px 0 0}
+label.phone.tlink select{flex:none;max-width:42%}
+#opanel label.phone.tlink input{flex:1;min-width:0;border:0;background:none;padding:0 2px;min-height:48px;border-radius:0;box-shadow:none;outline:0}
+/* Neue Anmeldung / Anfrage gesendet */
+.secic{margin:4px auto 6px}
+.secic svg{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.secH{text-align:center}
+.secT{text-align:center;line-height:1.45}
+/* Rechtliches */
+.legal{line-height:1.55;font-size:.95rem;color:var(--ink);overflow-wrap:anywhere;padding:0 4px 20px}
+.legal h3{font-size:1.02rem;font-weight:700;margin:18px 0 6px}
+.legal p{margin:0 0 8px}
+.legal ul{margin:0 0 10px;padding-inline-start:20px}
+.legal li{margin:0 0 5px}
+.legal .limp{white-space:pre-line}
+.lnote{margin:0 4px;padding:10px 12px;border-radius:14px;background:var(--card);border:1px solid var(--line)}
+#am .terms .tlink{display:inline;border:0;background:none;padding:0;margin:0;font:inherit;color:inherit;text-decoration:underline;text-underline-offset:2px;cursor:pointer}
+#bRec{align-self:center;margin-top:2px}
+/* Offline-Leiste */
+.offbar{position:fixed;top:calc(10px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);z-index:90;padding:7px 14px;border-radius:99px;text-align:center;font-size:.8rem;font-weight:600;background:var(--ink);color:var(--bg);box-shadow:0 6px 18px rgba(20,10,30,.18);white-space:nowrap;pointer-events:none}
+.secdev{display:flex;flex-direction:column;align-items:center;gap:3px;margin:4px 0 12px;padding:12px 14px;border-radius:16px;background:var(--bg);border:1px solid var(--line);text-align:center}
+.secdev small{color:var(--muted);font-size:.86rem}

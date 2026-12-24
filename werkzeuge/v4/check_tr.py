@@ -54,3 +54,9 @@ for f in sorted(glob.glob(os.path.join(HERE, 'v4_*.js'))):
         if ui(t) and t not in keys and t not in skip and t not in miss: miss.append(t)
 print(json.dumps(miss, ensure_ascii=False, indent=0))
 print(len(miss), 'fehlen', file=sys.stderr)
+# Doppelte Funktionsnamen: eine zweite „function x(“ überschreibt still die alte (so ging am 24.12. sendCode kaputt)
+dup = []
+for f in sorted(glob.glob(os.path.join(HERE, 'v4_*.js'))):
+    for n in re.findall(r'^function (\w+)\(', open(f, encoding='utf-8').read(), re.M):
+        if len(re.findall(r'function ' + n + r'\(', app)) > 1 and n not in dup: dup.append(n)
+print('DOPPELTE FUNKTIONEN:', dup if dup else 'keine', file=sys.stderr)

@@ -96,3 +96,15 @@ must('{i:"bell",t:"Tägliche Wetter-Nachricht",s:"Morgens ein kurzer Hinweis",sw
 must('<div class="glass"><h3>Heute, morgen, übermorgen</h3>', '<div class="glass"><h3>Nächste 3 Tage</h3>')
 must('w.toLocaleTimeString(LC[li()]||"en",{hour:"2-digit",minute:"2-digit"})', 'w.toLocaleTimeString(LC[li()]||"en",hFmt(LC[li()]||"en"))')
 must('function soTime(t){return new Date(t).toLocaleTimeString(SOL[li()]||undefined,{hour:"2-digit",minute:"2-digit"})}', 'function soTime(t){return new Date(t).toLocaleTimeString(SOL[li()]||undefined,hFmt(SOL[li()]))}')
+
+# ---- Paket 5: Schrift ohne Google Fonts (eingebettet in v4_00_font.css) ----
+must('<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&display=swap">','')
+
+# ---- Paket 5: „Über mich“ im Profil bearbeiten (mehrzeiliges Feld im Formular) ----
+must('else{var i=el("input");i.type=f.type||"text";i.value=f.val||"";',
+     'else{var i=el(f.type==="area"?"textarea":"input");if(f.type==="area"){i.rows=3;i.maxLength=f.max||150;i.className="pbioin"}else i.type=f.type||"text";i.value=f.val||"";')
+must('''    {id:"user",label:"Benutzername",val:prof.user},
+    {id:"birth",label:"Geburtsdatum",type:"date",val:prof.birth},''','''    {id:"user",label:"Benutzername",val:prof.user},
+    {id:"bio",label:"Über mich",type:"area",val:prof.bio},
+    {id:"birth",label:"Geburtsdatum",type:"date",val:prof.birth},''')
+must('prof.nick="";prof.name=v.name;prof.last=v.last;prof.user=unNorm(v.user);','prof.nick="";prof.name=v.name;prof.last=v.last;prof.user=unNorm(v.user);prof.bio=String(v.bio||"").slice(0,150);')
