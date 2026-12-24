@@ -1,0 +1,23 @@
+/* ===== Paket 7: Mo ===== */
+#cav{background:var(--soft);border:0;color:var(--ink);cursor:default}
+#cav svg.fox{width:26px;height:26px}
+.m.me{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.m.mph{display:inline-flex;align-items:center;gap:7px}
+.m.mph .mphi svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;display:block}
+/* leerer Chat */
+.msgs .mwel{margin:auto 0;display:flex;flex-direction:column;align-items:center;text-align:center;padding:20px 6px 10px;white-space:normal}
+.mwfx{width:68px;height:68px;border-radius:50%;background:var(--soft);color:var(--ink);display:grid;place-items:center}
+.mwfx svg.fox{width:38px;height:38px;stroke-width:1.5}
+.mwel h2{font-size:1.4rem;line-height:1.2;margin:14px 0 6px;letter-spacing:-.01em;color:var(--ink)}
+.mwel p{color:var(--muted);font-size:.93rem;line-height:1.45;max-width:310px;margin:0 0 22px}
+.mstart{display:flex;flex-direction:column;gap:8px;width:100%;max-width:440px}
+.mstart button{display:flex;align-items:center;gap:12px;min-height:54px;padding:9px 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;font-size:.93rem;text-align:start;cursor:pointer;line-height:1.3}
+.mstart button:active{transform:scale(.99)}
+.mstart .msi{width:34px;height:34px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex:none}
+.mstart .msi svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Fehler: ruhig, mit „Erneut versuchen“ */
+.m.err{display:flex;flex-direction:column;align-items:flex-start;gap:8px;white-space:normal}
+.mretry{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 14px;border-radius:99px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:.85rem;font-weight:700;cursor:pointer}
+.mretry svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+:root[data-scheme="bw"] #cav,:root[data-scheme="bw"] .mwfx,:root[data-scheme="bw"] .mstart .msi{background:var(--soft)}
+:root[data-scheme="bw"] .m.err{color:var(--muted)}

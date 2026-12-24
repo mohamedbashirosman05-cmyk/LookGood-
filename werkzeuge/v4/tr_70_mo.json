@@ -1,0 +1,119 @@
+{
+"Hi #, ich bin Mo.": [
+"Hi #, I'm Mo.",
+"Salut #, je suis Mo.",
+"Hola, #. Soy Mo.",
+"Oi, #! Eu sou o Mo.",
+"مرحبًا #، أنا Mo.",
+"हाय #, मैं Mo हूँ।",
+"嗨，#，我是 Mo。"
+],
+"Hi, ich bin Mo.": [
+"Hi, I'm Mo.",
+"Salut, je suis Mo.",
+"Hola, soy Mo.",
+"Oi, eu sou o Mo.",
+"مرحبًا، أنا Mo.",
+"हाय, मैं Mo हूँ।",
+"嗨，我是 Mo。"
+],
+"Dein Stylist für jeden Tag. Frag mich nach Outfits, Farben oder wie die App funktioniert.": [
+"Your stylist for every day. Ask me about outfits, colours or how the app works.",
+"Ton styliste au quotidien. Pose-moi tes questions sur les tenues, les couleurs ou l'appli.",
+"Tu estilista para cada día. Pregúntame por outfits, colores o cómo funciona la app.",
+"Seu stylist para todos os dias. Pergunte sobre looks, cores ou como o app funciona.",
+"منسّق أزيائك لكل يوم. اسألني عن الإطلالات أو الألوان أو طريقة عمل التطبيق.",
+"हर दिन के लिए तुम्हारा स्टाइलिस्ट। मुझसे आउटफ़िट, रंग या ऐप के बारे में पूछो।",
+"你每天的造型师。可以问我穿搭、配色，或者这个应用怎么用。"
+],
+"Was ziehe ich heute an?": [
+"What should I wear today?",
+"Qu'est-ce que je mets aujourd'hui ?",
+"¿Qué me pongo hoy?",
+"O que eu visto hoje?",
+"ماذا ألبس اليوم؟",
+"आज मैं क्या पहनूँ?",
+"我今天穿什么？"
+],
+"Bewerte mein Outfit": [
+"Rate my outfit",
+"Donne ton avis sur ma tenue",
+"Valora mi outfit",
+"Avalie meu look",
+"قيّم إطلالتي",
+"मेरा आउटफ़िट देखो",
+"帮我看看这身穿搭"
+],
+"Wie findest du dieses Outfit?": [
+"What do you think of this outfit?",
+"Tu en penses quoi, de cette tenue ?",
+"¿Qué te parece este outfit?",
+"O que você acha deste look?",
+"ما رأيك في هذه الإطلالة؟",
+"ये आउटफ़िट तुम्हें कैसा लगा?",
+"你觉得这身怎么样？"
+],
+"Outfit für einen besonderen Anlass": [
+"Outfit for a special occasion",
+"Tenue pour une occasion spéciale",
+"Outfit para una ocasión especial",
+"Look para uma ocasião especial",
+"إطلالة لمناسبة خاصة",
+"किसी ख़ास मौके के लिए आउटफ़िट",
+"特别场合的穿搭"
+],
+"Ich brauche ein Outfit für einen besonderen Anlass.": [
+"I need an outfit for a special occasion.",
+"J'ai besoin d'une tenue pour une occasion spéciale.",
+"Necesito un outfit para una ocasión especial.",
+"Preciso de um look para uma ocasião especial.",
+"أحتاج إطلالة لمناسبة خاصة.",
+"मुझे किसी ख़ास मौके के लिए आउटफ़िट चाहिए।",
+"我需要一套特别场合穿的衣服。"
+],
+"Wie funktioniert LOOK GOOD?": [
+"How does LOOK GOOD work?",
+"Comment fonctionne LOOK GOOD ?",
+"¿Cómo funciona LOOK GOOD?",
+"Como o LOOK GOOD funciona?",
+"كيف يعمل LOOK GOOD؟",
+"LOOK GOOD कैसे काम करता है?",
+"LOOK GOOD 怎么用？"
+],
+"Mo ist hier nicht verfügbar. Öffne LOOK GOOD über deinen Link, dann bin ich für dich da.": [
+"Mo isn't available here. Open LOOK GOOD from your link and I'll be right there for you.",
+"Mo n'est pas disponible ici. Ouvre LOOK GOOD via ton lien et je serai là pour toi.",
+"Mo no está disponible aquí. Abre LOOK GOOD desde tu enlace y estaré contigo.",
+"O Mo não está disponível aqui. Abra o LOOK GOOD pelo seu link e eu estarei aqui para você.",
+"Mo غير متاح هنا. افتح LOOK GOOD من رابطك وسأكون معك.",
+"Mo यहाँ उपलब्ध नहीं है। अपने लिंक से LOOK GOOD खोलो, फिर मैं तुम्हारे साथ हूँ।",
+"这里用不了 Mo。请通过你的链接打开 LOOK GOOD，我就在那儿等你。"
+],
+"Keine Internetverbindung. Versuch es noch mal, wenn du wieder online bist.": [
+"No internet connection. Try again once you're back online.",
+"Pas de connexion Internet. Réessaie quand tu seras de nouveau en ligne.",
+"Sin conexión a internet. Vuelve a intentarlo cuando estés en línea.",
+"Sem conexão com a internet. Tente de novo quando estiver online.",
+"لا يوجد اتصال بالإنترنت. حاول مرة أخرى عندما تعود متصلًا.",
+"इंटरनेट कनेक्शन नहीं है। ऑनलाइन होने पर फिर से कोशिश करो।",
+"没有网络连接。恢复联网后再试一次。"
+],
+"Mo ist gerade nicht erreichbar. Versuch es gleich noch mal.": [
+"Mo can't be reached right now. Try again in a moment.",
+"Mo n'est pas joignable pour le moment. Réessaie dans un instant.",
+"Mo no está disponible ahora mismo. Inténtalo de nuevo en un momento.",
+"O Mo não está disponível agora. Tente de novo daqui a pouco.",
+"لا يمكن الوصول إلى Mo الآن. حاول مرة أخرى بعد قليل.",
+"Mo अभी उपलब्ध नहीं है। थोड़ी देर में फिर से कोशिश करो।",
+"现在联系不上 Mo，请稍后再试。"
+],
+"Erneut versuchen": [
+"Try again",
+"Réessayer",
+"Reintentar",
+"Tentar de novo",
+"أعد المحاولة",
+"फिर से कोशिश करो",
+"重试"
+]
+}
