@@ -1,0 +1,53 @@
+/* ===== Paket 2: Navigation ===== */
+/* kurze Start-Animation ab dem zweiten Start: Logo steht sofort, kein „Überspringen“ */
+#splash.short .logo .ch{animation:none;opacity:1;transform:none}
+#splash.short .skip{display:none}
+#splash.short{transition:opacity .3s,visibility .3s}
+/* 4 Tabs, gleich hoch, Text auf einer Linie */
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch}
+.tab{position:relative}
+.tab .fox,.tab svg{width:24px;height:24px}
+/* eine Kopfzeile pro Seite: Logo nur auf Home */
+header.bar{min-height:58px}
+.btitle{margin:0;font-size:1.55rem;font-weight:800;letter-spacing:-.03em;display:none}
+#app:not(.home) header.bar .brand{display:none}
+#app.tab-wardrobe header.bar .btitle{display:block}
+#app.tab-friends header.bar,#app.tab-chat header.bar{display:none}
+.chead2 .hacts{align-items:center}
+.chead2 .avatar,.chead .avatar{width:40px;height:40px;flex:none;font-size:1rem}
+.chead .avatar{margin-inline-start:4px}
+/* Mo: Fuchs-Zeichen */
+svg.fox{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+svg.fox .fxn{stroke:var(--accent);stroke-width:2.2}
+.tab svg.fox .fxn{stroke:currentColor}
+/* Willkommen: drei kurze Seiten */
+#welcome .wrap{gap:12px}
+.wel{display:flex;flex-direction:column;flex:1;min-height:0;gap:10px}
+.wel .wlogo{font-weight:800;font-size:1.25rem;letter-spacing:-.03em;text-align:center;margin:4px 0 0}
+.wel .wlogo .o{color:var(--accent)}
+:root[data-scheme="bw"] .wel .wlogo .o{color:inherit}
+.wtrack{flex:1;min-height:300px;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.wtrack::-webkit-scrollbar{display:none}
+.wpage{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:6px 4px;text-align:center}
+.wpage h2{font-size:1.7rem;line-height:1.12;max-width:16ch}
+.wpage p{margin:0;color:var(--muted);line-height:1.45;max-width:30ch}
+.wvis{position:relative;width:100%;max-width:330px;height:min(40vh,300px);border-radius:28px;background:linear-gradient(#ddd8d0,#c9c3b9);overflow:hidden;display:flex;align-items:flex-end;justify-content:center}
+:root[data-theme="dark"] .wvis{background:linear-gradient(#2a2733,#1c1924)}
+.wvis.people{display:grid;grid-template-columns:1fr 1fr;gap:3px;background:var(--line)}
+.wvis.people img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+.wvis.items{background:var(--card);border:1.5px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:16px;align-items:stretch}
+.wvis.items span{border-radius:18px;background:var(--soft);display:grid;place-items:center}
+.wvis.items svg{width:38px;height:38px;fill:none;stroke:var(--ink);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;opacity:.85}
+.wvis.mo{background:var(--card);border:1.5px solid var(--line);flex-direction:column;align-items:stretch;justify-content:center;gap:10px;padding:18px}
+.wvis.mo .wmh{display:flex;align-items:center;gap:10px;font-weight:700}
+.wvis.mo .wmh .fx{width:40px;height:40px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink)}
+.wvis.mo .wmh .fx svg{width:26px;height:26px}
+.wvis.mo .wb{align-self:flex-start;max-width:85%;text-align:start;padding:10px 14px;border-radius:18px;border-end-start-radius:6px;background:var(--soft);font-size:.95rem;line-height:1.4}
+.wvis.mo .wb.me{align-self:flex-end;background:var(--ink);color:var(--bg);border-radius:18px;border-end-end-radius:6px}
+.wdots{display:flex;justify-content:center;gap:7px;padding:4px 0 6px}
+.wdots i{width:7px;height:7px;border-radius:4px;background:var(--line);transition:width .25s,background .25s}
+.wdots i.on{width:20px;background:var(--ink)}
+/* iPhone-Hinweis als Blatt */
+.nudge{text-align:center;align-items:stretch}
+.nudge .nic2{width:56px;height:56px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:4px auto 2px}
+.nudge .nic2 svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}

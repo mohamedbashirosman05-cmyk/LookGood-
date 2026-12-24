@@ -1,0 +1,49 @@
+/* ===== v4 (24.12.2026): Farben – „Farbig“ (wie bisher) und „Schwarz-Weiß“, Hell / Dunkel / Wie das Handy ===== */
+/* Fokus: eine ruhige Farbe (dunkles App-Lila), Rot nur für Fehler und Löschen */
+:root{--focus:#3D2C5E;--danger:#D92D20;--soft:color-mix(in srgb,var(--ink) 6%,var(--card))}
+:root[data-theme="dark"]{--focus:#CDBDF6;--danger:#FF8A80}
+/* Schwarz-Weiß hell: reines Weiß, schwarze Schrift, Karten leicht grau */
+:root[data-scheme="bw"]{--bg:#FFFFFF;--ink:#0A0A0A;--muted:#6B6B6F;--card:#F4F4F5;--line:#E4E4E7;--accent:#0A0A0A;--accent-ink:#FFFFFF;--focus:#0A0A0A;--danger:#D92D20}
+/* Schwarz-Weiß dunkel: reines Schwarz, weiße Schrift, Karten sehr dunkelgrau */
+:root[data-scheme="bw"][data-theme="dark"]{--bg:#000000;--ink:#FAFAFA;--muted:#A1A1A6;--card:#141414;--line:#2A2A2C;--accent:#FAFAFA;--accent-ink:#000000;--focus:#FAFAFA;--danger:#FF6B6B}
+@media (prefers-color-scheme:dark){:root[data-scheme="bw"]:not([data-theme="light"]){--bg:#000000;--ink:#FAFAFA;--muted:#A1A1A6;--card:#141414;--line:#2A2A2C;--accent:#FAFAFA;--accent-ink:#000000;--focus:#FAFAFA;--danger:#FF6B6B}}
+
+/* Eingabefelder: beim Tippen dunkler Rand + feiner Schein in derselben Farbe – überall gleich */
+:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
+input:focus-visible,textarea:focus-visible,select:focus-visible{outline:none}
+.phone:focus-within,.pwrow:focus-within,.datef:focus-within,.unf:focus-within,.ssearch:focus-within{outline:none;border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 16%,transparent)}
+label input:focus,.fl input:focus,.cin2:focus,.fbta:focus,#cin:focus,textarea:focus,input[type=text]:focus,input[type=email]:focus,input[type=search]:focus,input[type=tel]:focus,input[type=password]:focus{outline:none;border-color:var(--focus)}
+.fbta:focus{box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 16%,transparent)}
+.phone input:focus,.pwrow input:focus,.unf input:focus,.ssearch input:focus{box-shadow:none}
+/* Code: aktives Kästchen ruhig, Rot nur bei falschem Code */
+.otp input:focus{border-color:var(--focus);box-shadow:0 0 0 3px color-mix(in srgb,var(--focus) 16%,transparent);outline:0}
+.otp.bad input{border-color:var(--danger);color:var(--danger)}
+
+/* Links: nie unterstrichen (App, keine Webseite) */
+.link{text-decoration:none;color:var(--ink);font-weight:700}
+.link.mini{font-weight:600;color:var(--muted)}
+.fine .link{color:var(--accent)}
+:root[data-scheme="bw"] .fine .link{color:var(--ink)}
+/* „Schließen“, „Abbrechen“, „Später“ unten in Blättern: ruhiger zweiter Knopf */
+#panel>button.link,#opanel>button.link,.panel>button.link:last-child{display:flex;align-items:center;justify-content:center;width:100%;min-height:50px;margin-top:6px;border-radius:16px;background:var(--soft);color:var(--ink);font-weight:600}
+
+/* Profilkreis oben rechts: feiner Rand statt dickem Ring */
+.avatar{border:1px solid color-mix(in srgb,var(--ink) 14%,transparent)!important;box-shadow:none}
+
+/* Schwarz-Weiß: farbige Reste neutral */
+:root[data-scheme="bw"] .err,:root[data-scheme="bw"] #cerr,:root[data-scheme="bw"] #perr{color:var(--danger)}
+:root[data-scheme="bw"] .tbadge,:root[data-scheme="bw"] .sicon .dot{background:var(--ink);color:var(--bg)}
+:root[data-scheme="bw"] .prog i{background:var(--ink)}
+:root[data-scheme="bw"] .logo .o,:root[data-scheme="bw"] .brand .o,:root[data-scheme="bw"] .mini .o{color:inherit}
+:root[data-scheme="bw"] .daily{background:var(--card)}
+:root[data-scheme="bw"] .dl{color:var(--ink)}
+:root[data-scheme="bw"] .seg button[aria-pressed="true"],:root[data-scheme="bw"] .opts button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+:root[data-scheme="bw"] .sw[aria-checked="true"]{background:var(--ink)}
+:root[data-scheme="bw"] .sw[aria-checked="true"]::after{background:var(--bg)}
+:root[data-scheme="bw"] .btn.danger{background:var(--danger);border-color:var(--danger);color:#fff}
+
+/* Personen auswählen: runde Haken statt eckiger Kästchen (wie Instagram „Enge Freunde“) */
+input[type=checkbox]{-webkit-appearance:none;appearance:none;width:24px;height:24px;flex:none;margin:0;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--ink) 30%,transparent);background:transparent;display:inline-grid;place-items:center;cursor:pointer;transition:background .15s,border-color .15s}
+input[type=checkbox]:checked{background:var(--ink);border-color:var(--ink)}
+input[type=checkbox]:checked::after{content:"";width:10px;height:5px;border:2px solid var(--bg);border-top:0;border-right:0;transform:translateY(-1px) rotate(-45deg)}
+input[type=checkbox]:focus-visible{outline:2px solid var(--focus);outline-offset:2px}
