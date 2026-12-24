@@ -108,3 +108,32 @@ must('''    {id:"user",label:"Benutzername",val:prof.user},
     {id:"bio",label:"Über mich",type:"area",val:prof.bio},
     {id:"birth",label:"Geburtsdatum",type:"date",val:prof.birth},''')
 must('prof.nick="";prof.name=v.name;prof.last=v.last;prof.user=unNorm(v.user);','prof.nick="";prof.name=v.name;prof.last=v.last;prof.user=unNorm(v.user);prof.bio=String(v.bio||"").slice(0,150);')
+
+# ---- Paket 6: „Mein Stil“ (bis zu 3 Wörter aus einer Liste) im Profil bearbeiten; Alter nicht nachträglich erhöhen ----
+must('''    if(f.opts){var g=el("div","opts");vals[f.id]=f.val||"";''','''    if(f.multi){var gm=el("div","opts multi");vals[f.id]=(f.val||[]).slice();var fid=f.id,mx=f.max||3;
+      f.multi.forEach(function(o){var b=el("button","",o);b.type="button";b.dataset.v=o;b.setAttribute("aria-pressed",String(vals[fid].indexOf(o)>=0));
+        b.onclick=function(){var a=vals[fid],k=a.indexOf(o);if(k>=0)a.splice(k,1);else{if(a.length>=mx){say(tr("Höchstens # auswählen.").replace("#",mx));return}a.push(o)}b.setAttribute("aria-pressed",String(a.indexOf(o)>=0))};gm.appendChild(b)});
+      w.appendChild(gm);if(f.hint)w.appendChild(el("p","fine fhint",f.hint))}
+    else if(f.opts){var g=el("div","opts");vals[f.id]=f.val||"";''')
+must('''    {id:"bio",label:"Über mich",type:"area",val:prof.bio},
+    {id:"birth",label:"Geburtsdatum",type:"date",val:prof.birth},''','''    {id:"bio",label:"Über mich",type:"area",val:prof.bio},
+    {id:"style",label:"Mein Stil",multi:STYLES,max:3,val:prof.style||[],hint:"Bis zu 3 – Freunde und andere sehen es in deinem Profil."},
+    {id:"birth",label:"Geburtsdatum",type:"date",val:prof.birth},''')
+must('''    var a=age(v.birth);if(isNaN(a)||a>110)return"Bitte prüfe dein Geburtsdatum.";if(a<13)return"Du musst mindestens 13 Jahre alt sein.";''',
+'''    var a=age(v.birth);if(isNaN(a)||a>110)return"Bitte prüfe dein Geburtsdatum.";if(a<13)return"Du musst mindestens 13 Jahre alt sein.";
+    if(prof.birth&&age(prof.birth)<18&&a>=18)return"Dein Alter kann nicht nachträglich erhöht werden. Ist es falsch, schreib uns über „Problem melden“.";''')
+must('prof.nick="";prof.name=v.name;prof.last=v.last;prof.user=unNorm(v.user);prof.bio=String(v.bio||"").slice(0,150);',
+     'prof.nick="";prof.name=v.name;prof.last=v.last;prof.user=unNorm(v.user);prof.bio=String(v.bio||"").slice(0,150);prof.style=(v.style||[]).slice(0,3);')
+
+# ---- Paket 6: Wortwahl ohne Flash; „Senden an“ aus der eigenen Story = Foto/Video im Chat; Story-Antwort nur wenn erlaubt ----
+must('c.appendChild(el("b","","Chat und Flash brauchen den Server"));c.appendChild(el("p","","Öffne die App über deinen Online-Link und melde dich an. Dann kannst du Freunde finden, schreiben und Flashes schicken."));',
+     'c.appendChild(el("b","","Chats sind hier nicht verfügbar"));c.appendChild(el("p","","Öffne LOOK GOOD über deinen Online-Link und melde dich an. Dann kannst du Freunde finden und ihnen schreiben."));')
+must('function soCam(toU,story){if(!soOn()){say("Chat und Flash brauchen den Server");return}',
+     'function soCam(toU,story){if(!soOn()){say("Storys sind hier nicht verfügbar. Öffne LOOK GOOD über deinen Online-Link und melde dich an.");return}')
+must('e.appendChild(el("p","","Schreib die erste Nachricht oder schick einen Flash."));','e.appendChild(el("p","",CH.req?"Deine Nachricht landet bei den Anfragen. Bis zur Antwort geht nur Text.":"Schreib die erste Nachricht."));')
+must('soPickFriends("Story senden an",function(ids){soApi("/api/flash","POST",{to:ids,story:false,media:cur.data,ov:cur.meta.ov,filter:cur.meta.filter,mirror:cur.meta.mirror,timer:5}).then(function(j){say(j.status===200?(ids.length>1?tr("An # Freunde gesendet").replace("#",ids.length):"Gesendet"):"Nicht gesendet. Versuch es noch mal.")})})',
+     'soPickFriends("Story senden an",function(ids){var c=cur;Promise.all(ids.map(function(id){return soSendAsChat(id,{media:c.data,ov:c.meta.ov,filter:c.meta.filter,mirror:c.meta.mirror},true)})).then(function(rs){var ok=rs.every(function(j){return j.status===200});say(ok?(ids.length>1?tr("An # Freunde gesendet").replace("#",ids.length):"Gesendet"):"Nicht gesendet. Versuch es noch mal.")})})')
+must('if(it.story&&!it.mine)friendFoot(it);','if(it.story&&!it.mine){if(!it.noReply)friendFoot(it)}')
+
+# ---- Paket 6: Profil sofort zum Server (Mein Stil, Über mich), nicht erst beim nächsten Abgleich ----
+must('prof.style=(v.style||[]).slice(0,3);','prof.style=(v.style||[]).slice(0,3);setTimeout(function(){if(soOn())soProfSync()},50);')

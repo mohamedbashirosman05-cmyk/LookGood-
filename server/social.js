@@ -85,6 +85,19 @@ async function init(q) {
       created_at timestamptz not null default now());
     create index if not exists push_subs_uid on push_subs(uid);
     create table if not exists kv(k text primary key, v jsonb not null);`);
+  // v4 Paket 6: Haken (zugestellt), Lesebestätigungen, Alter für Nachrichtenanfragen, „Mein Stil“, Story-Publikum, enge Freunde
+  await q(`
+    alter table messages add column if not exists delivered_at timestamptz;
+    alter table users add column if not exists birth date;
+    alter table users add column if not exists style text[];
+    alter table users add column if not exists rr boolean not null default true;
+    alter table stories add column if not exists aud text not null default 'friends';
+    create table if not exists close_friends(
+      owner text not null references users(id) on delete cascade, friend text not null references users(id) on delete cascade,
+      primary key(owner, friend));`);
+  // Geburtsdatum einmal aus den gespeicherten App-Daten übernehmen (danach kommt es mit jedem Profil-Abgleich)
+  const nb = (await q("select id, data->>'lg_prof' as pr from users where birth is null and data ? 'lg_prof' limit 5000")).rows;
+  for (const u of nb) { let b0 = ""; try { b0 = String(JSON.parse(u.pr || "{}").birth || ""); } catch (e) {} if (BIRTH_RE.test(b0)) await q("update users set birth = $1 where id = $2", [b0, u.id]).catch(() => {}); }
   await pushInit(q);
 }
 
@@ -105,6 +118,7 @@ async function pushInit(q) {
 const PT = {
   msg:    ["Neue Nachricht", "New message", "Nouveau message", "Nuevo mensaje", "Nova mensagem", "رسالة جديدة", "नया संदेश", "新消息"],
   photo:  ["📷 Foto", "📷 Photo", "📷 Photo", "📷 Foto", "📷 Foto", "📷 صورة", "📷 फ़ोटो", "📷 照片"],
+  video:  ["🎬 Video", "🎬 Video", "🎬 Vidéo", "🎬 Vídeo", "🎬 Vídeo", "🎬 فيديو", "🎬 वीडियो", "🎬 视频"],
   voice:  ["🎤 Sprachnachricht", "🎤 Voice message", "🎤 Message vocal", "🎤 Mensaje de voz", "🎤 Mensagem de voz", "🎤 رسالة صوتية", "🎤 वॉइस मैसेज", "🎤 语音消息"],
   flash:  ["Neuer Flash", "New Flash", "Nouveau Flash", "Nuevo Flash", "Novo Flash", "Flash جديد", "नया Flash", "新 Flash"],
   slike:  ["❤️ gefällt deine Story", "❤️ liked your story", "❤️ a aimé ta story", "❤️ le gustó tu historia", "❤️ gostou da tua story", "❤️ أعجبته قصتك", "❤️ को आपकी स्टोरी पसंद आई", "❤️ 赞了你的快拍"],
@@ -112,9 +126,9 @@ const PT = {
   weather:["☀️ Wetter-Tipp", "☀️ Weather tip", "☀️ Conseil météo", "☀️ Consejo del tiempo", "☀️ Dica do tempo", "☀️ نصيحة الطقس", "☀️ मौसम टिप", "☀️ 天气提示"],
   req:    ["möchte dein Freund sein", "wants to be your friend", "veut être ton ami", "quiere ser tu amigo", "quer ser teu amigo", "يريد أن يكون صديقك", "आपका दोस्त बनना चाहता है", "想加你为好友"],
   acc:    ["hat deine Anfrage angenommen", "accepted your friend request", "a accepté ta demande", "aceptó tu solicitud", "aceitou o teu pedido", "قبل طلب صداقتك", "ने आपकी फ़्रेंड रिक्वेस्ट स्वीकार की", "接受了你的好友请求"],
-  streak: ["Eure Serie endet heute um Mitternacht. Schreib kurz, dann läuft sie weiter.", "Your streak ends tonight at midnight. Send a quick message to keep it going.", "Votre série se termine ce soir à minuit. Envoie un petit message pour la garder.", "Vuestra racha termina esta noche a medianoche. Escribe algo para mantenerla.", "A vossa série termina hoje à meia-noite. Escreve algo para a manter.", "تنتهي سلسلتكما الليلة عند منتصف الليل. أرسل رسالة قصيرة لتستمر.", "आपकी स्ट्रीक आज रात 12 बजे खत्म हो जाएगी। इसे जारी रखने के लिए एक छोटा मैसेज भेजें।", "你们的连续记录今晚午夜结束。发条消息让它继续吧。"],
   newlogin: ["Neue Anmeldung bei LOOK GOOD", "New login to LOOK GOOD", "Nouvelle connexion à LOOK GOOD", "Nuevo inicio de sesión en LOOK GOOD", "Novo início de sessão no LOOK GOOD", "تسجيل دخول جديد إلى LOOK GOOD", "LOOK GOOD में नया लॉगिन", "LOOK GOOD 有新的登录"],
   newlogin2: ["Warst du das nicht? Tippe hier.", "Wasn't you? Tap here.", "Ce n'était pas toi ? Touche ici.", "¿No fuiste tú? Toca aquí.", "Não foste tu? Toca aqui.", "لم تكن أنت؟ اضغط هنا.", "यह आप नहीं थे? यहाँ टैप करें।", "不是你本人？点这里。"],
+  mreq:   ["Neue Nachrichtenanfrage", "New message request", "Nouvelle demande de message", "Nueva solicitud de mensaje", "Novo pedido de mensagem", "طلب مراسلة جديد", "नया मैसेज अनुरोध", "新的消息请求"],
   react:  ["hat reagiert", "reacted", "a réagi", "reaccionó", "reagiu", "تفاعل", "ने प्रतिक्रिया दी", "回应了"],
 };
 const LNAMES = ["Deutsch", "English", "Français", "Español", "Português", "العربية", "हिन्दी", "中文"];
@@ -140,58 +154,19 @@ const USERCOLS = "u.id, u.first, u.last, u.nick, u.username, u.photo_ver";
 const USER_RE = /^(?![._])(?!.*[._]{2})[a-z0-9._]{3,20}(?<![._])$/;
 const RESERVED = new Set(["admin", "lookgood", "look.good", "support", "help", "team", "official", "system", "root", "moderator"]);
 const nameOf = u => (u && (u.first || u.nick)) || "LOOK GOOD";
+const BIRTH_RE = /^\d{4}-\d{2}-\d{2}$/;
+const STYLES = ["Minimalistisch", "Lässig", "Klassisch", "Elegant", "Streetwear", "Sportlich", "Business", "Vintage", "Boho", "Techwear", "Preppy", "Oversized", "Monochrom", "Farbenfroh", "Skandinavisch", "Y2K"];
+const AUDS = ["public", "friends", "close", "me"];
+// Alter in vollen Jahren (selbst angegeben bei der Registrierung); unbekannt = wie minderjährig behandeln
+function ageOf(birth) {
+  if (!birth) return 0; const d = new Date(birth); if (isNaN(d)) return 0;
+  const n = new Date(); let a = n.getUTCFullYear() - d.getUTCFullYear();
+  if (n.getUTCMonth() < d.getUTCMonth() || (n.getUTCMonth() === d.getUTCMonth() && n.getUTCDate() < d.getUTCDate())) a--;
+  return a;
+}
 
-/* ---- Serie (ruhig): Tage am Stück, an denen BEIDE einander geschrieben haben. Tag = Kalendertag in STREAK_TZ.
-   Läuft weiter, solange heute oder gestern ein gemeinsamer Tag war; endet um Mitternacht nach dem letzten offenen Tag. ---- */
-const STREAK_TZ = process.env.STREAK_TZ || "Europe/Berlin";
-async function streaksOf(q, uid, other) {
-  const args = other ? [uid, STREAK_TZ, other] : [uid, STREAK_TZ];
-  const r = await q(`with d as (
-      select case when sender = $1 then rcpt else sender end as f, (created_at at time zone $2)::date as day,
-             bool_or(sender = $1) as a, bool_or(sender <> $1) as b
-      from messages where (sender = $1 or rcpt = $1) ${other ? "and (sender = $3 or rcpt = $3)" : ""} and created_at > now() - interval '400 days'
-      group by 1, 2)
-    select f, array_agg(to_char(day, 'YYYY-MM-DD') order by day desc) as days,
-      to_char((now() at time zone $2)::date, 'YYYY-MM-DD') as today,
-      ((((now() at time zone $2)::date + 1)::timestamp) at time zone $2) as eod
-    from d where a and b group by f`, args);
-  const out = new Map();
-  for (const row of r.rows) {
-    const days = row.days, today = row.today, t0 = Date.parse(today + "T00:00:00Z");
-    const dayN = s => Math.round((t0 - Date.parse(s + "T00:00:00Z")) / 864e5);   // 0 = heute, 1 = gestern
-    if (!days.length || dayN(days[0]) > 1) continue;
-    let n = 1;
-    for (let i = 1; i < days.length && dayN(days[i]) === dayN(days[i - 1]) + 1; i++) n++;
-    const done = dayN(days[0]) === 0, eod = new Date(row.eod).getTime();
-    out.set(row.f, { n, done, ends: new Date(done ? eod + 864e5 : eod).toISOString() });
-  }
-  return out;
-}
-// einmal am Abend erinnern (3 Std. vor Mitternacht), nur ab 3 Tagen, nur wer Serien nicht ausgeschaltet hat
-async function streakTick(q, force) {
-  const left = (await q(`select extract(epoch from ((((now() at time zone $1)::date + 1)::timestamp) at time zone $1) - now()) as s,
-      to_char((now() at time zone $1)::date, 'YYYY-MM-DD') as today`, [STREAK_TZ])).rows[0];
-  if (!left || (!force && (left.s > 3 * 3600 || left.s < 600))) return;
-  const pairs = (await q(`with d as (select least(sender, rcpt) as lo, greatest(sender, rcpt) as hi, (created_at at time zone $1)::date as day,
-        bool_or(sender < rcpt) as x, bool_or(sender > rcpt) as y from messages where created_at > now() - interval '3 days' group by 1, 2, 3)
-      select v.lo, v.hi from d v join friendships f on f.lo = v.lo and f.hi = v.hi and f.status = 'accepted'
-      where v.day = (now() at time zone $1)::date - 1 and v.x and v.y
-        and not exists(select 1 from d t where t.lo = v.lo and t.hi = v.hi and t.day = (now() at time zone $1)::date and t.x and t.y)`, [STREAK_TZ])).rows;
-  for (const p of pairs) {
-    const key = "sr:" + p.lo + ":" + p.hi + ":" + left.today;
-    const ins = await q("insert into kv(k, v) values($1, 'true') on conflict do nothing", [key]);
-    if (!ins.rowCount) continue;
-    const st = (await streaksOf(q, p.lo, p.hi)).get(p.hi);
-    if (!st || st.n < 3) continue;
-    const us = (await q("select id, first, nick, data->>'lg_prof' as pr from users where id in ($1, $2)", [p.lo, p.hi])).rows;
-    const off = u => { try { return JSON.parse(u.pr || "{}").stk === false; } catch (e) { return false; } };
-    for (const u of us) {
-      const o = us.find(x => x.id !== u.id); if (!o || off(u)) continue;
-      pushTo(q, u.id, T => ({ title: nameOf(o), body: T("streak"), tag: "streak-" + o.id, url: "/?chat=" + o.id }), o.id);
-    }
-  }
-  await q("delete from kv where k like 'sr:%' and right(k, 10) < to_char((now() at time zone $1)::date - 2, 'YYYY-MM-DD')", [STREAK_TZ]).catch(() => {});
-}
+// Serien (Streaks) wurden am 24.12.2026 entfernt (Entscheidung des Inhabers: „keine Serien, die App ist neu“).
+async function streakTick() {}
 
 function makeRoute(q, send, limited) {
   async function relation(me, other) {
@@ -204,6 +179,32 @@ function makeRoute(q, send, limited) {
     return f.requester === me ? "sent" : "incoming";
   }
   const isFriend = async (a, b) => (await relation(a, b)) === "friend";
+  const adult = async id => { const r = (await q("select birth from users where id = $1", [id])).rows[0]; return !!r && ageOf(r.birth) >= 18; };
+  // Chat erlaubt? Freunde immer. Sonst nur Erwachsene ↔ Erwachsene als Nachrichtenanfrage (Minderjährige nie mit Nicht-Freunden).
+  async function chatOk(meId, other) {
+    if (meId === other) return { ok: false, err: "self" };
+    const rel = await relation(meId, other);
+    if (rel === "friend") return { ok: true, req: false, rel };
+    if (rel === "blocked" || rel === "blockedby") return { ok: false, err: "blocked", rel };
+    const u = (await q("select findable from users where id = $1", [other])).rows[0];
+    if (!u) return { ok: false, err: "no_user", rel };
+    if (!(await adult(meId)) || !(await adult(other))) return { ok: false, err: "minor", rel };
+    const replied = (await q("select 1 from messages where sender = $1 and rcpt = $2 and kind <> 'deleted' limit 1", [other, meId])).rows.length > 0;
+    const started = replied || (await q("select 1 from messages where sender = $1 and rcpt = $2 limit 1", [meId, other])).rows.length > 0;
+    if (!u.findable && !started) return { ok: false, err: "hidden", rel };
+    return { ok: true, req: true, replied, rel };
+  }
+  // Lesebestätigungen: nur wenn beide sie an haben (wie WhatsApp)
+  const rrBoth = async (a, b) => (await q("select bool_and(rr) as ok from users where id in ($1, $2)", [a, b])).rows[0].ok !== false;
+  // Story-Publikum: was darf `viewer` von `owner` sehen?
+  async function storyAuds(viewer, owner) {
+    if (viewer === owner) return AUDS;
+    const rel = await relation(viewer, owner);
+    if (rel === "blocked" || rel === "blockedby") return [];
+    if (rel !== "friend") return ["public"];
+    const cf = (await q("select 1 from close_friends where owner = $1 and friend = $2", [owner, viewer])).rows.length > 0;
+    return cf ? ["public", "friends", "close"] : ["public", "friends"];
+  }
 
   async function putMedia(owner, data) {
     const id = nid();
@@ -250,6 +251,14 @@ function makeRoute(q, send, limited) {
       }
       if (typeof b.bio === "string") await q("update users set bio = $1 where id = $2", [clip(b.bio, 150).replace(/\n{3,}/g, "\n\n").trim(), me.uid]);
       if (typeof b.lang === "string") await q("update users set lang = $1 where id = $2", [clip(b.lang, 20), me.uid]);
+      if (typeof b.birth === "string" && BIRTH_RE.test(b.birth) && ageOf(b.birth) >= 13 && ageOf(b.birth) <= 110) {
+        // einmal festgelegt: wer unter 18 angegeben hat, kann sich nicht nachträglich älter machen (Schutz der Chat-Regeln)
+        const ob = (await q("select birth from users where id = $1", [me.uid])).rows[0];
+        if (!ob || !ob.birth || ageOf(ob.birth) >= 18 || ageOf(b.birth) < 18) await q("update users set birth = $1 where id = $2", [b.birth, me.uid]);
+      }
+      if (Array.isArray(b.style)) await q("update users set style = $1 where id = $2", [[...new Set(b.style.map(String).filter(x => STYLES.includes(x)))].slice(0, 3), me.uid]);
+      if (typeof b.rr === "boolean") { const o = (await q("select rr from users where id = $1", [me.uid])).rows[0]; await q("update users set rr = $1 where id = $2", [b.rr, me.uid]);
+        if (o && o.rr !== b.rr) { const ps = (await q("select distinct case when sender = $1 then rcpt else sender end as o from messages where (sender = $1 or rcpt = $1) and created_at > now() - interval '30 days'", [me.uid])).rows; ps.forEach(r => bump(r.o)); } }
       if (photo !== null) {
         const old = (await q("select photo from users where id = $1", [me.uid])).rows[0];
         const changed = !old || (old.photo || "") !== photo;
@@ -280,15 +289,32 @@ function makeRoute(q, send, limited) {
     // Profil ansehen (über Einladungslink per Benutzername oder per ID)
     if (M === "GET" && ((m = /^\/api\/users\/by\/([\w.]{1,30})$/.exec(url)) || (m = /^\/api\/users\/([\w-]{1,40})\/profile$/.exec(url)))) {
       const byName = url.indexOf("/by/") > 0;
-      const u = (await q(`select ${USERCOLS}, u.bio, u.findable from users u where ${byName ? "lower(u.username) = lower($1)" : "u.id = $1"}`, [m[1]])).rows[0];
+      const u = (await q(`select ${USERCOLS}, u.bio, u.findable, u.style from users u where ${byName ? "lower(u.username) = lower($1)" : "u.id = $1"}`, [m[1]])).rows[0];
       if (!u) { send(res, 404, { error: "no_user" }); return true; }
       const rel = u.id === me.uid ? "me" : await relation(me.uid, u.id);
-      if (rel === "blockedby" || (!u.findable && !byName && rel === "none")) { send(res, 404, { error: "no_user" }); return true; }
+      const talked = rel === "none" && (await q("select 1 from messages where (sender = $1 and rcpt = $2) or (sender = $2 and rcpt = $1) limit 1", [me.uid, u.id])).rows.length > 0;
+      if (rel === "blockedby" || (!u.findable && !byName && rel === "none" && !talked)) { send(res, 404, { error: "no_user" }); return true; }
       const [lo, hi] = pairOf(me.uid, u.id);
       const f = (await q("select accepted_at, created_at from friendships where lo = $1 and hi = $2", [lo, hi])).rows[0];
       const pr = (await q("select muted from chat_prefs where uid = $1 and other = $2", [me.uid, u.id])).rows[0];
-      const sk = rel === "friend" ? (await streaksOf(q, me.uid, u.id)).get(u.id) : null;
-      send(res, 200, { user: Object.assign(pub(u), { bio: u.bio || "", rel, since: f && (f.accepted_at || f.created_at), muted: !!(pr && pr.muted), streak: sk || null }) }); return true;
+      const close = rel === "friend" || rel === "me";
+      // gemeinsame Freunde (Anzahl + bis zu 3 Namen/Bilder)
+      let mutual = { n: 0, list: [] };
+      if (rel !== "me" && rel !== "blocked") {
+        const mu = (await q(`with a as (select case when lo = $1 then hi else lo end as id from friendships where (lo = $1 or hi = $1) and status = 'accepted'),
+            b as (select case when lo = $2 then hi else lo end as id from friendships where (lo = $2 or hi = $2) and status = 'accepted')
+            select ${USERCOLS}, count(*) over()::int as n from users u where u.id in (select id from a intersect select id from b) order by u.first limit 3`, [me.uid, u.id])).rows;
+        mutual = { n: mu.length ? mu[0].n : 0, list: mu.map(pub) };
+      }
+      // Story nur, wenn das Publikum es erlaubt
+      const auds = rel === "blocked" ? [] : await storyAuds(me.uid, u.id);
+      const st = auds.length ? (await q(`select count(*)::int as n, count(*) filter (where not exists(select 1 from story_views v where v.story_id = s.id and v.viewer = $3))::int as unseen
+          from stories s where s.owner = $1 and s.aud = any($2::text[]) and s.created_at > now() - interval '24 hours'`, [u.id, auds, me.uid])).rows[0] : null;
+      const ck = rel !== "me" && rel !== "friend" ? await chatOk(me.uid, u.id) : null;
+      const out = Object.assign(pub(u), { bio: close ? (u.bio || "") : "", style: u.style || [], rel, since: rel === "friend" && f ? (f.accepted_at || f.created_at) : null,
+        muted: !!(pr && pr.muted), mutual, story: st && st.n ? { n: st.n, unseen: st.unseen } : null, canMsg: rel === "friend" || !!(ck && ck.ok), talked });
+      if (!close) out.last = "";
+      send(res, 200, { user: out }); return true;
     }
     if (M === "GET" && (m = /^\/api\/users\/([\w-]{1,40})\/photo$/.exec(url))) {
       const r = (await q("select photo, photo_ver, findable from users where id = $1", [m[1]])).rows[0];
@@ -411,37 +437,69 @@ function makeRoute(q, send, limited) {
     }
     if (M === "DELETE" && url === "/api/push/sub") { await q("delete from push_subs where uid = $1 and ($2 = '' or endpoint = $2)", [me.uid, String(b.endpoint || "")]); send(res, 200, { ok: true }); return true; }
 
-    /* ----- inbox: friends + last message + unread + stories ----- */
+    /* ----- inbox: Freunde + Nachrichtenanfragen (Nicht-Freunde) + letzte Nachricht + ungelesen + Storys ----- */
     if (M === "GET" && url === "/api/inbox") {
+      // was jetzt auf diesem Gerät angekommen ist, gilt als zugestellt (zweiter grauer Haken beim Absender)
+      const dl = (await q("update messages set delivered_at = now() where rcpt = $1 and delivered_at is null returning sender", [me.uid])).rows;
+      [...new Set(dl.map(r => r.sender))].forEach(bump);
       const fr = (await q(`select ${USERCOLS}, f.status, f.requester from friendships f
           join users u on u.id = case when f.lo = $1 then f.hi else f.lo end
           where (f.lo = $1 or f.hi = $1) and not exists(select 1 from blocks k where (k.blocker = $1 and k.blocked = u.id) or (k.blocker = u.id and k.blocked = $1))`, [me.uid])).rows;
       const prefs = (await q("select other, muted, cleared_id from chat_prefs where uid = $1", [me.uid])).rows;
       const last = (await q(`select distinct on (case when m.sender = $1 then m.rcpt else m.sender end)
-          m.id, m.sender, m.rcpt, m.kind, left(coalesce(m.body,''), 80) as body, m.created_at, m.read_at, m.meta
+          m.id, m.sender, m.rcpt, m.kind, left(coalesce(m.body,''), 80) as body, m.created_at, m.read_at, m.delivered_at, m.meta
           from messages m left join chat_prefs p on p.uid = $1 and p.other = case when m.sender = $1 then m.rcpt else m.sender end
           where (m.sender = $1 or m.rcpt = $1) and m.id > coalesce(p.cleared_id, 0)
           order by case when m.sender = $1 then m.rcpt else m.sender end, m.id desc`, [me.uid])).rows;
       const unread = (await q(`select sender, count(*) filter (where kind = 'flash')::int as fl, count(*) filter (where kind <> 'flash' and kind <> 'deleted')::int as tx
           from messages where rcpt = $1 and read_at is null group by sender`, [me.uid])).rows;
+      // Storys der Freunde – nur, was das Publikum erlaubt (Öffentlich, Freunde, Enge Freunde wenn ich auf ihrer Liste bin)
       const stories = (await q(`select s.owner, count(*)::int as n, max(s.created_at) as latest,
           count(*) filter (where not exists(select 1 from story_views v where v.story_id = s.id and v.viewer = $1))::int as unseen
-          from stories s where s.created_at > now() - interval '24 hours' group by s.owner`, [me.uid])).rows;
+          from stories s where s.created_at > now() - interval '24 hours'
+            and (s.aud in ('public', 'friends') or (s.aud = 'close' and exists(select 1 from close_friends c where c.owner = s.owner and c.friend = $1)))
+          group by s.owner`, [me.uid])).rows;
       const mine = (await q(`select s.id, (select count(*) from story_views v where v.story_id = s.id)::int as views from stories s
           where s.owner = $1 and s.created_at > now() - interval '24 hours' order by s.created_at`, [me.uid])).rows;
-      const now = Date.now(), sks = await streaksOf(q, me.uid).catch(e => { console.error("streak", e.message); return new Map(); });
-      const friends = [];
+      const rrMe = (await q("select rr from users where id = $1", [me.uid])).rows[0];
+      const others = [...new Set(last.map(l => l.sender === me.uid ? l.rcpt : l.sender))];
+      const ou = others.length ? (await q(`select ${USERCOLS}, u.rr from users u where u.id = any($1::text[])`, [others])).rows : [];
+      const replied = new Set((await q("select distinct sender from messages where rcpt = $1 and kind <> 'deleted'", [me.uid])).rows.map(r => r.sender));
+      const iWrote = new Set((await q("select distinct rcpt from messages where sender = $1 and kind <> 'deleted'", [me.uid])).rows.map(r => r.rcpt));
+      const bl = new Set((await q("select blocked as id from blocks where blocker = $1 union select blocker from blocks where blocked = $1", [me.uid])).rows.map(r => r.id));
+      const now = Date.now();
+      // Haken: 1 = gesendet, 2 grau = zugestellt, 2 farbig = gelesen (gelesen nur, wenn beide Lesebestätigungen an haben
+      // und – bei Anfragen – erst nach der ersten Antwort)
+      const lmOf = (l, other, isReq) => {
+        if (!l) return null;
+        const o = ou.find(x => x.id === other), rrOk = !!(rrMe && rrMe.rr !== false) && !!(o && o.rr !== false);
+        const read = !!l.read_at && rrOk && (!isReq || replied.has(other));
+        return { id: l.id, mine: l.sender === me.uid, kind: l.kind, body: l.body, at: l.created_at, read, dlv: !!l.delivered_at || !!l.read_at, gone: !!(l.meta && l.meta.gone) };
+      };
+      const friends = [], fid = new Set();
       for (const u of fr.filter(r => r.status === "accepted")) {
+        fid.add(u.id);
         const l = last.find(x => (x.sender === me.uid ? x.rcpt : x.sender) === u.id), un = unread.find(x => x.sender === u.id), st = stories.find(x => x.owner === u.id);
         friends.push(Object.assign(pub(u), {
-          lm: l ? { id: l.id, mine: l.sender === me.uid, kind: l.kind, body: l.body, at: l.created_at, read: !!l.read_at, gone: !!(l.meta && l.meta.gone) } : null,
+          lm: lmOf(l, u.id, false),
           newFlash: un ? un.fl : 0, newText: un ? un.tx : 0, muted: !!(prefs.find(x => x.other === u.id) || {}).muted,
           typing: (now - (typing.get(u.id + ">" + me.uid) || 0)) < 5000,
-          story: st ? { n: st.n, unseen: st.unseen } : null, streak: sks.get(u.id) || null
+          story: st ? { n: st.n, unseen: st.unseen } : null
         }));
       }
+      // Nachrichtenanfragen: jeder Chat mit jemandem, der (noch) kein Freund ist – bleibt dort, bis ihr Freunde seid
+      const requests = [];
+      for (const l of last) {
+        const other = l.sender === me.uid ? l.rcpt : l.sender;
+        if (fid.has(other) || bl.has(other)) continue;
+        const u = ou.find(x => x.id === other); if (!u) continue;
+        const un = unread.find(x => x.sender === other);
+        requests.push(Object.assign(pub(u), { last: "", lm: lmOf(l, other, true), newFlash: 0, newText: un ? un.tx : 0,
+          muted: !!(prefs.find(x => x.other === other) || {}).muted, req: true, theyWrote: replied.has(other), iWrote: iWrote.has(other),
+          typing: replied.has(other) && iWrote.has(other) && (now - (typing.get(other + ">" + me.uid) || 0)) < 5000, story: null }));
+      }
       send(res, 200, {
-        friends,
+        friends, requests,
         incoming: fr.filter(r => r.status === "pending" && r.requester !== me.uid).map(pub),
         mystory: { n: mine.length, views: mine.reduce((a, r) => a + r.views, 0) }
       }); return true;
@@ -450,29 +508,50 @@ function makeRoute(q, send, limited) {
     /* ----- 1-to-1 chat ----- */
     if (M === "GET" && (m = /^\/api\/chat\/([\w-]{1,40})$/.exec(url))) {
       const other = m[1];
-      if (!(await isFriend(me.uid, other))) { send(res, 403, { error: "not_friends" }); return true; }
-      if (qs.get("open") === "1") { const ur = await q("update messages set read_at = now() where rcpt = $1 and sender = $2 and read_at is null and kind <> 'flash'", [me.uid, other]); if (ur.rowCount) bump(other); }
+      const ck = await chatOk(me.uid, other);
+      if (!ck.ok) { send(res, 403, { error: ck.err === "blocked" || ck.err === "minor" ? ck.err : "not_friends" }); return true; }
+      const dv = await q("update messages set delivered_at = now() where rcpt = $1 and sender = $2 and delivered_at is null", [me.uid, other]); if (dv.rowCount) bump(other);
+      if (qs.get("open") === "1") { const ur = await q("update messages set read_at = now(), delivered_at = coalesce(delivered_at, now()) where rcpt = $1 and sender = $2 and read_at is null and kind <> 'flash'", [me.uid, other]); if (ur.rowCount) bump(other); }
+      const iWrote = ck.req ? (await q("select 1 from messages where sender = $1 and rcpt = $2 and kind <> 'deleted' limit 1", [me.uid, other])).rows.length > 0 : true;
+      // „gelesen“ nur, wenn beide Lesebestätigungen an haben; bei Anfragen erst, wenn die andere Person geantwortet hat
+      const showRead = (await rrBoth(me.uid, other)) && (!ck.req || ck.replied);
       const pr = (await q("select muted, cleared_id from chat_prefs where uid = $1 and other = $2", [me.uid, other])).rows[0] || { muted: false, cleared_id: 0 };
-      const rows = (await q(`select id, sender, kind, body, media_id, meta, created_at, read_at, saved from (
+      const rows = (await q(`select id, sender, kind, body, media_id, meta, created_at, read_at, delivered_at, saved from (
           select * from messages where ((sender = $1 and rcpt = $2) or (sender = $2 and rcpt = $1)) and id > $3 order by id desc limit 120) t order by id`, [me.uid, other, pr.cleared_id])).rows;
       const ids = rows.map(r => r.id);
       const rx = ids.length ? (await q("select msg_id, uid, emoji from reactions where msg_id = any($1::bigint[])", [ids])).rows : [];
       send(res, 200, {
         messages: rows.map(r => ({ id: String(r.id), mine: r.sender === me.uid, kind: r.kind, body: r.body, media: r.kind === "flash" ? (r.meta && r.meta.gone ? "" : "flash") : (r.media_id || ""),
-          meta: r.meta, at: r.created_at, read: !!r.read_at, saved: r.saved,
+          meta: r.meta, at: r.created_at, read: r.sender === me.uid ? (!!r.read_at && showRead) : !!r.read_at, dlv: !!r.delivered_at || !!r.read_at, saved: r.saved,
           rx: rx.filter(x => String(x.msg_id) === String(r.id)).map(x => ({ e: x.emoji, mine: x.uid === me.uid })) })),
-        typing: (Date.now() - (typing.get(other + ">" + me.uid) || 0)) < 5000, muted: pr.muted
+        typing: (!ck.req || (ck.replied && iWrote)) && (Date.now() - (typing.get(other + ">" + me.uid) || 0)) < 5000, muted: pr.muted,
+        req: ck.req ? { theyWrote: !!ck.replied, iWrote } : null
       }); return true;
     }
     if (M === "POST" && (m = /^\/api\/chat\/([\w-]{1,40})$/.exec(url))) {
       const other = m[1];
       if (limited("msg:" + me.uid, 120, 60e3)) { send(res, 429, { error: "slow_down" }); return true; }
-      if (!(await isFriend(me.uid, other))) { send(res, 403, { error: "not_friends" }); return true; }
-      const kind = ["text", "photo", "voice", "weather", "outfit"].includes(b.kind) ? b.kind : "text";
+      const ck = await chatOk(me.uid, other);
+      if (!ck.ok) { send(res, 403, { error: ck.err === "blocked" || ck.err === "minor" ? ck.err : "not_friends" }); return true; }
+      const kind = ["text", "photo", "video", "voice", "weather", "outfit"].includes(b.kind) ? b.kind : "text";
+      if (ck.req && !ck.replied) {
+        // Nachrichtenanfrage: bis zur ersten Antwort nur Text, höchstens 5 Nachrichten, höchstens 20 neue Personen am Tag
+        if (kind !== "text") { send(res, 403, { error: "text_only" }); return true; }
+        const mine = (await q("select count(*)::int as n from messages where sender = $1 and rcpt = $2 and kind <> 'deleted'", [me.uid, other])).rows[0].n;
+        if (mine >= 5) { send(res, 429, { error: "wait_reply" }); return true; }
+        if (!mine) {
+          const nNew = (await q(`select count(distinct m.rcpt)::int as n from messages m where m.sender = $1 and m.created_at > now() - interval '1 day'
+              and not exists(select 1 from messages x where x.sender = $1 and x.rcpt = m.rcpt and x.created_at <= now() - interval '1 day')
+              and not exists(select 1 from friendships f where f.lo = least($1, m.rcpt) and f.hi = greatest($1, m.rcpt) and f.status = 'accepted')`, [me.uid])).rows[0].n;
+          if (nNew >= 20) { send(res, 429, { error: "slow_down" }); return true; }
+        }
+      }
       let body = clip(b.body, 2000), mid = null;
       if (kind === "text" && !body.trim()) { send(res, 400, { error: "empty" }); return true; }
-      if (kind === "photo" || kind === "voice" || kind === "outfit") {
+      if (kind === "photo" || kind === "video" || kind === "voice" || kind === "outfit") {
         if (typeof b.media !== "string" || b.media.length > MAX_MEDIA || !MEDIA_RE.test(b.media) || !realMedia(b.media)) { send(res, 400, { error: "bad_media" }); return true; }
+        const mt = b.media.slice(5, b.media.indexOf("/"));
+        if ((kind === "video") !== (mt === "video") || (kind === "voice") !== (mt === "audio")) { send(res, 400, { error: "bad_media" }); return true; }
         mid = await putMedia(me.uid, b.media);
       }
       const meta = {};
@@ -486,13 +565,20 @@ function makeRoute(q, send, limited) {
         }
         if (kind === "outfit") meta.o = { names: Array.isArray(b.meta.names) ? b.meta.names.slice(0, 12).map(x => clip(String(x), 40)) : [], city: clip(b.meta.city, 60), temp: clip(String(b.meta.temp || ""), 8) };
         if (kind === "weather") meta.w = { city: clip(b.meta.city, 60), temp: clip(String(b.meta.temp), 8), cond: clip(b.meta.cond, 40), tip: clip(b.meta.tip, 160) };
+        if (kind === "video") {
+          if (typeof b.meta.ov === "string" && b.meta.ov.length < 400000 && /^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(b.meta.ov)) meta.ov = b.meta.ov;
+          if (Number.isInteger(b.meta.filter) && b.meta.filter >= 0 && b.meta.filter <= 8) meta.filter = b.meta.filter;
+          if (b.meta.mirror) meta.mirror = true;
+        }
+        if (b.meta.story === true && (kind === "photo" || kind === "video")) meta.story = true;
         if (kind === "voice") { meta.sec = Math.min(180, Math.max(0, +b.meta.sec || 0));
           if (Array.isArray(b.meta.wave)) meta.wave = b.meta.wave.slice(0, 64).map(x => Math.max(0, Math.min(100, Math.round(+x || 0)))); }
       }
       const r = (await q("insert into messages(sender, rcpt, kind, body, media_id, meta) values($1,$2,$3,$4,$5,$6) returning id", [me.uid, other, kind, body, mid, meta])).rows[0];
       typing.delete(me.uid + ">" + other); bump(me.uid); bump(other);
       const meU = (await q("select nick, first from users where id = $1", [me.uid])).rows[0];
-      pushTo(q, other, T => ({ title: nameOf(meU), body: kind === "text" ? clip(body, 120) : T(kind), tag: "chat-" + me.uid, url: "/?chat=" + me.uid }), me.uid);
+      const reqNew = ck.req && !ck.replied;
+      pushTo(q, other, T => ({ title: nameOf(meU), body: reqNew ? T("mreq") : kind === "text" ? clip(body, 120) : T(kind), tag: "chat-" + me.uid, url: "/?chat=" + me.uid }), me.uid);
       send(res, 200, { id: String(r.id) }); return true;
     }
     if (M === "POST" && (m = /^\/api\/messages\/(\d{1,18})\/react$/.exec(url))) {
@@ -510,7 +596,23 @@ function makeRoute(q, send, limited) {
       bump(msg.sender); bump(msg.rcpt);
       send(res, 200, { ok: true }); return true;
     }
-    if (M === "POST" && url === "/api/typing") { const to = String(b.to || ""); typing.set(me.uid + ">" + to, Date.now()); if (await isFriend(me.uid, to)) bump(to); send(res, 200, { ok: true }); return true; }
+    if (M === "POST" && url === "/api/typing") { const to = String(b.to || ""); typing.set(me.uid + ">" + to, Date.now()); if (await isFriend(me.uid, to)) bump(to); else { const ck = await chatOk(me.uid, to); if (ck.ok && ck.replied) bump(to); } send(res, 200, { ok: true }); return true; }
+    /* ----- Kontaktinfo (aus dem Chat-Kopf, wie WhatsApp): Fotos und Videos, Sprachnachrichten, Links dieses Chats ----- */
+    if (M === "GET" && (m = /^\/api\/chat\/([\w-]{1,40})\/info$/.exec(url))) {
+      const other = m[1], ck = await chatOk(me.uid, other);
+      if (!ck.ok) { send(res, 403, { error: "no" }); return true; }
+      const pr = (await q("select cleared_id from chat_prefs where uid = $1 and other = $2", [me.uid, other])).rows[0] || { cleared_id: 0 };
+      const rows = (await q(`select id, sender, kind, body, media_id, meta, created_at from messages
+          where ((sender = $1 and rcpt = $2) or (sender = $2 and rcpt = $1)) and id > $3 and kind in ('photo', 'video', 'outfit', 'voice', 'text')
+          order by id desc limit 600`, [me.uid, other, pr.cleared_id])).rows;
+      const LINK = /\bhttps?:\/\/[^\s<>"]{3,300}/gi, links = [];
+      rows.filter(r => r.kind === "text").forEach(r => { (String(r.body || "").match(LINK) || []).forEach(u => links.push({ id: String(r.id), url: u.replace(/[).,!?]+$/, ""), at: r.created_at, mine: r.sender === me.uid })); });
+      send(res, 200, {
+        media: rows.filter(r => (r.kind === "photo" || r.kind === "video" || r.kind === "outfit") && r.media_id).slice(0, 120).map(r => ({ id: String(r.id), media: r.media_id, kind: r.kind, at: r.created_at, mine: r.sender === me.uid })),
+        voice: rows.filter(r => r.kind === "voice" && r.media_id).slice(0, 100).map(r => ({ id: String(r.id), media: r.media_id, at: r.created_at, mine: r.sender === me.uid, sec: (r.meta && r.meta.sec) || 0, wave: (r.meta && r.meta.wave) || [] })),
+        links: links.slice(0, 100)
+      }); return true;
+    }
     if (M === "POST" && (m = /^\/api\/messages\/(\d{1,18})\/(save)$/.exec(url))) {
       const sv = (await q("update messages set saved = not saved where id = $1 and (sender = $2 or rcpt = $2) returning sender, rcpt", [m[1], me.uid])).rows[0];
       if (sv) { bump(sv.sender); bump(sv.rcpt); }
@@ -543,7 +645,8 @@ function makeRoute(q, send, limited) {
       if (!md) { send(res, 404, { error: "gone" }); return true; }
       let ok = md.owner === me.uid;
       if (!ok) ok = (await q("select 1 from messages where media_id = $1 and (rcpt = $2 or sender = $2) and kind <> 'flash'", [m[1], me.uid])).rows.length > 0;
-      if (!ok && (await q("select 1 from stories where media_id = $1 and created_at > now() - interval '24 hours'", [m[1]])).rows.length) ok = await isFriend(me.uid, md.owner);
+      if (!ok) { const ss = (await q("select aud from stories where media_id = $1 and created_at > now() - interval '24 hours'", [m[1]])).rows;
+        if (ss.length) { const au = await storyAuds(me.uid, md.owner); ok = ss.some(x => au.includes(x.aud)); } }
       if (!ok) { send(res, 403, { error: "no" }); return true; }
       send(res, 200, { data: md.data }); return true;
     }
@@ -566,31 +669,49 @@ function makeRoute(q, send, limited) {
           const meU = (await q("select nick, first from users where id = $1", [me.uid])).rows[0];
           pushTo(q, t, T => ({ title: nameOf(meU), body: T("flash"), tag: "chat-" + me.uid, url: "/?chat=" + me.uid }), me.uid); }
       }
-      if (b.story) await q("insert into stories(id, owner, media_id, meta) values($1,$2,$3,$4)", [nid(), me.uid, mid, meta]);
+      if (b.story) {
+        let aud = AUDS.includes(b.aud) ? b.aud : "friends";
+        if (aud === "public" && !(await adult(me.uid))) aud = "friends";      // unter 18 nie öffentlich
+        await q("insert into stories(id, owner, media_id, meta, aud) values($1,$2,$3,$4,$5)", [nid(), me.uid, mid, meta, aud]);
+      }
       if (!sent && !b.story) await gcMedia(mid);
       send(res, 200, { sent, story: !!b.story }); return true;
     }
 
+    /* ----- Enge Freunde (für Storys mit Publikum „Enge Freunde“) ----- */
+    if (M === "GET" && url === "/api/stories/close") {
+      const r = (await q(`select c.friend from close_friends c join friendships f on f.lo = least(c.owner, c.friend) and f.hi = greatest(c.owner, c.friend) and f.status = 'accepted' where c.owner = $1`, [me.uid])).rows;
+      send(res, 200, { ids: r.map(x => x.friend) }); return true;
+    }
+    if (M === "PUT" && url === "/api/stories/close") {
+      const ids = Array.isArray(b.ids) ? [...new Set(b.ids.map(String))].slice(0, 500) : [];
+      const ok = [];
+      for (const id of ids) if (/^[\w-]{1,40}$/.test(id) && await isFriend(me.uid, id)) ok.push(id);
+      await q("delete from close_friends where owner = $1", [me.uid]);
+      if (ok.length) await q("insert into close_friends(owner, friend) select $1, unnest($2::text[]) on conflict do nothing", [me.uid, ok]);
+      send(res, 200, { ids: ok }); return true;
+    }
     /* ----- stories (24 h) ----- */
     if (M === "GET" && (m = /^\/api\/stories\/([\w-]{1,40})$/.exec(url))) {
-      const own = m[1] === me.uid;
-      if (!own && !(await isFriend(me.uid, m[1]))) { send(res, 403, { error: "not_friends" }); return true; }
-      const rows = (await q(`select s.id, s.media_id, s.meta, s.created_at,
+      const own = m[1] === me.uid, auds = await storyAuds(me.uid, m[1]);
+      if (!auds.length) { send(res, 403, { error: "not_friends" }); return true; }
+      const rows = (await q(`select s.id, s.media_id, s.meta, s.created_at, s.aud,
           exists(select 1 from story_views v where v.story_id = s.id and v.viewer = $2) as seen,
           exists(select 1 from story_likes l where l.story_id = s.id and l.uid = $2) as liked,
           (select count(*) from story_likes l where l.story_id = s.id)::int as likes,
           (select count(*) from story_views v where v.story_id = s.id)::int as views from stories s
-          where s.owner = $1 and s.created_at > now() - interval '24 hours' order by s.created_at`, [m[1], me.uid])).rows;
-      send(res, 200, { items: rows.map(r => ({ id: r.id, media: r.media_id, meta: r.meta, at: r.created_at, seen: r.seen, liked: r.liked, views: own ? r.views : undefined, likes: own ? r.likes : undefined })) }); return true;
+          where s.owner = $1 and s.aud = any($3::text[]) and s.created_at > now() - interval '24 hours' order by s.created_at`, [m[1], me.uid, auds])).rows;
+      const ck = own ? null : await chatOk(me.uid, m[1]);
+      send(res, 200, { canReply: own ? false : !!(ck && ck.ok), items: rows.map(r => ({ id: r.id, media: r.media_id, meta: r.meta, at: r.created_at, seen: r.seen, liked: r.liked, aud: own ? r.aud : undefined, views: own ? r.views : undefined, likes: own ? r.likes : undefined })) }); return true;
     }
     if (M === "POST" && (m = /^\/api\/stories\/item\/([\w-]{1,20})\/view$/.exec(url))) {
-      const s = (await q("select owner from stories where id = $1", [m[1]])).rows[0];
-      if (s && s.owner !== me.uid && (await isFriend(me.uid, s.owner))) await q("insert into story_views(story_id, viewer) values($1,$2) on conflict do nothing", [m[1], me.uid]);
+      const s = (await q("select owner, aud from stories where id = $1", [m[1]])).rows[0];
+      if (s && s.owner !== me.uid && (await storyAuds(me.uid, s.owner)).includes(s.aud)) { const vi = await q("insert into story_views(story_id, viewer) values($1,$2) on conflict do nothing", [m[1], me.uid]); if (vi.rowCount) bump(s.owner); }
       send(res, 200, { ok: true }); return true;
     }
     if (M === "POST" && (m = /^\/api\/stories\/item\/([\w-]{1,20})\/like$/.exec(url))) {
-      const st = (await q("select owner from stories where id = $1 and created_at > now() - interval '24 hours'", [m[1]])).rows[0];
-      if (!st || st.owner === me.uid || !(await isFriend(me.uid, st.owner))) { send(res, 404, { error: "gone" }); return true; }
+      const st = (await q("select owner, aud from stories where id = $1 and created_at > now() - interval '24 hours'", [m[1]])).rows[0];
+      if (!st || st.owner === me.uid || !(await storyAuds(me.uid, st.owner)).includes(st.aud)) { send(res, 404, { error: "gone" }); return true; }
       const on = b.on !== false;
       if (on) {
         const r = await q("insert into story_likes(story_id, uid) values($1,$2) on conflict do nothing", [m[1], me.uid]);
@@ -625,4 +746,4 @@ async function cleanup(q) {
            and not exists(select 1 from stories s where s.media_id = m.id) and m.created_at < now() - interval '1 hour'`);
 }
 
-module.exports = { init, makeRoute, cleanup, streakTick, streaksOf, pushTo };
+module.exports = { init, makeRoute, cleanup, streakTick, pushTo };

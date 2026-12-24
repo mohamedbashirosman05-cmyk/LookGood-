@@ -13,7 +13,9 @@ const R=[];const ok=(n,c,x)=>{R.push((c?'PASS ':'FAIL ')+n+(x?'  ('+x+')':''))};
  ok('Ohne Login kein Zugriff',(await call('GET','/api/me')).status===401);
  ok('Falsches Token abgelehnt',(await call('GET','/api/me',null,'x'.repeat(43))).status===401);
  ok('Fremder Chat ohne Freundschaft gesperrt',(await call('GET','/api/chat/'+Bb.uid,null,A.tok)).status===403);
- ok('Fremde Story gesperrt',(await call('GET','/api/stories/'+Bb.uid,null,A.tok)).status===403);
+ // Seit 24 Dez: Fremde sehen nur Storys mit Publikum "Öffentlich" – Freunde-Storys bleiben gesperrt
+ { const jpg0='data:image/jpeg;base64,'+Buffer.from([0xff,0xd8,0xff,0xe0,0,16,74,70,73,70,0,1,1,1,0,72]).toString('base64');await call('POST','/api/flash',{media:jpg0,story:true,timer:5,aud:'friends'},Bb.tok);
+   const sr=await call('GET','/api/stories/'+Bb.uid,null,A.tok);ok('Fremde Freunde-Story unsichtbar',sr.status===403||(sr.status===200&&Array.isArray(sr.items)&&sr.items.length===0),sr.status); }
  ok('Nachricht an Nicht-Freund gesperrt',(await call('POST','/api/chat/'+Bb.uid,{kind:'text',body:'hi'},A.tok)).status===403);
  // friends A-B, B sends photo; C must not read it
  await call('POST','/api/friends/request',{to:Bb.uid},A.tok);await call('POST','/api/friends/accept',{from:A.uid},Bb.tok);

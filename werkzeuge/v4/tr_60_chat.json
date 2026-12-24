@@ -1,0 +1,884 @@
+{
+"Minimalistisch": [
+"Minimalist",
+"Minimaliste",
+"Minimalista",
+"Minimalista",
+"بسيط",
+"मिनिमलिस्ट",
+"极简"
+],
+"Lässig": [
+"Casual",
+"Décontracté",
+"Casual",
+"Descontraído",
+"كاجوال",
+"कैज़ुअल",
+"休闲"
+],
+"Klassisch": [
+"Classic",
+"Classique",
+"Clásico",
+"Clássico",
+"كلاسيكي",
+"क्लासिक",
+"经典"
+],
+"Elegant": [
+"Elegant",
+"Élégant",
+"Elegante",
+"Elegante",
+"أنيق",
+"एलिगेंट",
+"优雅"
+],
+"Streetwear": [
+"Streetwear",
+"Streetwear",
+"Streetwear",
+"Streetwear",
+"ستريت وير",
+"स्ट्रीटवियर",
+"街头风"
+],
+"Sportlich": [
+"Sporty",
+"Sportif",
+"Deportivo",
+"Desportivo",
+"رياضي",
+"स्पोर्टी",
+"运动风"
+],
+"Business": [
+"Business",
+"Business",
+"Formal de oficina",
+"Business",
+"رسمي للعمل",
+"बिज़नेस",
+"商务"
+],
+"Boho": [
+"Boho",
+"Bohème",
+"Boho",
+"Boho",
+"بوهيمي",
+"बोहो",
+"波西米亚"
+],
+"Techwear": [
+"Techwear",
+"Techwear",
+"Techwear",
+"Techwear",
+"تيك وير",
+"टेकवियर",
+"机能风"
+],
+"Preppy": [
+"Preppy",
+"Preppy",
+"Preppy",
+"Preppy",
+"بريبي",
+"प्रेपी",
+"学院风"
+],
+"Oversized": [
+"Oversized",
+"Oversize",
+"Oversize",
+"Oversized",
+"فضفاض",
+"ओवरसाइज़्ड",
+"宽松风"
+],
+"Monochrom": [
+"Monochrome",
+"Monochrome",
+"Monocromo",
+"Monocromático",
+"أحادي اللون",
+"मोनोक्रोम",
+"单色"
+],
+"Farbenfroh": [
+"Colourful",
+"Coloré",
+"Colorido",
+"Colorido",
+"ملوّن",
+"रंगीन",
+"多彩"
+],
+"Skandinavisch": [
+"Scandinavian",
+"Scandinave",
+"Escandinavo",
+"Escandinavo",
+"إسكندنافي",
+"स्कैंडिनेवियन",
+"北欧风"
+],
+"Y2K": [
+"Y2K",
+"Y2K",
+"Y2K",
+"Y2K",
+"Y2K",
+"Y2K",
+"Y2K"
+],
+"Wird gesendet": [
+"Sending",
+"Envoi en cours",
+"Enviando",
+"A enviar",
+"جارٍ الإرسال",
+"भेजा जा रहा है",
+"正在发送"
+],
+"Zugestellt": [
+"Delivered",
+"Distribué",
+"Entregado",
+"Entregue",
+"تم التسليم",
+"डिलीवर हुआ",
+"已送达"
+],
+"Gelesen": [
+"Read",
+"Lu",
+"Leído",
+"Lida",
+"تمت القراءة",
+"पढ़ा गया",
+"已读"
+],
+"Video": [
+"Video",
+"Vidéo",
+"Vídeo",
+"Vídeo",
+"فيديو",
+"वीडियो",
+"视频"
+],
+"Nachrichtenanfrage": [
+"Message request",
+"Demande de message",
+"Solicitud de mensaje",
+"Pedido de mensagem",
+"طلب مراسلة",
+"मैसेज अनुरोध",
+"消息请求"
+],
+"Nachrichtenanfragen": [
+"Message requests",
+"Demandes de messages",
+"Solicitudes de mensajes",
+"Pedidos de mensagens",
+"طلبات المراسلة",
+"मैसेज अनुरोध",
+"消息请求"
+],
+"Anfragen": [
+"Requests",
+"Demandes",
+"Solicitudes",
+"Pedidos",
+"الطلبات",
+"अनुरोध",
+"请求"
+],
+"Nachrichten von Personen, mit denen du nicht befreundet bist. Sie sehen erst, dass du ihre Nachricht gelesen hast, wenn du antwortest.": [
+"Messages from people you're not friends with. They only see that you've read their message once you reply.",
+"Messages de personnes avec qui tu n'es pas ami. Elles ne voient que tu as lu leur message qu'une fois que tu réponds.",
+"Mensajes de personas con las que no tienes amistad. Solo ven que leíste su mensaje cuando respondes.",
+"Mensagens de pessoas com quem não és amigo. Só veem que leste a mensagem quando respondes.",
+"رسائل من أشخاص لست صديقًا لهم. لن يروا أنك قرأت رسالتهم إلا بعد أن ترد.",
+"उन लोगों के मैसेज जिनसे आपकी दोस्ती नहीं है। आपके जवाब देने के बाद ही उन्हें दिखेगा कि आपने मैसेज पढ़ लिया है।",
+"来自非好友的消息。只有在你回复后，对方才会看到你已读。"
+],
+"Keine Anfragen": [
+"No requests",
+"Aucune demande",
+"No hay solicitudes",
+"Sem pedidos",
+"لا توجد طلبات",
+"कोई अनुरोध नहीं",
+"没有请求"
+],
+"Mit # kannst du erst schreiben, wenn ihr Freunde seid.": [
+"You can only message # once you're friends.",
+"Tu pourras écrire à # quand vous serez amis.",
+"Podrás escribir a # cuando seáis amigos.",
+"Só podes escrever a # quando forem amigos.",
+"يمكنك مراسلة # فقط بعد أن تصبحا صديقين.",
+"# को आप तभी मैसेज कर सकते हैं जब आप दोस्त हों।",
+"你们成为好友后才能给 # 发消息。"
+],
+"Anfrage löschen?": [
+"Delete request?",
+"Supprimer la demande ?",
+"¿Eliminar la solicitud?",
+"Eliminar o pedido?",
+"حذف الطلب؟",
+"अनुरोध हटाएँ?",
+"删除请求？"
+],
+"Der Chat verschwindet aus deiner Liste. Schreibt # wieder, erscheint er erneut bei den Anfragen.": [
+"The chat disappears from your list. If # writes again, it will show up in your requests again.",
+"Le chat disparaît de ta liste. Si # t'écrit à nouveau, il réapparaîtra dans tes demandes.",
+"El chat desaparece de tu lista. Si # vuelve a escribir, aparecerá otra vez en tus solicitudes.",
+"O chat desaparece da tua lista. Se # voltar a escrever, aparece de novo nos pedidos.",
+"ستختفي المحادثة من قائمتك. إذا كتب # مرة أخرى، ستظهر من جديد في الطلبات.",
+"चैट आपकी लिस्ट से हट जाएगी। अगर # फिर से लिखता है, तो यह फिर से अनुरोधों में दिखेगी।",
+"该聊天会从列表中消失。如果 # 再次发消息，它会重新出现在请求中。"
+],
+"Anfrage gelöscht": [
+"Request deleted",
+"Demande supprimée",
+"Solicitud eliminada",
+"Pedido eliminado",
+"تم حذف الطلب",
+"अनुरोध हटाया गया",
+"请求已删除"
+],
+"# ist nicht mit dir befreundet. Wenn du antwortest, sieht # auch, dass du die Nachrichten gelesen hast.": [
+"# isn't your friend. If you reply, # will also see that you've read the messages.",
+"# n'est pas ton ami. Si tu réponds, # verra aussi que tu as lu les messages.",
+"# no es tu amigo. Si respondes, # también verá que leíste los mensajes.",
+"# não é teu amigo. Se responderes, # também vê que leste as mensagens.",
+"# ليس صديقًا لك. إذا رددت، سيرى # أيضًا أنك قرأت الرسائل.",
+"# आपका दोस्त नहीं है। अगर आप जवाब देंगे, तो # को यह भी दिखेगा कि आपने मैसेज पढ़ लिए हैं।",
+"# 不是你的好友。如果你回复，# 也会看到你已读消息。"
+],
+"Ihr seid nicht befreundet. Deine Nachricht landet bei # unter „Anfragen“. Bis zur Antwort geht nur Text.": [
+"You're not friends. Your message goes to #'s requests. Until they reply, you can only send text.",
+"Vous n'êtes pas amis. Ton message arrive dans les demandes de #. Jusqu'à sa réponse, tu ne peux envoyer que du texte.",
+"No sois amigos. Tu mensaje llega a las solicitudes de #. Hasta que responda, solo puedes enviar texto.",
+"Não são amigos. A tua mensagem vai para os pedidos de #. Até responder, só podes enviar texto.",
+"لستما صديقين. ستصل رسالتك إلى طلبات #. حتى يرد، يمكنك إرسال نص فقط.",
+"आप दोस्त नहीं हैं। आपका मैसेज # के अनुरोधों में जाएगा। जवाब आने तक आप सिर्फ़ टेक्स्ट भेज सकते हैं।",
+"你们不是好友。你的消息会进入 # 的请求列表。对方回复前只能发送文字。"
+],
+"Bis # antwortet, geht nur Text.": [
+"Until # replies, you can only send text.",
+"Jusqu'à ce que # réponde, tu ne peux envoyer que du texte.",
+"Hasta que # responda, solo puedes enviar texto.",
+"Até # responder, só podes enviar texto.",
+"حتى يرد #، يمكنك إرسال نص فقط.",
+"# के जवाब देने तक आप सिर्फ़ टेक्स्ट भेज सकते हैं।",
+"在 # 回复前只能发送文字。"
+],
+"Warte, bis # antwortet. Bis dahin gehen höchstens 5 Nachrichten.": [
+"Wait for # to reply. Until then you can send up to 5 messages.",
+"Attends que # réponde. D'ici là, tu peux envoyer 5 messages au maximum.",
+"Espera a que # responda. Hasta entonces puedes enviar como máximo 5 mensajes.",
+"Espera que # responda. Até lá podes enviar no máximo 5 mensagens.",
+"انتظر حتى يرد #. حتى ذلك الحين يمكنك إرسال 5 رسائل كحد أقصى.",
+"# के जवाब का इंतज़ार करें। तब तक आप ज़्यादा से ज़्यादा 5 मैसेज भेज सकते हैं।",
+"请等待 # 回复。在此之前最多可发送 5 条消息。"
+],
+"Ihr könnt euch gerade nicht schreiben.": [
+"You can't message each other right now.",
+"Vous ne pouvez pas vous écrire pour le moment.",
+"Ahora mismo no podéis escribiros.",
+"De momento não podem trocar mensagens.",
+"لا يمكنكما المراسلة الآن.",
+"अभी आप एक-दूसरे को मैसेज नहीं कर सकते।",
+"你们目前无法互发消息。"
+],
+"Heute hast du schon vielen neuen Personen geschrieben. Versuch es morgen wieder.": [
+"You've already messaged a lot of new people today. Try again tomorrow.",
+"Tu as déjà écrit à beaucoup de nouvelles personnes aujourd'hui. Réessaie demain.",
+"Hoy ya has escrito a muchas personas nuevas. Inténtalo de nuevo mañana.",
+"Hoje já escreveste a muitas pessoas novas. Tenta de novo amanhã.",
+"لقد راسلت أشخاصًا جددًا كثيرين اليوم. حاول مرة أخرى غدًا.",
+"आज आप पहले ही बहुत से नए लोगों को मैसेज कर चुके हैं। कल फिर कोशिश करें।",
+"你今天已经给很多新用户发过消息了。请明天再试。"
+],
+"Kontaktinfo": [
+"Contact info",
+"Infos du contact",
+"Info. del contacto",
+"Dados do contacto",
+"معلومات جهة الاتصال",
+"संपर्क जानकारी",
+"联系人信息"
+],
+"Im Chat suchen": [
+"Search in chat",
+"Rechercher dans le chat",
+"Buscar en el chat",
+"Pesquisar na conversa",
+"البحث في المحادثة",
+"चैट में खोजें",
+"在聊天中搜索"
+],
+"Galerie": [
+"Gallery",
+"Galerie",
+"Galería",
+"Galeria",
+"المعرض",
+"गैलरी",
+"相册"
+],
+"Kamera": [
+"Camera",
+"Appareil photo",
+"Cámara",
+"Câmara",
+"الكاميرا",
+"कैमरा",
+"相机"
+],
+"Vorheriger Treffer": [
+"Previous result",
+"Résultat précédent",
+"Resultado anterior",
+"Resultado anterior",
+"النتيجة السابقة",
+"पिछला परिणाम",
+"上一个结果"
+],
+"Nächster Treffer": [
+"Next result",
+"Résultat suivant",
+"Resultado siguiente",
+"Resultado seguinte",
+"النتيجة التالية",
+"अगला परिणाम",
+"下一个结果"
+],
+"Keine Treffer": [
+"No results",
+"Aucun résultat",
+"Sin resultados",
+"Sem resultados",
+"لا نتائج",
+"कोई परिणाम नहीं",
+"无结果"
+],
+"Suchen": [
+"Search",
+"Rechercher",
+"Buscar",
+"Pesquisar",
+"بحث",
+"खोजें",
+"搜索"
+],
+"Fotos und Videos": [
+"Photos and videos",
+"Photos et vidéos",
+"Fotos y vídeos",
+"Fotos e vídeos",
+"الصور والفيديوهات",
+"फ़ोटो और वीडियो",
+"照片和视频"
+],
+"Noch keine Fotos oder Videos.": [
+"No photos or videos yet.",
+"Pas encore de photos ni de vidéos.",
+"Todavía no hay fotos ni vídeos.",
+"Ainda não há fotos nem vídeos.",
+"لا توجد صور أو فيديوهات بعد.",
+"अभी कोई फ़ोटो या वीडियो नहीं।",
+"还没有照片或视频。"
+],
+"Sprachnachrichten": [
+"Voice messages",
+"Messages vocaux",
+"Mensajes de voz",
+"Mensagens de voz",
+"الرسائل الصوتية",
+"वॉइस मैसेज",
+"语音消息"
+],
+"Noch keine Sprachnachrichten.": [
+"No voice messages yet.",
+"Pas encore de messages vocaux.",
+"Todavía no hay mensajes de voz.",
+"Ainda não há mensagens de voz.",
+"لا توجد رسائل صوتية بعد.",
+"अभी कोई वॉइस मैसेज नहीं।",
+"还没有语音消息。"
+],
+"Links": [
+"Links",
+"Liens",
+"Enlaces",
+"Links",
+"الروابط",
+"लिंक",
+"链接"
+],
+"Noch keine Links.": [
+"No links yet.",
+"Pas encore de liens.",
+"Todavía no hay enlaces.",
+"Ainda não há links.",
+"لا توجد روابط بعد.",
+"अभी कोई लिंक नहीं।",
+"还没有链接。"
+],
+"Gemeinsame Freunde: #": [
+"Mutual friends: #",
+"Amis en commun : #",
+"Amigos en común: #",
+"Amigos em comum: #",
+"أصدقاء مشتركون: #",
+"आपसी दोस्त: #",
+"共同好友：#"
+],
+"# weitere": [
+"# others",
+"# autres",
+"# más",
+"mais #",
+"# آخرين",
+"# और",
+"另外 # 人"
+],
+"Story ansehen": [
+"View story",
+"Voir la story",
+"Ver historia",
+"Ver story",
+"عرض القصة",
+"स्टोरी देखें",
+"查看快拍"
+],
+"Mein Stil": [
+"My style",
+"Mon style",
+"Mi estilo",
+"O meu estilo",
+"أسلوبي",
+"मेरा स्टाइल",
+"我的风格"
+],
+"Dieses Profil ist privat.": [
+"This profile is private.",
+"Ce profil est privé.",
+"Este perfil es privado.",
+"Este perfil é privado.",
+"هذا الملف الشخصي خاص.",
+"यह प्रोफ़ाइल प्राइवेट है।",
+"此个人资料为私密。"
+],
+"Öffentlich": [
+"Public",
+"Public",
+"Público",
+"Público",
+"عام",
+"सार्वजनिक",
+"公开"
+],
+"Alle auf LOOK GOOD – auch wer nicht mit dir befreundet ist": [
+"Everyone on LOOK GOOD – including people who aren't your friends",
+"Tout le monde sur LOOK GOOD – même les personnes qui ne sont pas tes amis",
+"Todos en LOOK GOOD, incluso quien no es tu amigo",
+"Todos no LOOK GOOD – incluindo quem não é teu amigo",
+"الجميع على LOOK GOOD – حتى من ليسوا أصدقاءك",
+"LOOK GOOD पर सभी – वे भी जो आपके दोस्त नहीं हैं",
+"LOOK GOOD 上的所有人，包括非好友"
+],
+"Alle deine Freunde": [
+"All your friends",
+"Tous tes amis",
+"Todos tus amigos",
+"Todos os teus amigos",
+"جميع أصدقائك",
+"आपके सभी दोस्त",
+"你的所有好友"
+],
+"Enge Freunde": [
+"Close friends",
+"Amis proches",
+"Mejores amigos",
+"Amigos chegados",
+"الأصدقاء المقربون",
+"क़रीबी दोस्त",
+"密友"
+],
+"Nur deine Liste": [
+"Only your list",
+"Seulement ta liste",
+"Solo tu lista",
+"Só a tua lista",
+"قائمتك فقط",
+"सिर्फ़ आपकी लिस्ट",
+"仅限你的名单"
+],
+"Nur ich": [
+"Only me",
+"Moi uniquement",
+"Solo yo",
+"Só eu",
+"أنا فقط",
+"सिर्फ़ मैं",
+"仅自己"
+],
+"Nur du siehst sie": [
+"Only you can see it",
+"Toi seul peux la voir",
+"Solo tú puedes verla",
+"Só tu a vês",
+"أنت فقط من يراها",
+"सिर्फ़ आप इसे देख सकते हैं",
+"只有你能看到"
+],
+"Wer darf deine Story sehen?": [
+"Who can see your story?",
+"Qui peut voir ta story ?",
+"¿Quién puede ver tu historia?",
+"Quem pode ver a tua story?",
+"من يمكنه رؤية قصتك؟",
+"आपकी स्टोरी कौन देख सकता है?",
+"谁可以看你的快拍？"
+],
+"Unter 18 sind Storys nie öffentlich.": [
+"Under 18, stories are never public.",
+"Avant 18 ans, les stories ne sont jamais publiques.",
+"Si tienes menos de 18 años, las historias nunca son públicas.",
+"Com menos de 18 anos, as stories nunca são públicas.",
+"لمن هم دون 18 عامًا، لا تكون القصص عامة أبدًا.",
+"18 साल से कम उम्र में स्टोरी कभी सार्वजनिक नहीं होती।",
+"未满 18 岁时，快拍永远不会公开。"
+],
+"Teilen": [
+"Share",
+"Partager",
+"Compartir",
+"Partilhar",
+"مشاركة",
+"शेयर करें",
+"分享"
+],
+"Nur diese Personen sehen Storys, die du für Enge Freunde teilst. Niemand wird benachrichtigt.": [
+"Only these people see stories you share with close friends. Nobody is notified.",
+"Seules ces personnes voient les stories que tu partages avec tes amis proches. Personne n'est prévenu.",
+"Solo estas personas ven las historias que compartes con mejores amigos. Nadie recibe aviso.",
+"Só estas pessoas veem as stories que partilhas com amigos chegados. Ninguém é notificado.",
+"هؤلاء الأشخاص فقط يرون القصص التي تشاركها مع الأصدقاء المقربين. لن يتلقى أحد إشعارًا.",
+"सिर्फ़ ये लोग वो स्टोरी देखते हैं जो आप क़रीबी दोस्तों के साथ शेयर करते हैं। किसी को सूचना नहीं मिलती।",
+"只有这些人能看到你分享给密友的快拍。不会通知任何人。"
+],
+"Noch keine Freunde.": [
+"No friends yet.",
+"Pas encore d'amis.",
+"Todavía no tienes amigos.",
+"Ainda não tens amigos.",
+"لا يوجد أصدقاء بعد.",
+"अभी कोई दोस्त नहीं।",
+"还没有好友。"
+],
+"24 Stunden": [
+"24 hours",
+"24 heures",
+"24 horas",
+"24 horas",
+"24 ساعة",
+"24 घंटे",
+"24 小时"
+],
+"Wer sieht sie: #": [
+"Who sees it: #",
+"Qui la voit : #",
+"Quién la ve: #",
+"Quem a vê: #",
+"من يراها: #",
+"कौन देखेगा: #",
+"可见范围：#"
+],
+"LOOK GOOD möchte deine Kamera nutzen": [
+"LOOK GOOD would like to use your camera",
+"LOOK GOOD aimerait utiliser ton appareil photo",
+"LOOK GOOD quiere usar tu cámara",
+"O LOOK GOOD quer usar a tua câmara",
+"يريد LOOK GOOD استخدام الكاميرا",
+"LOOK GOOD आपका कैमरा इस्तेमाल करना चाहता है",
+"LOOK GOOD 想使用你的相机"
+],
+"Damit nimmst du Fotos und Videos für deine Story auf. Gleich fragt dein Gerät nach der Erlaubnis – tippe dort auf „Erlauben“.": [
+"That's how you take photos and videos for your story. Your device will ask for permission next – tap “Allow”.",
+"C'est pour prendre des photos et vidéos pour ta story. Ton appareil va te demander l'autorisation – touche « Autoriser ».",
+"Así haces fotos y vídeos para tu historia. Ahora tu dispositivo pedirá permiso: toca «Permitir».",
+"Assim tiras fotos e vídeos para a tua story. A seguir o dispositivo pede autorização – toca em “Permitir”.",
+"بها تلتقط صورًا وفيديوهات لقصتك. سيطلب جهازك الإذن الآن – اضغط «سماح».",
+"इससे आप अपनी स्टोरी के लिए फ़ोटो और वीडियो लेते हैं। अब आपका डिवाइस अनुमति माँगेगा – „अनुमति दें“ पर टैप करें।",
+"用于为快拍拍摄照片和视频。接下来设备会请求权限，请点按“允许”。"
+],
+"Öffne die Einstellungen deines iPhones.": [
+"Open your iPhone's Settings.",
+"Ouvre les Réglages de ton iPhone.",
+"Abre los Ajustes de tu iPhone.",
+"Abre as Definições do iPhone.",
+"افتح إعدادات iPhone.",
+"अपने iPhone की सेटिंग्स खोलें।",
+"打开 iPhone 的“设置”。"
+],
+"Tippe auf Apps → Safari → Kamera (bei älteren iPhones: Safari → Kamera).": [
+"Tap Apps → Safari → Camera (on older iPhones: Safari → Camera).",
+"Touche Apps → Safari → Appareil photo (sur les anciens iPhone : Safari → Appareil photo).",
+"Toca Apps → Safari → Cámara (en iPhone más antiguos: Safari → Cámara).",
+"Toca em Apps → Safari → Câmara (em iPhones mais antigos: Safari → Câmara).",
+"اضغط التطبيقات ← Safari ← الكاميرا (في أجهزة iPhone الأقدم: Safari ← الكاميرا).",
+"Apps → Safari → कैमरा पर टैप करें (पुराने iPhone पर: Safari → कैमरा)।",
+"点按 App → Safari 浏览器 → 相机（旧款 iPhone：Safari 浏览器 → 相机）。"
+],
+"Wähle „Fragen“ oder „Erlauben“.": [
+"Choose “Ask” or “Allow”.",
+"Choisis « Demander » ou « Autoriser ».",
+"Elige «Preguntar» o «Permitir».",
+"Escolhe “Perguntar” ou “Permitir”.",
+"اختر «اسأل» أو «سماح».",
+"„पूछें“ या „अनुमति दें“ चुनें।",
+"选择“询问”或“允许”。"
+],
+"Öffne LOOK GOOD neu und tippe noch mal auf die Kamera.": [
+"Reopen LOOK GOOD and tap the camera again.",
+"Rouvre LOOK GOOD et touche à nouveau l'appareil photo.",
+"Vuelve a abrir LOOK GOOD y toca de nuevo la cámara.",
+"Abre o LOOK GOOD de novo e toca outra vez na câmara.",
+"أعد فتح LOOK GOOD واضغط على الكاميرا مرة أخرى.",
+"LOOK GOOD फिर से खोलें और दोबारा कैमरे पर टैप करें।",
+"重新打开 LOOK GOOD，再点一次相机。"
+],
+"Tippe oben neben der Adresse auf das Schloss-Symbol (in der Home-Bildschirm-App: lange auf das Symbol drücken → App-Info).": [
+"Tap the lock icon next to the address at the top (in the Home Screen app: long-press the icon → App info).",
+"Touche le cadenas à côté de l'adresse en haut (dans l'app de l'écran d'accueil : appui long sur l'icône → Infos sur l'appli).",
+"Toca el candado junto a la dirección arriba (en la app de la pantalla de inicio: mantén pulsado el icono → Información de la app).",
+"Toca no cadeado junto ao endereço em cima (na app do ecrã principal: mantém o ícone premido → Informações da app).",
+"اضغط على رمز القفل بجانب العنوان في الأعلى (في تطبيق الشاشة الرئيسية: اضغط مطولًا على الأيقونة ← معلومات التطبيق).",
+"ऊपर पते के पास ताले वाले आइकन पर टैप करें (होम स्क्रीन ऐप में: आइकन को देर तक दबाएँ → ऐप जानकारी)।",
+"点按顶部地址旁的锁形图标（主屏幕应用：长按图标 → 应用信息）。"
+],
+"Öffne „Berechtigungen“ → „Kamera“.": [
+"Open “Permissions” → “Camera”.",
+"Ouvre « Autorisations » → « Appareil photo ».",
+"Abre «Permisos» → «Cámara».",
+"Abre “Permissões” → “Câmara”.",
+"افتح «الأذونات» ← «الكاميرا».",
+"„अनुमतियाँ“ → „कैमरा“ खोलें।",
+"打开“权限” → “相机”。"
+],
+"Wähle „Zulassen“.": [
+"Choose “Allow”.",
+"Choisis « Autoriser ».",
+"Elige «Permitir».",
+"Escolhe “Permitir”.",
+"اختر «السماح».",
+"„अनुमति दें“ चुनें।",
+"选择“允许”。"
+],
+"Lade LOOK GOOD neu.": [
+"Reload LOOK GOOD.",
+"Recharge LOOK GOOD.",
+"Vuelve a cargar LOOK GOOD.",
+"Recarrega o LOOK GOOD.",
+"أعد تحميل LOOK GOOD.",
+"LOOK GOOD को फिर से लोड करें।",
+"重新加载 LOOK GOOD。"
+],
+"Klicke in der Adressleiste auf das Kamera- oder Schloss-Symbol.": [
+"Click the camera or lock icon in the address bar.",
+"Clique sur l'icône caméra ou cadenas dans la barre d'adresse.",
+"Haz clic en el icono de cámara o candado de la barra de direcciones.",
+"Clica no ícone da câmara ou do cadeado na barra de endereço.",
+"انقر على رمز الكاميرا أو القفل في شريط العنوان.",
+"एड्रेस बार में कैमरा या ताले वाले आइकन पर क्लिक करें।",
+"点击地址栏中的相机或锁形图标。"
+],
+"Erlaube die Kamera für diese Seite.": [
+"Allow the camera for this site.",
+"Autorise la caméra pour ce site.",
+"Permite la cámara para este sitio.",
+"Permite a câmara para este site.",
+"اسمح بالكاميرا لهذا الموقع.",
+"इस साइट के लिए कैमरे की अनुमति दें।",
+"允许此网站使用相机。"
+],
+"Lade die Seite neu.": [
+"Reload the page.",
+"Recharge la page.",
+"Vuelve a cargar la página.",
+"Recarrega a página.",
+"أعد تحميل الصفحة.",
+"पेज फिर से लोड करें।",
+"重新加载页面。"
+],
+"Kamera ist nicht erlaubt": [
+"Camera isn't allowed",
+"L'appareil photo n'est pas autorisé",
+"La cámara no está permitida",
+"A câmara não está permitida",
+"الكاميرا غير مسموح بها",
+"कैमरे की अनुमति नहीं है",
+"未允许使用相机"
+],
+"LOOK GOOD darf deine Kamera gerade nicht nutzen. So schaltest du sie ein:": [
+"LOOK GOOD isn't allowed to use your camera right now. Here's how to turn it on:",
+"LOOK GOOD n'a pas accès à ton appareil photo pour le moment. Voici comment l'activer :",
+"LOOK GOOD no puede usar tu cámara ahora mismo. Así la activas:",
+"O LOOK GOOD não pode usar a câmara agora. Para a ativar:",
+"لا يُسمح لـ LOOK GOOD باستخدام الكاميرا حاليًا. إليك طريقة تفعيلها:",
+"LOOK GOOD अभी आपका कैमरा इस्तेमाल नहीं कर सकता। इसे ऐसे चालू करें:",
+"LOOK GOOD 目前无法使用你的相机。开启方法如下："
+],
+"Stattdessen Foto aus der Galerie": [
+"Use a photo from the gallery instead",
+"Choisir plutôt une photo de la galerie",
+"Usar una foto de la galería",
+"Usar uma foto da galeria",
+"استخدم صورة من المعرض بدلًا من ذلك",
+"इसके बजाय गैलरी से फ़ोटो लें",
+"改用相册中的照片"
+],
+"Höchstens # auswählen.": [
+"Choose up to #.",
+"Choisis-en # au maximum.",
+"Elige # como máximo.",
+"Escolhe no máximo #.",
+"اختر # كحد أقصى.",
+"ज़्यादा से ज़्यादा # चुनें।",
+"最多选择 # 个。"
+],
+"Bis zu 3 – Freunde und andere sehen es in deinem Profil.": [
+"Up to 3 – friends and others see them on your profile.",
+"Jusqu'à 3 – tes amis et les autres les voient sur ton profil.",
+"Hasta 3: tus amigos y otras personas lo ven en tu perfil.",
+"Até 3 – amigos e outras pessoas veem no teu perfil.",
+"حتى 3 – يراها أصدقاؤك والآخرون في ملفك الشخصي.",
+"ज़्यादा से ज़्यादा 3 – दोस्त और दूसरे लोग इन्हें आपकी प्रोफ़ाइल पर देखते हैं।",
+"最多 3 个，好友和其他人会在你的个人资料中看到。"
+],
+"Dein Alter kann nicht nachträglich erhöht werden. Ist es falsch, schreib uns über „Problem melden“.": [
+"Your age can't be raised later. If it's wrong, write to us via “Report a problem”.",
+"Ton âge ne peut pas être augmenté après coup. S'il est faux, écris-nous via « Signaler un problème ».",
+"Tu edad no se puede aumentar después. Si es incorrecta, escríbenos desde «Informar de un problema».",
+"A tua idade não pode ser aumentada depois. Se estiver errada, escreve-nos em “Comunicar um problema”.",
+"لا يمكن رفع عمرك لاحقًا. إذا كان خطأ، راسلنا عبر «الإبلاغ عن مشكلة».",
+"आपकी उम्र बाद में बढ़ाई नहीं जा सकती। अगर यह गलत है, तो „समस्या बताएँ“ से हमें लिखें।",
+"年龄设置后不能再调大。如有错误，请通过“报告问题”联系我们。"
+],
+"Chats sind hier nicht verfügbar": [
+"Chats aren't available here",
+"Les chats ne sont pas disponibles ici",
+"Los chats no están disponibles aquí",
+"As conversas não estão disponíveis aqui",
+"المحادثات غير متاحة هنا",
+"चैट यहाँ उपलब्ध नहीं हैं",
+"此处无法使用聊天"
+],
+"Öffne LOOK GOOD über deinen Online-Link und melde dich an. Dann kannst du Freunde finden und ihnen schreiben.": [
+"Open LOOK GOOD through your online link and sign in. Then you can find friends and message them.",
+"Ouvre LOOK GOOD via ton lien en ligne et connecte-toi. Tu pourras alors trouver des amis et leur écrire.",
+"Abre LOOK GOOD con tu enlace en línea e inicia sesión. Así podrás encontrar amigos y escribirles.",
+"Abre o LOOK GOOD pelo teu link online e inicia sessão. Depois podes encontrar amigos e escrever-lhes.",
+"افتح LOOK GOOD عبر رابطك على الإنترنت وسجّل الدخول. بعدها يمكنك العثور على أصدقاء ومراسلتهم.",
+"अपने ऑनलाइन लिंक से LOOK GOOD खोलें और साइन इन करें। फिर आप दोस्त ढूँढ सकते हैं और उन्हें मैसेज कर सकते हैं।",
+"请通过你的在线链接打开 LOOK GOOD 并登录，然后就能找到好友并发消息。"
+],
+"Storys sind hier nicht verfügbar. Öffne LOOK GOOD über deinen Online-Link und melde dich an.": [
+"Stories aren't available here. Open LOOK GOOD through your online link and sign in.",
+"Les stories ne sont pas disponibles ici. Ouvre LOOK GOOD via ton lien en ligne et connecte-toi.",
+"Las historias no están disponibles aquí. Abre LOOK GOOD con tu enlace en línea e inicia sesión.",
+"As stories não estão disponíveis aqui. Abre o LOOK GOOD pelo teu link online e inicia sessão.",
+"القصص غير متاحة هنا. افتح LOOK GOOD عبر رابطك على الإنترنت وسجّل الدخول.",
+"स्टोरी यहाँ उपलब्ध नहीं हैं। अपने ऑनलाइन लिंक से LOOK GOOD खोलें और साइन इन करें।",
+"此处无法使用快拍。请通过你的在线链接打开 LOOK GOOD 并登录。"
+],
+"Deine Nachricht landet bei den Anfragen. Bis zur Antwort geht nur Text.": [
+"Your message goes to their requests. Until they reply, you can only send text.",
+"Ton message arrive dans ses demandes. Jusqu'à la réponse, tu ne peux envoyer que du texte.",
+"Tu mensaje llega a sus solicitudes. Hasta que responda, solo puedes enviar texto.",
+"A tua mensagem vai para os pedidos. Até à resposta, só podes enviar texto.",
+"ستصل رسالتك إلى الطلبات. حتى يتم الرد، يمكنك إرسال نص فقط.",
+"आपका मैसेज अनुरोधों में जाएगा। जवाब आने तक सिर्फ़ टेक्स्ट भेजा जा सकता है।",
+"你的消息会进入对方的请求列表。对方回复前只能发送文字。"
+],
+"Schreib die erste Nachricht.": [
+"Write the first message.",
+"Écris le premier message.",
+"Escribe el primer mensaje.",
+"Escreve a primeira mensagem.",
+"اكتب أول رسالة.",
+"पहला मैसेज लिखें।",
+"写下第一条消息。"
+],
+"# neu": [
+"# new",
+"# nouveau(x)",
+"# nuevas",
+"# novos",
+"# جديدة",
+"# नए",
+"# 条新"
+],
+"# Personen": [
+"# people",
+"# personnes",
+"# personas",
+"# pessoas",
+"# أشخاص",
+"# लोग",
+"# 人"
+],
+"# ausgewählt": [
+"# selected",
+"# sélectionné(s)",
+"# seleccionados",
+"# selecionados",
+"تم اختيار #",
+"# चुने गए",
+"已选 # 人"
+],
+"Jetzt nicht": [
+"Not now",
+"Pas maintenant",
+"Ahora no",
+"Agora não",
+"ليس الآن",
+"अभी नहीं",
+"以后再说"
+],
+"Profil": [
+"Profile",
+"Profil",
+"Perfil",
+"Perfil",
+"الملف الشخصي",
+"प्रोफ़ाइल",
+"个人资料"
+],
+"Noch niemand": [
+"Nobody yet",
+"Personne pour l'instant",
+"Nadie todavía",
+"Ninguém ainda",
+"لا أحد بعد",
+"अभी कोई नहीं",
+"还没有人"
+],
+"1 Person": [
+"1 person",
+"1 personne",
+"1 persona",
+"1 pessoa",
+"شخص واحد",
+"1 व्यक्ति",
+"1 人"
+]
+}
