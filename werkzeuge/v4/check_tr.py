@@ -16,6 +16,19 @@ def lits(src):
         c = src[k]
         if c == '/' and src[k+1:k+2] == '/': k = src.find('\n', k); k = n if k < 0 else k; continue
         if c == '/' and src[k+1:k+2] == '*': k = src.find('*/', k+2) + 2; continue
+        if c == '/':
+            p = k - 1
+            while p >= 0 and src[p] in ' \t\n': p -= 1
+            if p < 0 or src[p] in '(,=:[!&|?{};+' or src[max(0,p-5):p+1] == 'return':
+                e = k + 1; cls = False
+                while e < n and src[e] != '\n':
+                    ch = src[e]
+                    if ch == '\\': e += 2; continue
+                    if ch == '[': cls = True
+                    elif ch == ']': cls = False
+                    elif ch == '/' and not cls: break
+                    e += 1
+                k = e + 1; continue
         if c in '"\'':
             e = k + 1; b = ''
             while e < n and src[e] != c:
@@ -29,6 +42,7 @@ UMLAUT = re.compile('[äöüßÄÖÜ„“…–]')
 def ui(t):
     if not t or len(t) < 2 or not re.search('[A-Za-zÄÖÜäöü]', t): return False
     if re.search(r'[<>{};=\\]|^[.#/]|https?:|^[a-z0-9_.\-]+$|^[a-z]+[A-Z]\w*$|\(|\)', t): return False
+    if re.match(r'^[A-Z]{2,4}$', t) or re.match(r'^[Mm][0-9]', t): return False
     if re.match(r'^(data:|image/|video/|audio/|application/|[a-z]+:)', t): return False
     if re.match(r'^[a-z0-9\- ]+$', t): return False
     return t[0].isupper() or UMLAUT.search(t) or ' ' in t

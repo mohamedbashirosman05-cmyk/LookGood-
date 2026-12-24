@@ -1,0 +1,45 @@
+/* ===== Paket 3: Garderobe – helles, ruhiges Studio wie auf den Fotos ===== */
+.wstage,.wph,.wbgl,.wbgl.native,.wbgl.plate{background:linear-gradient(#d6d1c9,#cbc6bd 60%,#c2bcb2)}
+.wstage{box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.wtools .wpchar{background:rgba(255,255,255,.78);color:#241A38;border:1px solid rgba(255,255,255,.6);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.wpbusy{background:rgba(255,255,255,.88);color:#241A38;border:1px solid rgba(255,255,255,.7)}
+.wpbusy .spin{border-color:rgba(36,26,56,.22);border-top-color:#241A38}
+.wnote{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;max-width:calc(100% - 24px);padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#3a3346;font-size:.74rem;font-weight:600;text-align:center;line-height:1.25;pointer-events:none}
+.wphint{display:none!important}
+.wptry{display:none!important}
+.chc{background:#cbc6bd}
+.chc.nl img{object-position:50% 8%}
+/* Outfit-Leiste ohne „Look speichern“: Bilder dürfen die ganze Breite nutzen */
+.wrow{align-items:center}
+.woutl{padding-top:8px}
+/* Platz über der Tab-Leiste, damit nichts verdeckt wird */
+#v-wardrobe{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+/* „Mehr“-Blatt */
+.wmore{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wmt{position:relative;aspect-ratio:1;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;font:inherit;font-size:.74rem;font-weight:600;cursor:pointer;text-align:center;line-height:1.2}
+.wmt svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wmt span{max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;hyphens:auto}
+.wmt small{position:absolute;top:6px;inset-inline-end:8px;font-size:.66rem;color:var(--muted);font-weight:700}
+.wmt.on{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
+.wmt.add{border-style:dashed;color:var(--muted)}
+.wmhint{margin:2px 2px 0;text-align:start}
+.wrowbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-align:start}
+.wrowbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Suche „Art hinzufügen“ */
+.wtq{margin:2px 0 0}
+.wtres{display:flex;flex-direction:column;max-height:min(52vh,460px);overflow-y:auto;margin:0 -4px;padding:0 4px;-webkit-overflow-scrolling:touch}
+.wtr{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer;width:100%}
+.wtr .wh{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.wtr .wh svg{width:22px;height:22px}
+.wtt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.wtt b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wtt small{color:var(--muted);font-size:.78rem}
+.wtrr{flex:none;font-size:.78rem;font-weight:700;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink)}
+.wtrr.on{border-color:transparent;color:var(--muted)}
+.wtres .wlab{margin:10px 2px 2px}
+.wtwhere{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wtwhere button{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+#panel button.link.danger,#opanel button.link.danger{color:var(--danger);background:none;border:0;min-height:44px}
+/* Punkt 28: Chip-Reihen laufen am Rand weich aus (zeigt: hier geht es weiter) */
+.wchips:not(.wwrap){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-inline-end:24px}
+[dir=rtl] .wchips:not(.wwrap){-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent)}

@@ -1191,6 +1191,52 @@ svg.fox .fxn{stroke:var(--accent);stroke-width:2.2}
 .nudge .nic2{width:56px;height:56px;border-radius:50%;background:var(--soft);display:grid;place-items:center;margin:4px auto 2px}
 .nudge .nic2 svg{width:26px;height:26px;fill:none;stroke:var(--ink);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 
+/* ===== Paket 3: Garderobe – helles, ruhiges Studio wie auf den Fotos ===== */
+.wstage,.wph,.wbgl,.wbgl.native,.wbgl.plate{background:linear-gradient(#d6d1c9,#cbc6bd 60%,#c2bcb2)}
+.wstage{box-shadow:inset 0 0 0 1px rgba(0,0,0,.04)}
+.wtools .wpchar{background:rgba(255,255,255,.78);color:#241A38;border:1px solid rgba(255,255,255,.6);box-shadow:0 2px 10px rgba(0,0,0,.08)}
+.wpbusy{background:rgba(255,255,255,.88);color:#241A38;border:1px solid rgba(255,255,255,.7)}
+.wpbusy .spin{border-color:rgba(36,26,56,.22);border-top-color:#241A38}
+.wnote{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);z-index:4;max-width:calc(100% - 24px);padding:8px 14px;border-radius:999px;background:rgba(255,255,255,.86);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);color:#3a3346;font-size:.74rem;font-weight:600;text-align:center;line-height:1.25;pointer-events:none}
+.wphint{display:none!important}
+.wptry{display:none!important}
+.chc{background:#cbc6bd}
+.chc.nl img{object-position:50% 8%}
+/* Outfit-Leiste ohne „Look speichern“: Bilder dürfen die ganze Breite nutzen */
+.wrow{align-items:center}
+.woutl{padding-top:8px}
+/* Platz über der Tab-Leiste, damit nichts verdeckt wird */
+#v-wardrobe{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+/* „Mehr“-Blatt */
+.wmore{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.wmt{position:relative;aspect-ratio:1;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;font:inherit;font-size:.74rem;font-weight:600;cursor:pointer;text-align:center;line-height:1.2}
+.wmt svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.wmt span{max-width:100%;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:break-word;hyphens:auto}
+.wmt small{position:absolute;top:6px;inset-inline-end:8px;font-size:.66rem;color:var(--muted);font-weight:700}
+.wmt.on{border-color:var(--ink);box-shadow:0 0 0 1.5px var(--ink) inset}
+.wmt.add{border-style:dashed;color:var(--muted)}
+.wmhint{margin:2px 2px 0;text-align:start}
+.wrowbtn{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:0 14px;border-radius:16px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer;text-align:start}
+.wrowbtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Suche „Art hinzufügen“ */
+.wtq{margin:2px 0 0}
+.wtres{display:flex;flex-direction:column;max-height:min(52vh,460px);overflow-y:auto;margin:0 -4px;padding:0 4px;-webkit-overflow-scrolling:touch}
+.wtr{display:flex;align-items:center;gap:12px;min-height:56px;padding:6px 2px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer;width:100%}
+.wtr .wh{width:40px;height:40px;border-radius:12px;background:var(--soft);display:grid;place-items:center;flex:none}
+.wtr .wh svg{width:22px;height:22px}
+.wtt{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.wtt b{font-weight:650;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.wtt small{color:var(--muted);font-size:.78rem}
+.wtrr{flex:none;font-size:.78rem;font-weight:700;padding:7px 12px;border-radius:999px;border:1.5px solid var(--line);color:var(--ink)}
+.wtrr.on{border-color:transparent;color:var(--muted)}
+.wtres .wlab{margin:10px 2px 2px}
+.wtwhere{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wtwhere button{min-height:48px;border-radius:14px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-weight:600;cursor:pointer}
+#panel button.link.danger,#opanel button.link.danger{color:var(--danger);background:none;border:0;min-height:44px}
+/* Punkt 28: Chip-Reihen laufen am Rand weich aus (zeigt: hier geht es weiter) */
+.wchips:not(.wwrap){-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(90deg,#000 calc(100% - 28px),transparent);padding-inline-end:24px}
+[dir=rtl] .wchips:not(.wwrap){-webkit-mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent);mask-image:linear-gradient(270deg,#000 calc(100% - 28px),transparent)}
+
 </style>
 </head>
 <body>
@@ -2240,6 +2286,34 @@ D["LOOK GOOD wird gestartet"]="LOOK GOOD is starting|LOOK GOOD démarre|LOOK GOO
 D["Hier sprichst du bald mit deinem Stylisten."]="You'll soon chat with your stylist here.|Tu parleras bientôt à ton styliste ici.|Pronto hablarás aquí con tu estilista.|Em breve vais falar aqui com o teu estilista.|ستتحدث هنا قريبًا مع مصمّمك.|यहाँ जल्द ही आप अपने स्टाइलिस्ट से बात करेंगे।|你很快就能在这里与造型师聊天。";
 D["Der KI-Server ist noch nicht eingerichtet. Öffne die Online-Ansicht oder verbinde den Server (siehe README)."]="The AI server isn't set up yet. Open the online view or connect the server (see README).|Le serveur IA n'est pas encore configuré. Ouvre la vue en ligne ou connecte le serveur (voir README).|El servidor de la IA aún no está configurado. Abre la vista en línea o conecta el servidor (ver README).|O servidor da IA ainda não está configurado. Abre a vista online ou liga o servidor (ver README).|لم يتم إعداد خادم الذكاء الاصطناعي بعد. افتح العرض عبر الإنترنت أو اربط الخادم (انظر README).|AI सर्वर अभी सेट नहीं है। ऑनलाइन व्यू खोलें या सर्वर जोड़ें (README देखें)।|AI 服务器尚未设置。请打开在线视图或连接服务器（见 README）。";
 /* v4-Übersetzungen */
+D["Hosen & Röcke"]="Trousers & skirts|Pantalons et jupes|Pantalones y faldas|Calças e saias|بناطيل وتنانير|पैंट और स्कर्ट|裤装与半身裙";
+D["Kleider"]="Dresses|Robes|Vestidos|Vestidos|فساتين|ड्रेस|连衣裙";
+D["Jumpsuits"]="Jumpsuits|Combinaisons|Monos|Macacões|جمبسوت|जंपसूट|连体裤";
+D["Das automatische Freistellen ist gerade nicht verfügbar. Das Teil wird auf dem Gerät ausgeschnitten."]="Automatic cut-out isn't available right now. The item will be cut out on your device.|Le détourage automatique n'est pas disponible pour le moment. La pièce sera détourée sur ton appareil.|El recorte automático no está disponible ahora. La prenda se recortará en tu dispositivo.|O recorte automático não está disponível agora. A peça será recortada no teu dispositivo.|القص التلقائي غير متاح حاليًا. سيتم قص القطعة على جهازك.|ऑटोमैटिक कट-आउट अभी उपलब्ध नहीं है। आइटम आपके डिवाइस पर ही काटा जाएगा।|自动抠图暂时不可用，将在你的设备上抠出这件单品。";
+D["Die Anprobe ist gerade sehr gefragt. Versuch es gleich noch mal."]="Try-on is very busy right now. Please try again in a moment.|L'essayage est très demandé en ce moment. Réessaie dans un instant.|La prueba está muy solicitada ahora. Inténtalo de nuevo en un momento.|A prova está muito procurada agora. Tenta de novo daqui a pouco.|التجربة مطلوبة جدًا الآن. حاول مرة أخرى بعد قليل.|ट्राई-ऑन अभी बहुत व्यस्त है। थोड़ी देर में फिर से कोशिश करें।|试穿现在很繁忙，请稍后再试。";
+D["Keine Verbindung. Versuch es gleich noch mal."]="No connection. Please try again in a moment.|Pas de connexion. Réessaie dans un instant.|Sin conexión. Inténtalo de nuevo en un momento.|Sem ligação. Tenta de novo daqui a pouco.|لا يوجد اتصال. حاول مرة أخرى بعد قليل.|कोई कनेक्शन नहीं। थोड़ी देर में फिर से कोशिश करें।|没有网络连接，请稍后再试。";
+D["Oberkörper"]="Upper body|Haut du corps|Parte superior|Parte de cima|الجزء العلوي|ऊपरी शरीर|上身";
+D["Ganzer Körper"]="Full body|Corps entier|Cuerpo entero|Corpo inteiro|الجسم كله|पूरा शरीर|全身";
+D["Darüber getragen"]="Worn over|Porté par-dessus|Por encima|Usado por cima|يُلبس فوق الملابس|ऊपर से पहना जाता है|穿在外面";
+D["Füße"]="Feet|Pieds|Pies|Pés|القدمان|पैर|脚部";
+D["Kopf"]="Head|Tête|Cabeza|Cabeça|الرأس|सिर|头部";
+D["Sonstiges"]="Other|Autre|Otro|Outro|أخرى|अन्य|其他";
+D["Angezogen"]="Put on|Porté|Puesto|Vestido|تم الارتداء|पहन लिया|已穿上";
+D["Die Anprobe am Charakter ist gerade nicht verfügbar. Dein Outfit ist gespeichert."]="Try-on on your character isn't available right now. Your outfit is saved.|L'essayage sur ton personnage n'est pas disponible pour le moment. Ta tenue est enregistrée.|La prueba en tu personaje no está disponible ahora. Tu outfit está guardado.|A prova na tua personagem não está disponível agora. O teu visual está guardado.|التجربة على شخصيتك غير متاحة حاليًا. تم حفظ إطلالتك.|आपके कैरेक्टर पर ट्राई-ऑन अभी उपलब्ध नहीं है। आपका आउटफ़िट सेव है।|暂时无法在你的人物上试穿，你的搭配已保存。";
+D["Art hinzufügen"]="Add a type|Ajouter un type|Añadir un tipo|Adicionar um tipo|إضافة نوع|टाइप जोड़ें|添加类型";
+D["Thobe, Kimono, Sari oder Macawiis: Füge jede Kleidungsart hinzu, die du trägst."]="Thobe, kimono, sari or macawiis: add any type of clothing you wear.|Thobe, kimono, sari ou macawiis : ajoute chaque type de vêtement que tu portes.|Thobe, kimono, sari o macawiis: añade cualquier tipo de prenda que uses.|Thobe, quimono, sari ou macawiis: adiciona qualquer tipo de roupa que usas.|ثوب أو كيمونو أو ساري أو معوز: أضف أي نوع من الملابس ترتديه.|थोब, किमोनो, साड़ी या मकावीस: जो भी कपड़े आप पहनते हैं, उनका टाइप जोड़ें।|长袍、和服、纱丽或纱笼：添加你穿的任何服装类型。";
+D["Suchen, z. B. Thobe, Kimono, Sari"]="Search, e.g. thobe, kimono, sari|Rechercher, p. ex. thobe, kimono, sari|Buscar, p. ej. thobe, kimono, sari|Pesquisar, p. ex. thobe, quimono, sari|ابحث، مثل ثوب، كيمونو، ساري|खोजें, जैसे थोब, किमोनो, साड़ी|搜索，例如长袍、和服、纱丽";
+D["Kleidungsart suchen"]="Search clothing types|Rechercher un type de vêtement|Buscar tipos de prenda|Pesquisar tipos de roupa|ابحث عن نوع ملابس|कपड़ों का टाइप खोजें|搜索服装类型";
+D["In „#“"]="In “#”|Dans « # »|En «#»|Em «#»|في «#»|“#” में|在“#”中";
+D["Öffnen"]="Open|Ouvrir|Abrir|Abrir|فتح|खोलें|打开";
+D["Aus aller Welt"]="From around the world|Du monde entier|De todo el mundo|De todo o mundo|من حول العالم|दुनिया भर से|来自世界各地";
+D["Hinzugefügt"]="Added|Ajouté|Añadido|Adicionado|تمت الإضافة|जोड़ा गया|已添加";
+D["„#“ als eigene Art anlegen"]="Create “#” as your own type|Créer « # » comme type personnel|Crear «#» como tipo propio|Criar «#» como tipo próprio|إنشاء «#» كنوع خاص|“#” को अपना टाइप बनाएँ|将“#”创建为自定义类型";
+D["Wo trägt man „#“?"]="Where is “#” worn?|Où porte-t-on « # » ?|¿Dónde se lleva «#»?|Onde se usa «#»?|أين يُلبس «#»؟|“#” कहाँ पहना जाता है?|“#”穿在哪里？";
+D["Diese Art entfernen"]="Remove this type|Supprimer ce type|Quitar este tipo|Remover este tipo|إزالة هذا النوع|यह टाइप हटाएँ|移除此类型";
+D["„#“ entfernen?"]="Remove “#”?|Supprimer « # » ?|¿Quitar «#»?|Remover «#»?|إزالة «#»؟|“#” हटाएँ?|移除“#”？";
+D["Die Teile darin werden auch gelöscht."]="The items in it will be deleted too.|Les pièces qu'il contient seront aussi supprimées.|Las prendas que contiene también se eliminarán.|As peças que contém também serão eliminadas.|سيتم حذف القطع الموجودة فيه أيضًا.|इसमें मौजूद आइटम भी हट जाएँगे।|其中的单品也会被删除。";
+D["Anprobe kommt bald"]="Try-on coming soon|Essayage bientôt disponible|Prueba disponible pronto|Prova disponível em breve|التجربة قريبًا|ट्राई-ऑन जल्द आ रहा है|试穿即将推出";
 D["Wie das Handy"]="Same as device|Comme l'appareil|Como el dispositivo|Como o dispositivo|مثل الجهاز|डिवाइस जैसा|跟随设备";
 D["Schwarz-Weiß"]="Black & white|Noir et blanc|Blanco y negro|Preto e branco|أبيض وأسود|ब्लैक एंड व्हाइट|黑白";
 D["Farbig"]="Colour|Couleur|Color|Cor|ملوّن|रंगीन|彩色";
@@ -2256,6 +2330,95 @@ D["Passend zum Wetter, zu deinem Tag und zu dem, was du hast."]="To suit the wea
 D["Was LOOK GOOD kann"]="What LOOK GOOD can do|Ce que LOOK GOOD sait faire|Lo que puede hacer LOOK GOOD|O que o LOOK GOOD consegue fazer|ما يمكن أن يفعله LOOK GOOD|LOOK GOOD क्या कर सकता है|LOOK GOOD 能做什么";
 D["Was ziehe ich heute an?"]="What should I wear today?|Je mets quoi aujourd'hui ?|¿Qué me pongo hoy?|O que visto hoje?|ماذا أرتدي اليوم؟|आज मैं क्या पहनूँ?|我今天穿什么？";
 D["Heute 4° und ab 15 Uhr Regen. Deine dunkle Jeans, der graue Pullover und die Wolljacke – fertig."]="4° today with rain from 3 pm. Your dark jeans, the grey jumper and the wool jacket – done.|4° aujourd'hui et pluie dès 15 h. Ton jean foncé, le pull gris et la veste en laine – c'est tout.|Hoy 4° y lluvia desde las 15 h. Tus vaqueros oscuros, el jersey gris y la chaqueta de lana: listo.|Hoje 4° e chuva a partir das 15 h. As tuas calças de ganga escuras, a camisola cinzenta e o casaco de lã – pronto.|اليوم 4° ومطر من الساعة 3 عصرًا. الجينز الداكن والكنزة الرمادية وسترة الصوف – انتهينا.|आज 4° और दोपहर 3 बजे से बारिश। आपकी गहरी जींस, ग्रे स्वेटर और ऊनी जैकेट – हो गया।|今天 4°，下午 3 点起有雨。深色牛仔裤、灰色毛衣加羊毛外套——搞定。";
+/* v4-Kleidungsarten */
+D["Thobe"]="Thobe|Thobe|Thobe|Thobe|ثوب|थोब|阿拉伯长袍";
+D["Dschallabija"]="Jalabiya|Galabeya|Chilaba egipcia|Jalabiya|جلابية|जलाबिया|加拉比亚长袍";
+D["Djellaba"]="Djellaba|Djellaba|Chilaba|Djellaba|جلابة|जेलाबा|吉拉巴长袍";
+D["Kaftan"]="Kaftan|Caftan|Caftán|Cafetã|قفطان|कफ़्तान|卡夫坦长袍";
+D["Abaya"]="Abaya|Abaya|Abaya|Abaya|عباية|अबाया|阿拜亚长袍";
+D["Bisht"]="Bisht|Bisht|Bisht|Bisht|بشت|बिश्त|比什特斗篷";
+D["Macawiis"]="Macawiis|Macawiis|Macawiis|Macawiis|معوز|मकावीस|索马里纱笼";
+D["Guntiino"]="Guntiino|Guntiino|Guntiino|Guntiino|غونتينو|गुंटीनो|贡蒂诺长裙";
+D["Dirac"]="Dirac|Dirac|Dirac|Dirac|دراعة|दिराक|迪拉克长裙";
+D["Garbasaar"]="Garbasaar|Garbasaar|Garbasaar|Garbasaar|غربسار|गरबासार|索马里披肩";
+D["Hijab"]="Hijab|Hijab|Hiyab|Hijab|حجاب|हिजाब|希贾布头巾";
+D["Kufiya"]="Keffiyeh|Keffieh|Kufiya|Keffiyeh|كوفية|केफ़िये|阿拉伯头巾";
+D["Kufi"]="Kufi|Kufi|Kufi|Kufi|طاقية|कुफ़ी टोपी|库菲帽";
+D["Turban"]="Turban|Turban|Turbante|Turbante|عمامة|पगड़ी|缠头巾";
+D["Fes"]="Fez|Fez|Fez|Fez|طربوش|फ़ेज़ टोपी|菲斯帽";
+D["Kimono"]="Kimono|Kimono|Kimono|Quimono|كيمونو|किमोनो|和服";
+D["Yukata"]="Yukata|Yukata|Yukata|Yukata|يوكاتا|युकाता|浴衣";
+D["Hakama"]="Hakama|Hakama|Hakama|Hakama|هاكاما|हाकामा|袴";
+D["Hanbok"]="Hanbok|Hanbok|Hanbok|Hanbok|هانبوك|हानबोक|韩服";
+D["Qipao"]="Qipao|Qipao|Qipao|Qipao|تشيباو|चीपाओ|旗袍";
+D["Áo dài"]="Áo dài|Áo dài|Áo dài|Áo dài|آو داي|आओ दाई|奥黛";
+D["Deel"]="Deel|Deel|Deel|Deel|ديل|डील|蒙古袍";
+D["Sari"]="Sari|Sari|Sari|Sari|ساري|साड़ी|纱丽";
+D["Lehenga"]="Lehenga|Lehenga|Lehenga|Lehenga|ليهنغا|लहंगा|伦加裙";
+D["Kurta"]="Kurta|Kurta|Kurta|Kurta|كورتا|कुर्ता|库尔塔长衫";
+D["Salwar Kamiz"]="Salwar kameez|Salwar kameez|Salwar kameez|Salwar kameez|شلوار قميص|सलवार कमीज़|沙丽瓦卡米兹";
+D["Sherwani"]="Sherwani|Sherwani|Sherwani|Sherwani|شيرواني|शेरवानी|舍瓦尼长外套";
+D["Dhoti"]="Dhoti|Dhoti|Dhoti|Dhoti|دوتي|धोती|腰布";
+D["Sarong"]="Sarong|Paréo|Sarong|Sarongue|سارونغ|लुंगी|纱笼";
+D["Boubou"]="Boubou|Boubou|Bubú|Bubu|بوبو|बूबू|布布长袍";
+D["Agbada"]="Agbada|Agbada|Agbada|Agbada|أغبادا|अगबाडा|阿格巴达长袍";
+D["Dashiki"]="Dashiki|Dashiki|Dashiki|Dashiki|داشيكي|दाशिकी|达西奇衫";
+D["Kanzu"]="Kanzu|Kanzu|Kanzu|Kanzu|كانزو|कांज़ू|坎祖长袍";
+D["Barong Tagalog"]="Barong Tagalog|Barong Tagalog|Barong tagalo|Barong Tagalog|بارونغ تاغالوغ|बारोंग तागालोग|巴隆他加禄衫";
+D["Poncho"]="Poncho|Poncho|Poncho|Poncho|بونشو|पोंचो|斗篷";
+D["Kilt"]="Kilt|Kilt|Kilt|Kilt|كيلت|किल्ट|苏格兰裙";
+D["Dirndl"]="Dirndl|Dirndl|Dirndl|Dirndl|دريندل|डिरंडल|德式传统连衣裙";
+D["Lederhose"]="Lederhosen|Culotte de peau|Pantalón de cuero bávaro|Calças de couro bávaras|ليدرهوزن|लेडरहोज़न|巴伐利亚皮短裤";
+D["Sombrero"]="Sombrero|Sombrero|Sombrero mexicano|Sombrero|سومبريرو|सोम्ब्रेरो|墨西哥宽边帽";
+D["Hut"]="Hat|Chapeau|Sombrero|Chapéu|قبعة|हैट|帽子";
+D["Fischerhut"]="Bucket hat|Bob|Gorro de pescador|Chapéu bucket|قبعة باكت|बकेट हैट|渔夫帽";
+D["Baskenmütze"]="Beret|Béret|Boina|Boina|بيريه|बेरेट|贝雷帽";
+D["Stirnband"]="Headband|Bandeau|Cinta para el pelo|Fita de cabelo|عصابة رأس|हेडबैंड|发带";
+D["Durag"]="Durag|Durag|Durag|Durag|دوراغ|ड्यूरैग|头巾帽";
+D["Bandana"]="Bandana|Bandana|Bandana|Bandana|باندانا|बंदाना|方巾";
+D["Krawatte"]="Tie|Cravate|Corbata|Gravata|ربطة عنق|टाई|领带";
+D["Fliege"]="Bow tie|Nœud papillon|Pajarita|Laço|ببيون|बो टाई|领结";
+D["Handschuhe"]="Gloves|Gants|Guantes|Luvas|قفازات|दस्ताने|手套";
+D["Hosenträger"]="Braces|Bretelles|Tirantes|Suspensórios|حمالات بنطال|सस्पेंडर्स|背带";
+D["Blazer"]="Blazer|Blazer|Blazer|Blazer|بليزر|ब्लेज़र|西装外套";
+D["Anzug"]="Suit|Costume|Traje|Fato|بدلة|सूट|西装套装";
+D["Smoking"]="Tuxedo|Smoking|Esmoquin|Smoking|بدلة توكسيدو|टक्सीडो|无尾礼服";
+D["Strickjacke"]="Cardigan|Cardigan|Cárdigan|Casaco de malha|كارديغان|कार्डिगन|开衫";
+D["Poloshirt"]="Polo shirt|Polo|Polo|Polo|قميص بولو|पोलो शर्ट|Polo衫";
+D["Bluse"]="Blouse|Chemisier|Blusa|Blusa|بلوزة|ब्लाउज़|女式衬衫";
+D["Sweatshirt"]="Sweatshirt|Sweat|Sudadera|Sweatshirt|سويت شيرت|स्वेटशर्ट|圆领卫衣";
+D["Rollkragenpullover"]="Turtleneck|Col roulé|Jersey de cuello alto|Camisola de gola alta|كنزة بياقة عالية|टर्टलनेक|高领毛衣";
+D["Crop-Top"]="Crop top|Crop top|Top corto|Top cropped|توب قصير|क्रॉप टॉप|露脐上衣";
+D["Body"]="Bodysuit|Body|Body|Body|بودي سوت|बॉडीसूट|连体衣";
+D["Trikot"]="Sports jersey|Maillot|Camiseta deportiva|Camisola desportiva|قميص رياضي|जर्सी|球衣";
+D["Leggings"]="Leggings|Legging|Leggings|Leggings|ليقنز|लेगिंग्स|打底裤";
+D["Chinohose"]="Chinos|Chino|Chinos|Chinos|بنطال تشينو|चिनोज़|卡其裤";
+D["Cargohose"]="Cargo trousers|Pantalon cargo|Pantalón cargo|Calças cargo|بنطال كارغو|कार्गो पैंट|工装裤";
+D["Latzhose"]="Dungarees|Salopette|Peto|Jardineiras|أوفرول|डंगरी|背带裤";
+D["Trainingsanzug"]="Tracksuit|Survêtement|Chándal|Fato de treino|بدلة رياضية|ट्रैकसूट|运动套装";
+D["Schlafanzug"]="Pyjamas|Pyjama|Pijama|Pijama|بيجامة|नाइट सूट|睡衣";
+D["Bademantel"]="Bathrobe|Peignoir|Albornoz|Roupão|روب حمام|बाथरोब|浴袍";
+D["Uniform"]="Uniform|Uniforme|Uniforme|Uniforme|زي موحد|वर्दी|制服";
+D["Brautkleid"]="Wedding dress|Robe de mariée|Vestido de novia|Vestido de noiva|فستان زفاف|शादी का जोड़ा|婚纱";
+D["Regenjacke"]="Rain jacket|Imperméable|Chubasquero|Impermeável|جاكيت مطر|रेनकोट|雨衣";
+D["Lederjacke"]="Leather jacket|Veste en cuir|Chaqueta de cuero|Casaco de cabedal|جاكيت جلد|लेदर जैकेट|皮夹克";
+D["Jeansjacke"]="Denim jacket|Veste en jean|Chaqueta vaquera|Casaco de ganga|جاكيت جينز|डेनिम जैकेट|牛仔夹克";
+D["Trenchcoat"]="Trench coat|Trench|Gabardina|Gabardine|معطف ترنش|ट्रेंच कोट|风衣";
+D["Strumpfhose"]="Tights|Collants|Medias|Collants|جوارب طويلة|टाइट्स|连裤袜";
+D["Hausschuhe"]="Slippers|Chaussons|Zapatillas de casa|Chinelos de casa|شبشب|चप्पल|拖鞋";
+D["Loafer"]="Loafers|Mocassins|Mocasines|Mocassins|حذاء لوفر|लोफ़र्स|乐福鞋";
+D["High Heels"]="High heels|Talons hauts|Tacones|Saltos altos|كعب عالٍ|हाई हील्स|高跟鞋";
+D["Flip-Flops"]="Flip-flops|Tongs|Chanclas|Chinelos|شبشب إصبع|फ्लिप-फ्लॉप|人字拖";
+D["Anzugschuhe"]="Dress shoes|Chaussures de ville|Zapatos de vestir|Sapatos sociais|حذاء رسمي|फ़ॉर्मल जूते|正装鞋";
+D["Haarschmuck"]="Hair accessories|Accessoires cheveux|Accesorios para el pelo|Acessórios de cabelo|إكسسوارات شعر|बालों के गहने|发饰";
+D["Brosche"]="Brooch|Broche|Broche|Broche|بروش|ब्रोच|胸针";
+D["Fußkettchen"]="Anklet|Chaîne de cheville|Tobillera|Pulseira de tornozelo|خلخال|पायल|脚链";
+D["Geldbörse"]="Wallet|Portefeuille|Cartera|Carteira|محفظة|बटुआ|钱包";
+D["Clutch"]="Clutch|Pochette|Bolso de mano|Clutch|حقيبة سهرة|क्लच|手拿包";
+D["Badeanzug"]="Swimsuit|Maillot de bain|Bañador|Fato de banho|ملابس سباحة|स्विमसूट|泳衣";
+D["Bikini"]="Bikini|Bikini|Bikini|Biquíni|بكيني|बिकिनी|比基尼";
+D["Badehose"]="Swim shorts|Short de bain|Bañador de hombre|Calções de banho|شورت سباحة|स्विम शॉर्ट्स|泳裤";
+D["Sport-BH"]="Sports bra|Brassière de sport|Sujetador deportivo|Soutien desportivo|حمالة صدر رياضية|स्पोर्ट्स ब्रा|运动内衣";
 for(var k in D)D[k]=D[k].split("|");
 
 var LN=["Deutsch","English","Français","Español","Português","العربية","हिन्दी","中文"],LC=["de","en","fr","es","pt","ar","hi","zh"],LW="";
@@ -3392,7 +3555,8 @@ return{canvas:cv,
 var WX=null;
 var CATS=[
  {k:"tops",n:"Tops",s:["T-Shirts","Hoodies","Pullover","Longsleeves","Tanktops","Hemden"]},
- {k:"bottoms",n:"Hosen",s:["Jeans","Jogginghosen","Stoffhosen","Shorts","Röcke"]},
+ {k:"bottoms",n:"Hosen & Röcke",s:["Jeans","Jogginghosen","Stoffhosen","Shorts","Röcke"]},
+ {k:"dresses",n:"Kleider",s:["Kleider","Jumpsuits"]},
  {k:"shoes",n:"Schuhe",s:["Sneaker","Stiefel","Sandalen"]},
  {k:"outer",n:"Jacken",s:["Jacken","Mäntel","Winterjacken","Westen"]},
  {k:"acc",n:"Accessoires",s:["Caps","Mützen","Schals","Gürtel"]},
@@ -3451,7 +3615,7 @@ function wcbFit(){document.querySelectorAll(".wcb span").forEach(function(s){if(
 addEventListener("resize",function(){clearTimeout(wcbFit.t);wcbFit.t=setTimeout(wcbFit,150)});
 function wdBuild(){wv.textContent="";
   var g=el("div","wd");var L=el("div","wcol"),Rr=el("div","wcol"),st=el("div","wstage noswipe");st.id="wStage";
-  var left=["tops","bottoms","shoes","outer","acc","socks"],right=["jewelry","watch","glasses","bags","under","more"];
+  var left=["tops","bottoms","dresses","outer","shoes","bags"],right=["acc","jewelry","watch","glasses","socks","more"];
   [[L,left],[Rr,right]].forEach(function(x){x[1].forEach(function(k){var c=CATS.filter(function(q){return q.k===k})[0],b=el("button","wcb");b.type="button";b.dataset.k=k;
     b.innerHTML=wico(k);b.appendChild(el("span","",c?c.n:"Mehr"));b.onclick=function(){if(k==="more")wdMore();else catSheet(k)};x[0].appendChild(b)})});
   setTimeout(wcbFit,0);setTimeout(wcbFit,400);
@@ -3465,7 +3629,7 @@ function wdBuild(){wv.textContent="";
   g.appendChild(L);g.appendChild(st);g.appendChild(Rr);wv.appendChild(g);
   var o=el("div","wout"),h=el("div","wouth"),hi=el("span","wh");hi.innerHTML=wico("hanger");h.appendChild(hi);var ot=el("b","");ot.id="wOT";h.appendChild(ot);
   var clr=el("button","wsm");clr.type="button";clr.innerHTML=wico("trash");clr.appendChild(el("span","","Alles löschen"));clr.onclick=function(){if(!Object.keys(WD.fit).length)return;WD.fit={};saveFit()};h.appendChild(clr);o.appendChild(h);
-  var row=el("div","wrow"),ol=el("div","woutl");ol.id="wOL";row.appendChild(ol);var sv=el("button","wsave");sv.type="button";sv.innerHTML=wico("hanger");sv.appendChild(el("span","","Look speichern"));sv.onclick=saveLook;row.appendChild(sv);o.appendChild(row);wv.appendChild(o);
+  var row=el("div","wrow"),ol=el("div","woutl");ol.id="wOL";row.appendChild(ol);o.appendChild(row);wv.appendChild(o);
   wdOutfit();wdIntro()}
 function wdOutfit(){var ol=$("wOL");if(!ol)return;var its=fitItems(),ks=Object.keys(its);$("wOT").textContent=tr("Dein Outfit")+" ("+ks.length+")";ol.textContent="";
   if(!ks.length)ol.appendChild(el("p","wempty","Tippe links oder rechts auf eine Kategorie und zieh etwas an."));
@@ -3501,7 +3665,7 @@ function catSheet(k,keepSub){TRY.auto=false;var c=CATS.filter(function(q){return
       var im=document.createElement("img");im.src=it.img;im.alt=itLabel(it);b.appendChild(im);if(it.name)b.appendChild(el("small","",it.name));
       if(on&&!WD.edit){var ck=el("span","wck","✓");b.appendChild(ck)}
       if(WD.edit){var dx=el("span","wdel");dx.innerHTML=wico("x");b.appendChild(dx)}
-      b.onclick=function(){if(WD.edit){delItem(it);return}var s=slotOf(it);if(WD.fit[s]===it.id)delete WD.fit[s];else WD.fit[s]=it.id;saveFit();catSheet(k,true)};gr.appendChild(b)});panel.appendChild(gr)}
+      b.onclick=function(){if(WD.edit){delItem(it);return}wearTap(it,k)};gr.appendChild(b)});panel.appendChild(gr)}
   var add=el("button","btn wadd");add.type="button";add.innerHTML=wico("plus");add.appendChild(el("span","",tr(items.length?"Weitere hinzufügen":"Erstes Teil hinzufügen")));
   add.onclick=function(){addItem(k,wsub!=="Alle"?wsub:null)};panel.appendChild(add);wSheet()}
 function delItem(it){menu("Teil löschen?",itLabel(it)+" "+tr("wird aus deiner Garderobe entfernt."),[{t:"Löschen",fn:function(){
@@ -3561,16 +3725,16 @@ function itemForm(k,r,sub){var st={k:k,sub:sub,img:r.img,clean:false,busy:false,
       var it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),cat:st.k,sub:st.sub,name:"",no:nextNo(st.sub),color:r.color,color2:r.color2,img:img,clean:st.clean,at:Date.now()};
       idbDo("readwrite",function(s){return s.put(it)}).then(function(ok){if(!ok)say("Auf diesem Gerät kann gerade nichts dauerhaft gespeichert werden.")});
       WD.items.push(it);WD.fit[slotOf(it)]=it.id;saveFit();wsub="Alle";
-      if(TRY.auto){TRY.auto=false;closeSheet();if(cur!=="wardrobe")showTab("wardrobe");tGet(tryKey()).then(function(x){if(!x)tryOn()})}else{catSheet(st.k,true);say(tr("Gespeichert und angezogen")+" · "+itLabel(it))}};
+      if(TRY.auto){TRY.auto=false;closeSheet();if(cur!=="wardrobe")showTab("wardrobe");tGet(tryKey()).then(function(x){if(!x&&tryReady())tryOn();else if(!x)tryNote()})}else{catSheet(st.k,true);say(tr("Gespeichert und angezogen")+" · "+itLabel(it))}};
     if(st.clean)shrinkTo(st.img,640,function(d){fin(d||st.img)});else fin(st.img)};
   panel.appendChild(sv);var cn=el("button","link","Abbrechen");cn.type="button";cn.onclick=function(){TRY.auto=false;catSheet(st.k,true)};panel.appendChild(cn);wSheet();
   if(!(SRV&&SRV.tryon&&soOn())){if(!r.cut)ai.textContent=tr("Tipp: Mit einem ruhigen, hellen Hintergrund wird das Teil sauber ausgeschnitten.");return}
   setBusy(true);ai.textContent=tr("Die KI stellt dein Teil frei und erkennt, was es ist …");
   var tm=setTimeout(function(){if(st.busy){setBusy(false);ai.textContent=""}},45000);
-  api("/api/tryon/item","POST",{img:r.big,cat:k}).then(function(j){clearTimeout(tm);if(!panel.contains(ai))return;setBusy(false);
-    if(j.status!==200){ai.textContent=tr(j.error==="no_credit"?"Das Guthaben für die Google-KI ist aufgebraucht. Das Teil wird auf dem Gerät ausgeschnitten.":j.error==="limit"?"Für heute ist das Freistellen aufgebraucht. Das Teil wird auf dem Gerät ausgeschnitten.":"Das Freistellen hat gerade nicht geklappt. Das Teil wird auf dem Gerät ausgeschnitten.");return}
+  api("/api/tryon/item","POST",{img:r.big,cat:catBase({cat:k})}).then(function(j){clearTimeout(tm);if(!panel.contains(ai))return;setBusy(false);
+    if(j.status!==200){ai.textContent=tr("Das automatische Freistellen ist gerade nicht verfügbar. Das Teil wird auf dem Gerät ausgeschnitten.");return}
     if(j.img){st.img=j.img;st.clean=true;im.src=j.img;pv.classList.add("clean")}
-    var txt="";if(j.cat&&j.cat!=="under"&&CATS.some(function(q){return q.k===j.cat})){if(j.cat!==st.k){st.k=j.cat;st.sub=j.sub}else if(!st.touched&&j.sub)st.sub=j.sub;paintSubs();
+    var txt="";if(j.cat&&j.cat!=="under"&&CATS.some(function(q){return q.k===j.cat})){if(st.k.indexOf("x:")===0){}else if(j.cat!==st.k){st.k=j.cat;st.sub=j.sub}else if(!st.touched&&j.sub)st.sub=j.sub;paintSubs();
       txt=tr("Erkannt")+": "+tr(cat().n)+(cat().s.length>1&&st.sub!==cat().n?" · "+tr(st.sub):"")}
     if(j.ok===false)txt=tr("Das sieht nicht nach Kleidung aus. Du kannst es trotzdem speichern.");ai.textContent=txt})
   .catch(function(){clearTimeout(tm);if(panel.contains(ai)){setBusy(false);ai.textContent=""}})}
@@ -3597,7 +3761,7 @@ var CHM=["m1","m2","m3","m4","m5","m6"],CHW=["w1","w2","w3","w4","w5","w6"],TRY=
 var VIEW={mode:"photo",key:"",still:null,raf:0,busy:false,frames:null,pos:0,vel:0,intro:0,tvk:""};
 function chrId(){var c=prof.char;return c&&window.LG_CHARS&&LG_CHARS[c]?c:(fem()?"w1":"m1")}
 function isNewLook(c){return !!(window.LG_LOOK&&LG_LOOK[c||chrId()])}
-function tryItems(){var its=fitItems();return Object.keys(its).map(function(k){return its[k]}).filter(function(it){return it&&it.img&&it.cat!=="under"})}
+function tryItems(){var its=fitItems();return Object.keys(its).map(function(k){return its[k]}).filter(function(it){return it&&it.img&&catBase(it)!=="under"})}
 function tryKey(){var L=tryItems();return L.length?(prof.uid||"")+"|"+chrId()+"|"+L.map(function(it){return it.id}).sort().join(","):""}
 function viewKey(){return tryKey()||(prof.uid||"")+"|"+chrId()+"|base"+(isNewLook()?"3":"")}
 function bgKind(){return isNewLook()?"native":"plate"}
@@ -3639,8 +3803,8 @@ function wdPhotoShow(){var box=wdPhoto();if(!box)return;var k=tryKey(),vk=viewKe
   Promise.all([k?tGet(k,"t"):Promise.resolve(null),tGet(vk,"f"),tGet(vk,"v"),nat?Promise.resolve(null):tGet(vk,"g")]).then(function(r){if(vk!==viewKey())return;
     var still=r[0],fr=r[1],vid=r[2],green=r[3];TRY.shown=k&&still?k:"";bgApply();
     mainBtn(k&&!still?"try":"");
-    if(fr&&fr.f&&fr.f.length)return showSpin(fr,vk,nat);
-    if(vid&&(!k||still))return buildFrames(vid,vk).then(function(f){if(f&&vk===viewKey())showSpin(f,vk,nat,true);else if(vk===viewKey())wdShowStill(still,green,k,vk,nat)});
+    if(TURN_ON&&fr&&fr.f&&fr.f.length)return showSpin(fr,vk,nat);
+    if(TURN_ON&&vid&&(!k||still))return buildFrames(vid,vk).then(function(f){if(f&&vk===viewKey())showSpin(f,vk,nat,true);else if(vk===viewKey())wdShowStill(still,green,k,vk,nat)});
     wdShowStill(still,green,k,vk,nat)})}
 function wdShowStill(still,green,k,vk,nat){spinStop();
   if(nat){showPhoto(still||LG_CHARS[chrId()])}
@@ -3671,7 +3835,7 @@ function showKeyed(src){spinStop();if(!glk()){showPhoto(LG_CHARS[chrId()]);retur
 function needGreen(vk){if(!canTurn()||VIEW.busy){showKeyed(window.LG_CHARS_G&&LG_CHARS_G[chrId()]||LG_CHARS[chrId()]);return}VIEW.busy=true;stBusy("Wird vorbereitet …");mainBtn("");
   api("/api/tryon/green","POST",tryBody()).then(function(j){VIEW.busy=false;stBusy("");if(j.status===200&&j.img){tPut(vk,j.img,"g").then(wdPhotoShow)}else{showKeyed(LG_CHARS_G[chrId()]);if(j.error==="limit")say("Du hast heute schon viele Outfits anprobiert. Morgen geht es weiter.")}})
   .catch(function(){VIEW.busy=false;stBusy("");showKeyed(LG_CHARS_G[chrId()])})}
-function tryBody(){return{char:chrId(),items:tryItems().map(function(it){return{id:it.id,cat:it.cat,sub:it.sub,name:it.name||"",img:it.img}})}}
+function tryBody(){return{char:chrId(),items:tryItems().map(function(it){var x=wtOf(it.cat);return{id:it.id,cat:catBase(it),sub:x?"":it.sub,kind:x?x.kind:"",name:it.name||"",img:it.img}})}}
 /* ---------- Drehen: Video einmal in Einzelbilder zerlegen ---------- */
 function buildFrames(data,vk){return new Promise(function(done){
   var v=document.createElement("video");v.muted=true;v.playsInline=true;v.setAttribute("playsinline","");v.preload="auto";var url="",fin=false;
@@ -3733,14 +3897,13 @@ function turnOn(){if(VIEW.busy||TRY.busy)return;var vk=viewKey(),k=tryKey();
   .catch(function(){clearTimeout(slow);VIEW.busy=false;stBusy("");wdPhotoShow();say("Keine Verbindung zum Server. Versuch es gleich noch mal.")})}
 /* ---------- Anziehen ---------- */
 function tryOn(){if(TRY.busy)return;var L=tryItems(),k=tryKey();if(!L.length)return;
-  if(!SRV)return info("Anziehen braucht den Server","Die KI zieht deinem Charakter deine Kleidung über den LOOK GOOD Server an. Öffne die App über deinen Online-Link und melde dich an.");
-  if(!soOn())return say("Melde dich zuerst an.");
-  if(!SRV.tryon)return info("Anprobe noch nicht eingerichtet","Auf dem Server fehlt noch der Google-Schlüssel. Sobald er eingetragen ist, funktioniert das Anziehen.");
+  if(!tryReady()){tryNote();return}
   TRY.busy=true;hint(false);mainBtn("");spinStop();setMode();stBusy("Wird angezogen …");
   api("/api/tryon","POST",tryBody()).then(function(j){TRY.busy=false;stBusy("");
-    if(j.status===200&&j.img){tPut(k,j.img).then(function(){if(k===tryKey())wdPhotoShow()});if(!j.cached)say("Fertig angezogen. Wisch zum Drehen.");return}
-    wdPhotoShow();say(j.error==="limit"?"Du hast heute schon viele Outfits anprobiert. Morgen geht es weiter.":j.error==="ai_busy"||j.error==="slow_down"?"Die KI ist gerade ausgelastet. Versuch es gleich noch mal.":j.error==="no_ai"?"Auf dem Server fehlt noch der Google-Schlüssel.":j.error==="no_credit"?"Das Guthaben für die Google-KI ist aufgebraucht. Bitte in Google AI Studio aufladen.":"Das Anziehen hat nicht geklappt. Versuch es noch mal.")
-  }).catch(function(){TRY.busy=false;stBusy("");wdPhotoShow();say("Keine Verbindung zum Server. Versuch es gleich noch mal.")})}
+    if(j.status===200&&j.img){tPut(k,j.img).then(function(){if(k===tryKey())wdPhotoShow()});return}
+    TRY.fail=k;if(j.error==="no_ai"||j.error==="no_credit"||j.error==="ai_failed"||j.status===503||j.status===502)TRY.down=true;wdPhotoShow();
+    say(j.error==="limit"?"Du hast heute schon viele Outfits anprobiert. Morgen geht es weiter.":j.error==="ai_busy"||j.error==="slow_down"?"Die Anprobe ist gerade sehr gefragt. Versuch es gleich noch mal.":"Die Anprobe am Charakter ist gerade nicht verfügbar. Dein Outfit ist gespeichert.")
+  }).catch(function(){TRY.busy=false;TRY.fail=k;stBusy("");wdPhotoShow();say("Keine Verbindung. Versuch es gleich noch mal.")})}
 /* Teil fotografieren und gleich anprobieren */
 function quickTry(){menu("Teil anprobieren","Was möchtest du anprobieren? Fotografiere das Teil danach von vorne.",[["Oberteil","tops"],["Jacke","outer"],["Hose","bottoms"],["Schuhe","shoes"],["Accessoire","acc"]].map(function(x){return{t:x[0],fn:function(){TRY.auto=true;addItem(x[1])}}}))}
 /* ---------- Hintergrund: schwarzes Studio (alter Look wird davor freigestellt) ---------- */
@@ -4552,6 +4715,7 @@ document.addEventListener("visibilitychange",function(){if(!document.hidden&&soO
 setTimeout(function(){soProfSync();soInbox(soPending);soPushOn(false)},2500);
 
 /* ===== LOOK GOOD v4 (24.12.2026) ===== */
+var WTYPES=[["thobe", "dresses", "robe", "Thobe", "thobe (ankle-length robe)", "thobe|thobe|thobe|thobe|thobe|ثوب|थोब|阿拉伯长袍|thawb|dishdasha|kandura|kandoura|dishdash|qamis|kamis|khamis|دشداشة|كندورة"], ["jalabiya", "dresses", "robe", "Dschallabija", "jalabiya (loose ankle-length robe)", "dschallabija|jalabiya|galabeya|chilaba egipcia|jalabiya|جلابية|जलाबिया|加拉比亚长袍|galabia|galabiya|jellabiya|jalabia|galabeya"], ["djellaba", "dresses", "robe", "Djellaba", "djellaba (hooded long robe)", "djellaba|djellaba|djellaba|chilaba|djellaba|جلابة|जलाबा|吉拉巴长袍|jellaba|chilaba"], ["kaftan", "dresses", "robe", "Kaftan", "kaftan (long loose robe)", "kaftan|kaftan|caftan|caftan|cafeta|قفطان|कफतान|卡夫坦长袍|caftan|qaftan"], ["abaya", "outer", "robe", "Abaya", "abaya (long loose robe worn over clothes)", "abaya|abaya|abaya|abaya|abaya|عباية|अबाया|阿拜亚长袍|abayah|abaaya"], ["bisht", "outer", "robe", "Bisht", "bisht (cloak worn over a thobe)", "bisht|bisht|bisht|bisht|bisht|بشت|बिशत|比什特斗篷|mishlah|mishla"], ["macawiis", "bottoms", "skirt", "Macawiis", "macawiis (Somali men's sarong)", "macawiis|macawiis|macawiis|macawiis|macawiis|معوز|मकावीस|索马里纱笼|macawis|maawis|maawis|maawiis|معويس"], ["guntiino", "dresses", "dress", "Guntiino", "guntiino (Somali draped dress)", "guntiino|guntiino|guntiino|guntiino|guntiino|غونتينو|गटीनो|贡蒂诺长裙|guntino"], ["dirac", "dresses", "dress", "Dirac", "dirac (long light Somali dress)", "dirac|dirac|dirac|dirac|dirac|دراعة|दिराक|迪拉克长裙|diric|diraa|daraa"], ["garbasaar", "acc", "scarf", "Garbasaar", "garbasaar (shawl over the shoulders)", "garbasaar|garbasaar|garbasaar|garbasaar|garbasaar|غربسار|गरबासार|索马里披肩|garbosaar|shawl"], ["hijab", "acc", "headscarf", "Hijab", "hijab (headscarf)", "hijab|hijab|hijab|hiyab|hijab|حجاب|हिजाब|希贾布头巾|kopftuch|headscarf|hidschab|khimar|شيلة|طرحة|foulard"], ["keffiyeh", "acc", "headscarf", "Kufiya", "keffiyeh (headscarf)", "kufiya|keffiyeh|keffieh|kufiya|keffiyeh|كوفية|कफिय|阿拉伯头巾|shemagh|ghutra|kufiya|kafiya|شماغ|غترة"], ["kufi", "acc", "cap", "Kufi", "kufi (brimless cap)", "kufi|kufi|kufi|kufi|kufi|طاقية|कफी टोपी|库菲帽|taqiyah|taqiya|koofiyad|koofiyada|topi|skullcap"], ["turban", "acc", "headscarf", "Turban", "turban", "turban|turban|turban|turbante|turbante|عمامة|पगडी|缠头巾|dastar|pagri|pagdi|imama"], ["fez", "acc", "cap", "Fes", "fez", "fes|fez|fez|fez|fez|طربوش|फज टोपी|菲斯帽|tarboosh|tarbush"], ["kimono", "dresses", "robe", "Kimono", "kimono", "kimono|kimono|kimono|kimono|quimono|كيمونو|किमोनो|和服|kimono"], ["yukata", "dresses", "robe", "Yukata", "yukata (light cotton kimono)", "yukata|yukata|yukata|yukata|yukata|يوكاتا|यकाता|浴衣|yukata"], ["hakama", "bottoms", "bottoms", "Hakama", "hakama (wide pleated trousers)", "hakama|hakama|hakama|hakama|hakama|هاكاما|हाकामा|袴|hakama"], ["hanbok", "dresses", "dress", "Hanbok", "hanbok", "hanbok|hanbok|hanbok|hanbok|hanbok|هانبوك|हानबोक|韩服|chima|jeogori"], ["qipao", "dresses", "dress", "Qipao", "qipao (fitted Chinese dress)", "qipao|qipao|qipao|qipao|qipao|تشيباو|चीपाओ|旗袍|cheongsam|chipao"], ["aodai", "dresses", "dress", "Áo dài", "ao dai (long Vietnamese tunic over trousers)", "ao dai|ao dai|ao dai|ao dai|ao dai|او داي|आओ दाई|奥黛|ao dai|aodai"], ["deel", "dresses", "robe", "Deel", "deel (Mongolian robe)", "deel|deel|deel|deel|deel|ديل|डील|蒙古袍|del"], ["sari", "dresses", "dress", "Sari", "sari (draped garment)", "sari|sari|sari|sari|sari|ساري|साडी|纱丽|saree|sadi"], ["lehenga", "dresses", "dress", "Lehenga", "lehenga (long skirt with blouse)", "lehenga|lehenga|lehenga|lehenga|lehenga|ليهنغا|लहगा|伦加裙|lehnga|ghagra|chaniya choli"], ["kurta", "tops", "tops", "Kurta", "kurta (long collarless tunic)", "kurta|kurta|kurta|kurta|kurta|كورتا|करता|库尔塔长衫|kurti|kameez"], ["salwar", "dresses", "robe", "Salwar Kamiz", "salwar kameez (tunic with loose trousers)", "salwar kamiz|salwar kameez|salwar kameez|salwar kameez|salwar kameez|شلوار قميص|सलवार कमीज|沙丽瓦卡米兹|shalwar kameez|punjabi suit|churidar"], ["sherwani", "outer", "robe", "Sherwani", "sherwani (long coat)", "sherwani|sherwani|sherwani|sherwani|sherwani|شيرواني|शरवानी|舍瓦尼长外套|achkan"], ["dhoti", "bottoms", "skirt", "Dhoti", "dhoti (wrapped lower garment)", "dhoti|dhoti|dhoti|dhoti|dhoti|دوتي|धोती|腰布|dhuti|veshti|mundu"], ["sarong", "bottoms", "skirt", "Sarong", "sarong (wrapped lower garment)", "sarong|sarong|pareo|sarong|sarongue|سارونغ|लगी|纱笼|lungi|kikoi|kanga|pareo|izaar|izar|ازار"], ["boubou", "dresses", "robe", "Boubou", "boubou (wide flowing robe)", "boubou|boubou|boubou|bubu|bubu|بوبو|बब|布布长袍|grand boubou|mbubb"], ["agbada", "dresses", "robe", "Agbada", "agbada (wide-sleeved robe set)", "agbada|agbada|agbada|agbada|agbada|اغبادا|अगबाडा|阿格巴达长袍|babban riga"], ["dashiki", "tops", "tops", "Dashiki", "dashiki (colourful tunic)", "dashiki|dashiki|dashiki|dashiki|dashiki|داشيكي|दाशिकी|达西奇衫|dashiki"], ["kanzu", "dresses", "robe", "Kanzu", "kanzu (long white robe)", "kanzu|kanzu|kanzu|kanzu|kanzu|كانزو|काज|坎祖长袍|kanzu"], ["barong", "tops", "tops", "Barong Tagalog", "barong tagalog (sheer embroidered shirt)", "barong tagalog|barong tagalog|barong tagalog|barong tagalo|barong tagalog|بارونغ تاغالوغ|बारोग तागालोग|巴隆他加禄衫|barong"], ["poncho", "outer", "outer", "Poncho", "poncho", "poncho|poncho|poncho|poncho|poncho|بونشو|पोचो|斗篷|ruana"], ["kilt", "bottoms", "skirt", "Kilt", "kilt", "kilt|kilt|kilt|kilt|kilt|كيلت|किलट|苏格兰裙|kilt"], ["dirndl", "dresses", "dress", "Dirndl", "dirndl", "dirndl|dirndl|dirndl|dirndl|dirndl|دريندل|डिरडल|德式传统连衣裙|tracht"], ["lederhose", "bottoms", "bottoms", "Lederhose", "lederhosen (leather shorts)", "lederhose|lederhosen|culotte de peau|pantalon de cuero bavaro|calcas de couro bavaras|ليدرهوزن|लडरहोजन|巴伐利亚皮短裤|lederhosen"], ["sombrero", "acc", "hat", "Sombrero", "sombrero", "sombrero|sombrero|sombrero|sombrero mexicano|sombrero|سومبريرو|सोमबररो|墨西哥宽边帽|sombrero"], ["hat", "acc", "hat", "Hut", "hat", "hut|hat|chapeau|sombrero|chapeu|قبعة|हट|帽子|fedora|panama|trilby|borsalino"], ["bucket", "acc", "hat", "Fischerhut", "bucket hat", "fischerhut|bucket hat|bob|gorro de pescador|chapeu bucket|قبعة باكت|बकट हट|渔夫帽|bob|anglerhut"], ["beret", "acc", "cap", "Baskenmütze", "beret", "baskenmutze|beret|beret|boina|boina|بيريه|बरट|贝雷帽|barett"], ["headband", "acc", "headscarf", "Stirnband", "headband", "stirnband|headband|bandeau|cinta para el pelo|fita de cabelo|عصابة راس|हडबड|发带|haarband"], ["durag", "acc", "headscarf", "Durag", "durag", "durag|durag|durag|durag|durag|دوراغ|डयरग|头巾帽|durag|doo rag|wave cap"], ["bandana", "acc", "headscarf", "Bandana", "bandana", "bandana|bandana|bandana|bandana|bandana|باندانا|बदाना|方巾|nickituch"], ["tie", "acc", "tie", "Krawatte", "necktie", "krawatte|tie|cravate|corbata|gravata|ربطة عنق|टाई|领带|schlips|necktie"], ["bowtie", "acc", "tie", "Fliege", "bow tie", "fliege|bow tie|nœud papillon|pajarita|laco|ببيون|बो टाई|领结|schleife|papillon"], ["gloves", "acc", "glove", "Handschuhe", "gloves", "handschuhe|gloves|gants|guantes|luvas|قفازات|दसतान|手套|faustlinge|mittens"], ["braces", "acc", "acc", "Hosenträger", "braces (suspenders)", "hosentrager|braces|bretelles|tirantes|suspensorios|حمالات بنطال|ससपडरस|背带|suspenders"], ["blazer", "outer", "outer", "Blazer", "blazer", "blazer|blazer|blazer|blazer|blazer|بليزر|बलजर|西装外套|sakko|sportcoat|jackett"], ["suit", "dresses", "suit", "Anzug", "suit (jacket and trousers)", "anzug|suit|costume|traje|fato|بدلة|सट|西装套装|kostum|hosenanzug"], ["tuxedo", "dresses", "suit", "Smoking", "tuxedo", "smoking|tuxedo|smoking|esmoquin|smoking|بدلة توكسيدو|टकसीडो|无尾礼服|dinner jacket|frack"], ["cardigan", "tops", "outer", "Strickjacke", "cardigan", "strickjacke|cardigan|cardigan|cardigan|casaco de malha|كارديغان|कारडिगन|开衫|cardigan"], ["polo", "tops", "tops", "Poloshirt", "polo shirt", "poloshirt|polo shirt|polo|polo|polo|قميص بولو|पोलो शरट|polo衫|polo"], ["blouse", "tops", "tops", "Bluse", "blouse", "bluse|blouse|chemisier|blusa|blusa|بلوزة|बलाउज|女式衬衫|tunika|tunic"], ["sweatshirt", "tops", "tops", "Sweatshirt", "sweatshirt", "sweatshirt|sweatshirt|sweat|sudadera|sweatshirt|سويت شيرت|सवटशरट|圆领卫衣|crewneck"], ["turtleneck", "tops", "tops", "Rollkragenpullover", "turtleneck", "rollkragenpullover|turtleneck|col roule|jersey de cuello alto|camisola de gola alta|كنزة بياقة عالية|टरटलनक|高领毛衣|rolli|polo neck"], ["croptop", "tops", "tops", "Crop-Top", "crop top", "croptop|crop top|crop top|top corto|top cropped|توب قصير|करॉप टॉप|露脐上衣|bauchfrei"], ["bodysuit", "tops", "tops", "Body", "bodysuit", "body|bodysuit|body|body|body|بودي سوت|बॉडीसट|连体衣|body"], ["jersey", "tops", "tops", "Trikot", "sports jersey", "trikot|sports jersey|maillot|camiseta deportiva|camisola desportiva|قميص رياضي|जरसी|球衣|fußballtrikot|shirt"], ["leggings", "bottoms", "bottoms", "Leggings", "leggings", "leggings|leggings|legging|leggings|leggings|ليقنز|लगिगस|打底裤|tights"], ["chinos", "bottoms", "bottoms", "Chinohose", "chinos", "chinohose|chinos|chino|chinos|chinos|بنطال تشينو|चिनोज|卡其裤|chino"], ["cargo", "bottoms", "bottoms", "Cargohose", "cargo trousers", "cargohose|cargo trousers|pantalon cargo|pantalon cargo|calcas cargo|بنطال كارغو|कारगो पट|工装裤|cargo pants"], ["dungarees", "dresses", "bottoms", "Latzhose", "dungarees", "latzhose|dungarees|salopette|peto|jardineiras|اوفرول|डगरी|背带裤|overall|overalls"], ["tracksuit", "dresses", "suit", "Trainingsanzug", "tracksuit", "trainingsanzug|tracksuit|survetement|chandal|fato de treino|بدلة رياضية|टरकसट|运动套装|jogginganzug"], ["pyjamas", "dresses", "suit", "Schlafanzug", "pyjamas", "schlafanzug|pyjamas|pyjama|pijama|pijama|بيجامة|नाइट सट|睡衣|pyjama|pajamas"], ["bathrobe", "outer", "robe", "Bademantel", "bathrobe", "bademantel|bathrobe|peignoir|albornoz|roupao|روب حمام|बाथरोब|浴袍|morgenmantel"], ["uniform", "dresses", "suit", "Uniform", "uniform", "uniform|uniform|uniforme|uniforme|uniforme|زي موحد|वरदी|制服|schuluniform|arbeitskleidung"], ["weddingdress", "dresses", "dress", "Brautkleid", "wedding dress", "brautkleid|wedding dress|robe de mariee|vestido de novia|vestido de noiva|فستان زفاف|शादी का जोडा|婚纱|hochzeitskleid"], ["rainjacket", "outer", "outer", "Regenjacke", "rain jacket", "regenjacke|rain jacket|impermeable|chubasquero|impermeavel|جاكيت مطر|रनकोट|雨衣|regenmantel|raincoat"], ["leatherjacket", "outer", "outer", "Lederjacke", "leather jacket", "lederjacke|leather jacket|veste en cuir|chaqueta de cuero|casaco de cabedal|جاكيت جلد|लदर जकट|皮夹克|biker"], ["denimjacket", "outer", "outer", "Jeansjacke", "denim jacket", "jeansjacke|denim jacket|veste en jean|chaqueta vaquera|casaco de ganga|جاكيت جينز|डनिम जकट|牛仔夹克|jean jacket"], ["trench", "outer", "outer", "Trenchcoat", "trench coat", "trenchcoat|trench coat|trench|gabardina|gabardine|معطف ترنش|टरच कोट|风衣|trench"], ["tights", "socks", "socks", "Strumpfhose", "tights", "strumpfhose|tights|collants|medias|collants|جوارب طويلة|टाइटस|连裤袜|nylons|pantyhose"], ["slippers", "shoes", "shoes", "Hausschuhe", "slippers", "hausschuhe|slippers|chaussons|zapatillas de casa|chinelos de casa|شبشب|चपपल|拖鞋|pantoffeln|latschen"], ["loafers", "shoes", "shoes", "Loafer", "loafers", "loafer|loafers|mocassins|mocasines|mocassins|حذاء لوفر|लोफरस|乐福鞋|slipper|mokassins"], ["heels", "shoes", "shoes", "High Heels", "high heels", "high heels|high heels|talons hauts|tacones|saltos altos|كعب عال|हाई हीलस|高跟鞋|pumps|stockelschuhe"], ["flipflops", "shoes", "shoes", "Flip-Flops", "flip-flops", "flipflops|flipflops|tongs|chanclas|chinelos|شبشب اصبع|फलिपफलॉप|人字拖|zehentrenner|thongs"], ["dressshoes", "shoes", "shoes", "Anzugschuhe", "dress shoes", "anzugschuhe|dress shoes|chaussures de ville|zapatos de vestir|sapatos sociais|حذاء رسمي|फॉरमल जत|正装鞋|oxford|derby|lederschuhe"], ["hairacc", "jewelry", "jewelry", "Haarschmuck", "hair accessory", "haarschmuck|hair accessories|accessoires cheveux|accesorios para el pelo|acessorios de cabelo|اكسسوارات شعر|बालो क गहन|发饰|haarspange|haarreif|clip"], ["brooch", "jewelry", "jewelry", "Brosche", "brooch", "brosche|brooch|broche|broche|broche|بروش|बरोच|胸针|anstecknadel|pin"], ["anklet", "jewelry", "jewelry", "Fußkettchen", "anklet", "fußkettchen|anklet|chaine de cheville|tobillera|pulseira de tornozelo|خلخال|पायल|脚链|fußkette"], ["wallet", "bags", "bags", "Geldbörse", "wallet", "geldborse|wallet|portefeuille|cartera|carteira|محفظة|बटआ|钱包|portemonnaie|brieftasche"], ["clutch", "bags", "bags", "Clutch", "clutch bag", "clutch|clutch|pochette|bolso de mano|clutch|حقيبة سهرة|कलच|手拿包|abendtasche"], ["swimsuit", "under", "swim", "Badeanzug", "swimsuit", "badeanzug|swimsuit|maillot de bain|banador|fato de banho|ملابس سباحة|सविमसट|泳衣|burkini"], ["bikini", "under", "swim", "Bikini", "bikini", "bikini|bikini|bikini|bikini|biquini|بكيني|बिकिनी|比基尼|bikini"], ["swimshorts", "under", "swim", "Badehose", "swim shorts", "badehose|swim shorts|short de bain|banador de hombre|calcoes de banho|شورت سباحة|सविम शॉरटस|泳裤|boardshorts|badeshorts"], ["sportsbra", "under", "under", "Sport-BH", "sports bra", "sportbh|sports bra|brassiere de sport|sujetador deportivo|soutien desportivo|حمالة صدر رياضية|सपोरटस बरा|运动内衣|bra"]];
 /* ---------- v4 Grundlagen ---------- */
 /* Mos Zeichen: gezeichneter Fuchs in Linien (statt Emoji). Nase in der Akzentfarbe. */
 var FOX_P='<path d="M4.2 3.8 9 8.3h6l4.8-4.5-.5 8.2c-.4 4.1-3.4 7.4-7.3 9-3.9-1.6-6.9-4.9-7.3-9z"/><path d="M7.6 12.6 12 16.6l4.4-4"/><path d="M9.2 11h.01M14.8 11h.01"/>';
@@ -4628,6 +4792,117 @@ function pushNudge(){if(!soOn()||prof.nF===false||ls("lg_pushhide")||pushNudge.s
   var c=$("opanel").querySelector("button.link:last-child");if(c)c.onclick=function(){ls("lg_pushhide",1);closeO();$("opanel").classList.remove("nudge")}}
 var _soInbox=soInbox;soInbox=function(cb){return _soInbox(function(){try{if(cb)cb.apply(this,arguments)}finally{if(cur==="friends")setTimeout(pushNudge,1200)}})};
 V4LANG.push(function(){buildWelcome();placeHead()});
+
+/* ===== Paket 3: Garderobe =====
+   - alle 12 Figuren im weißen T-Shirt + grauer Hose, ruhiges helles Studio (das Foto selbst, kein Freistellen)
+   - Antippen = anziehen: kein „Anziehen“-Knopf, kein „Look speichern“; mit Anprobe-Guthaben zieht die KI das Outfit gleich an
+   - Kategorien: links Tops, Hosen & Röcke, Kleider, Jacken, Schuhe, Taschen; rechts Accessoires, Schmuck, Uhren, Brillen, Socken, Mehr
+   - Mehr: Unterwäsche + eigene Kleidungsarten aus aller Welt (Suche mit echten Namen, z. B. Thobe, Macawiis, Kimono)
+   - 360° bleibt aus, bis Guthaben da ist (TURN_ON) */
+var TURN_ON=false;
+isNewLook=function(){return true};           /* Foto direkt zeigen (Hintergrund = Studio im Foto) */
+bareTop=function(){return false};
+canTurn=function(){return false};
+turnOn=function(){};
+WIC.dresses='<path d="M9.2 3.2c.5 1.5 1.5 2.3 2.8 2.3s2.3-.8 2.8-2.3l1.4 4.6-1.9 1.6L19 20.8H5l4.5-11.4-1.7-1.6z"/>';
+WIC.robe='<path d="M9 3 4.2 5.6 3 12l2.4.6L6.6 9 7 21h10l.4-12 1.2 3.6L21 12l-1.2-6.4L15 3c-.6 1.3-1.6 2-3 2s-2.4-.7-3-2z"/><path d="M12 5v16"/>';
+WIC.skirt='<path d="M7.5 4h9l3.5 16.5H4z"/><path d="M7.3 7.2h9.4"/>';
+WIC.hat='<path d="M7 14V9.8a5 5 0 0 1 10 0V14"/><path d="M2.5 14.5c2.6 1.6 6 2.3 9.5 2.3s6.9-.7 9.5-2.3"/><path d="M7 12h10"/>';
+WIC.cap=WIC.acc;WIC.dress=WIC.dresses;
+WIC.headscarf='<path d="M12 3a7 7 0 0 0-7 7v4.5c0 2.8 1.8 5.4 4 6.5h6c2.2-1.1 4-3.7 4-6.5V10a7 7 0 0 0-7-7z"/><path d="M9 10.6a3 3 0 0 1 6 0V13a3 3 0 0 1-6 0z"/>';
+WIC.scarf='<path d="M5 5c3.2 2 10.8 2 14 0v4c-3.2 2-10.8 2-14 0z"/><path d="M13.5 10.6V20l3.5 1V10"/>';
+WIC.tie='<path d="M10 3h4l-.8 3h-2.4z"/><path d="M10.8 6 8.6 17l3.4 4 3.4-4-2.2-11"/>';
+WIC.glove='<path d="M7.5 21v-4.5L4.6 13a1.3 1.3 0 0 1 2-1.7l1.4 1.4V5.5a1.3 1.3 0 0 1 2.6 0V10m0-.5V4.3a1.3 1.3 0 0 1 2.6 0V10m0-.6V5.3a1.3 1.3 0 0 1 2.6 0V10.5m0-.5V7.8a1.3 1.3 0 0 1 2.6 0V16l-1.3 5z"/><path d="M7.5 18h9.6"/>';
+WIC.swim='<path d="M8 3v4.4c0 1.4 1.8 2.4 4 2.4s4-1 4-2.4V3"/><path d="M8 7.4 6.4 12c2 1 3.6 3 4.1 6h3c.5-3 2.1-5 4.1-6L16 7.4"/>';
+WIC.suit='<path d="M8.5 3 4 5.6 3 21h18L20 5.6 15.5 3 12 8.2z"/><path d="M12 8.2V21M8.5 3l1.6 5.8-1.4 1.4L12 15M15.5 3l-1.6 5.8 1.4 1.4L12 15"/>';
+
+/* ---------- Kleidungsarten der Welt ---------- */
+var WTI={};WTYPES.forEach(function(t){WTI[t[0]]=t});   /* [id, base, icon, deutscher Name, englische Art, Suchtext] */
+var WHERE=[["tops","Oberkörper"],["bottoms","Beine"],["dresses","Ganzer Körper"],["outer","Darüber getragen"],["shoes","Füße"],["head","Kopf"],["acc","Sonstiges"]];
+function wtList(){var a=prof.wtypes;return Array.isArray(a)?a.filter(function(x){return x&&x.id}):[]}
+function wtOf(k){if(!k||k.indexOf("x:")!==0)return null;var id=k.slice(2),own=null;wtList().forEach(function(x){if(x.id===id)own=x});
+  var t=WTI[id];if(t)return{id:id,base:t[1],ic:t[2],n:t[3],kind:t[4]};
+  if(own)return{id:id,base:own.base==="head"?"acc":own.base||"acc",head:own.base==="head",ic:own.ic||"hanger",n:own.n||"",kind:String(own.n||"").slice(0,40),own:true};return null}
+function catBase(it){var w=wtOf(it.cat);return w?w.base:it.cat}
+function wtReg(){CATS=CATS.filter(function(c){return c.k.indexOf("x:")!==0});
+  wtList().forEach(function(x){var w=wtOf("x:"+x.id);if(!w)return;CATS.push({k:"x:"+x.id,n:w.n,s:[w.n],wt:true});WIC["x:"+x.id]=WIC[w.ic]||WIC.hanger})}
+wtReg();
+/* Ein Kleid ersetzt Oberteil und Hose – und umgekehrt */
+slotOf=function(it){var w=wtOf(it.cat);
+  if(w){if(w.head||w.ic==="headscarf"||w.ic==="hat"||w.ic==="cap")return"acc:head";
+    return{tops:"tops",bottoms:"bottoms",dresses:"dresses",outer:"outer",shoes:"shoes",socks:"socks",bags:"bags",glasses:"glasses",watch:"watch"}[w.base]||(w.base+":"+w.id)}
+  return it.cat==="acc"?(it.sub==="Caps"||it.sub==="Mützen"?"acc:head":"acc:"+it.sub):it.cat==="jewelry"?"jewelry:"+it.sub:it.cat==="under"?"under:"+it.sub:it.cat};
+function wearTap(it,k){var s=slotOf(it);
+  if(WD.fit[s]===it.id){delete WD.fit[s];saveFit();catSheet(k,true);return}
+  WD.fit[s]=it.id;if(s==="dresses"){delete WD.fit.tops;delete WD.fit.bottoms}if(s==="tops"||s==="bottoms")delete WD.fit.dresses;
+  saveFit();catSheet(k,true);
+  if(tryReady()&&catBase(it)!=="under")setTimeout(function(){if(cur==="wardrobe")closeSheet()},380);
+  else if(!wearTap.told){wearTap.told=true;setTimeout(function(){say(tr("Angezogen")+" · "+itLabel(it))},200)}}
+/* ---------- Anprobe: automatisch, wenn möglich; sonst ruhiger Hinweis auf der Bühne ---------- */
+function tryReady(){return !!(SRV&&SRV.tryon&&soOn()&&!TRY.down)}
+function tryNote(){say("Die Anprobe am Charakter ist gerade nicht verfügbar. Dein Outfit ist gespeichert.")}
+mainBtn=function(act){var b=$("wTry");if(!b)return;b.classList.add("hidden");var n=$("wNote");
+  if(!n){var st=$("wStage");if(!st)return;n=el("div","wnote hidden");n.id="wNote";n.setAttribute("role","status");st.appendChild(n)}
+  var k=tryKey(),show=act==="try"&&!TRY.busy&&!VIEW.busy;
+  if(show&&tryReady()&&TRY.fail!==k){n.classList.add("hidden");clearTimeout(mainBtn.t);mainBtn.t=setTimeout(function(){
+      if(tryKey()===k&&!TRY.busy&&cur==="wardrobe"&&sheet.classList.contains("hidden"))tryOn()},450);return}
+  n.textContent=tr("Anprobe kommt bald");n.classList.toggle("hidden",!show)};
+/* wenn das Blatt zugeht und ein neues Outfit wartet: jetzt anziehen */
+var _closeSheet=closeSheet;closeSheet=function(){_closeSheet();if(cur==="wardrobe"&&$("wPh"))setTimeout(wdPhotoShow,60)};
+/* ---------- Mehr: Unterwäsche + eigene Arten + Charakter ---------- */
+wdMore=function(){panel.textContent="";var h=el("div","wsh-h"),ic=el("span","wh");ic.innerHTML=wico("more");h.appendChild(ic);h.appendChild(el("h3","","Mehr"));
+  var x=el("button","wclose");x.type="button";x.innerHTML=wico("x");x.setAttribute("aria-label",tr("Schließen"));x.onclick=closeSheet;h.appendChild(x);panel.appendChild(h);
+  var g=el("div","wmore");
+  function tile(k,name,icon,fn,cls){var b=el("button","wmt"+(cls?" "+cls:""));b.type="button";b.innerHTML=icon;var t=el("span","");t.textContent=name;b.appendChild(t);
+    var n=WD.items.filter(function(i){return i.cat===k}).length;if(k&&n){var c=el("small","");c.textContent=n;b.appendChild(c)}
+    if(k&&Object.keys(WD.fit).some(function(s){var it=byId(WD.fit[s]);return it&&it.cat===k}))b.classList.add("on");b.onclick=fn;g.appendChild(b)}
+  tile("under",tr("Unterwäsche"),wico("under"),function(){catSheet("under")});
+  wtList().forEach(function(x){var k="x:"+x.id,w=wtOf(k);if(w)tile(k,w.own?w.n:tr(w.n),wico(k),function(){catSheet(k)})});
+  tile("",tr("Art hinzufügen"),wico("plus"),function(){wtSearch("")},"add");
+  panel.appendChild(g);
+  panel.appendChild(el("p","fine wmhint","Thobe, Kimono, Sari oder Macawiis: Füge jede Kleidungsart hinzu, die du trägst."));
+  var r=el("button","wrowbtn");r.type="button";r.innerHTML=wico("user");r.appendChild(el("span","","Charakter wechseln"));r.onclick=function(){chrSheet(false)};panel.appendChild(r);
+  wSheet()};
+/* ---------- Suche: Kleidungsart hinzufügen ---------- */
+function wtNorm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’'`´\-]/g,"").replace(/\s+/g," ").trim()}
+function wtSearch(q){panel.textContent="";var h=el("div","wsh-h");var bk=el("button","wclose");bk.type="button";bk.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';bk.setAttribute("aria-label",tr("Zurück"));bk.onclick=wdMore;h.appendChild(bk);
+  h.appendChild(el("h3","","Art hinzufügen"));var x=el("button","wclose");x.type="button";x.innerHTML=wico("x");x.setAttribute("aria-label",tr("Schließen"));x.onclick=closeSheet;h.appendChild(x);panel.appendChild(h);
+  var sb=el("label","ssearch wtq");sb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';var inp=document.createElement("input");inp.type="search";inp.autocomplete="off";
+  inp.placeholder=tr("Suchen, z. B. Thobe, Kimono, Sari");inp.setAttribute("aria-label",tr("Kleidungsart suchen"));inp.value=q||"";sb.appendChild(inp);panel.appendChild(sb);
+  var list=el("div","wtres");list.setAttribute("role","list");panel.appendChild(list);
+  var built=[];CATS.forEach(function(c){if(c.wt)return;c.s.forEach(function(s){built.push({k:c.k,s:s,cn:c.n})});if(c.s.indexOf(c.n)<0)built.push({k:c.k,s:c.n,cn:c.n})});
+  function has(id){return wtList().some(function(x){return x.id===id})}
+  function row(icon,name,sub,right,fn){var b=el("button","wtr");b.type="button";b.setAttribute("role","listitem");var i=el("span","wh");i.innerHTML=icon;b.appendChild(i);
+    var t=el("span","wtt");var n=el("b");n.textContent=name;t.appendChild(n);if(sub){var s=el("small");s.textContent=sub;t.appendChild(s)}b.appendChild(t);
+    if(right){var r=el("span","wtrr"+(right.on?" on":""));r.textContent=right.t;b.appendChild(r)}b.onclick=fn;list.appendChild(b)}
+  function paint(){var v=wtNorm(inp.value);list.textContent="";
+    var ws=WTYPES.filter(function(t){return!v||t[5].indexOf(v)>=0||wtNorm(tr(t[3])).indexOf(v)>=0}).map(function(t){return{t:t,nm:tr(t[3])}});
+    ws.sort(function(a,b){if(v){var as=wtNorm(a.nm).indexOf(v)===0?0:1,bs=wtNorm(b.nm).indexOf(v)===0?0:1;if(as!==bs)return as-bs}return a.nm.localeCompare(b.nm,LC[li()])});
+    if(v){built.filter(function(b){return wtNorm(tr(b.s)).indexOf(v)>=0||wtNorm(b.s).indexOf(v)>=0}).slice(0,6).forEach(function(b){
+      row(wico(b.k),tr(b.s),tr("In „#“").replace("#",tr(b.cn)),{t:tr("Öffnen")},function(){wsub=b.s===b.cn?"Alle":b.s;catSheet(b.k,true)})})}
+    if(!v)list.appendChild(el("small","wlab","Aus aller Welt"));
+    ws.forEach(function(o){var t=o.t,on=has(t[0]);row(wico(t[2]),o.nm,"",{t:tr(on?"Hinzugefügt":"Hinzufügen"),on:on},function(){wtAdd({id:t[0]})})});
+    if(v&&!ws.length){var e=el("div","wnone small");e.appendChild(el("p","",tr("Nichts gefunden.")));var b=el("button","btn");b.type="button";b.textContent=tr("„#“ als eigene Art anlegen").replace("#",inp.value.trim().slice(0,30));
+      b.onclick=function(){wtOwn(inp.value.trim().slice(0,30))};e.appendChild(b);list.appendChild(e)}}
+  inp.oninput=paint;paint();wSheet();setTimeout(function(){try{inp.focus({preventScroll:true})}catch(e){}},250)}
+function wtAdd(x){if(!wtList().some(function(y){return y.id===x.id})){prof.wtypes=wtList().concat([x]);saveProf();wtReg()}wsub="Alle";WD.edit=false;catSheet("x:"+x.id)}
+function wtOwn(name){if(!name)return;panel.textContent="";var h=el("div","wsh-h");h.appendChild(el("h3","",tr("Wo trägt man „#“?").replace("#",name)));
+  var x=el("button","wclose");x.type="button";x.innerHTML=wico("x");x.setAttribute("aria-label",tr("Schließen"));x.onclick=closeSheet;h.appendChild(x);panel.appendChild(h);
+  var g=el("div","wtwhere");WHERE.forEach(function(w){var b=el("button","",w[1]);b.type="button";b.onclick=function(){
+    var ic={tops:"tops",bottoms:"bottoms",dresses:"robe",outer:"outer",shoes:"shoes",head:"hat",acc:"hanger"}[w[0]];wtAdd({id:"c"+Date.now().toString(36),n:name,base:w[0],ic:ic})};g.appendChild(b)});
+  panel.appendChild(g);var c=el("button","link","Abbrechen");c.type="button";c.onclick=function(){wtSearch(name)};panel.appendChild(c);wSheet()}
+/* eigene Art entfernen (unten im Blatt der Art) */
+var _catSheet=catSheet;catSheet=function(k,keep){_catSheet(k,keep);if(!wtOf(k))return;var w=wtOf(k);
+  var del=el("button","link danger","Diese Art entfernen");del.type="button";del.onclick=function(){var n=WD.items.filter(function(i){return i.cat===k}).length;
+    lgSure(tr("„#“ entfernen?").replace("#",w.own?w.n:tr(w.n)),n?tr("Die Teile darin werden auch gelöscht."):"","Entfernen",function(){
+      WD.items.filter(function(i){return i.cat===k}).forEach(function(it){idbDo("readwrite",function(s){return s.delete(it.id)});Object.keys(WD.fit).forEach(function(s){if(WD.fit[s]===it.id)delete WD.fit[s]})});
+      WD.items=WD.items.filter(function(i){return i.cat!==k});prof.wtypes=wtList().filter(function(x){return"x:"+x.id!==k});saveProf();wtReg();saveFit();wdMore()})};
+  panel.appendChild(del)};
+/* Kachel „Mehr“ zeigt einen Rahmen, wenn etwas daraus angezogen ist */
+var _wdOutfit=wdOutfit;wdOutfit=function(){_wdOutfit();var m=document.querySelector('.wcb[data-k="more"]');if(!m)return;var its=fitItems();
+  m.classList.toggle("on",Object.keys(its).some(function(s){var c=its[s].cat;return c==="under"||c.indexOf("x:")===0}))};
+/* nach Konto-Wechsel / Sprachwechsel */
+V4LANG.push(function(){wtReg()});
 
 
 applyLang();

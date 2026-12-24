@@ -1,0 +1,254 @@
+{
+"Hosen & Röcke": [
+"Trousers & skirts",
+"Pantalons et jupes",
+"Pantalones y faldas",
+"Calças e saias",
+"بناطيل وتنانير",
+"पैंट और स्कर्ट",
+"裤装与半身裙"
+],
+"Kleider": [
+"Dresses",
+"Robes",
+"Vestidos",
+"Vestidos",
+"فساتين",
+"ड्रेस",
+"连衣裙"
+],
+"Jumpsuits": [
+"Jumpsuits",
+"Combinaisons",
+"Monos",
+"Macacões",
+"جمبسوت",
+"जंपसूट",
+"连体裤"
+],
+"Das automatische Freistellen ist gerade nicht verfügbar. Das Teil wird auf dem Gerät ausgeschnitten.": [
+"Automatic cut-out isn't available right now. The item will be cut out on your device.",
+"Le détourage automatique n'est pas disponible pour le moment. La pièce sera détourée sur ton appareil.",
+"El recorte automático no está disponible ahora. La prenda se recortará en tu dispositivo.",
+"O recorte automático não está disponível agora. A peça será recortada no teu dispositivo.",
+"القص التلقائي غير متاح حاليًا. سيتم قص القطعة على جهازك.",
+"ऑटोमैटिक कट-आउट अभी उपलब्ध नहीं है। आइटम आपके डिवाइस पर ही काटा जाएगा।",
+"自动抠图暂时不可用，将在你的设备上抠出这件单品。"
+],
+"Die Anprobe ist gerade sehr gefragt. Versuch es gleich noch mal.": [
+"Try-on is very busy right now. Please try again in a moment.",
+"L'essayage est très demandé en ce moment. Réessaie dans un instant.",
+"La prueba está muy solicitada ahora. Inténtalo de nuevo en un momento.",
+"A prova está muito procurada agora. Tenta de novo daqui a pouco.",
+"التجربة مطلوبة جدًا الآن. حاول مرة أخرى بعد قليل.",
+"ट्राई-ऑन अभी बहुत व्यस्त है। थोड़ी देर में फिर से कोशिश करें।",
+"试穿现在很繁忙，请稍后再试。"
+],
+"Keine Verbindung. Versuch es gleich noch mal.": [
+"No connection. Please try again in a moment.",
+"Pas de connexion. Réessaie dans un instant.",
+"Sin conexión. Inténtalo de nuevo en un momento.",
+"Sem ligação. Tenta de novo daqui a pouco.",
+"لا يوجد اتصال. حاول مرة أخرى بعد قليل.",
+"कोई कनेक्शन नहीं। थोड़ी देर में फिर से कोशिश करें।",
+"没有网络连接，请稍后再试。"
+],
+"Oberkörper": [
+"Upper body",
+"Haut du corps",
+"Parte superior",
+"Parte de cima",
+"الجزء العلوي",
+"ऊपरी शरीर",
+"上身"
+],
+"Ganzer Körper": [
+"Full body",
+"Corps entier",
+"Cuerpo entero",
+"Corpo inteiro",
+"الجسم كله",
+"पूरा शरीर",
+"全身"
+],
+"Darüber getragen": [
+"Worn over",
+"Porté par-dessus",
+"Por encima",
+"Usado por cima",
+"يُلبس فوق الملابس",
+"ऊपर से पहना जाता है",
+"穿在外面"
+],
+"Füße": [
+"Feet",
+"Pieds",
+"Pies",
+"Pés",
+"القدمان",
+"पैर",
+"脚部"
+],
+"Kopf": [
+"Head",
+"Tête",
+"Cabeza",
+"Cabeça",
+"الرأس",
+"सिर",
+"头部"
+],
+"Sonstiges": [
+"Other",
+"Autre",
+"Otro",
+"Outro",
+"أخرى",
+"अन्य",
+"其他"
+],
+"Angezogen": [
+"Put on",
+"Porté",
+"Puesto",
+"Vestido",
+"تم الارتداء",
+"पहन लिया",
+"已穿上"
+],
+"Die Anprobe am Charakter ist gerade nicht verfügbar. Dein Outfit ist gespeichert.": [
+"Try-on on your character isn't available right now. Your outfit is saved.",
+"L'essayage sur ton personnage n'est pas disponible pour le moment. Ta tenue est enregistrée.",
+"La prueba en tu personaje no está disponible ahora. Tu outfit está guardado.",
+"A prova na tua personagem não está disponível agora. O teu visual está guardado.",
+"التجربة على شخصيتك غير متاحة حاليًا. تم حفظ إطلالتك.",
+"आपके कैरेक्टर पर ट्राई-ऑन अभी उपलब्ध नहीं है। आपका आउटफ़िट सेव है।",
+"暂时无法在你的人物上试穿，你的搭配已保存。"
+],
+"Art hinzufügen": [
+"Add a type",
+"Ajouter un type",
+"Añadir un tipo",
+"Adicionar um tipo",
+"إضافة نوع",
+"टाइप जोड़ें",
+"添加类型"
+],
+"Thobe, Kimono, Sari oder Macawiis: Füge jede Kleidungsart hinzu, die du trägst.": [
+"Thobe, kimono, sari or macawiis: add any type of clothing you wear.",
+"Thobe, kimono, sari ou macawiis : ajoute chaque type de vêtement que tu portes.",
+"Thobe, kimono, sari o macawiis: añade cualquier tipo de prenda que uses.",
+"Thobe, quimono, sari ou macawiis: adiciona qualquer tipo de roupa que usas.",
+"ثوب أو كيمونو أو ساري أو معوز: أضف أي نوع من الملابس ترتديه.",
+"थोब, किमोनो, साड़ी या मकावीस: जो भी कपड़े आप पहनते हैं, उनका टाइप जोड़ें।",
+"长袍、和服、纱丽或纱笼：添加你穿的任何服装类型。"
+],
+"Suchen, z. B. Thobe, Kimono, Sari": [
+"Search, e.g. thobe, kimono, sari",
+"Rechercher, p. ex. thobe, kimono, sari",
+"Buscar, p. ej. thobe, kimono, sari",
+"Pesquisar, p. ex. thobe, quimono, sari",
+"ابحث، مثل ثوب، كيمونو، ساري",
+"खोजें, जैसे थोब, किमोनो, साड़ी",
+"搜索，例如长袍、和服、纱丽"
+],
+"Kleidungsart suchen": [
+"Search clothing types",
+"Rechercher un type de vêtement",
+"Buscar tipos de prenda",
+"Pesquisar tipos de roupa",
+"ابحث عن نوع ملابس",
+"कपड़ों का टाइप खोजें",
+"搜索服装类型"
+],
+"In „#“": [
+"In “#”",
+"Dans « # »",
+"En «#»",
+"Em «#»",
+"في «#»",
+"“#” में",
+"在“#”中"
+],
+"Öffnen": [
+"Open",
+"Ouvrir",
+"Abrir",
+"Abrir",
+"فتح",
+"खोलें",
+"打开"
+],
+"Aus aller Welt": [
+"From around the world",
+"Du monde entier",
+"De todo el mundo",
+"De todo o mundo",
+"من حول العالم",
+"दुनिया भर से",
+"来自世界各地"
+],
+"Hinzugefügt": [
+"Added",
+"Ajouté",
+"Añadido",
+"Adicionado",
+"تمت الإضافة",
+"जोड़ा गया",
+"已添加"
+],
+"„#“ als eigene Art anlegen": [
+"Create “#” as your own type",
+"Créer « # » comme type personnel",
+"Crear «#» como tipo propio",
+"Criar «#» como tipo próprio",
+"إنشاء «#» كنوع خاص",
+"“#” को अपना टाइप बनाएँ",
+"将“#”创建为自定义类型"
+],
+"Wo trägt man „#“?": [
+"Where is “#” worn?",
+"Où porte-t-on « # » ?",
+"¿Dónde se lleva «#»?",
+"Onde se usa «#»?",
+"أين يُلبس «#»؟",
+"“#” कहाँ पहना जाता है?",
+"“#”穿在哪里？"
+],
+"Diese Art entfernen": [
+"Remove this type",
+"Supprimer ce type",
+"Quitar este tipo",
+"Remover este tipo",
+"إزالة هذا النوع",
+"यह टाइप हटाएँ",
+"移除此类型"
+],
+"„#“ entfernen?": [
+"Remove “#”?",
+"Supprimer « # » ?",
+"¿Quitar «#»?",
+"Remover «#»?",
+"إزالة «#»؟",
+"“#” हटाएँ?",
+"移除“#”？"
+],
+"Die Teile darin werden auch gelöscht.": [
+"The items in it will be deleted too.",
+"Les pièces qu'il contient seront aussi supprimées.",
+"Las prendas que contiene también se eliminarán.",
+"As peças que contém também serão eliminadas.",
+"سيتم حذف القطع الموجودة فيه أيضًا.",
+"इसमें मौजूद आइटम भी हट जाएँगे।",
+"其中的单品也会被删除。"
+],
+"Anprobe kommt bald": [
+"Try-on coming soon",
+"Essayage bientôt disponible",
+"Prueba disponible pronto",
+"Prova disponível em breve",
+"التجربة قريبًا",
+"ट्राई-ऑन जल्द आ रहा है",
+"试穿即将推出"
+]
+}

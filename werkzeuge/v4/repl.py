@@ -33,3 +33,39 @@ setTimeout(finish,QUICK?40:matchMedia("(prefers-reduced-motion: reduce)").matche
 '''var FIRST=false;try{FIRST=!localStorage.getItem("lg_seen");localStorage.setItem("lg_seen","1")}catch(e){}
 if(QUICK)splash.classList.add("quick");else if(!FIRST)splash.classList.add("short");
 setTimeout(finish,QUICK?40:!FIRST?650:matchMedia("(prefers-reduced-motion: reduce)").matches?900:2900);''')
+
+# ---- Paket 3: Garderobe ----
+must(' {k:"bottoms",n:"Hosen",s:["Jeans","Jogginghosen","Stoffhosen","Shorts","Röcke"]},',
+     ' {k:"bottoms",n:"Hosen & Röcke",s:["Jeans","Jogginghosen","Stoffhosen","Shorts","Röcke"]},\n {k:"dresses",n:"Kleider",s:["Kleider","Jumpsuits"]},')
+must('var left=["tops","bottoms","shoes","outer","acc","socks"],right=["jewelry","watch","glasses","bags","under","more"];',
+     'var left=["tops","bottoms","dresses","outer","shoes","bags"],right=["acc","jewelry","watch","glasses","socks","more"];')
+must('var sv=el("button","wsave");sv.type="button";sv.innerHTML=wico("hanger");sv.appendChild(el("span","","Look speichern"));sv.onclick=saveLook;row.appendChild(sv);', '')
+must('b.onclick=function(){if(WD.edit){delItem(it);return}var s=slotOf(it);if(WD.fit[s]===it.id)delete WD.fit[s];else WD.fit[s]=it.id;saveFit();catSheet(k,true)};gr.appendChild(b)',
+     'b.onclick=function(){if(WD.edit){delItem(it);return}wearTap(it,k)};gr.appendChild(b)')
+# eigene Kleidungsarten: die KI-Erkennung wechselt die Kategorie nicht
+must('if(j.cat!==st.k){st.k=j.cat;st.sub=j.sub}', 'if(st.k.indexOf("x:")===0){}else if(j.cat!==st.k){st.k=j.cat;st.sub=j.sub}')
+must('api("/api/tryon/item","POST",{img:r.big,cat:k})', 'api("/api/tryon/item","POST",{img:r.big,cat:catBase({cat:k})})')
+must('''ai.textContent=tr(j.error==="no_credit"?"Das Guthaben für die Google-KI ist aufgebraucht. Das Teil wird auf dem Gerät ausgeschnitten.":j.error==="limit"?"Für heute ist das Freistellen aufgebraucht. Das Teil wird auf dem Gerät ausgeschnitten.":"Das Freistellen hat gerade nicht geklappt. Das Teil wird auf dem Gerät ausgeschnitten.");return}''',
+     '''ai.textContent=tr("Das automatische Freistellen ist gerade nicht verfügbar. Das Teil wird auf dem Gerät ausgeschnitten.");return}''')
+# Anprobe: Unterwäsche/Bademode nie schicken; eigene Arten mit Grundkategorie + englischem Namen
+must('return Object.keys(its).map(function(k){return its[k]}).filter(function(it){return it&&it.img&&it.cat!=="under"})',
+     'return Object.keys(its).map(function(k){return its[k]}).filter(function(it){return it&&it.img&&catBase(it)!=="under"})')
+must('function tryBody(){return{char:chrId(),items:tryItems().map(function(it){return{id:it.id,cat:it.cat,sub:it.sub,name:it.name||"",img:it.img}})}}',
+     'function tryBody(){return{char:chrId(),items:tryItems().map(function(it){var x=wtOf(it.cat);return{id:it.id,cat:catBase(it),sub:x?"":it.sub,kind:x?x.kind:"",name:it.name||"",img:it.img}})}}')
+# 360° vorerst aus (kostet Guthaben): gespeicherte Dreh-Bilder nicht zeigen
+must('if(fr&&fr.f&&fr.f.length)return showSpin(fr,vk,nat);', 'if(TURN_ON&&fr&&fr.f&&fr.f.length)return showSpin(fr,vk,nat);')
+must('if(vid&&(!k||still))return buildFrames(', 'if(TURN_ON&&vid&&(!k||still))return buildFrames(')
+# Anziehen: ruhige Meldungen ohne Technik-Wörter, Fehler merken (kein Endlos-Versuch)
+must('''  if(!SRV)return info("Anziehen braucht den Server","Die KI zieht deinem Charakter deine Kleidung über den LOOK GOOD Server an. Öffne die App über deinen Online-Link und melde dich an.");
+  if(!soOn())return say("Melde dich zuerst an.");
+  if(!SRV.tryon)return info("Anprobe noch nicht eingerichtet","Auf dem Server fehlt noch der Google-Schlüssel. Sobald er eingetragen ist, funktioniert das Anziehen.");
+  TRY.busy=true;''', '''  if(!tryReady()){tryNote();return}
+  TRY.busy=true;''')
+must('''    wdPhotoShow();say(j.error==="limit"?"Du hast heute schon viele Outfits anprobiert. Morgen geht es weiter.":j.error==="ai_busy"||j.error==="slow_down"?"Die KI ist gerade ausgelastet. Versuch es gleich noch mal.":j.error==="no_ai"?"Auf dem Server fehlt noch der Google-Schlüssel.":j.error==="no_credit"?"Das Guthaben für die Google-KI ist aufgebraucht. Bitte in Google AI Studio aufladen.":"Das Anziehen hat nicht geklappt. Versuch es noch mal.")''',
+     '''    TRY.fail=k;if(j.error==="no_ai"||j.error==="no_credit"||j.error==="ai_failed"||j.status===503||j.status===502)TRY.down=true;wdPhotoShow();
+    say(j.error==="limit"?"Du hast heute schon viele Outfits anprobiert. Morgen geht es weiter.":j.error==="ai_busy"||j.error==="slow_down"?"Die Anprobe ist gerade sehr gefragt. Versuch es gleich noch mal.":"Die Anprobe am Charakter ist gerade nicht verfügbar. Dein Outfit ist gespeichert.")''')
+must('''}).catch(function(){TRY.busy=false;stBusy("");wdPhotoShow();say("Keine Verbindung zum Server. Versuch es gleich noch mal.")})}
+/* Teil fotografieren und gleich anprobieren */''', '''}).catch(function(){TRY.busy=false;TRY.fail=k;stBusy("");wdPhotoShow();say("Keine Verbindung. Versuch es gleich noch mal.")})}
+/* Teil fotografieren und gleich anprobieren */''')
+must('if(!j.cached)say("Fertig angezogen. Wisch zum Drehen.");return}', 'return}')
+must('tGet(tryKey()).then(function(x){if(!x)tryOn()})}', 'tGet(tryKey()).then(function(x){if(!x&&tryReady())tryOn();else if(!x)tryNote()})}')

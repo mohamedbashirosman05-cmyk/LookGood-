@@ -1,6 +1,7 @@
 // LOOK GOOD – Anprobe: Kleidung aus der eigenen Garderobe auf den Foto-Charakter (Google Gemini Bild-KI).
 // Benötigt die Umgebungsvariable GEMINI_API_KEY (nie in den Code schreiben).
-// Optional: GEMINI_IMAGE_MODEL (Standard gemini-3.1-flash-image), TRYON_PER_USER_DAY (Standard 25), TRYON_DAILY_MAX (Standard 300).
+// Optional: GEMINI_IMAGE_MODEL (Standard gemini-3.1-flash-image), TRYON_PER_USER_DAY (Standard 25), TRYON_DAILY_MAX (Standard 300),
+//           ITEM_PER_USER_DAY (Standard 40), ITEM_DAILY_MAX (Standard 300 – Produktfotos aller Nutzer zusammen pro Tag).
 "use strict";
 const fs = require("fs");
 const path = require("path");
@@ -19,8 +20,11 @@ const IMG_RE = /^data:(image\/(png|jpeg|webp));base64,([A-Za-z0-9+/=]+)$/;
 let LOOK = {}; try { LOOK = JSON.parse(fs.readFileSync(path.join(__dirname, "chars", "look.json"), "utf8")); } catch (e) {}
 const isNew = c => !!LOOK[c];
 const ITEM_PER_USER_DAY = +process.env.ITEM_PER_USER_DAY || 40;
+const ITEM_DAILY_MAX = +process.env.ITEM_DAILY_MAX || 300;   // alle Nutzer zusammen pro Tag (Kostenbremse, ca. 6–7 ct pro Foto)
 const itemN = new Map();
+let itemDay = "", itemAll = 0;
 const CATSUB = { tops: ["T-Shirts", "Hoodies", "Pullover", "Longsleeves", "Tanktops", "Hemden"], bottoms: ["Jeans", "Jogginghosen", "Stoffhosen", "Shorts", "Röcke"],
+  dresses: ["Kleider", "Jumpsuits"],
   shoes: ["Sneaker", "Stiefel", "Sandalen"], outer: ["Jacken", "Mäntel", "Winterjacken", "Westen"], acc: ["Caps", "Mützen", "Schals", "Gürtel"], socks: ["Socken"],
   jewelry: ["Ketten", "Armbänder", "Ohrringe", "Ringe"], watch: ["Uhren"], glasses: ["Brillen", "Sonnenbrillen"], bags: ["Rucksäcke", "Umhängetaschen", "Handtaschen"], under: ["Unterwäsche"] };
 const base = {};
@@ -40,14 +44,17 @@ async function init(q) {
 
 // Kategorie und Art (deutsch in der App) → Beschreibung für die Bild-KI
 const SUB = { "T-Shirts": "T-shirt", "Hoodies": "hoodie", "Pullover": "sweater", "Longsleeves": "long-sleeve top", "Tanktops": "tank top", "Hemden": "shirt",
-  "Jeans": "jeans", "Jogginghosen": "joggers", "Stoffhosen": "trousers", "Shorts": "shorts", "Röcke": "skirt",
+  "Jeans": "jeans", "Jogginghosen": "joggers", "Stoffhosen": "trousers", "Shorts": "shorts", "Röcke": "skirt", "Kleider": "dress", "Jumpsuits": "jumpsuit",
   "Sneaker": "sneakers", "Stiefel": "boots", "Sandalen": "sandals", "Jacken": "jacket", "Mäntel": "coat", "Winterjacken": "winter jacket", "Westen": "vest",
   "Caps": "cap", "Mützen": "beanie", "Schals": "scarf", "Gürtel": "belt", "Socken": "socks", "Ketten": "necklace", "Armbänder": "bracelet", "Ohrringe": "earrings", "Ringe": "ring",
   "Uhren": "watch", "Brillen": "glasses", "Sonnenbrillen": "sunglasses", "Rucksäcke": "backpack", "Umhängetaschen": "crossbody bag", "Handtaschen": "handbag" };
+// eigene Kleidungsarten (Suche „Art hinzufügen“): englischer Name kommt als it.kind
+const kindOf = it => String(it.kind || "").replace(/[^A-Za-z0-9 '(),.-]/g, "").slice(0, 60);
 function role(it) {
-  const s = SUB[it.sub] || "";
+  const s = SUB[it.sub] || kindOf(it);
   switch (it.cat) {
     case "tops": return `the top (${s || "top"}) – it replaces whatever the person wears on the upper body`;
+    case "dresses": return `a one-piece garment (${s || "dress"}) – it replaces both the top and the trousers the person wears`;
     case "outer": return `outerwear (${s || "jacket"}) – worn over the top, open or closed as it looks best`;
     case "bottoms": return `the bottoms (${s || "trousers"}) – they replace the shorts or trousers the person wears`;
     case "shoes": return `the shoes (${s || "shoes"}) – worn on the feet`;
@@ -202,8 +209,9 @@ async function item(q, b, me, send, res) {
   if (!m || img.length > 4e6) { send(res, 400, { error: "bad_image" }); return true; }
   const d = new Date().toISOString().slice(0, 10), u = itemN.get(me.uid) || { d, n: 0 };
   if (u.d !== d) { u.d = d; u.n = 0; }
-  if (u.n >= ITEM_PER_USER_DAY) { send(res, 429, { error: "limit" }); return true; }
-  u.n++; itemN.set(me.uid, u);
+  if (d !== itemDay) { itemDay = d; itemAll = 0; }
+  if (u.n >= ITEM_PER_USER_DAY || itemAll >= ITEM_DAILY_MAX) { send(res, 429, { error: "limit" }); return true; }
+  u.n++; itemAll++; itemN.set(me.uid, u);
   const text = `This phone photo shows ONE piece of clothing, footwear or an accessory.
 Step 1: write exactly one line of JSON and nothing else: {"cat": "<one of ${Object.keys(CATSUB).join(", ")}>", "sub": "<the best matching type, copied exactly from this list: ${JSON.stringify(CATSUB)}>", "ok": <true if the photo really shows a wearable item, otherwise false>}
 Step 2: create a clean e-commerce product photo of exactly this item: only the item, centred, seen from the front, neatly laid flat (shoes, bags and caps standing, slightly turned), filling about 80% of a square frame, on a perfectly flat, pure white background (#FFFFFF). No shadow, no floor, no surface, no hands, no hanger, no mannequin, no body, no packaging, no other objects, no text.

@@ -57,11 +57,33 @@ for f in sorted(glob.glob(os.path.join(HERE, 'tr_*.json'))):
 js_t = ''.join('D[%s]=%s;\n' % (json.dumps(k, ensure_ascii=False), json.dumps('|'.join(v), ensure_ascii=False)) for k, v in T.items())
 must('for(var k in D)D[k]=D[k].split("|");', '/* v4-Übersetzungen */\n' + js_t + 'for(var k in D)D[k]=D[k].split("|");')
 
+# ---------- 3b) Kleidungsarten der Welt (types.tsv) ----------
+WT = []
+for line in open(os.path.join(HERE, 'types.tsv'), encoding='utf-8'):
+    line = line.rstrip('\n')
+    if not line.strip() or line.startswith('#'): continue
+    c = line.split('\t')
+    if len(c) != 13: sys.exit('types.tsv: %d Spalten in %r' % (len(c), line[:60]))
+    tid, base, icon, de = c[0], c[1], c[2], c[3]
+    names = c[3:11]
+    alias = [a.strip() for a in c[12].split(',') if a.strip()]
+    import unicodedata
+    def norm(x):
+        x = unicodedata.normalize('NFD', x.lower())
+        x = ''.join(ch for ch in x if unicodedata.category(ch) != 'Mn')
+        return re.sub(r'\s+', ' ', re.sub(r"[’'`´\-]", '', x)).strip()
+    WT.append([tid, base, icon, de, c[11], '|'.join(norm(x) for x in names + alias)])
+    if de not in T and ('"%s":"' % de) not in s[:s.index('for(var k in D)D[k]=D[k].split("|");')]:
+        T[de] = names[1:]
+wt_js = 'var WTYPES=' + json.dumps(WT, ensure_ascii=False) + ';\n'
+js_t2 = ''.join('D[%s]=%s;\n' % (json.dumps(k, ensure_ascii=False), json.dumps('|'.join(v), ensure_ascii=False)) for k, v in T.items() if k in [w[3] for w in WT])
+must('for(var k in D)D[k]=D[k].split("|");', '/* v4-Kleidungsarten */\n' + js_t2 + 'for(var k in D)D[k]=D[k].split("|");')
+
 # ---------- 4) CSS + JS anhängen ----------
 css = ''.join(open(f, encoding='utf-8').read() + '\n' for f in sorted(glob.glob(os.path.join(HERE, 'v4_*.css'))))
 must('</style>', css + '</style>')
 js = ''.join(open(f, encoding='utf-8').read() + '\n' for f in sorted(glob.glob(os.path.join(HERE, 'v4_*.js'))))
-must('\napplyLang();\n})();\n</script>', '\n/* ===== LOOK GOOD v4 (24.12.2026) ===== */\n' + js + '\napplyLang();\n})();\n</script>')
+must('\napplyLang();\n})();\n</script>', '\n/* ===== LOOK GOOD v4 (24.12.2026) ===== */\n' + wt_js + js + '\napplyLang();\n})();\n</script>')
 
 # ---------- 5) Markenname überall gleich ----------
 s = s.replace('L<span class="o">oo</span>k G<span class="o">oo</span>d', 'L<span class="o">OO</span>K G<span class="o">OO</span>D')

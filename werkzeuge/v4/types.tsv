@@ -1,0 +1,90 @@
+# Kleidungsarten der Welt für die Suche in der Garderobe (Mehr → Art hinzufügen)
+# id	base	icon	de	en	fr	es	pt	ar	hi	zh	kind (für die Bild-KI)	weitere Suchwörter (Komma)
+thobe	dresses	robe	Thobe	Thobe	Thobe	Thobe	Thobe	ثوب	थोब	阿拉伯长袍	thobe (ankle-length robe)	thawb,dishdasha,kandura,kandoura,dishdash,qamis,kamis,khamis,دشداشة,كندورة
+jalabiya	dresses	robe	Dschallabija	Jalabiya	Galabeya	Chilaba egipcia	Jalabiya	جلابية	जलाबिया	加拉比亚长袍	jalabiya (loose ankle-length robe)	galabia,galabiya,jellabiya,jalabia,galabeya
+djellaba	dresses	robe	Djellaba	Djellaba	Djellaba	Chilaba	Djellaba	جلابة	जेलाबा	吉拉巴长袍	djellaba (hooded long robe)	jellaba,chilaba
+kaftan	dresses	robe	Kaftan	Kaftan	Caftan	Caftán	Cafetã	قفطان	कफ़्तान	卡夫坦长袍	kaftan (long loose robe)	caftan,qaftan
+abaya	outer	robe	Abaya	Abaya	Abaya	Abaya	Abaya	عباية	अबाया	阿拜亚长袍	abaya (long loose robe worn over clothes)	abayah,abaaya
+bisht	outer	robe	Bisht	Bisht	Bisht	Bisht	Bisht	بشت	बिश्त	比什特斗篷	bisht (cloak worn over a thobe)	mishlah,mishla
+macawiis	bottoms	skirt	Macawiis	Macawiis	Macawiis	Macawiis	Macawiis	معوز	मकावीस	索马里纱笼	macawiis (Somali men's sarong)	macawis,maawis,ma'awis,maawiis,مَعَوِيس
+guntiino	dresses	dress	Guntiino	Guntiino	Guntiino	Guntiino	Guntiino	غونتينو	गुंटीनो	贡蒂诺长裙	guntiino (Somali draped dress)	guntino
+dirac	dresses	dress	Dirac	Dirac	Dirac	Dirac	Dirac	دراعة	दिराक	迪拉克长裙	dirac (long light Somali dress)	diric,dira'a,daraa
+garbasaar	acc	scarf	Garbasaar	Garbasaar	Garbasaar	Garbasaar	Garbasaar	غربسار	गरबासार	索马里披肩	garbasaar (shawl over the shoulders)	garbosaar,shawl
+hijab	acc	headscarf	Hijab	Hijab	Hijab	Hiyab	Hijab	حجاب	हिजाब	希贾布头巾	hijab (headscarf)	kopftuch,headscarf,hidschab,khimar,شيلة,طرحة,foulard
+keffiyeh	acc	headscarf	Kufiya	Keffiyeh	Keffieh	Kufiya	Keffiyeh	كوفية	केफ़िये	阿拉伯头巾	keffiyeh (headscarf)	shemagh,ghutra,kufiya,kafiya,شماغ,غترة
+kufi	acc	cap	Kufi	Kufi	Kufi	Kufi	Kufi	طاقية	कुफ़ी टोपी	库菲帽	kufi (brimless cap)	taqiyah,taqiya,koofiyad,koofiyada,topi,skullcap
+turban	acc	headscarf	Turban	Turban	Turban	Turbante	Turbante	عمامة	पगड़ी	缠头巾	turban	dastar,pagri,pagdi,imama
+fez	acc	cap	Fes	Fez	Fez	Fez	Fez	طربوش	फ़ेज़ टोपी	菲斯帽	fez	tarboosh,tarbush
+kimono	dresses	robe	Kimono	Kimono	Kimono	Kimono	Quimono	كيمونو	किमोनो	和服	kimono	kimono
+yukata	dresses	robe	Yukata	Yukata	Yukata	Yukata	Yukata	يوكاتا	युकाता	浴衣	yukata (light cotton kimono)	yukata
+hakama	bottoms	bottoms	Hakama	Hakama	Hakama	Hakama	Hakama	هاكاما	हाकामा	袴	hakama (wide pleated trousers)	hakama
+hanbok	dresses	dress	Hanbok	Hanbok	Hanbok	Hanbok	Hanbok	هانبوك	हानबोक	韩服	hanbok	chima,jeogori
+qipao	dresses	dress	Qipao	Qipao	Qipao	Qipao	Qipao	تشيباو	चीपाओ	旗袍	qipao (fitted Chinese dress)	cheongsam,chipao
+aodai	dresses	dress	Áo dài	Áo dài	Áo dài	Áo dài	Áo dài	آو داي	आओ दाई	奥黛	ao dai (long Vietnamese tunic over trousers)	ao dai,aodai
+deel	dresses	robe	Deel	Deel	Deel	Deel	Deel	ديل	डील	蒙古袍	deel (Mongolian robe)	del
+sari	dresses	dress	Sari	Sari	Sari	Sari	Sari	ساري	साड़ी	纱丽	sari (draped garment)	saree,sadi
+lehenga	dresses	dress	Lehenga	Lehenga	Lehenga	Lehenga	Lehenga	ليهنغا	लहंगा	伦加裙	lehenga (long skirt with blouse)	lehnga,ghagra,chaniya choli
+kurta	tops	tops	Kurta	Kurta	Kurta	Kurta	Kurta	كورتا	कुर्ता	库尔塔长衫	kurta (long collarless tunic)	kurti,kameez
+salwar	dresses	robe	Salwar Kamiz	Salwar kameez	Salwar kameez	Salwar kameez	Salwar kameez	شلوار قميص	सलवार कमीज़	沙丽瓦卡米兹	salwar kameez (tunic with loose trousers)	shalwar kameez,punjabi suit,churidar
+sherwani	outer	robe	Sherwani	Sherwani	Sherwani	Sherwani	Sherwani	شيرواني	शेरवानी	舍瓦尼长外套	sherwani (long coat)	achkan
+dhoti	bottoms	skirt	Dhoti	Dhoti	Dhoti	Dhoti	Dhoti	دوتي	धोती	腰布	dhoti (wrapped lower garment)	dhuti,veshti,mundu
+sarong	bottoms	skirt	Sarong	Sarong	Paréo	Sarong	Sarongue	سارونغ	लुंगी	纱笼	sarong (wrapped lower garment)	lungi,kikoi,kanga,pareo,izaar,izar,إزار
+boubou	dresses	robe	Boubou	Boubou	Boubou	Bubú	Bubu	بوبو	बूबू	布布长袍	boubou (wide flowing robe)	grand boubou,mbubb
+agbada	dresses	robe	Agbada	Agbada	Agbada	Agbada	Agbada	أغبادا	अगबाडा	阿格巴达长袍	agbada (wide-sleeved robe set)	babban riga
+dashiki	tops	tops	Dashiki	Dashiki	Dashiki	Dashiki	Dashiki	داشيكي	दाशिकी	达西奇衫	dashiki (colourful tunic)	dashiki
+kanzu	dresses	robe	Kanzu	Kanzu	Kanzu	Kanzu	Kanzu	كانزو	कांज़ू	坎祖长袍	kanzu (long white robe)	kanzu
+barong	tops	tops	Barong Tagalog	Barong Tagalog	Barong Tagalog	Barong tagalo	Barong Tagalog	بارونغ تاغالوغ	बारोंग तागालोग	巴隆他加禄衫	barong tagalog (sheer embroidered shirt)	barong
+poncho	outer	outer	Poncho	Poncho	Poncho	Poncho	Poncho	بونشو	पोंचो	斗篷	poncho	ruana
+kilt	bottoms	skirt	Kilt	Kilt	Kilt	Kilt	Kilt	كيلت	किल्ट	苏格兰裙	kilt	kilt
+dirndl	dresses	dress	Dirndl	Dirndl	Dirndl	Dirndl	Dirndl	دريندل	डिरंडल	德式传统连衣裙	dirndl	tracht
+lederhose	bottoms	bottoms	Lederhose	Lederhosen	Culotte de peau	Pantalón de cuero bávaro	Calças de couro bávaras	ليدرهوزن	लेडरहोज़न	巴伐利亚皮短裤	lederhosen (leather shorts)	lederhosen
+sombrero	acc	hat	Sombrero	Sombrero	Sombrero	Sombrero mexicano	Sombrero	سومبريرو	सोम्ब्रेरो	墨西哥宽边帽	sombrero	sombrero
+hat	acc	hat	Hut	Hat	Chapeau	Sombrero	Chapéu	قبعة	हैट	帽子	hat	fedora,panama,trilby,borsalino
+bucket	acc	hat	Fischerhut	Bucket hat	Bob	Gorro de pescador	Chapéu bucket	قبعة باكت	बकेट हैट	渔夫帽	bucket hat	bob,anglerhut
+beret	acc	cap	Baskenmütze	Beret	Béret	Boina	Boina	بيريه	बेरेट	贝雷帽	beret	barett
+headband	acc	headscarf	Stirnband	Headband	Bandeau	Cinta para el pelo	Fita de cabelo	عصابة رأس	हेडबैंड	发带	headband	haarband
+durag	acc	headscarf	Durag	Durag	Durag	Durag	Durag	دوراغ	ड्यूरैग	头巾帽	durag	du-rag,doo rag,wave cap
+bandana	acc	headscarf	Bandana	Bandana	Bandana	Bandana	Bandana	باندانا	बंदाना	方巾	bandana	nickituch
+tie	acc	tie	Krawatte	Tie	Cravate	Corbata	Gravata	ربطة عنق	टाई	领带	necktie	schlips,necktie
+bowtie	acc	tie	Fliege	Bow tie	Nœud papillon	Pajarita	Laço	ببيون	बो टाई	领结	bow tie	schleife,papillon
+gloves	acc	glove	Handschuhe	Gloves	Gants	Guantes	Luvas	قفازات	दस्ताने	手套	gloves	fäustlinge,mittens
+braces	acc	acc	Hosenträger	Braces	Bretelles	Tirantes	Suspensórios	حمالات بنطال	सस्पेंडर्स	背带	braces (suspenders)	suspenders
+blazer	outer	outer	Blazer	Blazer	Blazer	Blazer	Blazer	بليزر	ब्लेज़र	西装外套	blazer	sakko,sportcoat,jackett
+suit	dresses	suit	Anzug	Suit	Costume	Traje	Fato	بدلة	सूट	西装套装	suit (jacket and trousers)	kostüm,hosenanzug
+tuxedo	dresses	suit	Smoking	Tuxedo	Smoking	Esmoquin	Smoking	بدلة توكسيدو	टक्सीडो	无尾礼服	tuxedo	dinner jacket,frack
+cardigan	tops	outer	Strickjacke	Cardigan	Cardigan	Cárdigan	Casaco de malha	كارديغان	कार्डिगन	开衫	cardigan	cardigan
+polo	tops	tops	Poloshirt	Polo shirt	Polo	Polo	Polo	قميص بولو	पोलो शर्ट	Polo衫	polo shirt	polo
+blouse	tops	tops	Bluse	Blouse	Chemisier	Blusa	Blusa	بلوزة	ब्लाउज़	女式衬衫	blouse	tunika,tunic
+sweatshirt	tops	tops	Sweatshirt	Sweatshirt	Sweat	Sudadera	Sweatshirt	سويت شيرت	स्वेटशर्ट	圆领卫衣	sweatshirt	crewneck
+turtleneck	tops	tops	Rollkragenpullover	Turtleneck	Col roulé	Jersey de cuello alto	Camisola de gola alta	كنزة بياقة عالية	टर्टलनेक	高领毛衣	turtleneck	rolli,polo neck
+croptop	tops	tops	Crop-Top	Crop top	Crop top	Top corto	Top cropped	توب قصير	क्रॉप टॉप	露脐上衣	crop top	bauchfrei
+bodysuit	tops	tops	Body	Bodysuit	Body	Body	Body	بودي سوت	बॉडीसूट	连体衣	bodysuit	body
+jersey	tops	tops	Trikot	Sports jersey	Maillot	Camiseta deportiva	Camisola desportiva	قميص رياضي	जर्सी	球衣	sports jersey	fußballtrikot,shirt
+leggings	bottoms	bottoms	Leggings	Leggings	Legging	Leggings	Leggings	ليقنز	लेगिंग्स	打底裤	leggings	tights
+chinos	bottoms	bottoms	Chinohose	Chinos	Chino	Chinos	Chinos	بنطال تشينو	चिनोज़	卡其裤	chinos	chino
+cargo	bottoms	bottoms	Cargohose	Cargo trousers	Pantalon cargo	Pantalón cargo	Calças cargo	بنطال كارغو	कार्गो पैंट	工装裤	cargo trousers	cargo pants
+dungarees	dresses	bottoms	Latzhose	Dungarees	Salopette	Peto	Jardineiras	أوفرول	डंगरी	背带裤	dungarees	overall,overalls
+tracksuit	dresses	suit	Trainingsanzug	Tracksuit	Survêtement	Chándal	Fato de treino	بدلة رياضية	ट्रैकसूट	运动套装	tracksuit	jogginganzug
+pyjamas	dresses	suit	Schlafanzug	Pyjamas	Pyjama	Pijama	Pijama	بيجامة	नाइट सूट	睡衣	pyjamas	pyjama,pajamas
+bathrobe	outer	robe	Bademantel	Bathrobe	Peignoir	Albornoz	Roupão	روب حمام	बाथरोब	浴袍	bathrobe	morgenmantel
+uniform	dresses	suit	Uniform	Uniform	Uniforme	Uniforme	Uniforme	زي موحد	वर्दी	制服	uniform	schuluniform,arbeitskleidung
+weddingdress	dresses	dress	Brautkleid	Wedding dress	Robe de mariée	Vestido de novia	Vestido de noiva	فستان زفاف	शादी का जोड़ा	婚纱	wedding dress	hochzeitskleid
+rainjacket	outer	outer	Regenjacke	Rain jacket	Imperméable	Chubasquero	Impermeável	جاكيت مطر	रेनकोट	雨衣	rain jacket	regenmantel,raincoat
+leatherjacket	outer	outer	Lederjacke	Leather jacket	Veste en cuir	Chaqueta de cuero	Casaco de cabedal	جاكيت جلد	लेदर जैकेट	皮夹克	leather jacket	biker
+denimjacket	outer	outer	Jeansjacke	Denim jacket	Veste en jean	Chaqueta vaquera	Casaco de ganga	جاكيت جينز	डेनिम जैकेट	牛仔夹克	denim jacket	jean jacket
+trench	outer	outer	Trenchcoat	Trench coat	Trench	Gabardina	Gabardine	معطف ترنش	ट्रेंच कोट	风衣	trench coat	trench
+tights	socks	socks	Strumpfhose	Tights	Collants	Medias	Collants	جوارب طويلة	टाइट्स	连裤袜	tights	nylons,pantyhose
+slippers	shoes	shoes	Hausschuhe	Slippers	Chaussons	Zapatillas de casa	Chinelos de casa	شبشب	चप्पल	拖鞋	slippers	pantoffeln,latschen
+loafers	shoes	shoes	Loafer	Loafers	Mocassins	Mocasines	Mocassins	حذاء لوفر	लोफ़र्स	乐福鞋	loafers	slipper,mokassins
+heels	shoes	shoes	High Heels	High heels	Talons hauts	Tacones	Saltos altos	كعب عالٍ	हाई हील्स	高跟鞋	high heels	pumps,stöckelschuhe
+flipflops	shoes	shoes	Flip-Flops	Flip-flops	Tongs	Chanclas	Chinelos	شبشب إصبع	फ्लिप-फ्लॉप	人字拖	flip-flops	zehentrenner,thongs
+dressshoes	shoes	shoes	Anzugschuhe	Dress shoes	Chaussures de ville	Zapatos de vestir	Sapatos sociais	حذاء رسمي	फ़ॉर्मल जूते	正装鞋	dress shoes	oxford,derby,lederschuhe
+hairacc	jewelry	jewelry	Haarschmuck	Hair accessories	Accessoires cheveux	Accesorios para el pelo	Acessórios de cabelo	إكسسوارات شعر	बालों के गहने	发饰	hair accessory	haarspange,haarreif,clip
+brooch	jewelry	jewelry	Brosche	Brooch	Broche	Broche	Broche	بروش	ब्रोच	胸针	brooch	anstecknadel,pin
+anklet	jewelry	jewelry	Fußkettchen	Anklet	Chaîne de cheville	Tobillera	Pulseira de tornozelo	خلخال	पायल	脚链	anklet	fußkette
+wallet	bags	bags	Geldbörse	Wallet	Portefeuille	Cartera	Carteira	محفظة	बटुआ	钱包	wallet	portemonnaie,brieftasche
+clutch	bags	bags	Clutch	Clutch	Pochette	Bolso de mano	Clutch	حقيبة سهرة	क्लच	手拿包	clutch bag	abendtasche
+swimsuit	under	swim	Badeanzug	Swimsuit	Maillot de bain	Bañador	Fato de banho	ملابس سباحة	स्विमसूट	泳衣	swimsuit	burkini
+bikini	under	swim	Bikini	Bikini	Bikini	Bikini	Biquíni	بكيني	बिकिनी	比基尼	bikini	bikini
+swimshorts	under	swim	Badehose	Swim shorts	Short de bain	Bañador de hombre	Calções de banho	شورت سباحة	स्विम शॉर्ट्स	泳裤	swim shorts	boardshorts,badeshorts
+sportsbra	under	under	Sport-BH	Sports bra	Brassière de sport	Sujetador deportivo	Soutien desportivo	حمالة صدر رياضية	स्पोर्ट्स ब्रा	运动内衣	sports bra	bra
