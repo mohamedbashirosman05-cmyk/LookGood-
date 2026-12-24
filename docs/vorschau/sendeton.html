@@ -1,4 +1,7 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sende-Ton wählen</title>
+<meta name="claude:search" content="Hörprobe für den Sende-Ton einer Chat-App: fünf ruhige, natürliche Töne und der bisherige Ton zum Vergleich. Man tippt einen Ton an und drückt in einem kleinen Beispiel-Chat auf Senden, um ihn zu hören. Helle, ruhige Karten neben einem Chat-Fenster.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&display=swap" rel="stylesheet">
@@ -28,7 +31,7 @@ h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:
 .m.me{background:var(--mine);color:var(--mineInk);align-self:flex-end;border-bottom-right-radius:6px}
 .m.new{animation:pop .28s cubic-bezier(.2,.9,.3,1.2)}
 @keyframes pop{from{transform:translateY(14px) scale(.92);opacity:0}}
-.st{align-self:flex-end;font-size:13px;color:var(--muted)}
+.tm{font-size:11px;opacity:.7;margin-left:8px;white-space:nowrap;vertical-align:-1px}
 .bar{display:flex;gap:10px;padding:12px;border-top:1px solid var(--line);align-items:center}
 .inp{flex:1;border:1px solid var(--line);border-radius:22px;padding:10px 14px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
 .send{width:46px;height:46px;border-radius:50%;border:0;background:var(--mine);color:var(--mineInk);display:grid;place-items:center;cursor:pointer;flex:none}
@@ -49,11 +52,11 @@ h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:
 .foot{margin-top:28px;padding:18px 20px;border-radius:18px;background:var(--card);border:1px solid var(--line)}
 .foot b{font-weight:600}
 @media(prefers-reduced-motion:reduce){.m.new{animation:none}}
-</style>
+</style></head><body>
 
 <div class="band">
   <h1>Sende-Ton wählen</h1>
-  <p class="lead">Tippe einen Ton an, um ihn zu hören. Dann drück im Chat auf Senden – so klingt er später in der App.</p>
+  <p class="lead">Fünf natürliche, ruhige Töne. Tippe einen an, um ihn zu hören, dann drück im Chat auf Senden – so klingt er später in der App. Alle Töne entstehen direkt in der App: keine gekauften Dateien, keine fremden Rechte, kostet nichts.</p>
   <div class="grid">
     <div>
       <div class="phone" aria-label="Beispiel-Chat">
@@ -72,17 +75,17 @@ h1{font-size:clamp(32px,5vw,46px);line-height:1.05;letter-spacing:-.02em;margin:
     </div>
     <div class="list" id="list"></div>
   </div>
-  <div class="foot"><b>Gefällt dir einer?</b> Sag mir einfach die Nummer oder den Namen. Dann baue ich ihn in die App ein. In den Einstellungen kann man den Ton weiter ganz ausschalten.</div>
+  <div class="foot"><b>Gefällt dir einer?</b> Sag mir einfach die Nummer oder den Namen. Erst dann baue ich ihn ein – bis dahin bleibt der bisherige Ton. Den Ton von WhatsApp selbst dürfen wir nicht nehmen (der gehört WhatsApp). In den Einstellungen kann man den Ton weiter ganz ausschalten.</div>
 </div>
 
 <script>
 {
 const SOUNDS=[
-  {id:"holz",name:"Holz",desc:"Ein kurzes, warmes „Tok“. Leise und unaufdringlich.",tip:true},
-  {id:"hauch",name:"Hauch",desc:"Ein weicher Luftzug – die Nachricht fliegt los."},
-  {id:"tropfen",name:"Tropfen",desc:"Ein runder, kleiner Tropfen. Freundlich, aber ruhig."},
-  {id:"glas",name:"Glas",desc:"Ein feines, helles „Ting“, wie ein Glas, das man leicht antippt."},
-  {id:"zwei",name:"Zwei Töne",desc:"Zwei sanfte, aufsteigende Töne – ein eigenes kleines Erkennungszeichen."},
+  {id:"pop",name:"Pop",desc:"Ein weiches, kurzes „Plopp“ – wie eine kleine Luftblase. Am nächsten an dem, was man von großen Chat-Apps kennt.",tip:true},
+  {id:"wisch",name:"Wisch",desc:"Ein leiser Luftzug – die Nachricht fliegt los. Ganz ohne Ton-Höhe, sehr natürlich."},
+  {id:"tipp",name:"Tipp",desc:"Ein gedämpftes Antippen auf Holz. Kaum hörbar, nie nervig."},
+  {id:"tropfen",name:"Tropfen",desc:"Ein runder, kleiner Wassertropfen. Freundlich, aber ruhig."},
+  {id:"holz",name:"Holz",desc:"Ein kurzes, warmes „Tok“ mit etwas Klang."},
   {id:"alt",name:"Bisher",desc:"Der Ton, der jetzt in der App ist – zum Vergleich.",old:true}
 ];
 /* Klang-Bausteine: alles wird live erzeugt, keine Dateien, keine fremden Töne */
@@ -95,14 +98,23 @@ function click(c,out,at,amp,hp){const n=c.createBufferSource(),f=c.createBiquadF
   g.gain.setValueAtTime(amp,at);g.gain.exponentialRampToValueAtTime(.0001,at+.012);n.connect(f);f.connect(g);g.connect(out);n.start(at);n.stop(at+.03)}
 function marimba(c,out,f,at,amp,dec){partial(c,out,f,at,amp,dec,1.015);partial(c,out,f*3.98,at,amp*.22,dec*.3);partial(c,out,f*9.2,at,amp*.05,dec*.12)}
 const SYN={
-  holz(c,o,t){marimba(c,o,587.3,t,.37,.2);click(c,o,t,.035,2500)},
+  pop(c,o,t){const s=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();s.type="sine";
+    s.frequency.setValueAtTime(260,t);s.frequency.exponentialRampToValueAtTime(640,t+.028);s.frequency.exponentialRampToValueAtTime(560,t+.09);lp.type="lowpass";lp.frequency.value=1900;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.42,t+.004);g.gain.exponentialRampToValueAtTime(.0001,t+.095);s.connect(g);g.connect(lp);lp.connect(o);s.start(t);s.stop(t+.11);
+    const n=c.createBufferSource(),f=c.createBiquadFilter(),h=c.createGain();n.buffer=noise(c);f.type="lowpass";f.frequency.value=2200;h.gain.setValueAtTime(.08,t);h.gain.exponentialRampToValueAtTime(.0001,t+.012);n.connect(f);f.connect(h);h.connect(o);n.start(t);n.stop(t+.03)},
+  wisch(c,o,t){const n=c.createBufferSource(),bp=c.createBiquadFilter(),hp=c.createBiquadFilter(),g=c.createGain();n.buffer=noise(c);
+    bp.type="bandpass";bp.Q.value=.9;bp.frequency.setValueAtTime(1100,t);bp.frequency.exponentialRampToValueAtTime(3600,t+.12);hp.type="highpass";hp.frequency.value=600;
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.98,t+.03);g.gain.exponentialRampToValueAtTime(.0001,t+.17);
+    n.connect(bp);bp.connect(hp);hp.connect(g);g.connect(o);n.start(t);n.stop(t+.19)},
+  tipp(c,o,t){partial(c,o,392,t,.47,.075,1.02);partial(c,o,392*2.76,t,.09,.03);click(c,o,t,.067,1600)},
+  holz(c,o,t){marimba(c,o,587.3,t,.30,.2);click(c,o,t,.029,2500)},
   hauch(c,o,t){const n=c.createBufferSource(),bp=c.createBiquadFilter(),hp=c.createBiquadFilter(),g=c.createGain();n.buffer=noise(c);
     bp.type="bandpass";bp.Q.value=1.4;bp.frequency.setValueAtTime(650,t);bp.frequency.exponentialRampToValueAtTime(2800,t+.17);hp.type="highpass";hp.frequency.value=380;
     g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(1.35,t+.045);g.gain.exponentialRampToValueAtTime(.0001,t+.24);
     n.connect(bp);bp.connect(hp);hp.connect(g);g.connect(o);n.start(t);n.stop(t+.26)},
   tropfen(c,o,t){const s=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();s.type="sine";
     s.frequency.setValueAtTime(480,t);s.frequency.exponentialRampToValueAtTime(1080,t+.055);lp.type="lowpass";lp.frequency.value=2600;
-    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.42,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.14);s.connect(g);g.connect(lp);lp.connect(o);s.start(t);s.stop(t+.16)},
+    g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(.34,t+.005);g.gain.exponentialRampToValueAtTime(.0001,t+.14);s.connect(g);g.connect(lp);lp.connect(o);s.start(t);s.stop(t+.16)},
   glas(c,o,t){[[1,.23,.42],[2.32,.08,.2],[4.25,.033,.1]].forEach(p=>partial(c,o,1760*p[0],t,p[1],p[2]));click(c,o,t,.04,5000)},
   zwei(c,o,t){marimba(c,o,1046.5,t,.25,.22);marimba(c,o,1568,t+.08,.2,.26)},
   alt(c,o,t){function tone(f0,f1,at,len,vol){const s=c.createOscillator(),g=c.createGain();s.type="sine";s.frequency.setValueAtTime(f0,at);s.frequency.exponentialRampToValueAtTime(f1,at+len*.55);
@@ -110,7 +122,7 @@ const SYN={
     tone(622,880,t,.14,.12);tone(1244,1760,t,.08,.025);tone(988,1046,t+.075,.16,.07)}
 };
 window.__SYN=SYN;
-let ctx=null,cur="holz";
+let ctx=null,cur="pop";
 function play(id){try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;
   try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
   ctx=ctx||new A();if(ctx.state==="suspended")ctx.resume();const m=ctx.createGain();m.gain.value=.9;m.connect(ctx.destination);SYN[id](ctx,m,ctx.currentTime+.02)}catch(e){}}
@@ -121,8 +133,9 @@ list.addEventListener("click",e=>{const b=e.target.closest(".row");if(!b)return;
 const msgs=document.getElementById("msgs"),inp=document.getElementById("t");
 const REPL=["Die schwarze Jacke","Und die weißen Sneaker","Bin in 10 Minuten los","Passt das zum Wetter?","Bis gleich"];let k=0;
 document.getElementById("f").addEventListener("submit",e=>{e.preventDefault();const v=inp.value.trim()||REPL[k%REPL.length];
-  msgs.querySelectorAll(".st").forEach(x=>x.remove());const d=document.createElement("div");d.className="m me new";d.textContent=v;msgs.appendChild(d);
-  const s=document.createElement("div");s.className="st";s.textContent="gesendet";msgs.appendChild(s);msgs.scrollTop=msgs.scrollHeight;play(cur);
+  const d=document.createElement("div");d.className="m me new";d.textContent=v;const tm=document.createElement("span");tm.className="tm";
+  tm.textContent=new Date().toLocaleTimeString("de-DE",{hour:"2-digit",minute:"2-digit"})+" ✓";d.appendChild(tm);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;play(cur);
   k++;inp.value=REPL[k%REPL.length]});
 }
 </script>
+</body></html>

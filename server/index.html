@@ -1139,6 +1139,8 @@ input[type=checkbox]:focus-visible{outline:2px solid var(--focus);outline-offset
 .seg.seg3 button{border-radius:11px;padding:10px 6px;font-size:.9rem;color:var(--muted)}
 .seg.seg3 button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 :root[data-theme="dark"] .seg.seg3 button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 14%,var(--card))}
+:root[data-scheme="bw"] .seg.seg3 button[aria-pressed="true"]{background:var(--card);border-color:transparent;color:var(--ink)}
+:root[data-scheme="bw"][data-theme="dark"] .seg.seg3 button[aria-pressed="true"]{background:color-mix(in srgb,var(--ink) 14%,var(--card))}
 .schint{text-align:center;margin-top:2px}
 
 /* ===== Paket 2: Navigation ===== */
