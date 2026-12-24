@@ -1504,6 +1504,79 @@ video.mirror{transform:scaleX(-1)}
 :root[data-scheme="bw"] #cav,:root[data-scheme="bw"] .mwfx,:root[data-scheme="bw"] .mstart .msi{background:var(--soft)}
 :root[data-scheme="bw"] .m.err{color:var(--muted)}
 
+/* ===== Paket 8: große Bildschirme (iPad, Computer) – Handy unverändert ===== */
+#bigph{display:none}
+@media (min-width:768px) and (min-height:560px){
+:root{--rail:86px;--lw:340px}
+/* Navigation als Leiste an der Seite (wie WhatsApp für iPad/Web) */
+#app:not(.hidden){display:grid;grid-template-columns:var(--rail) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch}
+#app>header.bar{grid-column:2;grid-row:1}
+#app>#views{grid-column:2;grid-row:2;min-height:0}
+#app>nav.tabs{grid-column:1;grid-row:1/span 2;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding:22px 10px;border-top:0;border-inline-end:1.5px solid var(--line)}
+#app>nav.tabs .tab{flex:none;min-height:68px;border-radius:18px;gap:5px;font-size:.74rem}
+#app>nav.tabs .tab[aria-selected="true"]{background:var(--soft)}
+#app>nav.tabs .tab .tbadge{top:7px}
+@media (hover:hover){#app>nav.tabs .tab:hover{background:var(--soft)}}
+/* Ebenen über dem Inhalt lassen die Leiste frei; Kamera und Story bleiben ganz groß */
+#app>.sover:not(.dark),#app>#profile,#app>.subpg{inset-inline-start:var(--rail)}
+#app>:is(#fsend,#sclose){inset-inline-start:0}
+/* Blätter als ruhige Fenster in der Mitte statt von unten */
+.sheet{align-items:center}
+.sheet>.panel{border-radius:24px;max-height:86vh}
+/* ---------- Chats: Liste links, Gespräch rechts ---------- */
+#app.tab-friends>#views{padding:0}
+#app.tab-friends #v-friends{max-width:none;width:var(--lw);margin:0;min-height:100%;padding:4px 6px 20px;border-inline-end:1.5px solid var(--line)}
+#app.tab-friends>#bigph{display:flex;position:absolute;top:0;bottom:0;inset-inline-start:calc(var(--rail) + var(--lw));inset-inline-end:0;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--muted);padding:40px;font-size:.95rem}
+#bigph .bpi{width:88px;height:88px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);margin-bottom:8px}
+#bigph .bpi svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+#bigph b{font-size:1.3rem;color:var(--ink);letter-spacing:-.01em}
+#app.tab-friends>:is(#schat,#scontact,#sprof,#sreq,#sact,#sfr){inset-inline-start:calc(var(--rail) + var(--lw));padding-inline:0;animation:none}
+#app.tab-friends>:is(#sprof,#sfr,#sact,#sreq){padding-inline:max(0px,calc((100vw - var(--rail) - var(--lw) - 660px)/2))}
+#app.tab-friends>#schat .chtop>.back{display:none}
+#schat .clist{padding-inline:clamp(14px,5%,64px)}
+#schat .mrow .mb{max-width:min(78%,620px)}
+#v-friends .crow.sel{background:var(--soft);border-radius:16px}
+/* ---------- Mo: Gespräche links, Chat rechts (wie große KI-Apps am Computer) ---------- */
+#app.tab-chat>#chdr,#app.tab-chat>#chdr.hidden{display:block!important;position:absolute;top:0;bottom:0;inset-inline-start:var(--rail);inset-inline-end:auto;width:var(--lw);z-index:2;overflow:visible}
+#app.tab-chat>#chdr .chdr-bg{display:none}
+#app.tab-chat>#chdr .chdr-p{inset:0;width:auto;transform:none!important;transition:none;box-shadow:none;border-inline-start:0;border-inline-end:1.5px solid var(--line)}
+#app.tab-chat #chdrx,#app.tab-chat #chist{display:none}
+#app.tab-chat>#views{padding-inline-start:calc(var(--lw) + 28px);padding-inline-end:28px}
+#app.tab-chat #v-chat{max-width:860px}
+#v-chat .m{max-width:min(80%,640px)}
+/* ---------- Einstellungen wie in der iPad-App ---------- */
+#app.sroot-on>.subpg.sroot{inset-inline-end:auto;width:var(--lw);padding-inline:12px;border-inline-end:1.5px solid var(--line);transition:none}
+#app.sroot-on>.subpg:not(.sroot){inset-inline-start:calc(var(--rail) + var(--lw))}
+#app.sroot-on>.subpg.lvl1{transition:opacity .18s;transform:none}
+#app.sroot-on>.subpg.lvl1:not(.in){opacity:0}
+#app.sroot-on>.subpg.lvl1 .ptop>.back{visibility:hidden}
+.subpg.sroot .set.cur{background:color-mix(in srgb,var(--ink) 9%,var(--card))}
+.subpg.sroot .set.cur .tx b{font-weight:800}
+/* ---------- Home: Wetter breit, Stunden und Tage nebeneinander ---------- */
+#app.home #v-home{max-width:1180px}
+.heroin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.heroin>.now,.heroin>#cities{grid-column:1/-1}
+.heroin>.glass{margin:0}
+.hero{padding:24px;min-height:min(58vh,620px)}
+.heroin>.now .temp{font-size:clamp(5rem,9vw,7rem)}
+/* ---------- Garderobe: große Figur ---------- */
+#app.tab-wardrobe #v-wardrobe{max-width:1180px;--wdh:min(calc(100vh - 230px),880px,calc((100vw - var(--rail) - 212px)*1.45))}
+#v-wardrobe .wd{height:var(--wdh);width:min(100%,calc(var(--wdh)*.667 + 172px));margin-inline:auto;grid-template-columns:76px minmax(0,1fr) 76px;gap:10px}
+#v-wardrobe .wcb{font-size:.72rem;gap:5px}
+#v-wardrobe .wcb svg{width:25px;height:25px}
+}
+@media (min-width:1100px) and (min-height:560px){
+:root{--lw:380px}
+#wx{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+#wx>.hero{grid-column:1;grid-row:1/span 3}
+#wx>#tips,#wx>#wnote{grid-column:2}
+#app.tab-wardrobe #v-wardrobe{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start;--wdh:min(calc(100vh - 120px),900px,calc((100vw - var(--rail) - 560px)*1.45))}
+#v-wardrobe>.wd{grid-column:1;grid-row:1}
+#v-wardrobe>.wout{grid-column:2;grid-row:1}
+#v-wardrobe>.wout .woutl{flex-wrap:wrap}
+}
+@media (min-width:768px) and (max-width:899px) and (min-height:560px){:root{--lw:310px;--rail:78px}}
+
 </style>
 </head>
 <body>
@@ -2800,6 +2873,8 @@ D["Mo ist hier nicht verfügbar. Öffne LOOK GOOD über deinen Link, dann bin ic
 D["Keine Internetverbindung. Versuch es noch mal, wenn du wieder online bist."]="No internet connection. Try again once you're back online.|Pas de connexion Internet. Réessaie quand tu seras de nouveau en ligne.|Sin conexión a internet. Vuelve a intentarlo cuando estés en línea.|Sem conexão com a internet. Tente de novo quando estiver online.|لا يوجد اتصال بالإنترنت. حاول مرة أخرى عندما تعود متصلًا.|इंटरनेट कनेक्शन नहीं है। ऑनलाइन होने पर फिर से कोशिश करो।|没有网络连接。恢复联网后再试一次。";
 D["Mo ist gerade nicht erreichbar. Versuch es gleich noch mal."]="Mo can't be reached right now. Try again in a moment.|Mo n'est pas joignable pour le moment. Réessaie dans un instant.|Mo no está disponible ahora mismo. Inténtalo de nuevo en un momento.|O Mo não está disponível agora. Tente de novo daqui a pouco.|لا يمكن الوصول إلى Mo الآن. حاول مرة أخرى بعد قليل.|Mo अभी उपलब्ध नहीं है। थोड़ी देर में फिर से कोशिश करो।|现在联系不上 Mo，请稍后再试。";
 D["Erneut versuchen"]="Try again|Réessayer|Reintentar|Tentar de novo|أعد المحاولة|फिर से कोशिश करो|重试";
+D["Wähle einen Chat"]="Choose a chat|Choisis une discussion|Elige un chat|Escolha uma conversa|اختر محادثة|कोई चैट चुनो|选择一个聊天";
+D["Deine Nachrichten mit Freunden erscheinen hier."]="Your messages with friends appear here.|Tes messages avec tes amis apparaissent ici.|Tus mensajes con amigos aparecen aquí.|Suas mensagens com amigos aparecem aqui.|تظهر رسائلك مع أصدقائك هنا.|दोस्तों के साथ तुम्हारे मैसेज यहाँ दिखेंगे।|你和朋友的消息会显示在这里。";
 D["Wie das Handy"]="Same as device|Comme l'appareil|Como el dispositivo|Como o dispositivo|مثل الجهاز|डिवाइस जैसा|跟随设备";
 D["Schwarz-Weiß"]="Black & white|Noir et blanc|Blanco y negro|Preto e branco|أبيض وأسود|ब्लैक एंड व्हाइट|黑白";
 D["Farbig"]="Colour|Couleur|Color|Cor|ملوّن|रंगीन|彩色";
@@ -6252,6 +6327,37 @@ wdForAI=function(){try{if(!WD||!WD.items||!WD.items.length)return"";var its=WD.i
   return " Their wardrobe in the app (type, number, colour if known): "+its.join("; ")+"."+(w.length?" Currently put on in the app: "+w.join(", ")+".":"")+" When you suggest outfits, prefer pieces from their wardrobe and name them like this (e.g. 'your T-Shirt #2')."}catch(e){return""}};
 /*/notr*/
 V4LANG.push(function(){if(msgs&&msgs.querySelector(".mwel"))aiPaint()});
+
+/* ===== Paket 8: iPad und Computer nutzen den ganzen Bildschirm (wie WhatsApp für iPad/Web).
+   Handy bleibt unverändert. Groß = mind. 768 px breit UND 560 px hoch (Handy quer bleibt Handy). ===== */
+var BIGQ=window.matchMedia?matchMedia("(min-width:768px) and (min-height:560px)"):{matches:false};
+function bigOn(){return !!BIGQ.matches}
+/* rechte Seite in Chats, wenn kein Chat offen ist */
+(function(){var p=el("div","");p.id="bigph";p.setAttribute("aria-hidden","true");var i=el("span","bpi");i.innerHTML='<svg viewBox="0 0 24 24"><path d="M20 15a2 2 0 0 1-2 2H8l-4 3.5V6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2z"/></svg>';p.appendChild(i);
+  p.appendChild(el("b","","Wähle einen Chat"));p.appendChild(el("span","","Deine Nachrichten mit Freunden erscheinen hier."));app.appendChild(p)})();
+/* Tab wechseln: was zur alten Seite gehört, schließt sich (auf dem Handy liegt es ohnehin über der Leiste) */
+var BIGOV=["sprof","scontact","sreq","sact","sfr","sclose"];
+showTab=(function(o){return function(k){if(bigOn()){
+    if(k!=="friends"){if($("schat"))soChatClose();BIGOV.forEach(function(id){var x=$(id);if(x)x.remove()})}
+    var pr=$("profile");if(pr&&!pr.classList.contains("hidden")){pr.classList.add("hidden");subAllClose()}}
+  var r=o.apply(this,arguments);if(bigOn()&&k==="chat"&&typeof aiListPaint==="function")aiListPaint();return r}})(showTab);
+/* offener Chat ist in der Liste markiert; beim Wechsel direkt von Chat zu Chat alles sauber beenden */
+function bigSel(){var id=CH.u&&$("schat")?CH.u.id:"";document.querySelectorAll("#v-friends .crow").forEach(function(r){r.classList.toggle("sel",!!id&&r.dataset.uid===id)})}
+soRow=(function(o){return function(f){var r=o.apply(this,arguments);if(f&&f.id)r.dataset.uid=f.id;if(CH.u&&$("schat")&&f&&CH.u.id===f.id)r.classList.add("sel");return r}})(soRow);
+soChat=(function(o){return function(u){if(bigOn()&&cur!=="friends")showTab("friends");if($("schat")){clearInterval(CH.tm);if(typeof VREC!=="undefined"&&VREC)soRecEnd();if(VP.au){VP.au.pause();VP.au=null;VP.id=null}}
+  BIGOV.forEach(function(id){if(bigOn()){var x=$(id);if(x)x.remove()}});var r=o.apply(this,arguments);bigSel();return r}})(soChat);
+soChatClose=(function(o){return function(){var r=o.apply(this,arguments);bigSel();return r}})(soChatClose);
+/* Einstellungen wie in der iPad-App: Liste links, gewählte Seite rechts */
+pgSettings=(function(o){return function(){o();var s=SUBS[SUBS.length-1];if(!s||s.classList.contains("sroot"))return;s.classList.add("sroot");app.classList.add("sroot-on");s._cur=-1;
+  var b0=s._build;s._build=function(){b0();sMark()};
+  function sMark(){var R=s.querySelectorAll(".subb .set");R.forEach(function(x,i){x.classList.toggle("cur",i===s._cur)})}
+  s.addEventListener("click",function(e){if(!bigOn())return;var r=e.target.closest(".subb .set");if(!r||!s.contains(r)||r.classList.contains("warn"))return;
+    var i=[].indexOf.call(s.querySelectorAll(".subb .set"),r);SUBS.slice(SUBS.indexOf(s)+1).forEach(function(x){subClose(x)});s._cur=i;sMark();
+    setTimeout(function(){var n=SUBS[SUBS.indexOf(s)+1];if(n)n.classList.add("lvl1")},0)},true);
+  if(bigOn())setTimeout(function(){if(SUBS[SUBS.length-1]!==s)return;var f=s.querySelector(".subb .set");if(f)f.click()},40)}})(pgSettings);
+subClose=(function(o){return function(s){if(s&&s.classList.contains("sroot")){SUBS.slice(SUBS.indexOf(s)+1).forEach(function(x){o(x)});app.classList.remove("sroot-on")}return o.apply(this,arguments)}})(subClose);
+/* Drehen / Fenster größer-kleiner: Mo-Liste malen, Markierung im Chat aktualisieren */
+(function(){var f=function(){if(bigOn()&&cur==="chat"&&typeof aiListPaint==="function")aiListPaint();bigSel()};if(BIGQ.addEventListener)BIGQ.addEventListener("change",f);else if(BIGQ.addListener)BIGQ.addListener(f)})();
 
 
 applyLang();

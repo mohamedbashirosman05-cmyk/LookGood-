@@ -1,0 +1,72 @@
+/* ===== Paket 8: große Bildschirme (iPad, Computer) – Handy unverändert ===== */
+#bigph{display:none}
+@media (min-width:768px) and (min-height:560px){
+:root{--rail:86px;--lw:340px}
+/* Navigation als Leiste an der Seite (wie WhatsApp für iPad/Web) */
+#app:not(.hidden){display:grid;grid-template-columns:var(--rail) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);align-items:stretch}
+#app>header.bar{grid-column:2;grid-row:1}
+#app>#views{grid-column:2;grid-row:2;min-height:0}
+#app>nav.tabs{grid-column:1;grid-row:1/span 2;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:6px;padding:22px 10px;border-top:0;border-inline-end:1.5px solid var(--line)}
+#app>nav.tabs .tab{flex:none;min-height:68px;border-radius:18px;gap:5px;font-size:.74rem}
+#app>nav.tabs .tab[aria-selected="true"]{background:var(--soft)}
+#app>nav.tabs .tab .tbadge{top:7px}
+@media (hover:hover){#app>nav.tabs .tab:hover{background:var(--soft)}}
+/* Ebenen über dem Inhalt lassen die Leiste frei; Kamera und Story bleiben ganz groß */
+#app>.sover:not(.dark),#app>#profile,#app>.subpg{inset-inline-start:var(--rail)}
+#app>:is(#fsend,#sclose){inset-inline-start:0}
+/* Blätter als ruhige Fenster in der Mitte statt von unten */
+.sheet{align-items:center}
+.sheet>.panel{border-radius:24px;max-height:86vh}
+/* ---------- Chats: Liste links, Gespräch rechts ---------- */
+#app.tab-friends>#views{padding:0}
+#app.tab-friends #v-friends{max-width:none;width:var(--lw);margin:0;min-height:100%;padding:4px 6px 20px;border-inline-end:1.5px solid var(--line)}
+#app.tab-friends>#bigph{display:flex;position:absolute;top:0;bottom:0;inset-inline-start:calc(var(--rail) + var(--lw));inset-inline-end:0;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;color:var(--muted);padding:40px;font-size:.95rem}
+#bigph .bpi{width:88px;height:88px;border-radius:50%;background:var(--soft);display:grid;place-items:center;color:var(--ink);margin-bottom:8px}
+#bigph .bpi svg{width:38px;height:38px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+#bigph b{font-size:1.3rem;color:var(--ink);letter-spacing:-.01em}
+#app.tab-friends>:is(#schat,#scontact,#sprof,#sreq,#sact,#sfr){inset-inline-start:calc(var(--rail) + var(--lw));padding-inline:0;animation:none}
+#app.tab-friends>:is(#sprof,#sfr,#sact,#sreq){padding-inline:max(0px,calc((100vw - var(--rail) - var(--lw) - 660px)/2))}
+#app.tab-friends>#schat .chtop>.back{display:none}
+#schat .clist{padding-inline:clamp(14px,5%,64px)}
+#schat .mrow .mb{max-width:min(78%,620px)}
+#v-friends .crow.sel{background:var(--soft);border-radius:16px}
+/* ---------- Mo: Gespräche links, Chat rechts (wie große KI-Apps am Computer) ---------- */
+#app.tab-chat>#chdr,#app.tab-chat>#chdr.hidden{display:block!important;position:absolute;top:0;bottom:0;inset-inline-start:var(--rail);inset-inline-end:auto;width:var(--lw);z-index:2;overflow:visible}
+#app.tab-chat>#chdr .chdr-bg{display:none}
+#app.tab-chat>#chdr .chdr-p{inset:0;width:auto;transform:none!important;transition:none;box-shadow:none;border-inline-start:0;border-inline-end:1.5px solid var(--line)}
+#app.tab-chat #chdrx,#app.tab-chat #chist{display:none}
+#app.tab-chat>#views{padding-inline-start:calc(var(--lw) + 28px);padding-inline-end:28px}
+#app.tab-chat #v-chat{max-width:860px}
+#v-chat .m{max-width:min(80%,640px)}
+/* ---------- Einstellungen wie in der iPad-App ---------- */
+#app.sroot-on>.subpg.sroot{inset-inline-end:auto;width:var(--lw);padding-inline:12px;border-inline-end:1.5px solid var(--line);transition:none}
+#app.sroot-on>.subpg:not(.sroot){inset-inline-start:calc(var(--rail) + var(--lw))}
+#app.sroot-on>.subpg.lvl1{transition:opacity .18s;transform:none}
+#app.sroot-on>.subpg.lvl1:not(.in){opacity:0}
+#app.sroot-on>.subpg.lvl1 .ptop>.back{visibility:hidden}
+.subpg.sroot .set.cur{background:color-mix(in srgb,var(--ink) 9%,var(--card))}
+.subpg.sroot .set.cur .tx b{font-weight:800}
+/* ---------- Home: Wetter breit, Stunden und Tage nebeneinander ---------- */
+#app.home #v-home{max-width:1180px}
+.heroin{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.heroin>.now,.heroin>#cities{grid-column:1/-1}
+.heroin>.glass{margin:0}
+.hero{padding:24px;min-height:min(58vh,620px)}
+.heroin>.now .temp{font-size:clamp(5rem,9vw,7rem)}
+/* ---------- Garderobe: große Figur ---------- */
+#app.tab-wardrobe #v-wardrobe{max-width:1180px;--wdh:min(calc(100vh - 230px),880px,calc((100vw - var(--rail) - 212px)*1.45))}
+#v-wardrobe .wd{height:var(--wdh);width:min(100%,calc(var(--wdh)*.667 + 172px));margin-inline:auto;grid-template-columns:76px minmax(0,1fr) 76px;gap:10px}
+#v-wardrobe .wcb{font-size:.72rem;gap:5px}
+#v-wardrobe .wcb svg{width:25px;height:25px}
+}
+@media (min-width:1100px) and (min-height:560px){
+:root{--lw:380px}
+#wx{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:18px;align-items:start}
+#wx>.hero{grid-column:1;grid-row:1/span 3}
+#wx>#tips,#wx>#wnote{grid-column:2}
+#app.tab-wardrobe #v-wardrobe{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start;--wdh:min(calc(100vh - 120px),900px,calc((100vw - var(--rail) - 560px)*1.45))}
+#v-wardrobe>.wd{grid-column:1;grid-row:1}
+#v-wardrobe>.wout{grid-column:2;grid-row:1}
+#v-wardrobe>.wout .woutl{flex-wrap:wrap}
+}
+@media (min-width:768px) and (max-width:899px) and (min-height:560px){:root{--lw:310px;--rail:78px}}
