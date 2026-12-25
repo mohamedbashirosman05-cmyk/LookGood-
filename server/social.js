@@ -92,6 +92,7 @@ async function init(q) {
     alter table users add column if not exists style text[];
     alter table users add column if not exists rr boolean not null default true;
     alter table stories add column if not exists aud text not null default 'friends';
+    alter table stories add column if not exists thumb text;
     create table if not exists close_friends(
       owner text not null references users(id) on delete cascade, friend text not null references users(id) on delete cascade,
       primary key(owner, friend));`);
@@ -454,7 +455,7 @@ function makeRoute(q, send, limited) {
       const unread = (await q(`select sender, count(*) filter (where kind = 'flash')::int as fl, count(*) filter (where kind <> 'flash' and kind <> 'deleted')::int as tx
           from messages where rcpt = $1 and read_at is null group by sender`, [me.uid])).rows;
       // Storys der Freunde – nur, was das Publikum erlaubt (Öffentlich, Freunde, Enge Freunde wenn ich auf ihrer Liste bin)
-      const stories = (await q(`select s.owner, count(*)::int as n, max(s.created_at) as latest,
+      const stories = (await q(`select s.owner, count(*)::int as n, max(s.created_at) as latest, (array_agg(s.id order by s.created_at desc))[1] as sid,
           count(*) filter (where not exists(select 1 from story_views v where v.story_id = s.id and v.viewer = $1))::int as unseen
           from stories s where s.created_at > now() - interval '24 hours'
             and (s.aud in ('public', 'friends') or (s.aud = 'close' and exists(select 1 from close_friends c where c.owner = s.owner and c.friend = $1)))
@@ -484,7 +485,7 @@ function makeRoute(q, send, limited) {
           lm: lmOf(l, u.id, false),
           newFlash: un ? un.fl : 0, newText: un ? un.tx : 0, muted: !!(prefs.find(x => x.other === u.id) || {}).muted,
           typing: (now - (typing.get(u.id + ">" + me.uid) || 0)) < 5000,
-          story: st ? { n: st.n, unseen: st.unseen } : null
+          story: st ? { n: st.n, unseen: st.unseen, sid: st.sid } : null
         }));
       }
       // Nachrichtenanfragen: jeder Chat mit jemandem, der (noch) kein Freund ist – bleibt dort, bis ihr Freunde seid
@@ -501,7 +502,7 @@ function makeRoute(q, send, limited) {
       send(res, 200, {
         friends, requests,
         incoming: fr.filter(r => r.status === "pending" && r.requester !== me.uid).map(pub),
-        mystory: { n: mine.length, views: mine.reduce((a, r) => a + r.views, 0) }
+        mystory: { n: mine.length, views: mine.reduce((a, r) => a + r.views, 0), sid: mine.length ? mine[mine.length - 1].id : null }
       }); return true;
     }
 
@@ -672,7 +673,9 @@ function makeRoute(q, send, limited) {
       if (b.story) {
         let aud = AUDS.includes(b.aud) ? b.aud : "friends";
         if (aud === "public" && !(await adult(me.uid))) aud = "friends";      // unter 18 nie öffentlich
-        await q("insert into stories(id, owner, media_id, meta, aud) values($1,$2,$3,$4,$5)", [nid(), me.uid, mid, meta, aud]);
+        // kleines Vorschaubild für die Story-Reihe (vom Handy erzeugt, nur JPEG, max. ~60 KB)
+        const thumb = typeof b.thumb === "string" && b.thumb.length < 80000 && /^data:image\/jpeg;base64,[A-Za-z0-9+/=]+$/.test(b.thumb) ? b.thumb : null;
+        await q("insert into stories(id, owner, media_id, meta, aud, thumb) values($1,$2,$3,$4,$5,$6)", [nid(), me.uid, mid, meta, aud, thumb]);
       }
       if (!sent && !b.story) await gcMedia(mid);
       send(res, 200, { sent, story: !!b.story }); return true;
@@ -692,6 +695,11 @@ function makeRoute(q, send, limited) {
       send(res, 200, { ids: ok }); return true;
     }
     /* ----- stories (24 h) ----- */
+    if (M === "GET" && (m = /^\/api\/stories\/thumb\/([\w-]{1,20})$/.exec(url))) {
+      const s = (await q("select owner, aud, thumb from stories where id = $1 and created_at > now() - interval '24 hours'", [m[1]])).rows[0];
+      if (!s || !(await storyAuds(me.uid, s.owner)).includes(s.aud)) { send(res, 404, { error: "gone" }); return true; }
+      send(res, 200, { thumb: s.thumb || null }); return true;
+    }
     if (M === "GET" && (m = /^\/api\/stories\/([\w-]{1,40})$/.exec(url))) {
       const own = m[1] === me.uid, auds = await storyAuds(me.uid, m[1]);
       if (!auds.length) { send(res, 403, { error: "not_friends" }); return true; }

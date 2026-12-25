@@ -1,0 +1,42 @@
+/* ===== 25.12.2026 ===== */
+/* Mehr: leerer Zustand + Bearbeiten */
+.wmempty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:14px 12px 6px}
+.wmempty b{font-size:1.02rem}
+.wmempty p{margin:0 0 6px;color:var(--muted);font-size:.9rem;max-width:32ch;line-height:1.4}
+.wmei{width:52px;height:52px;border-radius:50%;border:1.5px dashed var(--line);display:grid;place-items:center;color:var(--muted)}
+.wmei svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.wmempty .btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 22px;width:auto}
+.wmempty .btn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round}
+.wmt.edit{animation:none}
+.wmt .wdel{top:6px;inset-inline-end:6px}
+.wthint{margin:12px 4px 4px;text-align:start}
+/* Freunde hinzufügen: QR klein in einer Zeile */
+.qrcard.qrmini{max-width:560px;flex-direction:column;align-items:stretch;text-align:start;gap:12px;padding:14px;border-radius:20px}
+.qrrow{display:flex;align-items:center;gap:14px}
+.qrbox{flex:none;width:88px;height:88px;padding:6px;background:#fff;border:1px solid var(--line);border-radius:14px;cursor:pointer;display:block}
+.qrbox svg{width:100%;height:100%;display:block}
+.qrtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
+.qrtx .qun{margin:0;font-size:1.02rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qrtx small{color:var(--muted);font-size:.8rem;line-height:1.35}
+.qrmini .qbtns{gap:10px;max-width:none}
+.qrmini .qbtns .btn{min-height:42px;padding:0 12px;font-size:.9rem;display:inline-flex;align-items:center;justify-content:center;gap:7px;white-space:nowrap}
+.qrmini .qbtns .btn svg{width:16px;height:16px;flex:none}
+.qrbig{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:4px 0 6px}
+.qr.qrl{width:min(240px,64vw);height:min(240px,64vw)}
+.qrbig .fine{max-width:30ch;margin:0 0 6px}
+.qrbig .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:320px;min-height:48px}
+.qrbig .btn svg{width:18px;height:18px}
+/* Storys: farbiger Ring (ein Stück je Story) + Vorschaubild */
+.sav.st2{box-shadow:none!important}
+.sring{position:absolute;left:-6px;top:-6px;width:calc(100% + 12px);height:calc(100% + 12px);pointer-events:none;overflow:visible}
+.sring circle{fill:none;stroke-width:2.6;stroke-linecap:round}
+.sring.new circle{stroke:var(--accent)}
+.sring.own circle{stroke:var(--accent)}
+.sring.seen circle{stroke:var(--muted);stroke-opacity:.5;stroke-width:2}
+.savi.thumb{background-color:var(--card)}
+.stb2 .sav.st2{margin:6px}
+.splus.st2p{z-index:2;cursor:pointer}
+/* eigene Story ansehen: + neben den drei Punkten */
+.vadd{position:absolute!important;top:calc(16px + env(safe-area-inset-top,0px));right:112px;z-index:4}
+[dir=rtl] .vadd{right:auto;left:112px}
+.vadd svg{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
