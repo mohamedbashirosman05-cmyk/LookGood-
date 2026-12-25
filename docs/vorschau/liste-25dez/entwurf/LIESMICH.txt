@@ -1,0 +1,9 @@
+Entwurf zur Liste vom 25.12.2026 – NOCH NICHT in der App (wartet auf das Ja des Owners).
+- v4_90_dec25.js/.css, tr_90_dec25.json: gehören nach werkzeuge/v4/ (dann patch_v4.py + check_tr.py).
+- server-und-arten.patch: Story-Vorschaubild (Spalte stories.thumb, Route /api/stories/thumb/:sid, sid im Posteingang)
+  und types.tsv (Abaya/Bisht mit langem Symbol, Abaya „bodenlang“ für die Anprobe). Anwenden mit: git apply <datei>
+- kleidung_refine_core.js: kostenloses Freistellen auf dem Handy, Nachbearbeitung der Maske (lgRefine).
+  Maske kommt vom Modell u2netp (rembg, Apache-2.0, 4.6 MB) über onnxruntime-web (wasm, ~15 MB). Noch nicht eingebaut.
+- fuchs_entwuerfe.json: Fuchs 1 (F, runde Augen) und Fuchs 2 (G, lächelnde Augen) als SVG-Pfade (viewBox 24).
+- Figur-Videos „lebendige Figur“: ../b/figur_vergleich.mp4, ../b/live_w3.mp4 (WebGL-Verformung, kostenlos).
+- figur_live.js: lgLive(canvas,img,{amp}) – WebGL-Netz 40×64, Atmen/Gewicht verlagern/Kopf, amp 1 = ruhig, 1.9 = deutlicher.

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOOK GOOD – Vorschau zu deiner Liste</title>
+<meta name="claude:search" content="Vorschau für die App LOOK GOOD: zu jedem Punkt einer Wunschliste ein Bild von heute und ein Vorschlag, dazu Videos einer sich bewegenden Figur, Entwürfe für ein Fuchs-Logo und ein Vergleich, wie Kleidungsfotos freigestellt werden. Am Ende Fragen zum Ankreuzen. Helle, ruhige Seite mit Bildschirmfotos.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F1FA,#0E0B14);--ink:light-dark(#241A38,#F3EEFA);--muted:light-dark(#625979,#AFA4C6);--card:light-dark(#FFFFFF,#1B1625);--line:light-dark(#DDD6EC,#2E2640);--acc:#E0275F;--ok:light-dark(#1F6B4A,#7FD3A8);--okbg:light-dark(#E4F3EB,#16271F);--du:light-dark(#8A4B00,#F5C88A);--dubg:light-dark(#FBEEDC,#2E2212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.hero{background:var(--ink);color:var(--bg);padding:44px 0 36px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+.hero p{max-width:68ch;margin:0 0 10px;opacity:.9}
+.nav{display:flex;gap:8px;margin:20px 0 0;overflow-x:auto;padding-bottom:4px}
+.nav a{flex:none;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:14px}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:46px 0 6px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.pt header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nr{min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--bg);display:grid;place-items:center;font-weight:700;flex:none;font-size:14px}
+.pt h3{margin:0;font-size:18px;flex:1;line-height:1.25}
+.st{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.du{background:var(--dubg);color:var(--du)}
+.pt p{margin:10px 0}.pt ul{margin:8px 0;padding-inline-start:20px}.pt li{margin:3px 0}
+.mut{color:var(--muted);font-size:15px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.pair.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0}figcaption{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
+figcaption.n{color:var(--acc)}
+.pair img,.one img,video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:var(--bg)}
+.one{margin-top:12px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:16px}
+.big h3{margin:0 0 8px;font-size:22px;line-height:1.2}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.cost{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.cost div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+.cost b{text-align:end;flex:none;max-width:42%}
+.q{counter-reset:q;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.q li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 56px;position:relative}
+.q li::before{counter-increment:q;content:counter(q);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.q b{display:block}
+.op{background:var(--okbg);border-radius:16px;padding:14px 16px;margin:12px 0}
+.op.w{background:var(--dubg)}
+footer{color:var(--muted);font-size:14px;padding:40px 0 60px}
+@media(max-width:520px){.pair.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style></head><body>
+<div class="hero"><div class="wrap">
+<h1>Deine Liste vom 25.12. – erst anschauen, dann bauen</h1>
+<p>Zu jedem Punkt siehst du links, wie die App heute aussieht, und rechts meinen Vorschlag. Die Vorschläge laufen schon in einer Test-Kopie der App, aber <b>in deiner App ist noch nichts geändert</b>. Ich baue erst, wenn du „ja“ sagst.</p>
+<p>Ganz oben stehen deine wichtigsten Punkte: Kleidung, Charakter, Login. Am Ende stehen alle Fragen auf einmal.</p>
+<nav class="nav"><a href="#kleidung">Kleidung hochladen</a><a href="#figur">Charakter</a><a href="#login">Login</a><a href="#garderobe">Garderobe</a><a href="#freunde">Freunde &amp; QR</a><a href="#storys">Storys</a><a href="#mo">Mo</a><a href="#fragen">Fragen</a></nav>
+</div></div>
+<main class="wrap">
+
+<h2 id="kleidung">1 · Kleidung hochladen – sauberer Rand</h2>
+<p class="lead">Du hast recht: Das Freistellen heute ist schlecht. Die App sucht nur nach „Hintergrund-Farbe“ vom Rand aus. Bei Bettlaken, Teppich oder Falten bleiben Fetzen stehen oder es fehlen Stücke.</p>
+<div class="big"><div class="cols">
+<div><h3>Vorschlag: kostenlos, direkt auf dem Handy</h3>
+<p>Eine kleine KI, die nur Kleidung vom Hintergrund trennt, läuft direkt im Handy – ohne Kosten und ohne dass das Foto irgendwohin geschickt wird. Danach glätte ich die Kante, entferne Farbsäume vom Untergrund und mache das Teil etwas klarer und heller.</p>
+<ul><li>16 echte, „faule“ Handyfotos getestet (Bett, Teppich, Boden, Falten)</li><li>Keine Fetzen mehr, keine Löcher, weiche saubere Kante</li><li>Dauer im Test etwa 2 Sekunden (auf dem Computer gemessen)</li><li>Einmal ca. 20 MB laden beim ersten Foto, danach gespeichert</li><li>Ist ein Teil am Bildrand abgeschnitten, sagt die App: „Ein Teil ist abgeschnitten – mit etwas Abstand nochmal?“</li></ul>
+<div class="op w"><b>Ehrlich:</b> Falten bleiben, und abgeschnittene Teile kann die kostenlose Version nicht ergänzen. Ich habe es nur im Browser auf dem Computer getestet, noch nicht auf einem echten iPhone.</div>
+<h3 style="margin-top:18px">Wie beim iPhone ergänzen + „maximal geil“</h3>
+<p>Fehlende Stücke dazu malen, Falten glätten, wie ein Shop-Foto: Das schafft nur eine große Bild-KI (Google). Kosten etwa <b>4 Cent pro Kleidungsstück</b>, einmal. Dein Google-Guthaben ist gerade 0.</p>
+<div class="op"><b>Mein Rat:</b> Jetzt die kostenlose Version einbauen. Den KI-Teil baue ich gleich mit ein, er schaltet sich von selbst an, sobald Guthaben da ist – du musst dann nichts mehr tun.</div>
+<p class="mut">Schick mir gern dein T-Shirt-Foto und dein Beispielbild – dann teste ich genau damit.</p></div>
+<div class="pair"><figure><figcaption>Foto · heute · Vorschlag</figcaption><img src="b/kl1.jpg" alt="Fünf T-Shirt-Fotos: Original, heutiges Freistellen mit Fetzen, neuer Vorschlag mit sauberer Kante"></figure>
+<figure><figcaption>Hosen, Kleider, Jacken, Schuhe</figcaption><img src="b/kl2.jpg" alt="Weitere Kleidungsstücke im Vergleich: Original, heute, Vorschlag"></figure></div>
+</div></div>
+
+<h2 id="figur">2 · Charakter: steht da, zieht an, wirkt lebendig</h2>
+<p class="lead">Wie du willst: Die 360°-Drehung kommt ganz raus. Der Charakter steht ruhig da.</p>
+<div class="big"><div class="cols">
+<div><h3>Kostenlos: „lebendige Figur“</h3>
+<p>Damit die Figur nicht wie ein totes Foto wirkt, bewege ich das Bild ganz leicht: ruhiges Atmen, etwas Gewicht verlagern, minimale Kopfbewegung. Kostet nichts, läuft auf dem Handy, für alle 12 Charaktere.</p>
+<p>Im Video links „ruhig“, rechts „deutlicher“. Darunter die Frau in „mittel“.</p>
+<div class="op w"><b>Ehrlich:</b> Das ist eine Bild-Bewegung, kein echtes Video – die Figur blinzelt nicht und bewegt keine Arme. Echtes Blinzeln und Atmen geht nur mit KI-Videos: einmalig etwa <b>4–5 € für alle 12</b>. Das machen wir, wenn du wieder Geld übrig hast.</div>
+<h3 style="margin-top:18px">Anziehen</h3>
+<p>Antippen = anziehen funktioniert schon: Das Teil kommt sofort in „Dein Outfit“. Dass der Charakter es <b>auf dem Bild</b> trägt, macht die Google-KI: etwa <b>4–7 Cent pro neuem Outfit</b>, beim ersten Mal 5–10 Sekunden, danach sofort (gespeichert). Ohne Guthaben steht dort ruhig „Anprobe kommt bald“.</p>
+<div class="op"><b>Mein Rat:</b> Keine kostenlose „Aufklebe“-Lösung (Kleidungsfoto einfach über die Figur legen) – das sieht aus wie eine Anziehpuppe aus Papier und macht die App billig. Lieber warten, bis Guthaben da ist.</div></div>
+<div><video src="b/figur_vergleich.mp4" autoplay loop muted playsinline controls></video>
+<div class="one"><video src="b/live_w3.mp4" autoplay loop muted playsinline controls style="max-width:260px"></video></div></div>
+</div></div>
+
+<h2 id="login">3 · Login – „das ist der Beginn“</h2>
+<div class="big"><div class="cols">
+<div><h3>Was heute schon funktioniert (getestet)</h3>
+<ul><li>Telefonnummer → Code → dein Konto mit allem</li><li>Eine Nummer = ein Konto, „Nummer wird schon genutzt“</li><li>Face ID (Passkey) als Anmeldeweg in den Einstellungen</li><li>Eingeloggt bleiben, bis du selbst abmeldest</li></ul>
+<h3 style="margin-top:18px">Was für „alles klappt wirklich“ noch fehlt</h3>
+<div class="cost">
+<div><span>Google-Knopf mit deinen echten Google-Konten (Google-ID, 10 Minuten zusammen)</span><b>kostenlos</b></div>
+<div><span>Echte SMS-Codes (heute: Test-Code erscheint in der App)</span><b>ca. 0,14 $ pro Code</b></div>
+<div><span>Echtes „Mit Apple anmelden“ (Apple-Entwicklerkonto, brauchst du auch für den App Store)</span><b>99 $ pro Jahr</b></div>
+<div><span>Testmodus ausschalten, bevor echte Leute kommen</span><b>kostenlos</b></div></div>
+<div class="op"><b>Mein Rat:</b> Als Erstes zusammen die Google-ID einrichten (kostenlos). SMS kommt dazu, wenn echte Nutzer kommen.</div></div>
+<div><h3>Frage an dich</h3><p>Was genau hat beim Login bei dir nicht geklappt? Welche Methode (Telefon, Google, Apple), was stand auf dem Bildschirm? Am besten ein Bildschirmfoto. Dann repariere ich genau das zuerst.</p></div>
+</div></div>
+
+<h2 id="garderobe">4 · Garderobe – die kleinen Punkte</h2>
+<p class="lead">Alle Vorschläge laufen schon in der Test-Kopie. Bilder sind echte Bildschirmfotos.</p>
+<div class="grid">
+<article class="pt"><header><span class="nr">G1</span><h3>„Alle“ kommt weg – für immer</h3><span class="st ok">Vorschlag fertig</span></header>
+<p>Das Blatt öffnet direkt bei der ersten Art, in der du Teile hast (z. B. T-Shirts), und merkt sich, wo du zuletzt warst. „Weitere hinzufügen“ legt das neue Teil gleich in diese Art. Beim Antippen soll die Liste nicht mehr nach oben springen (eingebaut, prüfe ich beim Bauen mit vielen Teilen).</p>
+<div class="pair"><figure><figcaption>Heute</figcaption><img src="b/g1v.jpg" alt="Tops-Blatt heute mit Reiter Alle" loading="lazy"></figure><figure><figcaption class="n">Vorschlag</figcaption><img src="b/g1n.jpg" alt="Tops-Blatt ohne Alle, T-Shirts ausgewählt" loading="lazy"></figure></div></article>
+
+<article class="pt"><header><span class="nr">G2</span><h3>Antippen = sofort angezogen</h3><span class="st ok">Vorschlag fertig</span></header>
+<p>Das klappt schon. Neu: Der Hinweis zeigt kein „#1“ mehr (das war eine interne Nummer).</p>
+<div class="pair"><figure><figcaption>Heute</figcaption><img src="b/g2v.jpg" alt="Hinweis Angezogen Hoodies #1" loading="lazy"></figure><figure><figcaption class="n">Vorschlag</figcaption><img src="b/g2n.jpg" alt="Hinweis Angezogen Hoodies" loading="lazy"></figure></div></article>
+
+<article class="pt"><header><span class="nr">G3</span><h3>„Mehr“ aufgeräumt</h3><span class="st ok">Vorschlag fertig</span></header>
+<p>Keine vorgefüllten Kacheln (Unterwäsche usw.) und kein langer Text. Leer: ein kurzer Satz + „Art hinzufügen“. Unterwäsche findest du weiter über die Suche.</p>
+<div class="pair"><figure><figcaption>Heute</figcaption><img src="b/g3v.jpg" alt="Mehr heute mit Unterwäsche und langem Text" loading="lazy"></figure><figure><figcaption class="n">Vorschlag</figcaption><img src="b/g3n.jpg" alt="Mehr leer mit Art hinzufügen" loading="lazy"></figure></div></article>
+
+<article class="pt"><header><span class="nr">G4</span><h3>„Art hinzufügen“ ohne lange Liste</h3><span class="st ok">Vorschlag fertig</span></header>
+<p>Nur das Suchfeld und 2 Beispiele (Abaya, Thobe). Die Weltliste erscheint erst, wenn du tippst – und nur die passenden Treffer.</p>
+<div class="pair"><figure><figcaption>Heute</figcaption><img src="b/g4v.jpg" alt="Lange Liste aller Kleidungsarten" loading="lazy"></figure><figure><figcaption class="n">Vorschlag</figcaption><img src="b/g4n.jpg" alt="Suchfeld mit zwei Beispielen" loading="lazy"></figure></div></article>
+
+<article class="pt"><header><span class="nr">G5</span><h3>Abaya: lang, weit, bis zu den Füßen</h3><span class="st ok">Vorschlag fertig</span></header>
+<p>Neues Symbol für Abaya (lang und offen) und für Thobe/Kaftan (lang und schmal). Für die Anprobe sage ich der KI ausdrücklich: „bodenlang, weit, fließend, bis zu den Füßen“.</p>
+<div class="pair"><figure><figcaption>Symbole</figcaption><img src="b/robe.jpg" alt="Altes und neue Symbole für Abaya und Thobe" loading="lazy"></figure><figure><figcaption class="n">Vorschlag</figcaption><img src="b/g5n.jpg" alt="Abaya-Blatt mit neuem Symbol" loading="lazy"></figure></div></article>
+
+<article class="pt"><header><span class="nr">G6</span><h3>Eigene Arten verwalten</h3><span class="st ok">Vorschlag fertig</span></header>
+<p>Hinzugefügte Arten stehen als Kachel in „Mehr“. „Bearbeiten“ → rotes × → Rückfrage → weg. Im Blatt der Art gibt es weiter „Diese Art entfernen“. Danach landest du ruhig wieder in „Mehr“.</p>
+<div class="pair"><figure><figcaption class="n">Mehr mit Abaya</figcaption><img src="b/g6a.jpg" alt="Mehr mit Kachel Abaya" loading="lazy"></figure><figure><figcaption class="n">Bearbeiten</figcaption><img src="b/g6b.jpg" alt="Mehr im Bearbeiten-Modus" loading="lazy"></figure></div></article>
+
+<article class="pt"><header><span class="nr">G7</span><h3>Farben</h3><span class="st du">nur vorbereitet</span></header>
+<p>Die App erkennt die Farbe jedes Teils schon beim Hochladen und speichert sie still. Einen Farbfilter zeige ich erst, wenn jemand viele Teile hat – sonst wird es zu voll. Mo kennt die Farben schon für Outfit-Tipps.</p></article>
+
+<article class="pt"><header><span class="nr">G8</span><h3>Mann ↔ Frau wechseln, mehrere Teile hintereinander</h3><span class="st du">prüfe ich beim Bauen</span></header>
+<p>Kategorien und Outfit gehören zu dir, nicht zum Charakter – beim Wechsel soll alles bleiben. Neue Teile sollen sich sauber in die 3er-Reihen einreihen, ohne doppelte. Beides teste ich beim Bauen mit vielen Teilen und zeige dir das Ergebnis.</p></article>
+</div>
+
+<h2 id="freunde">5 · Freunde hinzufügen &amp; QR-Code</h2>
+<div class="grid">
+<article class="pt"><header><span class="nr">C1</span><h3>Suche zuerst, QR klein</h3><span class="st ok">Vorschlag fertig</span></header>
+<p>Oben die Suche. Darunter eine kleine Karte: QR-Code, @Name, „Link teilen“ und „Kopieren“. Tippt man auf den kleinen Code, öffnet er sich groß zum Scannen.</p>
+<div class="pair three"><figure><figcaption>Heute</figcaption><img src="b/c1v.jpg" alt="Großer QR-Code heute" loading="lazy"></figure><figure><figcaption class="n">Vorschlag</figcaption><img src="b/c1n.jpg" alt="Kleine QR-Karte unter der Suche" loading="lazy"></figure><figure><figcaption class="n">QR antippen</figcaption><img src="b/c1q.jpg" alt="Großer QR-Code im Fenster" loading="lazy"></figure></div></article>
+<article class="pt"><header><span class="nr">C2</span><h3>iPad / Computer</h3><span class="st ok">Vorschlag fertig</span></header>
+<p>Dort stand der große Code rechts neben „Deine Story“ – vermutlich das, was du gesehen hast. Jetzt ist er auch dort klein.</p>
+<div class="pair"><figure><figcaption>Heute</figcaption><img src="b/c2v.jpg" alt="iPad heute mit großem QR-Code" loading="lazy"></figure><figure><figcaption class="n">Vorschlag</figcaption><img src="b/c2n.jpg" alt="iPad mit kleiner QR-Karte" loading="lazy"></figure></div></article>
+</div>
+
+<h2 id="storys">6 · Storys</h2>
+<div class="grid">
+<article class="pt"><header><span class="nr">S1</span><h3>Ring + Vorschaubild wie bei WhatsApp</h3><span class="st ok">Vorschlag fertig</span></header>
+<ul><li>Klarer Ring in der App-Farbe, wenn eine neue Story da ist – auch bei deiner eigenen. Hell und dunkel fotografiert (Bild unten rechts).</li><li>Ein Stück Ring pro Story (2 Storys = 2 Stücke). Schon gesehen = grauer Ring.</li><li>Statt Profilbild ein kleines Bild der neuesten Story.</li><li>Das „+“ an deinem Bild bleibt: tippen = weitere Story. Auf dein Bild tippen = direkt ansehen.</li></ul>
+<div class="pair"><figure><figcaption>Heute</figcaption><img src="b/s1v.jpg" alt="Story-Reihe heute mit Profilbildern" loading="lazy"></figure><figure><figcaption class="n">Vorschlag</figcaption><img src="b/s1n.jpg" alt="Story-Reihe mit Vorschaubildern und Ring" loading="lazy"></figure></div>
+<div class="pair"><figure><figcaption class="n">Nahaufnahme</figcaption><img src="b/ring.jpg" alt="Nahaufnahme: Ring in zwei Stücken, grauer Ring bei gesehener Story" loading="lazy"></figure><figure><figcaption class="n">Dunkel</figcaption><img src="b/s1d.jpg" alt="Story-Reihe im dunklen Modus" loading="lazy"></figure></div></article>
+<article class="pt"><header><span class="nr">S2</span><h3>Eigene Story: „+“ für die nächste</h3><span class="st ok">Vorschlag fertig</span></header>
+<p>Oben neben ⋯ ein „+“: weitere Story aufnehmen. Einzelne Storys löschen geht wie bisher über ⋯ → „Story löschen“. Ring und Bild stimmen nach Hochladen, Löschen und Neuladen (das Bild gehört immer zur neuesten Story).</p>
+<p class="mut">Ehrlich: Alte Storys (vor dem Update) haben noch kein Vorschaubild – dort steht bis zu 24 Stunden das Profilbild.</p>
+<div class="pair"><figure><figcaption>Heute</figcaption><img src="b/s3v.jpg" alt="Eigene Story heute" loading="lazy"></figure><figure><figcaption class="n">Vorschlag</figcaption><img src="b/s3n.jpg" alt="Eigene Story mit Plus oben" loading="lazy"></figure></div></article>
+</div>
+
+<h2 id="mo">7 · Mo</h2>
+<div class="grid">
+<article class="pt"><header><span class="nr">M1</span><h3>Freundlicherer Fuchs</h3><span class="st du">du wählst</span></header>
+<p>Der heutige Fuchs wirkt wirklich streng („Joker“). Zwei weichere Entwürfe: rundere Kopfform, helle Wangen, kleine Nase, kein „Grinsen“. <b>1</b> mit runden Augen, <b>2</b> mit lächelnden Augen. Mein Tipp: <b>1</b> – freundlich, aber erwachsen.</p>
+<div class="one"><img src="b/fox.jpg" alt="Fuchs heute und zwei neue Entwürfe in verschiedenen Größen, hell und dunkel" loading="lazy"></div>
+<div class="pair three"><figure><figcaption>Heute</figcaption><img src="b/m1v.jpg" alt="Mo heute" loading="lazy"></figure><figure><figcaption class="n">Fuchs 1</figcaption><img src="b/m1f.jpg" alt="Mo mit Fuchs 1" loading="lazy"></figure><figure><figcaption class="n">Fuchs 2</figcaption><img src="b/m1g.jpg" alt="Mo mit Fuchs 2" loading="lazy"></figure></div></article>
+<article class="pt"><header><span class="nr">M2</span><h3>Mo antwortet zuverlässig</h3><span class="st du">braucht Guthaben</span></header>
+<p>Der Code ist fertig: Mo zeigt beim Warten drei Punkte („Mo schreibt …“), bei Fehlern einen ruhigen Satz und „Erneut versuchen“. Antworten kann Mo aber nur mit Guthaben beim KI-Anbieter (ca. 2 Cent pro Nachricht). Kostenlos testen kannst du Mo in der Online-Ansicht über dein Claude-Konto.</p></article>
+<article class="pt"><header><span class="nr">M3</span><h3>Gesamtbild, iPad und Computer</h3><span class="st ok">geprüft</span></header>
+<p>Alle neuen Teile habe ich auf iPhone-Größe fotografiert, Freunde/QR und Storys auch auf dem iPad quer. Doppelte Dinge habe ich entfernt (großer QR-Code, lange Liste, „#1“). Beim Bauen mache ich wieder den Rundgang in allen 8 Sprachen, hell und dunkel.</p></article>
+</div>
+
+<h2 id="fragen">8 · Deine Antworten (alles auf einmal)</h2>
+<p class="lead">Du kannst einfach mit Nummern antworten, z. B. „1 ja, 2 ruhig, 3 Fuchs 1 …“.</p>
+<ol class="q">
+<li><b>Kleidung kostenlos freistellen jetzt einbauen?</b> (KI-Verschönern schaltet sich später von selbst an, wenn Guthaben da ist.)</li>
+<li><b>Schick mir dein T-Shirt-Foto und dein Beispielbild.</b> Dann teste ich genau damit.</li>
+<li><b>Figur: „ruhig“, „deutlicher“ oder gar keine Bewegung?</b> (360° kommt in jedem Fall raus.)</li>
+<li><b>Fuchs 1 oder Fuchs 2?</b></li>
+<li><b>Login: Was genau hat nicht geklappt?</b> Methode + Bildschirmfoto. Und: Wollen wir die Google-ID zusammen einrichten (kostenlos, ca. 10 Minuten)?</li>
+<li><b>Garderobe G1–G6 so bauen?</b></li>
+<li><b>Freunde/QR (C1–C2) und Storys (S1–S2) so bauen?</b> Vorschaubild auch bei Freunden, wie bei WhatsApp.</li>
+</ol>
+<div class="op w" style="margin-top:16px"><b>Kosten auf einen Blick:</b> Alles auf dieser Seite ist kostenlos – außer der echten Anprobe am Charakter (ca. 4–7 Cent pro neuem Outfit), dem KI-Verschönern der Kleidung (ca. 4 Cent pro Teil), echten SMS-Codes (ca. 0,14 $) und Mos Antworten (ca. 2 Cent pro Nachricht). Das wartet, bis du sagst „jetzt“.</div>
+</main>
+<footer class="wrap">LOOK GOOD · Vorschau vom 25.12.2026 · Test-Kopie mit Testkonten, nichts davon ist schon in deiner App.</footer>
+</body></html>
