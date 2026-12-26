@@ -1,0 +1,12 @@
+/* 26.12.: Garderobe-Blatt – Kopf und Arten bleiben oben stehen, nur die Teile scrollen; unten Platz für den Home-Balken */
+.panel.wsheet{overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.wstick{position:sticky;top:-10px;z-index:3;display:flex;flex-direction:column;gap:10px;margin:-10px -20px 0;padding:10px 20px 10px;background:var(--bg)}
+.wstick .wchips{margin-bottom:0}
+.wgrid .wit.wnew{outline:2px solid var(--ink);outline-offset:2px;transition:outline-color .6s}
+.wtdel{align-self:center;margin-top:2px}
+/* „Anprobe kommt bald“ als ruhige Zeile unter „Dein Outfit“ */
+.wotc{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.wotc b{flex:none}
+.wout #wNote{position:static;transform:none;z-index:auto;max-width:none;margin:0;padding:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;color:var(--muted);font-size:.74rem;font-weight:500;text-align:start;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Handy: Blatt etwas höher, damit mehr Teile auf einmal sichtbar sind (iPad/Computer = Dialog, bleibt) */
+@media (max-width:767px),(max-height:559px){.panel.wsheet{max-height:72%}}

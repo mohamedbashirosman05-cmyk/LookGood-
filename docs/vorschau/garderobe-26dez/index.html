@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOOK GOOD – Garderobe aufräumen</title>
+<meta name="claude:search" content="Vorschau für die App LOOK GOOD: fünf Änderungen in der Garderobe, jeweils mit einem Bild von vorher und einem Vorschlag. Es geht um ein aufgeräumtes Menü „Mehr“, weniger Knöpfe auf der Figur, eigene Kleidungsarten in der richtigen Kategorie, neue Teile, die sofort sichtbar sind, und ruhiges Scrollen der Liste.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F1FA,#0E0B14);--ink:light-dark(#241A38,#F3EEFA);--muted:light-dark(#625979,#AFA4C6);--card:light-dark(#FFFFFF,#1B1625);--line:light-dark(#DDD6EC,#2E2640);--acc:#E0275F;--ok:light-dark(#1F6B4A,#7FD3A8);--okbg:light-dark(#E4F3EB,#16271F);--du:light-dark(#8A4B00,#F5C88A);--dubg:light-dark(#FBEEDC,#2E2212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.hero{background:var(--ink);color:var(--bg);padding:44px 0 36px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+.hero p{max-width:68ch;margin:0 0 10px;opacity:.9}
+.nav{display:flex;gap:8px;margin:20px 0 0;overflow-x:auto;padding-bottom:4px}
+.nav a{flex:none;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:14px}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:46px 0 6px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.pt header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nr{min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--bg);display:grid;place-items:center;font-weight:700;flex:none;font-size:14px}
+.pt h3{margin:0;font-size:18px;flex:1;line-height:1.25}
+.st{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.du{background:var(--dubg);color:var(--du)}
+.pt p{margin:10px 0}.pt ul{margin:8px 0;padding-inline-start:20px}.pt li{margin:3px 0}
+.mut{color:var(--muted);font-size:15px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.pair.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0}figcaption{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
+figcaption.n{color:var(--acc)}
+.pair img,.one img,video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:var(--bg)}
+.one{margin-top:12px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:16px}
+.big h3{margin:0 0 8px;font-size:22px;line-height:1.2}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.cost{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.cost div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+.cost b{text-align:end;flex:none;max-width:42%}
+.q{counter-reset:q;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.q li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 56px;position:relative}
+.q li::before{counter-increment:q;content:counter(q);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.q b{display:block}
+.op{background:var(--okbg);border-radius:16px;padding:14px 16px;margin:12px 0}
+.op.w{background:var(--dubg)}
+footer{color:var(--muted);font-size:14px;padding:40px 0 60px}
+@media(max-width:520px){.pair.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pair.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hon{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:16px}
+.hon h3{margin:0 0 6px;font-size:18px}.hon ul{margin:6px 0;padding-inline-start:20px}.hon li{margin:4px 0}
+.ask{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 22px;margin:22px 0 0}
+.ask h3{margin:0 0 6px;font-size:22px}.ask p{margin:6px 0}
+</style></head><body>
+<div class="hero"><div class="wrap">
+<h1>Garderobe aufräumen – erst anschauen, dann bauen</h1>
+<p>Das sind genau deine zwei Punkte: „Mehr“ und die Figur aufräumen, und neue Teile sollen in ihrer Kategorie landen und die Liste soll sauber scrollen. Sonst habe ich nichts angefasst.</p>
+<p>Links siehst du die App heute, rechts meinen Vorschlag. Der Vorschlag läuft schon in einer Test-Kopie, <b>in deiner App auf Render ist noch nichts geändert</b>.</p>
+<nav class="nav"><a href="#p1">1 Mehr</a><a href="#p2">2 Figur</a><a href="#p3">3 Eigene Art</a><a href="#p4">4 Neues Teil</a><a href="#p5">5 Scrollen</a><a href="#frage">Frage</a></nav>
+</div></div>
+<main class="wrap">
+<h2>Woran es lag</h2>
+<p class="lead">Eine Art, die man selbst hinzugefügt hat, war in der App eine eigene Kategorie, und alle eigenen Kategorien hingen unter „Mehr“. Darum landeten neue Teile dort. Nach dem Speichern blieb die Liste außerdem auf der vorher gewählten Art stehen, deshalb sah man das neue Teil nicht.</p>
+<div class="grid" style="margin-top:18px">
+<article class="pt" id="p1"><header><span class="nr">1</span><h3>„Mehr“ aufgeräumt</h3><span class="st ok">getestet</span></header><p>Vorher lagen in „Mehr“ die Kacheln <b>Abaya</b>, <b>Unterwäsche</b>, „Art hinzufügen“ und <b>„Charakter wechseln“</b>.</p><p>Jetzt hat „Mehr“ nur noch eine Aufgabe: eine Kleidungsart hinzufügen, die fehlt. Oben ist ein Suchfeld, darunter zwei Beispiele und ein kurzer Satz. Unterwäsche und „Charakter wechseln“ sind dort weg.</p><p class="mut">Den Charakter wechselt man jetzt nur noch über den runden Personen-Knopf auf der Figur (drittes Bild). Das Fenster dafür ist dasselbe wie vorher.</p><div class="pair three"><figure><figcaption>Vorher</figcaption><img src="b/1v.jpg" alt="Vorher" loading="lazy"></figure><figure><figcaption class=n>Vorschlag</figcaption><img src="b/1n.jpg" alt="Vorschlag" loading="lazy"></figure><figure><figcaption class=n>Charakter: runder Knopf auf der Figur</figcaption><img src="b/1c.jpg" alt="Charakter: runder Knopf auf der Figur" loading="lazy"></figure></div></article>
+<article class="pt" id="p2"><header><span class="nr">2</span><h3>Figur: keine störenden Knöpfe mehr</h3><span class="st ok">getestet</span></header><p>Vorher lagen auf der Figur zwei Knöpfe übereinander (Person und Kamera mit Plus). Dazu stand ein Schild „Anprobe kommt bald“ auf den Füßen.</p><p>Jetzt bleibt nur der Personen-Knopf. Der Kamera-Knopf war doppelt, denn in jeder Kategorie gibt es schon „Weitere hinzufügen“ mit Kamera und Galerie. Der Hinweis „Anprobe kommt bald“ steht jetzt klein unter „Dein Outfit“, damit die Figur frei ist.</p><div class="pair"><figure><figcaption>Vorher</figcaption><img src="b/2v.jpg" alt="Vorher" loading="lazy"></figure><figure><figcaption class=n>Vorschlag</figcaption><img src="b/2n.jpg" alt="Vorschlag" loading="lazy"></figure></div></article>
+<article class="pt" id="p3"><header><span class="nr">3</span><h3>Eigene Art landet in der richtigen Kategorie</h3><span class="st ok">getestet</span></header><p>Vorher wurde eine hinzugefügte Art (zum Beispiel Abaya) eine eigene Kachel in „Mehr“. Ihre Teile lagen dann auch dort.</p><p>Jetzt erscheint sie als eigene Art in der passenden Kategorie. Abaya, Thobe und Kimono kommen unter <b>Kleider</b>, eine Mütze unter <b>Accessoires</b>. Neue Teile davon stehen dort, nicht in „Mehr“. Teile, die du schon hast, ziehen automatisch mit um, auch auf dem Server. Unten steht „Diese Art entfernen“, falls du die Art nicht mehr willst.</p><div class="pair"><figure><figcaption>Vorher (aus „Mehr“)</figcaption><img src="b/3v.jpg" alt="Vorher (aus „Mehr“)" loading="lazy"></figure><figure><figcaption class=n>Vorschlag (in „Kleider“)</figcaption><img src="b/3n.jpg" alt="Vorschlag (in „Kleider“)" loading="lazy"></figure></div></article>
+<article class="pt" id="p4"><header><span class="nr">4</span><h3>Neues Teil sofort sichtbar</h3><span class="st ok">getestet</span></header><p>Vorher: Du hattest „Hoodies“ offen und hast ein Hemd gespeichert. Die Liste blieb auf „Hoodies“, das neue Hemd war nicht zu sehen. Es sah aus, als wäre es verschwunden.</p><p>Jetzt springt die Liste auf die Art des neuen Teils (hier „Hemden“). Sie scrollt bis zu dem Teil und markiert es kurz mit einem Rahmen.</p><div class="pair"><figure><figcaption>Vorher</figcaption><img src="b/4v.jpg" alt="Vorher" loading="lazy"></figure><figure><figcaption class=n>Vorschlag</figcaption><img src="b/4n.jpg" alt="Vorschlag" loading="lazy"></figure></div></article>
+<article class="pt" id="p5"><header><span class="nr">5</span><h3>Liste sauber scrollen (kleines iPhone SE)</h3><span class="st ok">getestet</span></header><p>Vorher scrollten Überschrift und Arten mit weg, und man wusste nicht mehr, wo man ist. Das Fenster war auch recht niedrig.</p><p>Jetzt bleiben „Tops“, „Bearbeiten“, × und die Arten oben stehen. Nur die Teile scrollen. Das Fenster ist auf dem Handy etwas höher (72 % statt 64 % des Bildschirms). Unten ist Platz für den Home-Balken vom iPhone, und die letzte Reihe und der Knopf werden nicht abgeschnitten. Das Wischen im Fenster bewegt die Seite dahinter nicht mit.</p><div class="pair"><figure><figcaption>Vorher (in der Mitte gescrollt)</figcaption><img src="b/5v.jpg" alt="Vorher (in der Mitte gescrollt)" loading="lazy"></figure><figure><figcaption class=n>Vorschlag (in der Mitte gescrollt)</figcaption><img src="b/5n.jpg" alt="Vorschlag (in der Mitte gescrollt)" loading="lazy"></figure></div></article>
+</div>
+<div class="hon"><h3>Ehrlich dazu</h3><ul>
+<li>Unterwäsche, die schon gespeichert ist, wird <b>nicht gelöscht</b>. Sie wird nur nicht mehr gezeigt und nicht mehr angezogen. Badesachen (Bikini, Badehose, Badeanzug, Sport-BH) findet die Suche auch nicht mehr, weil sie zur Unterwäsche gehörten.</li>
+<li>Die Anprobe auf der Figur braucht weiterhin Google-Guthaben. Daran ändert dieser Schritt nichts.</li>
+<li>Getestet habe ich im Browser auf iPhone-Größe, auf dem kleinen iPhone SE, auf dem iPad, auf Arabisch (von rechts nach links) und auf Englisch im Dunkel-Modus. Es gab keine Fehler. Der Login-Test ist auch grün. Auf einem echten iPhone habe ich es nicht getestet.</li>
+</ul></div>
+<div class="ask" id="frage"><h3>Soll ich es so ändern?</h3>
+<p>Wenn du „ja“ sagst, baue ich genau diese 5 Punkte in die App, und Render aktualisiert sich von selbst. Wenn etwas anders sein soll, schreib mir die Nummer und was dich stört.</p></div>
+</main>
+<footer class="wrap">LOOK GOOD · Vorschau vom 26.12.2026 · Bilder aus einer Test-Kopie der App</footer>
+</body></html>

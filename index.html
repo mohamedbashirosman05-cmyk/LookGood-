@@ -1622,6 +1622,19 @@ video.mirror{transform:scaleX(-1)}
 [dir=rtl] .vadd{right:auto;left:112px}
 .vadd svg{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
 
+/* 26.12.: Garderobe-Blatt – Kopf und Arten bleiben oben stehen, nur die Teile scrollen; unten Platz für den Home-Balken */
+.panel.wsheet{overscroll-behavior:contain;padding-bottom:calc(18px + env(safe-area-inset-bottom,0px))}
+.wstick{position:sticky;top:-10px;z-index:3;display:flex;flex-direction:column;gap:10px;margin:-10px -20px 0;padding:10px 20px 10px;background:var(--bg)}
+.wstick .wchips{margin-bottom:0}
+.wgrid .wit.wnew{outline:2px solid var(--ink);outline-offset:2px;transition:outline-color .6s}
+.wtdel{align-self:center;margin-top:2px}
+/* „Anprobe kommt bald“ als ruhige Zeile unter „Dein Outfit“ */
+.wotc{flex:1;min-width:0;display:flex;flex-direction:column;gap:1px}
+.wotc b{flex:none}
+.wout #wNote{position:static;transform:none;z-index:auto;max-width:none;margin:0;padding:0;border-radius:0;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;color:var(--muted);font-size:.74rem;font-weight:500;text-align:start;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* Handy: Blatt etwas höher, damit mehr Teile auf einmal sichtbar sind (iPad/Computer = Dialog, bleibt) */
+@media (max-width:767px),(max-height:559px){.panel.wsheet{max-height:72%}}
+
 </style>
 </head>
 <body>
@@ -2927,6 +2940,7 @@ D["Füge eine Art hinzu, die bei den Kategorien fehlt – zum Beispiel Abaya ode
 D["Lass deine Freunde diesen Code mit der Handy-Kamera scannen."]="Let your friends scan this code with their phone camera.|Laisse tes amis scanner ce code avec l'appareil photo de leur téléphone.|Deja que tus amigos escaneen este código con la cámara del móvil.|Deixa os teus amigos ler este código com a câmara do telemóvel.|دع أصدقاءك يمسحون هذا الرمز بكاميرا الهاتف.|अपने दोस्तों से यह कोड फ़ोन कैमरे से स्कैन करवाएँ।|让朋友用手机相机扫描这个二维码。";
 D["Dein QR-Code"]="Your QR code|Ton code QR|Tu código QR|O teu código QR|رمز QR الخاص بك|आपका QR कोड|你的二维码";
 D["QR-Code groß anzeigen"]="Show QR code larger|Afficher le code QR en grand|Mostrar el código QR en grande|Mostrar o código QR em grande|عرض رمز QR بحجم كبير|QR कोड बड़ा दिखाएँ|放大显示二维码";
+D["Tippe den Namen ein – die Art erscheint dann in der passenden Kategorie."]="Type the name – the type then appears in the matching category.|Tape le nom – le type apparaît ensuite dans la bonne catégorie.|Escribe el nombre: el tipo aparecerá en la categoría correspondiente.|Escreve o nome – o tipo aparece depois na categoria certa.|اكتب الاسم – سيظهر النوع بعدها في الفئة المناسبة.|नाम लिखें – फिर यह प्रकार सही श्रेणी में दिखेगा।|输入名称，该类型会出现在对应的分类中。";
 D["Wie das Handy"]="Same as device|Comme l'appareil|Como el dispositivo|Como o dispositivo|مثل الجهاز|डिवाइस जैसा|跟随设备";
 D["Schwarz-Weiß"]="Black & white|Noir et blanc|Blanco y negro|Preto e branco|أبيض وأسود|ब्लैक एंड व्हाइट|黑白";
 D["Farbig"]="Colour|Couleur|Color|Cor|ملوّن|रंगीन|彩色";
@@ -4329,7 +4343,7 @@ function shrinkTo(src,px,cb){var im=new Image();im.onload=function(){var s=Math.
 function addItem(k,sub){var c=CATS.filter(function(q){return q.k===k})[0];
   pickPhoto(tr(c.n)+": "+tr("Teil hinzufügen"),"Fotografiere das Teil von vorne. Die KI stellt es frei und erkennt, was es ist.",function(f){
     loadImg(f).then(function(im){var r=cutout(im);r.big=bigJpg(im);itemForm(k,r,sub||null)}).catch(function(){say("Das Foto konnte nicht geöffnet werden.")})})}
-function itemForm(k,r,sub){var st={k:k,sub:sub,img:r.img,clean:false,busy:false,touched:false};panel.textContent="";
+function itemForm(k,r,sub){var st={k:k,sub:sub,img:r.img,clean:false,busy:false,touched:!!(sub&&wtAll().some(function(t){return t.k===k&&t.n===sub}))};panel.textContent="";
   var h=el("div","wsh-h");h.appendChild(el("h3","","Neues Teil"));var x=el("button","wclose");x.type="button";x.innerHTML=wico("x");x.onclick=function(){TRY.auto=false;catSheet(st.k,true)};h.appendChild(x);panel.appendChild(h);
   var pv=el("div","wprev"),im=document.createElement("img");im.src=r.img;im.alt="";pv.appendChild(im);pv.appendChild(el("div","wpvshim"));panel.appendChild(pv);
   var ai=el("p","fine wai","");panel.appendChild(ai);
@@ -4342,8 +4356,8 @@ function itemForm(k,r,sub){var st={k:k,sub:sub,img:r.img,clean:false,busy:false,
   function setBusy(b){st.busy=b;pv.classList.toggle("busy",b);sv.disabled=b;sv.textContent=tr(b?"Wird freigestellt …":"Speichern")}
   sv.onclick=function(){if(st.busy)return;var c=cat(),fin=function(img){
       var it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),cat:st.k,sub:st.sub,name:"",no:nextNo(st.sub),color:r.color,color2:r.color2,img:img,clean:st.clean,at:Date.now()};
-      idbDo("readwrite",function(s){return s.put(it)}).then(function(ok){if(!ok)say("Auf diesem Gerät kann gerade nichts dauerhaft gespeichert werden.")});
-      WD.items.push(it);WD.fit[slotOf(it)]=it.id;saveFit();wsub="Alle";
+      wtTag(it);idbDo("readwrite",function(s){return s.put(it)}).then(function(ok){if(!ok)say("Auf diesem Gerät kann gerade nichts dauerhaft gespeichert werden.")});
+      WD.items.push(it);WD.fit[slotOf(it)]=it.id;saveFit();wsub=it.sub;WSUB[it.cat]=it.sub;WNEW=it.id;
       if(TRY.auto){TRY.auto=false;closeSheet();if(cur!=="wardrobe")showTab("wardrobe");tGet(tryKey()).then(function(x){if(!x&&tryReady())tryOn();else if(!x)tryNote()})}else{catSheet(st.k,true);say(tr("Gespeichert und angezogen")+" · "+itLabel(it))}};
     if(st.clean)shrinkTo(st.img,640,function(d){fin(d||st.img)});else fin(st.img)};
   panel.appendChild(sv);var cn=el("button","link","Abbrechen");cn.type="button";cn.onclick=function(){TRY.auto=false;catSheet(st.k,true)};panel.appendChild(cn);wSheet();
@@ -4400,7 +4414,7 @@ function wdPhoto(){var st=$("wStage");if(!st)return null;var box=$("wPh");if(box
   var sh=el("div","wshadow");sh.id="wShadow";st.insertBefore(sh,box);
   var cv=document.createElement("canvas");cv.className="wgl";cv.id="wGl";st.insertBefore(cv,box.nextSibling);
   var sp=document.createElement("canvas");sp.className="wspin";sp.id="wSpin";st.insertBefore(sp,cv.nextSibling);
-  var tl=el("div","wtools");tl.appendChild(wIco(wico("user"),"Charakter wechseln","wpchar",function(){chrSheet(false)}));tl.appendChild(wIco(ADD,"Teil fotografieren und anprobieren","wpchar",quickTry));st.appendChild(tl);
+  var tl=el("div","wtools");tl.appendChild(wIco(wico("user"),"Charakter wechseln","wpchar",function(){chrSheet(false)}));st.appendChild(tl);
   var go=el("button","wptry hidden");go.id="wTry";go.type="button";go.onclick=tryOn;st.appendChild(go);
   var hint=el("div","wphint hidden");hint.id="wHint";hint.innerHTML=HAND;hint.appendChild(el("span","","Mit dem Finger drehen"));st.appendChild(hint);
   var bz=el("div","wpbusy hidden");bz.id="wBusy";bz.setAttribute("role","status");bz.appendChild(el("span","spin"));var bt=el("span","");bt.id="wBusyT";bz.appendChild(bt);st.appendChild(bz);
@@ -6363,7 +6377,7 @@ function moFacts(){var q=moQ;
   +q("Chats")+" ("+q("Lesebestätigungen")+", off means off in both directions; "+q("Sende-Ton")+"; "+q("Verlauf mit Mo")+": save or delete the chats with you), "
   +q("Mitteilungen")+", "+q("Darstellung")+" (colours "+q("Farbig")+" or "+q("Schwarz-Weiß")+", mode "+q("Hell")+", "+q("Dunkel")+" or "+q("Wie das Handy")+"), "+q("Sprache")+" (8 languages), "+q("Hilfe")+" (ask Mo, "+q("Problem melden")+"), "+q("Rechtliches")+" (privacy policy, terms, imprint) and "+q("Abmelden")+". "
   +"Sign-in: phone number with an SMS code (valid 2 minutes, then a new code can be sent), Google or Apple. One phone number = one account; signing in again brings back everything (cities, character, wardrobe, friends, chats). The app stays signed in until the person taps "+q("Abmelden")+". Lost access to everything: on the sign-in screen "+q("Kein Zugriff mehr auf dein Konto?")+" sends a recovery request to the team. "
-  +"Wardrobe: the person picks one of 12 characters (later: "+q("Mehr")+", then "+q("Charakter wechseln")+"). Buttons on the left: "+[q("Tops"),q("Hosen & Röcke"),q("Kleider"),q("Jacken"),q("Schuhe"),q("Taschen")].join(", ")+"; on the right: "+[q("Accessoires"),q("Schmuck"),q("Uhren"),q("Brillen"),q("Socken"),q("Mehr")].join(", ")+". "+q("Mehr")+" holds the person's own clothing types: tap "+q("Art hinzufügen")+" and type the real name (e.g. abaya, thobe, kimono, macawiis; underwear is found the same way); "+q("Bearbeiten")+" in "+q("Mehr")+" removes an own type again. Inside a category the sheet opens on the first type that has pieces (e.g. T-Shirts), the chips at the top switch the type. Tap a category, then + to photograph a piece from the front on a calm background; the app cuts it out and recognises it. Tapping a piece puts it on the character right away with an AI try-on; if the try-on is not available at the moment, the outfit is still saved. A dress replaces top and trousers. "
+  +"Wardrobe: the person picks one of 12 characters (later: the round person button on the character = "+q("Charakter wechseln")+"). Buttons on the left: "+[q("Tops"),q("Hosen & Röcke"),q("Kleider"),q("Jacken"),q("Schuhe"),q("Taschen")].join(", ")+"; on the right: "+[q("Accessoires"),q("Schmuck"),q("Uhren"),q("Brillen"),q("Socken"),q("Mehr")].join(", ")+". "+q("Mehr")+" is only for adding a clothing type that is missing: type the real name (e.g. abaya, thobe, kimono, macawiis); the type then appears as its own chip in the matching category (e.g. abaya, thobe and kimono under "+q("Kleider")+") and new pieces of it are listed there, not in "+q("Mehr")+"; "+q("Diese Art entfernen")+" at the bottom of that type removes it again. There is no underwear category. Inside a category the sheet opens on the first type that has pieces (e.g. T-Shirts), the chips at the top switch the type. Tap a category, then + to photograph a piece from the front on a calm background; the app cuts it out and recognises it. Tapping a piece puts it on the character right away with an AI try-on; if the try-on is not available at the moment, the outfit is still saved. A dress replaces top and trousers. "
   +"Friends and chats: the person+ icon in "+q("Chats")+" = "+q("Freunde hinzufügen")+": search by @username or name at the top; below it the own QR code (tap it to show it big for scanning), "+q("Link teilen")+" and "+q("Kopieren")+" for the invite link; the bell shows friend requests. Adults can also write to adults who are not their friends: these chats stay under "+q("Anfragen")+" at the top of the chat list until both are friends, and until the first reply only text works. People under 18 can only chat with friends. Ticks in a chat: one grey tick = sent, two grey = delivered, two in colour = read. In a chat: + for a photo from the gallery or camera, tap the microphone once for a voice message, long press a message to reply, react, copy or delete it for everyone, swipe it to the right to reply. Tapping the name at the top opens "+q("Kontaktinfo")+" (photos and videos, voice messages, links, "+q("Im Chat suchen")+", mute, block, report). Profiles of people who are not friends are private: only photo, first name, @username, style and mutual friends. "
   +"Stories: in "+q("Chats")+" tap "+q("Deine Story")+", take a photo or video, then choose who may see it: "+q("Öffentlich")+", "+q("Freunde")+", "+q("Enge Freunde")+" or "+q("Nur ich")+" (under 18 never public). Stories disappear after 24 hours. In the story row a coloured ring (one piece per story) means a new story, grey means already seen, and the circle shows a small picture of the newest story. The small + on the own circle (or the + at the top while watching the own story) adds another story; single stories are deleted with ⋯ then "+q("Story löschen")+". A photo or video can also go straight to friends with "+q("Senden an")+". "
   +"Chats with you: the pen icon at the top starts a new chat, the list icon shows all earlier chats (rename, delete, search). "
@@ -6547,6 +6561,103 @@ soPlayer=(function(o){return function(items,a,b){var r=o.apply(this,arguments);
 
 /* ---------- Hinweis „Angezogen · …“ ohne interne Nummer (#1) ---------- */
 itLabel=function(it){return it.name||tr(it.sub)};
+
+/* ===== 26.12.2026: Garderobe aufgeräumt (Owner) =====
+   - „Mehr“ = nur noch Kleidungsart hinzufügen: kein „Charakter wechseln“ (der Knopf sitzt auf der Figur), keine Unterwäsche/Badesachen
+   - eine hinzugefügte Art (z. B. Abaya) erscheint als eigene Art in der passenden Kategorie (Abaya bei Kleider, Kimono bei Jacken …), nicht mehr in „Mehr“
+   - ein neues Teil öffnet sofort seine Art und ist sichtbar (kurz markiert)
+   - Liste: Kopf und Arten bleiben oben stehen, nur die Teile scrollen; unten Platz für den Home-Balken
+   - Kamera-Knopf auf der Figur weg (Hinzufügen geht in jeder Kategorie), „Anprobe kommt bald“ steht unter „Dein Outfit“ statt auf den Füßen */
+
+/* ---------- Arten wohnen in ihrer Kategorie ---------- */
+var CATS0={};CATS.forEach(function(c){if(c.k.indexOf("x:")!==0)CATS0[c.k]=c.s.slice()});
+var WHOME={tops:1,bottoms:1,dresses:1,outer:1,shoes:1,acc:1,socks:1,jewelry:1,bags:1,watch:1,glasses:1};
+var WNEW=null;
+function wtHome(w){if(!w)return null;if(WHOMEX[w.id])return WHOMEX[w.id];var b=w.head?"acc":w.base;return WHOME[b]?b:null}
+/* Abaya wird über der Kleidung getragen (Anprobe: darüber), man sucht sie aber bei Kleider */
+var WHOMEX={abaya:"dresses"};
+/* alle hinzugefügten Arten mit ihrer Kategorie (Unterwäsche/Badesachen gibt es nicht mehr) */
+function wtAll(){var o=[];wtList().forEach(function(x){var w=wtOf("x:"+x.id),k=wtHome(w);if(w&&k)o.push({id:x.id,w:w,k:k,n:w.n})});return o}
+wtReg=function(){CATS=CATS.filter(function(c){return c.k.indexOf("x:")!==0});
+  CATS.forEach(function(c){if(CATS0[c.k])c.s=CATS0[c.k].slice()});
+  wtAll().forEach(function(t){var c=CATS.filter(function(q){return q.k===t.k})[0];if(c&&c.s.indexOf(t.n)<0)c.s.push(t.n)})};
+wtReg();
+/* ein neues Teil in einer hinzugefügten Art merkt sich die Art (für Anprobe und Entfernen) */
+function wtTag(it){if(!it||it.wt)return;var t=wtAll().filter(function(t){return t.k===it.cat&&t.n===it.sub})[0];if(t)it.wt=t.id}
+function wtOfItem(it){return it&&it.wt?wtOf("x:"+it.wt):wtOf(it&&it.cat)}
+slotOf=(function(o){return function(it){var w=it&&it.wt?wtOf("x:"+it.wt):null;
+  if(w){if(w.head||w.ic==="headscarf"||w.ic==="hat"||w.ic==="cap")return"acc:head";
+    return{tops:"tops",bottoms:"bottoms",dresses:"dresses",outer:"outer",shoes:"shoes",socks:"socks",bags:"bags",glasses:"glasses",watch:"watch"}[w.base]||(w.base+":"+w.id)}
+  return o(it)}})(slotOf);
+catBase=(function(o){return function(it){var w=it&&it.wt?wtOf("x:"+it.wt):null;return w?w.base:o(it)}})(catBase);
+tryBody=function(){return{char:chrId(),items:tryItems().map(function(it){var x=wtOfItem(it);return{id:it.id,cat:catBase(it),sub:x?"":it.sub,kind:x?x.kind:"",name:it.name||"",img:it.img}})}};
+
+/* alte Teile aus „Mehr“ (Kategorie x:…) einmalig in ihre Kategorie umziehen; Unterwäsche zählt nicht mehr zum Outfit */
+var WMIG=false;
+function wtMigrate(){if(WMIG||!WD||!WD.items)return;WMIG=true;try{var ch=[];
+  WD.items.forEach(function(it){if(typeof it.cat!=="string"||it.cat.indexOf("x:")!==0)return;var w=wtOf(it.cat),k=wtHome(w);if(!k)return;
+    it.wt=it.cat.slice(2);it.cat=k;it.sub=w.n;ch.push(it)});
+  ch.forEach(function(it){idbDo("readwrite",function(s){return s.put(it)})});
+  var off=false;Object.keys(WD.fit).forEach(function(s){var it=byId(WD.fit[s]);if(it&&catBase(it)==="under"){delete WD.fit[s];off=true}});
+  if(off)saveFit()}finally{WMIG=false}}
+wdOutfit=(function(o){return function(){wtMigrate();o();wNoteMove()}})(wdOutfit);
+
+/* ---------- Kategorie-Blatt: Kopf bleibt stehen, neues Teil sichtbar, hinzugefügte Art entfernen ---------- */
+catSheet=(function(o){return function(k,keep){wtMigrate();o(k,keep);
+  var h=panel.querySelector(".wsh-h"),ch=panel.querySelector(".wchips");
+  if(h&&h.parentNode===panel){var st=panel.scrollTop,cx=ch?ch.scrollLeft:0,s=el("div","wstick");panel.insertBefore(s,h);s.appendChild(h);
+    if(ch&&ch.parentNode===panel){s.appendChild(ch);ch.scrollLeft=cx}panel.scrollTop=st}
+  /* gewählte Art immer sichtbar in der Reihe */
+  var on=panel.querySelector('.wchips button[aria-pressed="true"]');if(on){try{on.scrollIntoView({block:"nearest",inline:"nearest"})}catch(e){}}
+  var t=wtAll().filter(function(t){return t.k===k&&t.n===wsub})[0];
+  if(t){var del=el("button","link danger wtdel","Diese Art entfernen");del.type="button";del.onclick=function(){wtRemove2(t)};panel.appendChild(del)}
+  if(WNEW){var id=WNEW;WNEW=null;var list=WD.items.filter(function(i){return i.cat===k&&i.sub===wsub}),ix=-1;
+    list.forEach(function(i,n){if(i.id===id)ix=n});var tile=ix>=0?panel.querySelectorAll(".wgrid .wit")[ix]:null;
+    if(tile){tile.classList.add("wnew");setTimeout(function(){try{tile.scrollIntoView({block:"nearest",behavior:"smooth"})}catch(e){tile.scrollIntoView(false)}},80);
+      setTimeout(function(){tile.classList.remove("wnew")},2200)}}}})(catSheet);
+function wtRemove2(t){var its=WD.items.filter(function(i){return i.wt===t.id});
+  lgSure(tr("„#“ entfernen?").replace("#",t.w.own?t.n:tr(t.n)),its.length?tr("Die Teile darin werden auch gelöscht."):"","Entfernen",function(){
+    its.forEach(function(it){idbDo("readwrite",function(s){return s.delete(it.id)});Object.keys(WD.fit).forEach(function(s){if(WD.fit[s]===it.id)delete WD.fit[s]})});
+    WD.items=WD.items.filter(function(i){return i.wt!==t.id});prof.wtypes=wtList().filter(function(x){return x.id!==t.id});saveProf();wtReg();saveFit();
+    delete WSUB[t.k];wcat="";catSheet(t.k)})}
+
+/* ---------- Art hinzufügen: landet in ihrer Kategorie ---------- */
+wtAdd=function(x){if(!wtList().some(function(y){return y.id===x.id})){prof.wtypes=wtList().concat([x]);saveProf();wtReg()}
+  var w=wtOf("x:"+x.id),k=wtHome(w);WD.edit=false;if(!k){wdMore();return}
+  wsub=w.n;WSUB[k]=w.n;wcat="";catSheet(k,true)};
+
+/* ---------- Mehr = Kleidungsart suchen (Beispiele, sonst nichts) ---------- */
+wdMore=function(){WMEDIT=false;wtSearch("")};
+wtSearch=function(q){WMEDIT=false;panel.textContent="";
+  var s0=el("div","wstick"),h=el("div","wsh-h"),ic=el("span","wh");ic.innerHTML=wico("more");h.appendChild(ic);h.appendChild(el("h3","","Mehr"));
+  var x=el("button","wclose");x.type="button";x.innerHTML=wico("x");x.setAttribute("aria-label",tr("Schließen"));x.onclick=closeSheet;h.appendChild(x);s0.appendChild(h);
+  var sb=el("label","ssearch wtq");sb.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';var inp=document.createElement("input");inp.type="search";inp.autocomplete="off";
+  inp.placeholder=tr("Kleidungsart suchen");inp.setAttribute("aria-label",tr("Kleidungsart suchen"));inp.value=q||"";sb.appendChild(inp);s0.appendChild(sb);panel.appendChild(s0);
+  var list=el("div","wtres");list.setAttribute("role","list");panel.appendChild(list);
+  var built=[];CATS.forEach(function(c){if(c.wt||c.k==="under")return;(CATS0[c.k]||c.s).forEach(function(s){built.push({k:c.k,s:s,cn:c.n})});if(c.s.indexOf(c.n)<0)built.push({k:c.k,s:c.n,cn:c.n})});
+  function has(id){return wtList().some(function(x){return x.id===id})}
+  function row(icon,name,sub,right,fn){var b=el("button","wtr");b.type="button";b.setAttribute("role","listitem");var i=el("span","wh");i.innerHTML=icon;b.appendChild(i);
+    var t=el("span","wtt");var n=el("b");n.textContent=name;t.appendChild(n);if(sub){var s=el("small");s.textContent=sub;t.appendChild(s)}b.appendChild(t);
+    if(right){var r=el("span","wtrr"+(right.on?" on":""));r.textContent=right.t;b.appendChild(r)}b.onclick=fn;list.appendChild(b)}
+  function where(t){var k=wtHome({id:t[0],base:t[1],head:false});var c=CATS.filter(function(q){return q.k===k})[0];return c?tr("In „#“").replace("#",tr(c.n)):""}
+  function paint(){var v=wtNorm(inp.value);list.textContent="";
+    if(!v){list.appendChild(el("small","wlab","Beispiele"));["abaya","thobe"].forEach(function(id){var t=WTI[id];if(!t)return;var on=has(id);
+        row(wico(t[2]),tr(t[3]),where(t),{t:tr(on?"Hinzugefügt":"Hinzufügen"),on:on},function(){wtAdd({id:id})})});
+      list.appendChild(el("p","fine wthint","Tippe den Namen ein – die Art erscheint dann in der passenden Kategorie."));return}
+    var ws=WTYPES.filter(function(t){return WHOME[t[1]]&&(t[5].indexOf(v)>=0||wtNorm(tr(t[3])).indexOf(v)>=0)}).map(function(t){return{t:t,nm:tr(t[3])}});
+    ws.sort(function(a,b){var as=wtNorm(a.nm).indexOf(v)===0?0:1,bs=wtNorm(b.nm).indexOf(v)===0?0:1;if(as!==bs)return as-bs;return a.nm.localeCompare(b.nm,LC[li()])});
+    built.filter(function(b){return wtNorm(tr(b.s)).indexOf(v)>=0||wtNorm(b.s).indexOf(v)>=0}).slice(0,6).forEach(function(b){
+      row(wico(b.k),tr(b.s),tr("In „#“").replace("#",tr(b.cn)),{t:tr("Öffnen")},function(){wsub=b.s===b.cn&&CATS0[b.k]&&CATS0[b.k].indexOf(b.s)<0?(CATS0[b.k][0]||b.s):b.s;WSUB[b.k]=wsub;wcat="";catSheet(b.k,true)})});
+    ws.slice(0,12).forEach(function(o){var t=o.t,on=has(t[0]);row(wico(t[2]),o.nm,where(t),{t:tr(on?"Hinzugefügt":"Hinzufügen"),on:on},function(){wtAdd({id:t[0]})})});
+    if(!ws.length){var e=el("div","wnone small");e.appendChild(el("p","",tr("Nichts gefunden.")));var b=el("button","btn");b.type="button";b.textContent=tr("„#“ als eigene Art anlegen").replace("#",inp.value.trim().slice(0,30));
+      b.onclick=function(){wtOwn(inp.value.trim().slice(0,30))};e.appendChild(b);list.appendChild(e)}}
+  inp.oninput=paint;paint();wSheet()};
+
+/* ---------- „Anprobe kommt bald“ unter „Dein Outfit“ statt auf der Figur ---------- */
+function wNoteMove(){var n=$("wNote"),ot=$("wOT");if(!n||!ot)return;var c=ot.parentNode;
+  if(!c.classList.contains("wotc")){var d=el("div","wotc");c.insertBefore(d,ot);d.appendChild(ot);c=d}
+  if(n.parentNode!==c)c.appendChild(n)}
+mainBtn=(function(o){return function(a){o(a);wNoteMove()}})(mainBtn);
 
 
 applyLang();
