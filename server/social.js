@@ -328,16 +328,16 @@ function makeRoute(q, send, limited) {
       const raw = clip(qs.get("q") || "", 40).trim().toLowerCase(), at = raw.startsWith("@");
       const t = raw.replace(/^@/, "").replace(/[\\%_]/g, c => "\\" + c);
       if (t.length < 2) { send(res, 200, { users: [] }); return true; }
-      // Reihenfolge: genauer Benutzername → Benutzername beginnt so → gemeinsame Freunde → Name beginnt so → Rest
+      // nur nach dem @Benutzernamen (Namen werden in der Suche nicht gezeigt) – Reihenfolge: genauer Benutzername → beginnt so → gemeinsame Freunde → Rest
       const rows = (await q(`with mine as (select case when lo = $1 then hi else lo end as id from friendships where (lo = $1 or hi = $1) and status = 'accepted')
         select ${USERCOLS},
           (select count(*) from friendships f where f.status = 'accepted' and ((f.lo = u.id and f.hi in (select id from mine)) or (f.hi = u.id and f.lo in (select id from mine))))::int as mutual
         from users u where u.id <> $1 and u.findable
-          and (lower(coalesce(u.username,'')) like $3 or (not $5 and (lower(coalesce(u.first,'') || ' ' || coalesce(u.last,'')) like $2 or lower(coalesce(u.nick,'')) like $2 or lower(coalesce(u.last,'') || ' ' || coalesce(u.first,'')) like $2)))
+          and lower(coalesce(u.username,'')) like (case when $5 then $3 else $2 end)
           and not exists(select 1 from blocks k where (k.blocker = $1 and k.blocked = u.id) or (k.blocker = u.id and k.blocked = $1))
         order by (lower(coalesce(u.username,'')) = $4) desc, (lower(coalesce(u.username,'')) like $3) desc, mutual desc,
-          (lower(coalesce(u.nick,'')) like $6 or lower(coalesce(u.first,'')) like $6) desc, u.first limit 25`,
-        [me.uid, "%" + t + "%", t + "%", t, at, t + "%"])).rows;
+          length(coalesce(u.username,'')), lower(coalesce(u.username,'')) limit 25`,
+        [me.uid, "%" + t + "%", t + "%", t, at])).rows;
       const out = [];
       for (const u of rows) out.push(Object.assign(pub(u), { rel: await relation(me.uid, u.id), mutual: u.mutual }));
       send(res, 200, { users: out }); return true;

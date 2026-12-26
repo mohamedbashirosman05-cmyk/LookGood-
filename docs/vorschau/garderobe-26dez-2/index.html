@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOOK GOOD – deine 7 Bilder</title>
+<meta name="claude:search" content="Vorschau für die App LOOK GOOD: Antworten auf sieben markierte Bilder des Besitzers. Suche nur nach Benutzernamen, Kleidungsarten nur mit Teilen, Teile löschen oder verschieben, Männer-Figur ohne Kleider, eigene Kleidungsarten als Knöpfe in scrollbaren Spalten, Bikini in der Suche, und eine ehrliche Erklärung zu Google- und Apple-Anmeldung.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F1FA,#0E0B14);--ink:light-dark(#241A38,#F3EEFA);--muted:light-dark(#625979,#AFA4C6);--card:light-dark(#FFFFFF,#1B1625);--line:light-dark(#DDD6EC,#2E2640);--acc:#E0275F;--ok:light-dark(#1F6B4A,#7FD3A8);--okbg:light-dark(#E4F3EB,#16271F);--du:light-dark(#8A4B00,#F5C88A);--dubg:light-dark(#FBEEDC,#2E2212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.hero{background:var(--ink);color:var(--bg);padding:44px 0 36px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+.hero p{max-width:68ch;margin:0 0 10px;opacity:.9}
+.nav{display:flex;gap:8px;margin:20px 0 0;overflow-x:auto;padding-bottom:4px}
+.nav a{flex:none;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:14px}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:46px 0 6px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.pt header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nr{min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--bg);display:grid;place-items:center;font-weight:700;flex:none;font-size:14px}
+.pt h3{margin:0;font-size:18px;flex:1;line-height:1.25}
+.st{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.du{background:var(--dubg);color:var(--du)}
+.pt p{margin:10px 0}.pt ul{margin:8px 0;padding-inline-start:20px}.pt li{margin:3px 0}
+.mut{color:var(--muted);font-size:15px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.pair.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0}figcaption{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
+figcaption.n{color:var(--acc)}
+.pair img,.one img,video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:var(--bg)}
+.one{margin-top:12px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:16px}
+.big h3{margin:0 0 8px;font-size:22px;line-height:1.2}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.cost{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.cost div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+.cost b{text-align:end;flex:none;max-width:42%}
+.q{counter-reset:q;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.q li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 56px;position:relative}
+.q li::before{counter-increment:q;content:counter(q);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.q b{display:block}
+.op{background:var(--okbg);border-radius:16px;padding:14px 16px;margin:12px 0}
+.op.w{background:var(--dubg)}
+footer{color:var(--muted);font-size:14px;padding:40px 0 60px}
+@media(max-width:520px){.pair.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pair.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hon{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:16px}
+.hon h3{margin:0 0 6px;font-size:18px}.hon ul{margin:6px 0;padding-inline-start:20px}.hon li{margin:4px 0}
+.ask{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 22px;margin:22px 0 0}
+.ask h3{margin:0 0 6px;font-size:22px}.ask p{margin:6px 0}
+.pair.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pair.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.wide{grid-column:1/-1}
+@media(max-width:700px){.pair.four,.pair.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--bg);color:var(--muted);margin-inline-end:6px}
+</style>
+</head><body>
+<section class="hero"><div class="wrap">
+<h1>Deine 7 Bilder – Vorher und Vorschlag</h1>
+<p>Ich habe jedes Bild gelesen und alles in einer <b>Test-Kopie</b> gebaut und getestet. Es ist <b>noch nicht live</b> auf Render.</p>
+<p>Links siehst du jeweils, wie es gerade auf Render ist, rechts meinen Vorschlag. Unten stehen 3 kurze Fragen und die Erklärung zu Google und Apple.</p>
+<nav class="nav"><a href="#p1">1 Suche</a><a href="#p2">2 Arten</a><a href="#p3">3 Bearbeiten</a><a href="#p4">4 Mann</a><a href="#p5">5 Spalten</a><a href="#p6">6 Bikini</a><a href="#p7">7 Mehr</a><a href="#login">Google / Apple</a><a href="#fragen">Fragen</a></nav>
+</div></section>
+<main class="wrap">
+<h2>Garderobe und Suche</h2><p class="lead">Bilder 1 bis 5. Alles gebaut, nichts davon ist live.</p>
+<div class="grid"><article class="pt" id="p1"><header><span class="nr">1</span><h3>Suche: nur @Benutzername</h3><span class="st ok">gebaut · getestet</span></header>
+<p class="mut"><span class="tag">Bild 1</span></p><ul><li>In jeder Liste bei „Freunde hinzufügen“ steht nur noch <b>@benutzername</b>, kein Vor- und kein Nachname. Das gilt für Treffer, gesendete Anfragen, „Leute, die du kennen könntest“ und Blockierte.</li>
+<li>Gesucht wird auch nur noch nach dem Benutzernamen. Wer einen Nachnamen eintippt (z. B. „Nour“), findet niemanden. So kann keiner Leute über ihren echten Namen finden.</li>
+<li>Das Suchfeld heißt jetzt „Benutzername suchen“.</li></ul><div class="pair"><figure><figcaption class="">Jetzt live</figcaption><img src="b/v_suche.jpg" alt="Jetzt live" loading="lazy"></figure><figure><figcaption class="n">Vorschlag</figcaption><img src="b/n_suche.jpg" alt="Vorschlag" loading="lazy"></figure></div></article><article class="pt" id="p2"><header><span class="nr">2</span><h3>Oben nur Arten, in denen schon Teile liegen</h3><span class="st ok">gebaut · getestet</span></header>
+<p class="mut"><span class="tag">Bild 2</span></p><ul><li>Bei dir steht in Tops oben nur noch <b>T-Shirts</b>. Hoodies, Pullover usw. sind weg, solange dort nichts liegt.</li>
+<li>Speicherst du einen Hoodie, erscheint „Hoodies“ oben von selbst.</li>
+<li>Beim Hinzufügen eines neuen Teils kannst du weiter jede Art wählen, sonst könntest du nie einen ersten Hoodie anlegen.</li></ul><div class="pair"><figure><figcaption class="">Jetzt live</figcaption><img src="b/v_tops.jpg" alt="Jetzt live" loading="lazy"></figure><figure><figcaption class="n">Vorschlag</figcaption><img src="b/n_tops.jpg" alt="Vorschlag" loading="lazy"></figure></div></article><article class="pt wide" id="p3"><header><span class="nr">3</span><h3>Bearbeiten = Teil löschen oder verschieben</h3><span class="st ok">gebaut · getestet</span></header>
+<p class="mut"><span class="tag">Bild 2</span></p><ul><li>„Bearbeiten“ zeigt auf jedem Teil drei Punkte. Tippst du ein Teil an, kommen zwei Knöpfe: <b>Verschieben</b> und <b>Löschen</b> (Löschen fragt noch einmal nach).</li>
+<li>Verschieben: erst den Knopf wählen (Tops, Hosen, Abaya …), dann die Art (z. B. Hoodies). Das Teil ist sofort dort und kurz umrandet. Trägst du es gerade, bleibt es an.</li>
+<li>So reparierst du ein Teil, das an der falschen Stelle gelandet ist.</li></ul><div class="pair three"><figure><figcaption class="">Jetzt live: nur ×</figcaption><img src="b/v_bearb.jpg" alt="Jetzt live: nur ×" loading="lazy"></figure><figure><figcaption class="n">Bearbeiten</figcaption><img src="b/n_bearb.jpg" alt="Bearbeiten" loading="lazy"></figure><figure><figcaption class="n">Teil antippen</figcaption><img src="b/n_teil.jpg" alt="Teil antippen" loading="lazy"></figure><figure><figcaption class="n">Wohin?</figcaption><img src="b/n_wohin.jpg" alt="Wohin?" loading="lazy"></figure><figure><figcaption class="n">Welche Art?</figcaption><img src="b/n_art.jpg" alt="Welche Art?" loading="lazy"></figure><figure><figcaption class="n">Verschoben</figcaption><img src="b/n_versch.jpg" alt="Verschoben" loading="lazy"></figure></div></article><article class="pt" id="p4"><header><span class="nr">4</span><h3>Mann: kein „Kleider“, „Hosen“ ohne Röcke</h3><span class="st ok">gebaut · getestet</span></header>
+<p class="mut"><span class="tag">Bild 3</span></p><ul><li>Bei einer Männer-Figur gibt es keinen Kleider-Knopf mehr, und „Hosen & Röcke“ heißt nur <b>„Hosen“</b>. Röcke tauchen auch beim Hinzufügen nicht auf.</li>
+<li>Bei einer Frauen-Figur bleibt alles wie bisher (Kleider, Hosen & Röcke).</li>
+<li>Wechselst du die Figur, ändern sich die Knöpfe sofort.</li>
+<li>Ausnahme: Hat jemand mit Männer-Figur schon ein Kleid oder einen Rock gespeichert, bleibt das sichtbar. So geht nichts verloren.</li></ul><div class="pair three"><figure><figcaption class="">Jetzt live (Mann)</figcaption><img src="b/v_mann.jpg" alt="Jetzt live (Mann)" loading="lazy"></figure><figure><figcaption class="n">Vorschlag (Mann)</figcaption><img src="b/n_mann.jpg" alt="Vorschlag (Mann)" loading="lazy"></figure><figure><figcaption class="n">Vorschlag (Frau)</figcaption><img src="b/n_frau.jpg" alt="Vorschlag (Frau)" loading="lazy"></figure></div></article><article class="pt wide" id="p5"><header><span class="nr">5</span><h3>Neue Arten = eigener Knopf, die Spalten füllen sich nach unten</h3><span class="st ok">gebaut · getestet</span></header>
+<p class="mut"><span class="tag">Bild 4 + 5</span></p><ul><li>Eine Art aus „Mehr“ bekommt einen <b>eigenen Knopf in der Spalte</b>, wie du es eingezeichnet hast. Große Teile kommen links unten dazu (Abaya, Thobe …), kleine rechts unten (Bikini, Kappe, Schal …), direkt über „Mehr“.</li>
+<li>Alle Knöpfe bleiben gleich groß. Sind es mehr als 6, scrollt man die Spalte mit dem Finger. Ein kleiner Pfeil unten zeigt, dass es weitergeht.</li>
+<li>„Mehr“ bleibt immer unten rechts stehen.</li>
+<li>Deine Teile von heute Nachmittag (Abaya lag als Reiter in „Kleider“) ziehen beim Öffnen automatisch in ihren eigenen Knopf um. Auf dem Server ist das getestet.</li></ul><div class="pair four"><figure><figcaption class="">Jetzt live: Abaya steckt in „Kleider“</figcaption><img src="b/v_mehr.jpg" alt="Jetzt live: Abaya steckt in „Kleider“" loading="lazy"></figure><figure><figcaption class="n">Vorschlag: Abaya links unten</figcaption><img src="b/n_mann.jpg" alt="Vorschlag: Abaya links unten" loading="lazy"></figure><figure><figcaption class="n">Spalte gescrollt: Thobe</figcaption><img src="b/n_unten.jpg" alt="Spalte gescrollt: Thobe" loading="lazy"></figure><figure><figcaption class="n">Bikini rechts unten</figcaption><img src="b/n_bknopf.jpg" alt="Bikini rechts unten" loading="lazy"></figure></div></article><article class="pt wide" id="p6"><header><span class="nr">6</span><h3>Bikini wird gefunden, „Hinzufügen“ fragt nichts mehr</h3><span class="st ok">gebaut · getestet</span></header>
+<p class="mut"><span class="tag">Bild 5</span></p><ul><li>Die Suche findet jetzt auch Badesachen: Bikini, Badeanzug, Badehose, Sport-BH.</li>
+<li>Bei „Hinzufügen“ kommt keine Frage mehr. Das Fenster geht zu, der neue Knopf erscheint in der Spalte, die Spalte scrollt hin, und der Knopf ist kurz umrandet. Darunter steht kurz: „Bikini“ ist jetzt in deiner Garderobe.</li>
+<li>Bei den Beispielen steht jetzt „Links in der Garderobe“ oder „Rechts in der Garderobe“, damit man weiß, wo der Knopf landet.</li>
+<li>Ehrlich: Bikini und Badesachen kann man anziehen, und sie stehen im Outfit. An die KI-Anprobe von Google werden sie aber <b>nicht</b> geschickt (Bademode und Unterwäsche gingen noch nie dorthin).</li></ul><div class="pair five"><figure><figcaption class="">Jetzt live: „Nichts gefunden“</figcaption><img src="b/v_bikini.jpg" alt="Jetzt live: „Nichts gefunden“" loading="lazy"></figure><figure><figcaption class="n">Mehr</figcaption><img src="b/n_mehr.jpg" alt="Mehr" loading="lazy"></figure><figure><figcaption class="n">Suche „bikini“</figcaption><img src="b/n_bikini.jpg" alt="Suche „bikini“" loading="lazy"></figure><figure><figcaption class="n">Neuer Knopf</figcaption><img src="b/n_bknopf.jpg" alt="Neuer Knopf" loading="lazy"></figure><figure><figcaption class="n">Bikini antippen</figcaption><img src="b/n_bblatt.jpg" alt="Bikini antippen" loading="lazy"></figure></div></article><article class="pt" id="p7"><header><span class="nr">7</span><h3>„Mehr“ → Bearbeiten: deine Arten entfernen</h3><span class="st ok">gebaut · getestet</span></header>
+<p class="mut"><span class="tag">Bild 5</span></p><ul><li>Oben in „Mehr“ gibt es jetzt <b>„Bearbeiten“</b> (nur wenn du schon Arten hinzugefügt hast). Dort stehen alle deine Arten mit „Entfernen“. Vorher fragt die App: „Thobe“ entfernen? Die Teile darin werden auch gelöscht.</li>
+<li>Der Knopf verschwindet dann aus der Spalte.</li></ul><div class="pair"><figure><figcaption class="n">Bearbeiten</figcaption><img src="b/n_mbearb.jpg" alt="Bearbeiten" loading="lazy"></figure><figure><figcaption class="n">Rückfrage</figcaption><img src="b/n_mfrage.jpg" alt="Rückfrage" loading="lazy"></figure></div></article><article class="pt wide"><header><span class="nr">✓</span><h3>Auch geprüft: iPhone SE, iPad, Englisch dunkel, Arabisch</h3></header>
+<p>Alles in einer Test-Kopie mit echtem Server und Datenbank, Schritt für Schritt vom Roboter angetippt, in 5 Durchläufen, alle „ALLES OK“. Außerdem: Login-Test ALLES OK, Sicherheitstest 40/40, alle neuen Texte in allen 8 Sprachen. Auf Arabisch sind die Spalten gespiegelt, deshalb heißt es dort umgekehrt „rechts/links“. <b>Nicht getestet</b> auf deinem echten iPhone/iPad.</p>
+<div class="pair five"><figure><figcaption class="n">iPhone SE</figcaption><img src="b/n_se.jpg" alt="iPhone SE" loading="lazy"></figure><figure><figcaption class="n">Englisch dunkel</figcaption><img src="b/n_en.jpg" alt="Englisch dunkel" loading="lazy"></figure><figure><figcaption class="n">Arabisch</figcaption><img src="b/n_ar.jpg" alt="Arabisch" loading="lazy"></figure></div>
+<div class="pair" style="grid-template-columns:1fr"><figure><figcaption class="n">iPad</figcaption><img src="b/n_ipad.jpg" alt="iPad" loading="lazy"></figure></div></article></div>
+
+<h2 id="login">Google und Apple (Bilder 6 und 7)</h2>
+<p class="lead">Hier ist nichts kaputt. Die beiden Knöpfe sagen ehrlich „wird gerade eingerichtet“, weil von dir noch je ein Zugang fehlt. Ohne diesen Zugang kann ich sie nicht echt machen. Ein falscher Knopf wäre unehrlich, und Apple verbietet so etwas.</p>
+<div class="cols">
+<div class="big"><h3>Google: kostenlos, ca. 10 Minuten</h3>
+<p>Du brauchst eine kostenlose „Google Client-ID“. Die bekommst du nur in deinem eigenen Google-Konto. Ich führe dich Schritt für Schritt durch:</p>
+<ol><li>console.cloud.google.com öffnen, neues Projekt „LOOK GOOD“.</li>
+<li>„Google Auth Platform“ → App-Name LOOK GOOD, deine E-Mail → „Web-Client“ anlegen.</li>
+<li>Bei „Autorisierte JavaScript-Quellen“ eintragen: <b>https://lookgood-9u1f.onrender.com</b></li>
+<li>„App veröffentlichen“ antippen.</li>
+<li>Die Client-ID (endet auf …apps.googleusercontent.com) bei Render → Environment als <b>GOOGLE_CLIENT_ID</b> eintragen.</li></ol>
+<p>Danach öffnet der Google-Knopf das echte Google-Fenster mit deinen Google-Konten. Der Code dafür ist schon fertig.</p></div>
+<div class="big"><h3>Apple: 99 $ pro Jahr</h3>
+<p>Echtes „Mit Apple anmelden“ geht nur mit dem <b>Apple-Entwicklerkonto</b> (99 $ im Jahr). Das brauchst du später sowieso für den App Store. Eine kostenlose Testversion gibt es von Apple nicht.</p>
+<p>Wichtig: In der <b>Online-Ansicht bei Claude</b> (dein Bild 6/7) gibt es keinen Server. Dort können Google und Apple <b>nie</b> funktionieren. Echt geht es nur in der Render-App.</p></div>
+</div>
+<div class="op w"><b>Mein Rat für die Zwischenzeit:</b> Solange ein Zugang fehlt, blende ich den Knopf aus. Dann sieht niemand einen Knopf, der nur „wird eingerichtet“ sagt. Das wirkt unfertig, und große Apps zeigen so etwas nicht. Sobald GOOGLE_CLIENT_ID bei Render steht, erscheint der Google-Knopf von selbst wieder; mit Apple-Konto genauso der Apple-Knopf.</div>
+
+<h2 id="fragen">3 kurze Fragen</h2>
+<ol class="q">
+<li><b>Bild 2 „platzieren“:</b> Ich habe es als <strong>„Verschieben“</strong> gebaut (Teil an einen anderen Knopf oder eine andere Art legen). Oder meintest du die <strong>Reihenfolge</strong> der Teile ändern (z. B. Lieblings-T-Shirt nach vorne)?</li>
+<li><b>Bild 5 „Bearbeite es“:</b> Ich habe oben in „Mehr“ <strong>„Bearbeiten“</strong> eingebaut (deine Arten sehen und entfernen). Meintest du das?</li>
+<li><b>Profil eines Fremden:</b> In der Suche steht jetzt nur @benutzername. Tippt man den Treffer an, steht im Profil wie am 24.12. entschieden der <strong>Vorname</strong>. Soll der dort auch weg (nur @benutzername, bis ihr Freunde seid)?</li>
+</ol>
+<div class="ask"><h3>Soll ich es so ändern?</h3>
+<p>Antworte einfach mit „Ja“ (dann geht alles von 1 bis 7 live auf Render), oder nenne die Nummer, die anders sein soll.</p>
+<p>Und zu Google/Apple: „Knöpfe ausblenden: ja oder nein?“ und ob wir die Google-ID zusammen einrichten.</p></div>
+</main>
+<footer class="wrap">LOOK GOOD · Vorschau vom 26.12.2026 · Test-Kopie, nicht live</footer>
+</body></html>

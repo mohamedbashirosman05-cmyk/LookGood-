@@ -140,9 +140,7 @@ must('prof.style=(v.style||[]).slice(0,3);','prof.style=(v.style||[]).slice(0,3)
 
 # ---- 26.12.: Garderobe – Kamera-Knopf auf der Figur weg; neues Teil öffnet seine Art und ist sofort sichtbar ----
 must('tl.appendChild(wIco(ADD,"Teil fotografieren und anprobieren","wpchar",quickTry));', '')
-must('var st={k:k,sub:sub,img:r.img,clean:false,busy:false,touched:false};',
-     'var st={k:k,sub:sub,img:r.img,clean:false,busy:false,touched:!!(sub&&wtAll().some(function(t){return t.k===k&&t.n===sub}))};')
 must('''      idbDo("readwrite",function(s){return s.put(it)}).then(function(ok){if(!ok)say("Auf diesem Gerät kann gerade nichts dauerhaft gespeichert werden.")});
       WD.items.push(it);WD.fit[slotOf(it)]=it.id;saveFit();wsub="Alle";''',
-'''      wtTag(it);idbDo("readwrite",function(s){return s.put(it)}).then(function(ok){if(!ok)say("Auf diesem Gerät kann gerade nichts dauerhaft gespeichert werden.")});
+'''      idbDo("readwrite",function(s){return s.put(it)}).then(function(ok){if(!ok)say("Auf diesem Gerät kann gerade nichts dauerhaft gespeichert werden.")});
       WD.items.push(it);WD.fit[slotOf(it)]=it.id;saveFit();wsub=it.sub;WSUB[it.cat]=it.sub;WNEW=it.id;''')

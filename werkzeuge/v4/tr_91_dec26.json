@@ -1,11 +1,101 @@
 {
- "Tippe den Namen ein – die Art erscheint dann in der passenden Kategorie.": [
-  "Type the name – the type then appears in the matching category.",
-  "Tape le nom – le type apparaît ensuite dans la bonne catégorie.",
-  "Escribe el nombre: el tipo aparecerá en la categoría correspondiente.",
-  "Escreve o nome – o tipo aparece depois na categoria certa.",
-  "اكتب الاسم – سيظهر النوع بعدها في الفئة المناسبة.",
-  "नाम लिखें – फिर यह प्रकार सही श्रेणी में दिखेगा।",
-  "输入名称，该类型会出现在对应的分类中。"
+ "Verschieben": [
+  "Move",
+  "Déplacer",
+  "Mover",
+  "Mover",
+  "نقل",
+  "स्थानांतरित करें",
+  "移动"
+ ],
+ "Welche Art?": [
+  "Which type?",
+  "Quel type ?",
+  "¿Qué tipo?",
+  "Que tipo?",
+  "أي نوع؟",
+  "कौन-सा प्रकार?",
+  "哪种类型？"
+ ],
+ "Wohin gehört das Teil?": [
+  "Where does this item belong?",
+  "Où va cette pièce ?",
+  "¿Dónde va esta prenda?",
+  "Onde fica esta peça?",
+  "أين تنتمي هذه القطعة؟",
+  "यह कपड़ा कहाँ जाएगा?",
+  "这件衣物属于哪里？"
+ ],
+ "Verschoben nach #": [
+  "Moved to #",
+  "Déplacé vers #",
+  "Movido a #",
+  "Movido para #",
+  "نُقلت إلى #",
+  "# में ले जाया गया",
+  "已移至 #"
+ ],
+ "„#“ ist jetzt in deiner Garderobe.": [
+  "“#” is now in your wardrobe.",
+  "« # » est maintenant dans ta garde-robe.",
+  "«#» ya está en tu armario.",
+  "“#” já está no teu guarda-roupa.",
+  "«#» موجود الآن في خزانتك.",
+  "“#” अब आपकी वॉर्डरोब में है।",
+  "“#”已加入你的衣橱。"
+ ],
+ "Deine Arten": [
+  "Your types",
+  "Tes types",
+  "Tus tipos",
+  "Os teus tipos",
+  "أنواعك",
+  "आपके प्रकार",
+  "你的类型"
+ ],
+ "1 Teil": [
+  "1 item",
+  "1 pièce",
+  "1 prenda",
+  "1 peça",
+  "قطعة واحدة",
+  "1 कपड़ा",
+  "1 件"
+ ],
+ "Links in der Garderobe": [
+  "On the left in your wardrobe",
+  "À gauche dans ta garde-robe",
+  "A la izquierda en tu armario",
+  "À esquerda no teu guarda-roupa",
+  "على اليسار في خزانتك",
+  "वॉर्डरोब में बाईं ओर",
+  "在衣橱左侧"
+ ],
+ "Rechts in der Garderobe": [
+  "On the right in your wardrobe",
+  "À droite dans ta garde-robe",
+  "A la derecha en tu armario",
+  "À direita no teu guarda-roupa",
+  "على اليمين في خزانتك",
+  "वॉर्डरोब में दाईं ओर",
+  "在衣橱右侧"
+ ],
+ "Tippe den Namen ein. Die Art bekommt dann einen eigenen Knopf in deiner Garderobe.": [
+  "Type the name. The type then gets its own button in your wardrobe.",
+  "Tape le nom. Le type aura alors son propre bouton dans ta garde-robe.",
+  "Escribe el nombre. El tipo tendrá su propio botón en tu armario.",
+  "Escreve o nome. O tipo passa a ter o seu próprio botão no teu guarda-roupa.",
+  "اكتب الاسم. سيحصل النوع بعدها على زر خاص في خزانتك.",
+  "नाम लिखें। फिर इस प्रकार का आपकी वॉर्डरोब में अपना बटन होगा।",
+  "输入名称，该类型会在你的衣橱中获得自己的按钮。"
+ ],
+ "Benutzername suchen": [
+  "Search username",
+  "Rechercher un nom d'utilisateur",
+  "Buscar usuario",
+  "Pesquisar nome de utilizador",
+  "ابحث عن اسم المستخدم",
+  "यूज़रनेम खोजें",
+  "搜索用户名"
  ]
 }
