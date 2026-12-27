@@ -1,0 +1,1003 @@
+diff --git a/server/passkey.js b/server/passkey.js
+index ffeb0aa..273db9c 100644
+--- a/server/passkey.js
++++ b/server/passkey.js
+@@ -128,7 +128,8 @@ async function route(x) {
+         let uid = c.uid;
+         if (kind === "add") { const me = await x.userOf(req); if (!me || me.uid !== uid) return send(res, 401, { error: "login_required" }); }
+         else {
+-          await q("insert into users(id, login) values($1, 'Face ID')", [uid]);
++          const ag = x.ageGate(req, res, b.birth); if (ag) return send(res, x.ageCode(ag), { error: ag });
++          await q("insert into users(id, login, birth) values($1, 'Face ID', $2)", [uid, b.birth]);
+           await q("insert into identities(key, user_id) values($1,$2)", ["pk:" + id, uid]);
+         }
+         await q("insert into passkeys(id, user_id, jwk, alg, sign_count, name) values($1,$2,$3,$4,$5,$6)", [id, uid, key.jwk, key.alg, ad.count, clip(b.name, 40) || null]);
+diff --git a/server/server.js b/server/server.js
+index 6828391..6551a01 100644
+--- a/server/server.js
++++ b/server/server.js
+@@ -328,6 +328,22 @@ async function dropRestore(req, res) {
+   res.setHeader("Set-Cookie", rtCookie(req, "", 0));
+ }
+ 
++/* ---------- Altersfrage bei der Anmeldung (27.12.2026, wie TikTok) ----------
++   Neutral: niemand sagt, welches Alter nötig ist. Unter 13 = kein Konto; dasselbe Gerät kann es nicht sofort
++   mit einem anderen Datum neu versuchen (Cookie, AGE_LOCK_H Stunden). Anmelden mit einem bestehenden Konto geht immer. */
++const AGE_LOCK_H = +ENV.AGE_LOCK_H || 24;
++function ageGate(req, res, birth) {
++  if (cookieOf(req, "lg_ag") === "1") return "not_eligible";
++  const v = String(birth || ""), d = new Date(v + "T00:00:00Z");
++  if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || isNaN(d) || d.toISOString().slice(0, 10) !== v) return "age_required";
++  const a = social.ageOf(v);
++  if (d > new Date() || a > 110) return "bad_birth";
++  if (a >= 13) return "";
++  res.setHeader("Set-Cookie", "lg_ag=1; Path=/api; Max-Age=" + Math.round(AGE_LOCK_H * 3600) + "; HttpOnly; SameSite=Strict" + (httpsReq(req) ? "; Secure" : ""));
++  return "not_eligible";
++}
++const ageCode = e => (e === "not_eligible" ? 403 : 400);
++
+ /* ---------- account routes ---------- */
+ async function api(req, res, url) {
+   if (!db) return send(res, 503, { error: "no_db" });
+@@ -344,7 +360,7 @@ async function api(req, res, url) {
+     return send(r2, code, obj);
+   };
+   try {
+-    if (url.startsWith("/api/passkey")) return passkey.route({ req, res, url, M, b, q, send: sendA, session, payload, newId, userOf, limited, ip });
++    if (url.startsWith("/api/passkey")) return passkey.route({ ageGate, ageCode, req, res, url, M, b, q, send: sendA, session, payload, newId, userOf, limited, ip });
+     // Angemeldet bleiben: neue Sitzung über das Merk-Cookie (kein Passwort, kein Code)
+     if (M === "POST" && url === "/api/auth/restore") {
+       const r = await rtFind(req);
+@@ -352,6 +368,8 @@ async function api(req, res, url) {
+       secLog("restore", { uid: r.uid, ip });
+       return sendA(res, 200, await payload(r.uid, await session(r.uid)));
+     }
++    // Geburtsdatum prüfen (erster Schritt beim Registrieren)
++    if (M === "POST" && url === "/api/auth/age") { const e = ageGate(req, res, b.birth); return e ? send(res, ageCode(e), { error: e }) : send(res, 200, { ok: true }); }
+     // Is this e-mail / number / Apple ID already in use?
+     if (M === "POST" && url === "/api/auth/check") {
+       const id = await identity(b), o = await ownerOf(id.key);
+@@ -372,10 +390,11 @@ async function api(req, res, url) {
+       const id = await identity(b), o = await ownerOf(id.key);
+       if (b.mode === "signup") {
+         if (o) return send(res, 409, { error: "exists", login: o.login });
++        const ag = ageGate(req, res, b.birth); if (ag) return send(res, ageCode(ag), { error: ag });
+         if (b.method === "email" && !pwStrong(b.password)) return send(res, 400, { error: "weak_password" });
+         if ((b.method === "email" || b.method === "phone") && !(await useCode(id.target, b.code))) return send(res, 401, { error: "bad_code" });
+         const uid = newId();
+-        await q("insert into users(id, login, pw_hash) values($1,$2,$3)", [uid, LABEL[b.method], b.method === "email" ? pwHash(b.password) : null]);
++        await q("insert into users(id, login, pw_hash, birth) values($1,$2,$3,$4)", [uid, LABEL[b.method], b.method === "email" ? pwHash(b.password) : null, b.birth]);
+         try { await q("insert into identities(key, user_id) values($1,$2)", [id.key, uid]); }
+         catch { await q("delete from users where id = $1", [uid]); return send(res, 409, { error: "exists" }); }
+         if (id.email && id.key !== "mail:" + id.email) await q("insert into identities(key, user_id, kind) values($1,$2,'email') on conflict do nothing", ["mail:" + id.email, uid]);
+diff --git a/server/social.js b/server/social.js
+index 85f48eb..90eb310 100644
+--- a/server/social.js
++++ b/server/social.js
+@@ -91,6 +91,10 @@ async function init(q) {
+     alter table users add column if not exists birth date;
+     alter table users add column if not exists style text[];
+     alter table users add column if not exists rr boolean not null default true;
++    alter table users add column if not exists dm text;
++    alter table users add column if not exists sug boolean;
++    alter table users add column if not exists tz text;
++    create table if not exists age_flags(uid text primary key references users(id) on delete cascade, why text not null, created_at timestamptz not null default now());
+     alter table stories add column if not exists aud text not null default 'friends';
+     alter table stories add column if not exists thumb text;
+     create table if not exists close_friends(
+@@ -138,6 +142,8 @@ async function pushTo(q, uid, build, fromUid, exceptTh) {
+   if (!webpush || !VAPID) return;
+   try {
+     if (fromUid) { const m = (await q("select muted from chat_prefs where uid = $1 and other = $2", [uid, fromUid])).rows[0]; if (m && m.muted) return; }
++    // Nachtruhe wie TikTok: 13–15 ab 21 Uhr, 16–17 ab 22 Uhr, jeweils bis 8 Uhr (Hinweise zu neuen Anmeldungen kommen immer)
++    if (!exceptTh) { const w = (await q("select birth, tz from users where id = $1", [uid])).rows[0]; if (w && quietNow(ageOf(w.birth), w.tz)) return; }
+     const subs = (await q("select s.endpoint, s.keys, u.lang from push_subs s join users u on u.id = s.uid where s.uid = $1 and ($2::text is null or s.th is null or s.th <> $2)", [uid, exceptTh || null])).rows;
+     for (const sub of subs) {
+       const li = Math.max(0, LNAMES.indexOf(sub.lang || "English"));
+@@ -166,6 +172,31 @@ function ageOf(birth) {
+   return a;
+ }
+ 
++/* Regeln wie TikTok (27.12.2026, Entscheidung des Inhabers „eins zu eins wie TikTok“):
++   Folgen/Befreunden geht in jedem Alter (mit Annehmen). Nur das Schreiben hängt am Alter:
++   13–15 keine Nachrichten · 16–17 Grundeinstellung „Niemand“, einschaltbar „Freunde“ · ab 18 „Alle“ (Fremde → Anfragen), „Freunde“ oder „Niemand“. */
++const DMS = ["all", "friends", "none"];
++function dmMode(u) {
++  const a = ageOf(u && u.birth);
++  if (a < 16) return "young";
++  if (a < 18) return u.dm === "friends" ? "friends" : "none";
++  return u.dm === "friends" || u.dm === "none" ? u.dm : "all";
++}
++function dmFriends(m, o) { return m === "young" ? "me_young" : m === "none" ? "me_off" : o === "young" || o === "none" ? "other_off" : ""; }
++function tzOk(t) { try { new Intl.DateTimeFormat("en-GB", { timeZone: t }); return true; } catch (e) { return false; } }
++function quietNow(age, tz) {
++  if (age < 13 || age >= 18) return false;
++  let h = 12; try { h = +new Intl.DateTimeFormat("en-GB", { timeZone: tz || "Europe/Berlin", hour: "2-digit", hourCycle: "h23" }).format(new Date()); } catch (e) {}
++  return h < 8 || h >= (age < 16 ? 21 : 22);
++}
++// Hinweise auf Kinder unter 13 im Profiltext („ich bin 11“, „born 2016“): nur vormerken, ein Mensch entscheidet
++function youngHint(t) {
++  t = String(t || "").toLowerCase(); let m = /\b(?:ich bin|bin|i am|i'm|im|j'ai|tengo|tenho)\s+(\d{1,2})\b(?!\s*(?:cm|m\b|kg|%|km|min|h\b|std|sec|pro))/.exec(t);
++  if (m && +m[1] >= 5 && +m[1] <= 12) return "bio: " + m[0];
++  m = /\b(?:geboren|geb\.?|born|née?|nacid[oa]|nascid[oa])\s+(?:in\s+|en\s+|em\s+)?(20\d{2})\b/.exec(t);
++  return m && new Date().getFullYear() - +m[1] <= 12 ? "bio: " + m[0] : "";
++}
++
+ // Serien (Streaks) wurden am 24.12.2026 entfernt (Entscheidung des Inhabers: „keine Serien, die App ist neu“).
+ async function streakTick() {}
+ 
+@@ -181,20 +212,26 @@ function makeRoute(q, send, limited) {
+   }
+   const isFriend = async (a, b) => (await relation(a, b)) === "friend";
+   const adult = async id => { const r = (await q("select birth from users where id = $1", [id])).rows[0]; return !!r && ageOf(r.birth) >= 18; };
+-  // Chat erlaubt? Freunde immer. Sonst nur Erwachsene ↔ Erwachsene als Nachrichtenanfrage (Minderjährige nie mit Nicht-Freunden).
++  // Chat erlaubt? (Regeln wie TikTok, siehe dmMode) – Fremde nur Erwachsene ↔ Erwachsene als Nachrichtenanfrage
+   async function chatOk(meId, other) {
+     if (meId === other) return { ok: false, err: "self" };
+     const rel = await relation(meId, other);
+-    if (rel === "friend") return { ok: true, req: false, rel };
+     if (rel === "blocked" || rel === "blockedby") return { ok: false, err: "blocked", rel };
+-    const u = (await q("select findable from users where id = $1", [other])).rows[0];
+-    if (!u) return { ok: false, err: "no_user", rel };
+-    if (!(await adult(meId)) || !(await adult(other))) return { ok: false, err: "minor", rel };
++    const us = (await q("select id, birth, dm, findable from users where id in ($1, $2)", [meId, other])).rows;
++    const mu = us.find(x => x.id === meId), u = us.find(x => x.id === other);
++    if (!u || !mu) return { ok: false, err: "no_user", rel };
++    const M = dmMode(mu), O = dmMode(u);
++    if (rel === "friend") { const e = dmFriends(M, O); return e ? { ok: false, err: e, rel } : { ok: true, req: false, rel }; }
++    if (M === "young") return { ok: false, err: "me_young", rel };
++    if (ageOf(mu.birth) < 18 || ageOf(u.birth) < 18) return { ok: false, err: "minor", rel };
++    if (M !== "all") return { ok: false, err: "me_off", rel };
++    if (O !== "all") return { ok: false, err: "other_off", rel };
+     const replied = (await q("select 1 from messages where sender = $1 and rcpt = $2 and kind <> 'deleted' limit 1", [other, meId])).rows.length > 0;
+     const started = replied || (await q("select 1 from messages where sender = $1 and rcpt = $2 limit 1", [meId, other])).rows.length > 0;
+     if (!u.findable && !started) return { ok: false, err: "hidden", rel };
+     return { ok: true, req: true, replied, rel };
+   }
++  const ckErr = e => (["blocked", "minor", "me_young", "me_off", "other_off"].includes(e) ? e : "not_friends");
+   // Lesebestätigungen: nur wenn beide sie an haben (wie WhatsApp)
+   const rrBoth = async (a, b) => (await q("select bool_and(rr) as ok from users where id in ($1, $2)", [a, b])).rows[0].ok !== false;
+   // Story-Publikum: was darf `viewer` von `owner` sehen?
+@@ -253,10 +290,16 @@ function makeRoute(q, send, limited) {
+       if (typeof b.bio === "string") await q("update users set bio = $1 where id = $2", [clip(b.bio, 150).replace(/\n{3,}/g, "\n\n").trim(), me.uid]);
+       if (typeof b.lang === "string") await q("update users set lang = $1 where id = $2", [clip(b.lang, 20), me.uid]);
+       if (typeof b.birth === "string" && BIRTH_RE.test(b.birth) && ageOf(b.birth) >= 13 && ageOf(b.birth) <= 110) {
+-        // einmal festgelegt: wer unter 18 angegeben hat, kann sich nicht nachträglich älter machen (Schutz der Chat-Regeln)
+-        const ob = (await q("select birth from users where id = $1", [me.uid])).rows[0];
+-        if (!ob || !ob.birth || ageOf(ob.birth) >= 18 || ageOf(b.birth) < 18) await q("update users set birth = $1 where id = $2", [b.birth, me.uid]);
++        // einmal festgelegt: das Geburtsdatum lässt sich danach nicht mehr selbst ändern (wie TikTok; nur auf Anfrage)
++        await q("update users set birth = $1 where id = $2 and birth is null", [b.birth, me.uid]);
++      }
++      if (DMS.includes(b.dm) || typeof b.sug === "boolean") {
++        const o = (await q("select dm, sug from users where id = $1", [me.uid])).rows[0] || {};
++        await q("update users set dm = $1, sug = $2 where id = $3", [DMS.includes(b.dm) ? b.dm : o.dm, typeof b.sug === "boolean" ? b.sug : o.sug, me.uid]);
++        if (DMS.includes(b.dm) && b.dm !== o.dm) (await q("select case when lo = $1 then hi else lo end as id from friendships where (lo = $1 or hi = $1) and status = 'accepted'", [me.uid])).rows.forEach(r => bump(r.id));
+       }
++      if (typeof b.tz === "string" && b.tz.length <= 60 && /^[\w+\-/]+$/.test(b.tz) && tzOk(b.tz)) await q("update users set tz = $1 where id = $2 and tz is distinct from $1", [b.tz, me.uid]);
++      { const yh = youngHint(b.bio); if (yh) { const r = await q("insert into age_flags(uid, why) values($1,$2) on conflict(uid) do nothing", [me.uid, clip(yh, 60)]); if (r.rowCount) console.log("AGEFLAG", me.uid, yh); } }
+       if (Array.isArray(b.style)) await q("update users set style = $1 where id = $2", [[...new Set(b.style.map(String).filter(x => STYLES.includes(x)))].slice(0, 3), me.uid]);
+       if (typeof b.rr === "boolean") { const o = (await q("select rr from users where id = $1", [me.uid])).rows[0]; await q("update users set rr = $1 where id = $2", [b.rr, me.uid]);
+         if (o && o.rr !== b.rr) { const ps = (await q("select distinct case when sender = $1 then rcpt else sender end as o from messages where (sender = $1 or rcpt = $1) and created_at > now() - interval '30 days'", [me.uid])).rows; ps.forEach(r => bump(r.o)); } }
+@@ -265,8 +308,8 @@ function makeRoute(q, send, limited) {
+         const changed = !old || (old.photo || "") !== photo;
+         await q("update users set first=$1,last=$2,nick=$3,findable=$4,photo=$5,photo_ver=photo_ver+$6 where id=$7", [first, last, nick, findable, photo, changed ? 1 : 0, me.uid]);
+       } else await q("update users set first=$1,last=$2,nick=$3,findable=$4 where id=$5", [first, last, nick, findable, me.uid]);
+-      const u = (await q("select username, bio from users where id = $1", [me.uid])).rows[0];
+-      send(res, 200, { ok: true, user: u.username || "", bio: u.bio || "" }); return true;
++      const u = (await q("select username, bio, birth::text as birth from users where id = $1", [me.uid])).rows[0];
++      send(res, 200, { ok: true, user: u.username || "", bio: u.bio || "", birth: u.birth || "" }); return true;
+     }
+     // Ist der Benutzername frei?
+     if (M === "GET" && url === "/api/users/check") {
+@@ -311,9 +354,9 @@ function makeRoute(q, send, limited) {
+       const auds = rel === "blocked" ? [] : await storyAuds(me.uid, u.id);
+       const st = auds.length ? (await q(`select count(*)::int as n, count(*) filter (where not exists(select 1 from story_views v where v.story_id = s.id and v.viewer = $3))::int as unseen
+           from stories s where s.owner = $1 and s.aud = any($2::text[]) and s.created_at > now() - interval '24 hours'`, [u.id, auds, me.uid])).rows[0] : null;
+-      const ck = rel !== "me" && rel !== "friend" ? await chatOk(me.uid, u.id) : null;
++      const ck = rel !== "me" ? await chatOk(me.uid, u.id) : null;
+       const out = Object.assign(pub(u), { bio: close ? (u.bio || "") : "", style: u.style || [], rel, since: rel === "friend" && f ? (f.accepted_at || f.created_at) : null,
+-        muted: !!(pr && pr.muted), mutual, story: st && st.n ? { n: st.n, unseen: st.unseen } : null, canMsg: rel === "friend" || !!(ck && ck.ok), talked });
++        muted: !!(pr && pr.muted), mutual, story: st && st.n ? { n: st.n, unseen: st.unseen } : null, canMsg: !!(ck && ck.ok), why: ck && !ck.ok ? ckErr(ck.err) : "", talked });
+       if (!close) out.last = "";
+       send(res, 200, { user: out }); return true;
+     }
+@@ -342,15 +385,17 @@ function makeRoute(q, send, limited) {
+       for (const u of rows) out.push(Object.assign(pub(u), { rel: await relation(me.uid, u.id), mutual: u.mutual }));
+       send(res, 200, { users: out }); return true;
+     }
+-    // Leute, die du kennen könntest: Freunde von Freunden, sortiert nach gemeinsamen Freunden
++    // Leute, die du kennen könntest: Freunde von Freunden, sortiert nach gemeinsamen Freunden.
++    // Wie TikTok: Konten unter 18 werden nur vorgeschlagen, wenn sie es selbst einschalten – und nie Erwachsenen.
+     if (M === "GET" && url === "/api/users/suggest") {
+       const rows = (await q(`with mine as (select case when lo = $1 then hi else lo end as id from friendships where (lo = $1 or hi = $1) and status = 'accepted'),
+           fof as (select case when f.lo = m.id then f.hi else f.lo end as id from friendships f join mine m on (f.lo = m.id or f.hi = m.id) where f.status = 'accepted')
+         select ${USERCOLS}, count(*)::int as mutual from fof join users u on u.id = fof.id
+         where u.id <> $1 and u.findable and u.id not in (select id from mine)
++          and case when u.birth <= current_date - interval '18 years' then coalesce(u.sug, true) else coalesce(u.sug, false) and $2 end
+           and not exists(select 1 from friendships x where ((x.lo = $1 and x.hi = u.id) or (x.hi = $1 and x.lo = u.id)))
+           and not exists(select 1 from blocks k where (k.blocker = $1 and k.blocked = u.id) or (k.blocker = u.id and k.blocked = $1))
+-        group by u.id, u.first, u.last, u.nick, u.username, u.photo_ver order by mutual desc, u.first limit 10`, [me.uid])).rows;
++        group by u.id, u.first, u.last, u.nick, u.username, u.photo_ver order by mutual desc, u.first limit 10`, [me.uid, !(await adult(me.uid))])).rows;
+       send(res, 200, { users: rows.map(u => Object.assign(pub(u), { rel: "none", mutual: u.mutual })) }); return true;
+     }
+ 
+@@ -443,7 +488,8 @@ function makeRoute(q, send, limited) {
+       // was jetzt auf diesem Gerät angekommen ist, gilt als zugestellt (zweiter grauer Haken beim Absender)
+       const dl = (await q("update messages set delivered_at = now() where rcpt = $1 and delivered_at is null returning sender", [me.uid])).rows;
+       [...new Set(dl.map(r => r.sender))].forEach(bump);
+-      const fr = (await q(`select ${USERCOLS}, f.status, f.requester from friendships f
++      const meM = (await q("select birth, birth::text as bt, dm, sug from users where id = $1", [me.uid])).rows[0] || {}, myDm = dmMode(meM);
++      const fr = (await q(`select ${USERCOLS}, u.birth, u.dm, f.status, f.requester from friendships f
+           join users u on u.id = case when f.lo = $1 then f.hi else f.lo end
+           where (f.lo = $1 or f.hi = $1) and not exists(select 1 from blocks k where (k.blocker = $1 and k.blocked = u.id) or (k.blocker = u.id and k.blocked = $1))`, [me.uid])).rows;
+       const prefs = (await q("select other, muted, cleared_id from chat_prefs where uid = $1", [me.uid])).rows;
+@@ -464,7 +510,7 @@ function makeRoute(q, send, limited) {
+           where s.owner = $1 and s.created_at > now() - interval '24 hours' order by s.created_at`, [me.uid])).rows;
+       const rrMe = (await q("select rr from users where id = $1", [me.uid])).rows[0];
+       const others = [...new Set(last.map(l => l.sender === me.uid ? l.rcpt : l.sender))];
+-      const ou = others.length ? (await q(`select ${USERCOLS}, u.rr from users u where u.id = any($1::text[])`, [others])).rows : [];
++      const ou = others.length ? (await q(`select ${USERCOLS}, u.rr, u.birth, u.dm from users u where u.id = any($1::text[])`, [others])).rows : [];
+       const replied = new Set((await q("select distinct sender from messages where rcpt = $1 and kind <> 'deleted'", [me.uid])).rows.map(r => r.sender));
+       const iWrote = new Set((await q("select distinct rcpt from messages where sender = $1 and kind <> 'deleted'", [me.uid])).rows.map(r => r.rcpt));
+       const bl = new Set((await q("select blocked as id from blocks where blocker = $1 union select blocker from blocks where blocked = $1", [me.uid])).rows.map(r => r.id));
+@@ -480,11 +526,12 @@ function makeRoute(q, send, limited) {
+       const friends = [], fid = new Set();
+       for (const u of fr.filter(r => r.status === "accepted")) {
+         fid.add(u.id);
+-        const l = last.find(x => (x.sender === me.uid ? x.rcpt : x.sender) === u.id), un = unread.find(x => x.sender === u.id), st = stories.find(x => x.owner === u.id);
++        const no = dmFriends(myDm, dmMode(u));       // Nachrichten zwischen uns nicht möglich: Freund bleibt in der Liste, ohne Chat
++        const l = no ? null : last.find(x => (x.sender === me.uid ? x.rcpt : x.sender) === u.id), un = no ? null : unread.find(x => x.sender === u.id), st = stories.find(x => x.owner === u.id);
+         friends.push(Object.assign(pub(u), {
+-          lm: lmOf(l, u.id, false),
++          canMsg: !no, why: no, lm: lmOf(l, u.id, false),
+           newFlash: un ? un.fl : 0, newText: un ? un.tx : 0, muted: !!(prefs.find(x => x.other === u.id) || {}).muted,
+-          typing: (now - (typing.get(u.id + ">" + me.uid) || 0)) < 5000,
++          typing: !no && (now - (typing.get(u.id + ">" + me.uid) || 0)) < 5000,
+           story: st ? { n: st.n, unseen: st.unseen, sid: st.sid } : null
+         }));
+       }
+@@ -493,14 +540,14 @@ function makeRoute(q, send, limited) {
+       for (const l of last) {
+         const other = l.sender === me.uid ? l.rcpt : l.sender;
+         if (fid.has(other) || bl.has(other)) continue;
+-        const u = ou.find(x => x.id === other); if (!u) continue;
++        const u = ou.find(x => x.id === other); if (!u || myDm !== "all" || dmMode(u) !== "all") continue;
+         const un = unread.find(x => x.sender === other);
+         requests.push(Object.assign(pub(u), { last: "", lm: lmOf(l, other, true), newFlash: 0, newText: un ? un.tx : 0,
+           muted: !!(prefs.find(x => x.other === other) || {}).muted, req: true, theyWrote: replied.has(other), iWrote: iWrote.has(other),
+           typing: replied.has(other) && iWrote.has(other) && (now - (typing.get(other + ">" + me.uid) || 0)) < 5000, story: null }));
+       }
+       send(res, 200, {
+-        friends, requests,
++        friends, requests, me: { dm: myDm, birth: meM.bt || "", sug: meM.sug == null ? ageOf(meM.birth) >= 18 : meM.sug },
+         incoming: fr.filter(r => r.status === "pending" && r.requester !== me.uid).map(pub),
+         mystory: { n: mine.length, views: mine.reduce((a, r) => a + r.views, 0), sid: mine.length ? mine[mine.length - 1].id : null }
+       }); return true;
+@@ -510,7 +557,7 @@ function makeRoute(q, send, limited) {
+     if (M === "GET" && (m = /^\/api\/chat\/([\w-]{1,40})$/.exec(url))) {
+       const other = m[1];
+       const ck = await chatOk(me.uid, other);
+-      if (!ck.ok) { send(res, 403, { error: ck.err === "blocked" || ck.err === "minor" ? ck.err : "not_friends" }); return true; }
++      if (!ck.ok) { send(res, 403, { error: ckErr(ck.err) }); return true; }
+       const dv = await q("update messages set delivered_at = now() where rcpt = $1 and sender = $2 and delivered_at is null", [me.uid, other]); if (dv.rowCount) bump(other);
+       if (qs.get("open") === "1") { const ur = await q("update messages set read_at = now(), delivered_at = coalesce(delivered_at, now()) where rcpt = $1 and sender = $2 and read_at is null and kind <> 'flash'", [me.uid, other]); if (ur.rowCount) bump(other); }
+       const iWrote = ck.req ? (await q("select 1 from messages where sender = $1 and rcpt = $2 and kind <> 'deleted' limit 1", [me.uid, other])).rows.length > 0 : true;
+@@ -533,7 +580,7 @@ function makeRoute(q, send, limited) {
+       const other = m[1];
+       if (limited("msg:" + me.uid, 120, 60e3)) { send(res, 429, { error: "slow_down" }); return true; }
+       const ck = await chatOk(me.uid, other);
+-      if (!ck.ok) { send(res, 403, { error: ck.err === "blocked" || ck.err === "minor" ? ck.err : "not_friends" }); return true; }
++      if (!ck.ok) { send(res, 403, { error: ckErr(ck.err) }); return true; }
+       const kind = ["text", "photo", "video", "voice", "weather", "outfit"].includes(b.kind) ? b.kind : "text";
+       if (ck.req && !ck.replied) {
+         // Nachrichtenanfrage: bis zur ersten Antwort nur Text, höchstens 5 Nachrichten, höchstens 20 neue Personen am Tag
+@@ -585,6 +632,7 @@ function makeRoute(q, send, limited) {
+     if (M === "POST" && (m = /^\/api\/messages\/(\d{1,18})\/react$/.exec(url))) {
+       const msg = (await q("select sender, rcpt from messages where id = $1 and (sender = $2 or rcpt = $2) and kind <> 'deleted'", [m[1], me.uid])).rows[0];
+       if (!msg) { send(res, 404, { error: "gone" }); return true; }
++      { const ck = await chatOk(me.uid, msg.sender === me.uid ? msg.rcpt : msg.sender); if (!ck.ok) { send(res, 403, { error: ckErr(ck.err) }); return true; } }
+       const e = ["❤️", "😂", "😮", "😢", "🔥", "👍"].includes(b.emoji) ? b.emoji : "";
+       const old = (await q("select emoji from reactions where msg_id = $1 and uid = $2", [m[1], me.uid])).rows[0];
+       if (!e || (old && old.emoji === e)) await q("delete from reactions where msg_id = $1 and uid = $2", [m[1], me.uid]);
+@@ -597,7 +645,7 @@ function makeRoute(q, send, limited) {
+       bump(msg.sender); bump(msg.rcpt);
+       send(res, 200, { ok: true }); return true;
+     }
+-    if (M === "POST" && url === "/api/typing") { const to = String(b.to || ""); typing.set(me.uid + ">" + to, Date.now()); if (await isFriend(me.uid, to)) bump(to); else { const ck = await chatOk(me.uid, to); if (ck.ok && ck.replied) bump(to); } send(res, 200, { ok: true }); return true; }
++    if (M === "POST" && url === "/api/typing") { const to = String(b.to || ""); typing.set(me.uid + ">" + to, Date.now()); { const ck = await chatOk(me.uid, to); if (ck.ok && (!ck.req || ck.replied)) bump(to); } send(res, 200, { ok: true }); return true; }
+     /* ----- Kontaktinfo (aus dem Chat-Kopf, wie WhatsApp): Fotos und Videos, Sprachnachrichten, Links dieses Chats ----- */
+     if (M === "GET" && (m = /^\/api\/chat\/([\w-]{1,40})\/info$/.exec(url))) {
+       const other = m[1], ck = await chatOk(me.uid, other);
+@@ -666,7 +714,8 @@ function makeRoute(q, send, limited) {
+       const mid = await putMedia(me.uid, b.media);
+       let sent = 0;
+       for (const t of to) {
+-        if (await isFriend(me.uid, t)) { await q("insert into messages(sender, rcpt, kind, media_id, meta) values($1,$2,'flash',$3,$4)", [me.uid, t, mid, meta]); sent++;
++        const ck = await chatOk(me.uid, t);
++        if (ck.ok && !ck.req) { await q("insert into messages(sender, rcpt, kind, media_id, meta) values($1,$2,'flash',$3,$4)", [me.uid, t, mid, meta]); sent++;
+           const meU = (await q("select nick, first from users where id = $1", [me.uid])).rows[0];
+           pushTo(q, t, T => ({ title: nameOf(meU), body: T("flash"), tag: "chat-" + me.uid, url: "/?chat=" + me.uid }), me.uid); }
+       }
+@@ -754,4 +803,4 @@ async function cleanup(q) {
+            and not exists(select 1 from stories s where s.media_id = m.id) and m.created_at < now() - interval '1 hour'`);
+ }
+ 
+-module.exports = { init, makeRoute, cleanup, streakTick, pushTo };
++module.exports = { init, makeRoute, cleanup, streakTick, pushTo, ageOf };
+diff --git a/werkzeuge/sicherheit/angriffs-test.js b/werkzeuge/sicherheit/angriffs-test.js
+index 145aa65..8148e72 100644
+--- a/werkzeuge/sicherheit/angriffs-test.js
++++ b/werkzeuge/sicherheit/angriffs-test.js
+@@ -12,11 +12,17 @@ const R=[];const ok=(n,c,x)=>{R.push((c?'PASS ':'FAIL ')+n+(x?'  ('+x+')':''))};
+  // 3 data access
+  ok('Ohne Login kein Zugriff',(await call('GET','/api/me')).status===401);
+  ok('Falsches Token abgelehnt',(await call('GET','/api/me',null,'x'.repeat(43))).status===401);
+- ok('Fremder Chat ohne Freundschaft gesperrt',(await call('GET','/api/chat/'+Bb.uid,null,A.tok)).status===403);
++ // Seit 27.12. hat jedes Konto ein Geburtsdatum: Fremde erreichen unter 18 nie; Erwachsene nur als Nachrichtenanfrage (nur Text)
++ const y15=new Date();y15.setFullYear(y15.getFullYear()-15);const kE='kind'+Date.now()+'@test.de',kc=await call('POST','/api/auth/code',{method:'email',email:kE});
++ const Ki=await call('POST','/api/auth',{mode:'signup',method:'email',email:kE,password:'Sicher!123',code:kc.dev,birth:y15.toISOString().slice(0,10)});
++ ok('Fremder Chat mit Jugendlichem gesperrt',Ki.uid&&(await call('GET','/api/chat/'+Ki.uid,null,A.tok)).status===403);
+  // Seit 24 Dez: Fremde sehen nur Storys mit Publikum "Öffentlich" – Freunde-Storys bleiben gesperrt
+  { const jpg0='data:image/jpeg;base64,'+Buffer.from([0xff,0xd8,0xff,0xe0,0,16,74,70,73,70,0,1,1,1,0,72]).toString('base64');await call('POST','/api/flash',{media:jpg0,story:true,timer:5,aud:'friends'},Bb.tok);
+    const sr=await call('GET','/api/stories/'+Bb.uid,null,A.tok);ok('Fremde Freunde-Story unsichtbar',sr.status===403||(sr.status===200&&Array.isArray(sr.items)&&sr.items.length===0),sr.status); }
+- ok('Nachricht an Nicht-Freund gesperrt',(await call('POST','/api/chat/'+Bb.uid,{kind:'text',body:'hi'},A.tok)).status===403);
++ ok('Nachricht an fremden Jugendlichen gesperrt',(await call('POST','/api/chat/'+Ki.uid,{kind:'text',body:'hi'},A.tok)).status===403);
++ ok('Jugendlicher kann Fremden nicht schreiben',(await call('POST','/api/chat/'+A.uid,{kind:'text',body:'hi'},Ki.token)).status===403);
++ { const im='data:image/jpeg;base64,'+Buffer.from([0xff,0xd8,0xff,0xe0,0,16,74,70,73,70,0,1,1,1,0,72]).toString('base64');const x=await call('POST','/api/chat/'+Bb.uid,{kind:'photo',media:im},A.tok);ok('Foto an fremden Erwachsenen gesperrt (nur Text als Anfrage)',x.status===403||x.status===400,x.status+' '+x.error); }
++ ok('Registrieren ohne Geburtsdatum gesperrt',await (async()=>{const e='ohne'+Date.now()+'@test.de',c=await call('POST','/api/auth/code',{method:'email',email:e});return (await call('POST','/api/auth',{mode:'signup',method:'email',email:e,password:'Sicher!123',code:c.dev})).error==='age_required'})());
+  // friends A-B, B sends photo; C must not read it
+  await call('POST','/api/friends/request',{to:Bb.uid},A.tok);await call('POST','/api/friends/accept',{from:A.uid},Bb.tok);
+  const jpg='data:image/jpeg;base64,'+Buffer.from([0xff,0xd8,0xff,0xe0,0,16,74,70,73,70,0,1,1,1,0,72]).toString('base64');
+@@ -38,14 +44,14 @@ const R=[];const ok=(n,c,x)=>{R.push((c?'PASS ':'FAIL ')+n+(x?'  ('+x+')':''))};
+  const inj=await call('GET','/api/users/search?q='+encodeURIComponent("' or 1=1; drop table users; --"),null,A.tok);ok('SQL-Injection wirkungslos',inj.status===200&&(await call('GET','/api/me',null,A.tok)).status===200);
+  ok('SQL-Injection im Pfad wirkungslos',[404,403,400].includes((await call('GET','/api/chat/'+encodeURIComponent("1' or '1'='1"),null,A.tok)).status));
+  // 5 password
+- const w=await call('POST','/api/auth',{mode:'signup',method:'email',email:'weak'+s+'@t.de',password:'12345678',code:'000000'});ok('Schwaches Passwort abgelehnt',w.status===400);
++ const w=await call('POST','/api/auth',{mode:'signup',method:'email',email:'weak'+s+'@t.de',password:'12345678',code:'000000',birth:'2000-05-05'});ok('Schwaches Passwort abgelehnt',w.status===400);
+  // brute force: 12 wrong passwords
+  let st=[];for(let i=0;i<12;i++)st.push((await call('POST','/api/auth',{mode:'login',method:'email',email:A.email,password:'Falsch!'+i})).status);
+  ok('Passwort-Raten wird gestoppt (429)',st.includes(429),st.join(','));
+  ok('Auch richtiges Passwort während Sperre blockiert',(await call('POST','/api/auth',{mode:'login',method:'email',email:A.email,password:'Sicher!123'})).status===429);
+  // code brute force
+  await call('POST','/api/auth/code',{method:'email',email:'cb'+s+'@t.de'});
+- st=[];for(let i=0;i<7;i++)st.push((await call('POST','/api/auth',{mode:'signup',method:'email',email:'cb'+s+'@t.de',password:'Sicher!123',code:String(100000+i)})).status);
++ st=[];for(let i=0;i<7;i++)st.push((await call('POST','/api/auth',{mode:'signup',method:'email',email:'cb'+s+'@t.de',password:'Sicher!123',code:String(100000+i),birth:'2000-05-05'})).status);
+  ok('Code-Raten nach 5 Versuchen zu',st.slice(5).every(x=>x===401),st.join(','));
+  // 17 code expiry: set expires in past
+  // sessions: password change logs out other devices
+diff --git a/werkzeuge/sicherheit/merk-cookie-test.js b/werkzeuge/sicherheit/merk-cookie-test.js
+index f690c50..4f062f2 100644
+--- a/werkzeuge/sicherheit/merk-cookie-test.js
++++ b/werkzeuge/sicherheit/merk-cookie-test.js
+@@ -3,7 +3,7 @@ const B='http://localhost:3111';let f=0;const ok=(c,m)=>{console.log((c?'PASS ':
+ async function call(m,u,b,{tok,ck}={}){const h={'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;if(ck)h.Cookie=ck;
+  const r=await fetch(B+u,{method:m,headers:h,body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch(e){}j.status=r.status;j.sc=r.headers.get('set-cookie')||'';return j}
+ (async()=>{const e='rt'+Date.now()+'@t.de',pw='Sicher!123';
+- const c=await call('POST','/api/auth/code',{method:'email',email:e});const s=await call('POST','/api/auth',{mode:'signup',method:'email',email:e,password:pw,code:c.dev});
++ const c=await call('POST','/api/auth/code',{method:'email',email:e});const s=await call('POST','/api/auth',{mode:'signup',method:'email',email:e,password:pw,code:c.dev,birth:'2000-05-05'});
+  ok(s.status===200,'Konto erstellt');const sc=s.sc;ok(/HttpOnly/.test(sc)&&/SameSite=Strict/.test(sc)&&/Path=\/api\/auth/.test(sc)&&/Secure/.test(sc),'Cookie: HttpOnly, SameSite=Strict, Path=/api/auth, Secure → '+sc.replace(/lg_rt=[^;]+/,'lg_rt=…'));
+  const ck=sc.split(';')[0];
+  ok((await call('POST','/api/auth/restore',{})).status===401,'Restore ohne Cookie → 401');
+diff --git a/werkzeuge/sicherheit/th.js b/werkzeuge/sicherheit/th.js
+index 84c40ca..745393c 100644
+--- a/werkzeuge/sicherheit/th.js
++++ b/werkzeuge/sicherheit/th.js
+@@ -3,7 +3,7 @@ const B='http://localhost:3111';
+ async function call(m,u,b,tok){const r=await fetch(B+u,{method:m,headers:{'Content-Type':'application/json',...(tok?{Authorization:'Bearer '+tok}:{})},body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch(e){}j.status=r.status;return j}
+ async function account(email,first,last,nick,extra){
+   let c=await call('POST','/api/auth/code',{method:'email',email});
+-  let j=await call('POST','/api/auth',{mode:'signup',method:'email',email,password:'Sicher!123',code:c.dev});
++  let j=await call('POST','/api/auth',{mode:'signup',method:'email',email,password:'Sicher!123',code:c.dev,birth:'2000-05-05'});
+   if(j.status===409){j=await call('POST','/api/auth',{mode:'login',method:'email',email,password:'Sicher!123'})}
+   const prof=Object.assign({name:first,last,nick,uid:j.uid,login:'E-Mail',session:true,done:true,birth:'2000-05-05',gender:'Weiblich',lang:'English',email,vis:'Nur Freunde'},extra||{});
+   await call('PUT','/api/me/data',{data:{lg_prof:JSON.stringify(prof)}},j.token);
+diff --git a/werkzeuge/tests/altersregeln-test.js b/werkzeuge/tests/altersregeln-test.js
+new file mode 100644
+index 0000000..9ef7acc
+--- /dev/null
++++ b/werkzeuge/tests/altersregeln-test.js
+@@ -0,0 +1,71 @@
++// Alters- und Kontaktregeln wie TikTok (27.12.2026): Server auf 3113 mit Test-Datenbank nötig (psql lookgood)
++const B='http://localhost:3113';let f=0,n=0;const ok=(c,m)=>{n++;if(!c)f++;console.log((c?'PASS ':'FAIL ')+m)};
++const ip=()=>'10.'+(Math.random()*250|0)+'.'+(Math.random()*250|0)+'.'+(Math.random()*250|0);
++async function call(m,u,b,t,h){const r=await fetch(B+u,{method:m,headers:Object.assign({'Content-Type':'application/json','X-Forwarded-For':ip()},t?{Authorization:'Bearer '+t}:{},h||{}),body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch(e){}j.status=r.status;j.ck=r.headers.get('set-cookie')||'';return j}
++const born=(y,d)=>{const x=new Date();x.setUTCFullYear(x.getUTCFullYear()-y);x.setUTCDate(x.getUTCDate()+(d||0));return x.toISOString().slice(0,10)};
++const R=Date.now().toString(36).slice(-6);let c=0;
++async function mk(name,years){const ph='+4915'+String(100000000+Math.floor(Math.random()*8e8));const cd=await call('POST','/api/auth/code',{method:'phone',phone:ph});
++ const a=await call('POST','/api/auth',{mode:'signup',method:'phone',phone:ph,code:cd.dev,birth:born(years,-30)});if(!a.token)throw Error('signup '+JSON.stringify(a));
++ const u=(name+R+(c++)).toLowerCase();const p=await call('PUT','/api/me/profile',{first:name,last:'T',user:u,findable:true},a.token);if(p.status!==200)throw Error('prof '+JSON.stringify(p));
++ const s=await call('GET','/api/inbox',null,a.token);return{name,t:a.token,u,age:years,id:null,ph}}
++const setDm=(p,dm)=>call('PUT','/api/me/profile',{first:p.name,last:'T',user:p.u,findable:true,dm},p.t);
++async function ids(L){for(const p of L){const o=L.find(x=>x!==p);const j=await call('GET','/api/users/by/'+p.u,null,o.t);p.id=(j.user||j).id;if(!p.id)throw Error('id '+JSON.stringify(j))}}
++const msg=(a,b,x)=>call('POST','/api/chat/'+b.id,Object.assign({kind:'text',body:'hallo'},x||{}),a.t);
++async function fr(a,b){const r=await call('POST','/api/friends/request',{to:b.id},a.t);const x=await call('POST','/api/friends/accept',{from:a.id},b.t);return r.status===200&&x.status===200}
++(async()=>{
++ // Registrierung
++ const ph='+491519'+String(1000000+Math.floor(Math.random()*8e6));
++ let cd=await call('POST','/api/auth/code',{method:'phone',phone:ph});
++ let r=await call('POST','/api/auth',{mode:'signup',method:'phone',phone:ph,code:cd.dev});ok(r.status===400&&r.error==='age_required','Registrieren ohne Geburtsdatum geht nicht ('+r.error+')');
++ r=await call('POST','/api/auth/age',{birth:born(12)});ok(r.status===403&&/lg_ag=1/.test(r.ck)&&/HttpOnly/.test(r.ck),'12 Jahre: abgelehnt + Gerät gemerkt');
++ const ck={Cookie:'lg_ag=1'};
++ r=await call('POST','/api/auth/age',{birth:born(20)},null,ck);ok(r.status===403,'gleich danach mit 20 Jahren: weiter abgelehnt');
++ r=await call('POST','/api/auth',{mode:'signup',method:'phone',phone:ph,code:cd.dev,birth:born(20)},null,ck);ok(r.status===403,'auch direkt am Server vorbei an der App: abgelehnt');
++ r=await call('POST','/api/auth/age',{birth:born(13,1)});ok(r.status===403,'13. Geburtstag erst morgen: abgelehnt');
++ r=await call('POST','/api/auth/age',{birth:born(13)});ok(r.status===200,'heute 13 geworden: ok');
++ for(const b of ['2030-01-01','1850-01-01','2010-02-31','abc','']){r=await call('POST','/api/auth/age',{birth:b});ok(r.status===400,'Unsinn-Datum "'+b+'" abgelehnt')}
++ const A13=await mk('Kid',13),B13=await mk('Kai',13),A15=await mk('Lea',15),A16=await mk('Tim',16),B16=await mk('Mia',16),A17=await mk('Jon',17),A18=await mk('Eva',18),A30=await mk('Max',30),B30=await mk('Ole',30);
++ const L=[A13,B13,A15,A16,B16,A17,A18,A30,B30];await ids(L);
++ // mit Anmelde-Cookie kann ein bestehendes Konto trotzdem hinein
++ {const c2=await call('POST','/api/auth/code',{method:'phone',phone:A30.ph});const l=await call('POST','/api/auth',{mode:'login',method:'phone',phone:A30.ph,code:c2.dev},null,ck);ok(l.status===200,'bestehendes Konto kann sich trotz Sperre anmelden')}
++ // Fremde: nur 18+ <-> 18+
++ let bad=[];for(const a of L)for(const b of L){if(a===b)continue;const m=await msg(a,b);const want=a.age>=18&&b.age>=18;if((m.status===200)!==want)bad.push(a.age+'>'+b.age+':'+m.status+m.error)}
++ ok(!bad.length,'Fremde: nur 18+ mit 18+ (72 Paare) '+bad.join(' '));
++ // Folgen geht in jedem Alter
++ bad=[];for(let i=0;i<L.length;i++)for(let k=i+1;k<L.length;k++){if(!(await fr(L[i],L[k])))bad.push(L[i].age+'-'+L[k].age)}
++ ok(!bad.length,'Freund werden geht in jedem Alter (36 Paare, auch 30 mit 13) '+bad.join(' '));
++ // Freunde, Grundeinstellung
++ bad=[];for(const a of L)for(const b of L){if(a===b)continue;const m=await msg(a,b);const want=a.age>=18&&b.age>=18;if((m.status===200)!==want)bad.push(a.age+'>'+b.age+':'+m.status+m.error)}
++ ok(!bad.length,'Freunde, Grundeinstellung: 13–17 noch keine Nachrichten '+bad.join(' '));
++ // 16/17 schalten ein
++ for(const p of [A16,B16,A17])await setDm(p,'friends');
++ bad=[];for(const a of L)for(const b of L){if(a===b)continue;const m=await msg(a,b);const want=a.age>=16&&b.age>=16;if((m.status===200)!==want)bad.push(a.age+'>'+b.age+':'+m.status+m.error)}
++ ok(!bad.length,'16/17 eingeschaltet: Freunde ab 16 schreiben sich, 13–15 nie '+bad.join(' '));
++ // Tricks
++ await setDm(A13,'all');r=await msg(A13,A30);ok(r.status===403&&r.error==='me_young','13 stellt „Alle“ ein: hilft nicht ('+r.error+')');
++ await setDm(A16,'all');r=await call('GET','/api/inbox',null,A16.t);ok(r.me.dm==='none','16 stellt „Alle“ ein: bleibt aus ('+r.me.dm+')');await setDm(A16,'friends');
++ r=await call('PUT','/api/me/profile',{first:'Kid',last:'T',user:A13.u,birth:born(25)},A13.t);ok(r.birth===born(13,-30),'Geburtsdatum später ändern: bleibt '+r.birth);
++ r=await call('PUT','/api/me/data',{data:{lg_prof:JSON.stringify({birth:born(25)})},ver:0},A13.t);r=await msg(A13,A30);ok(r.status===403,'Datum in den App-Daten fälschen: hilft nicht');
++ r=await call('POST','/api/flash',{to:[A30.id],story:false,media:'data:image/jpeg;base64,/9j/4AAQSkZJRg=='},A13.t);const ib=await call('GET','/api/inbox',null,A30.t);const k=ib.friends.find(x=>x.id===A13.id);ok(k&&k.canMsg===false&&!k.lm&&!k.newFlash,'alter Weg (Flash) an der Regel vorbei: kommt nicht an');
++ r=await call('GET','/api/chat/'+A13.id,null,A30.t);ok(r.status===403&&r.error==='other_off','30 öffnet Chat mit 13: '+r.error+' (Alter wird nicht verraten)');
++ r=await call('GET','/api/users/'+A13.id+'/profile',null,A30.t);ok(r.status===200&&!r.canMsg&&!JSON.stringify(r).includes('birth')&&!/young/.test(JSON.stringify(r)),'Profil verrät das Alter nicht');
++ // 18+ Einstellungen
++ await setDm(A30,'none');r=await msg(B30,A30);ok(r.status===403&&r.error==='other_off','18+ „Niemand“: auch Freunde nicht');
++ const F=await mk('Fremd',25),G=await mk('Fred',28);await ids([F,G]);await setDm(G,'friends');r=await msg(F,G);ok(r.status===403,'18+ „Freunde“: Fremde nicht ('+r.error+')');await setDm(G,'all');r=await msg(F,G);ok(r.status===200,'18+ „Alle“: Fremde → Anfrage');
++ let gi=await call('GET','/api/inbox',null,G.t);ok((gi.msgReqs||gi.mreqs||gi.reqs||[]).length===1||JSON.stringify(gi).includes(F.id),'landet bei den Anfragen');
++ // Storys: Freund 13 sieht Story des Bruders (30)
++ await setDm(A30,'all');
++ const jpg='data:image/jpeg;base64,'+require('fs').readFileSync(__dirname+'/../../docs/vorschau/tiktok-regeln-27dez/1-anmelden.jpg').toString('base64');
++ r=await call('POST','/api/flash',{to:[],story:true,media:jpg,timer:5},A30.t);const st=await call('GET','/api/stories/'+A30.id,null,A13.t);ok(st.status===200&&st.items.length===1&&st.canReply===false,'13 sieht die Story des großen Bruders, kann aber nicht antworten ('+st.status+')');
++ r=await call('POST','/api/stories/item/'+st.items[0].id+'/like',{on:true},A13.t);ok(r.status===200,'Herz auf die Story geht');
++ // Vorschläge
++ const M=await mk('Mitte',30),K1=await mk('Kind',14),K2=await mk('Kind',14),E=await mk('Erw',40);await ids([M,K1,K2,E]);await fr(M,K1);await fr(M,K2);await fr(M,E);
++ const sg=async p=>((await call('GET','/api/users/suggest',null,p.t)).users||[]).map(x=>x.id);
++ ok(!(await sg(E)).includes(K1.id)&&!(await sg(K2)).includes(K1.id),'Vorschläge: Kind zuerst nirgends');
++ await call('PUT','/api/me/profile',{first:'Kind',last:'T',user:K1.u,sug:true},K1.t);ok((await sg(K2)).includes(K1.id)&&!(await sg(E)).includes(K1.id),'eingeschaltet: nur anderen unter 18, nie Erwachsenen');
++ ok((await sg(K1)).includes(E.id),'Erwachsene werden wie bisher vorgeschlagen');
++ // Bio-Hinweis
++ await call('PUT','/api/me/profile',{first:'Kind',last:'T',user:K2.u,bio:'hey ich bin 11 und mag Mode'},K2.t);await call('PUT','/api/me/profile',{first:'Mitte',last:'T',user:M.u,bio:'ich bin 11 cm groß, born 1990'},M.t);
++ const {execSync}=require('child_process');const fl=execSync(`PGPASSWORD=lgtest psql -h localhost -U lg lookgood -tAc "select uid,why from age_flags where uid in ('${K2.id}','${M.id}')"`).toString().trim();ok(fl.startsWith(K2.id)&&!fl.includes(M.id),'„ich bin 11“ wird vorgemerkt, Harmloses nicht: '+fl);
++ console.log(f?'FEHLER: '+f+' von '+n:'ALLES OK ('+n+')');
++})().catch(e=>{console.error('ABBRUCH',e);process.exit(1)});
+diff --git a/werkzeuge/tests/login5-test.js b/werkzeuge/tests/login5-test.js
+index 0a9f491..9488d0a 100644
+--- a/werkzeuge/tests/login5-test.js
++++ b/werkzeuge/tests/login5-test.js
+@@ -9,13 +9,15 @@ const txt=(p,sel)=>p.evaluate(s=>{const e=document.querySelector(s);return e?e.i
+ async function phone(ctx,nm){const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push('JS '+e.message));
+  p.on('console',m=>{if(m.type()==='error'&&!/status of (4|502)/.test(m.text()))errs.push(m.text().slice(0,200))});
+  p.dev=null;p.on('response',async r=>{if(r.url().endsWith('/api/auth/code')){try{p.dev=(await r.json()).dev}catch(e){}}});p.errs=errs;p.nm=nm;return p}
++// seit 27.12.: beim Registrieren kommt zuerst das Geburtsdatum
++async function born(p,v){await p.evaluate(v=>{const i=document.getElementById('agB');i.value=v;i.dispatchEvent(new Event('change'))},v||'1999-04-04');await p.click('#agGo');await p.waitForTimeout(700)}
+ async function boot(p){await p.goto(B+'/');await p.waitForTimeout(3600)}
+ async function typeCode(p){for(let i=0;i<30&&!p.dev;i++)await p.waitForTimeout(150);await p.click('#otp input');await p.keyboard.type(p.dev);await p.waitForTimeout(300)}
+ async function waitApp(p){for(let i=0;i<40;i++){await p.waitForTimeout(400);try{if(await p.evaluate(()=>!document.getElementById('app').classList.contains('hidden')))return true}catch(e){}}return false}
+ (async()=>{const b=await chromium.launch();const num='15'+String(Date.now()).slice(-9);
+  // ---------- 1) Login-Seite: Apple-Logo, kein Face ID ----------
+  for(const nm of ['win','iphone']){const ctx=await b.newContext({viewport:{width:390,height:844},userAgent:UA[nm],hasTouch:true});const p=await phone(ctx,nm);await boot(p);
+-  await p.click('#wSign');await p.waitForTimeout(500);
++  await p.click('#wSign');await p.waitForTimeout(500);await born(p);
+   const t=await txt(p,'#bApple');ok(/Apple/.test(t)&&!/Face|Hello|Finger|Passkey/.test(t),nm+': Apple-Knopf = "'+t+'"');
+   ok(await p.evaluate(()=>!!document.querySelector('#iApple svg.al')),nm+': Apple-Logo im Knopf');
+   await p.screenshot({path:O+nm+'_signup.png'});
+@@ -25,7 +27,7 @@ async function waitApp(p){for(let i=0;i<40;i++){await p.waitForTimeout(400);try{
+   ok(p.errs.length===0,nm+': keine JS-Fehler '+p.errs.join(' | '));await ctx.close()}
+  // ---------- 2) Handy A: Registrieren mit Nummer ----------
+  const A=await b.newContext({viewport:{width:390,height:844},userAgent:UA.iphone,hasTouch:true});const pa=await phone(A,'A');await boot(pa);
+- await pa.click('#wSign');await pa.waitForTimeout(400);await pa.fill('#tel','0'+num);await pa.waitForTimeout(200);
++ await pa.click('#wSign');await pa.waitForTimeout(400);await born(pa);await pa.fill('#tel','0'+num);await pa.waitForTimeout(200);
+  ok(!(await pa.$eval('#pgo',e=>e.disabled)),'A: Weiter aktiv bei gültiger Nummer');await pa.click('#pgo');await pa.waitForTimeout(900);
+  ok(await vis(pa,'#ac'),'A: Code-Seite');ok(/Falsche Nummer|Wrong number/.test(await txt(pa,'#cWrong')),'A: "Falsche Nummer?" da');await pa.screenshot({path:O+'A_code.png'});
+  await typeCode(pa);await pa.waitForTimeout(2500);
+@@ -34,7 +36,7 @@ async function waitApp(p){for(let i=0;i<40;i++){await p.waitForTimeout(400);try{
+  ok(await vis(pa,'#onb'),'A: Onboarding nach Code');
+  await pa.fill('#oFirst','Mohamed');await pa.fill('#oLast','Test');await pa.click('#onext');await pa.waitForTimeout(400);
+  const un='mo'+String(Date.now()).slice(-7);await pa.fill('#oUser',un);await pa.waitForTimeout(1200);await pa.click('#onext');await pa.waitForTimeout(1500);
+- await pa.evaluate(()=>{const i=document.getElementById('oBirth');i.value='1999-04-04';i.dispatchEvent(new Event('change'))});await pa.click('#oGender [data-v="Männlich"]');await pa.click('#onext');
++ ok(!(await vis(pa,'#oBirthF')),'A: Kennenlernen fragt das Datum nicht noch mal');await pa.click('#oGender [data-v="Männlich"]');await pa.click('#onext');
+  // seit v4: Onboarding hat danach noch Aussehen, Stadt, Figur (+ Mitteilungen) – alle mit „Überspringen“
+  for(let i=0;i<6;i++){await pa.waitForTimeout(500);if(await vis(pa,'#oskip'))await pa.click('#oskip');else break}
+  ok(await waitApp(pa),'A: Home nach Onboarding');
+@@ -43,7 +45,7 @@ async function waitApp(p){for(let i=0;i<40;i++){await p.waitForTimeout(400);try{
+  await pa.waitForTimeout(4500);
+  // ---------- 3) Handy B: "Konto erstellen" mit derselben Nummer → schon genutzt → Anmelden → dasselbe Konto ----------
+  const Bc=await b.newContext({viewport:{width:390,height:844},userAgent:UA.win,hasTouch:true});const pb=await phone(Bc,'B');await boot(pb);
+- await pb.click('#wSign');await pb.waitForTimeout(400);await pb.fill('#tel','+49 '+num);await pb.waitForTimeout(200);
++ await pb.click('#wSign');await pb.waitForTimeout(400);await born(pb);await pb.fill('#tel','+49 '+num);await pb.waitForTimeout(200);
+  ok(await pb.$eval('#cc',e=>e.value)==='+49'&&await pb.$eval('#tel',e=>e.value)===num,'B: eingefügte +49-Nummer → Land erkannt');
+  await pb.click('#pgo');await pb.waitForTimeout(900);const used=await txt(pb,'#opanel');ok(/schon genutzt|already in use/.test(used),'B: "Diese Nummer wird schon genutzt" – '+used.slice(0,90));
+  await pb.screenshot({path:O+'B_used.png'});
+diff --git a/werkzeuge/v4/repl.py b/werkzeuge/v4/repl.py
+index c850eea..5a2d60b 100644
+--- a/werkzeuge/v4/repl.py
++++ b/werkzeuge/v4/repl.py
+@@ -160,3 +160,15 @@ must('if(j.img){st.img=j.img;st.clean=true;im.src=j.img;pv.classList.add("clean"
+ must('function setBusy(b){st.busy=b;pv.classList.toggle("busy",b);sv.disabled=b;sv.textContent=tr(b?"Wird freigestellt …":"Speichern")}',
+      'function setBusy(b){st.busy=b;pv.classList.toggle("busy",b||!!st.kbusy);sv.disabled=b||!!st.kbusy;sv.textContent=tr(b?"Wird freigestellt …":st.kbusy?"Wird aufbereitet …":"Speichern")}')
+ must('b=el("button","wit"+(on?" on":"")+(it.clean?" cl":""));', 'b=el("button","wit"+(on?" on":"")+(it.clean?" cl":"")+(it.stu?" stu":""));')
++
++# ---- 27.12.: Alters- und Kontaktregeln wie TikTok (v4_93_tiktok.js) ----
++must('if(!it.noReply)friendFoot(it)}','if(!it.noReply||it.frd){friendFoot(it);if(it.noReply)foot.classList.add("lonly")}}')
++must('b.onclick=function(){closeO();var ast=astep;showAuth("signup");if(ast==="ae")openMail();if(go)go()}','b.onclick=function(){closeO();var ast=astep;ageThen(function(){showAuth("signup");if(ast==="ae")openMail();if(go)go()})}')
++must('closeO();showAuth("signup");gAuth(tok,u,"signup")','closeO();ageThen(function(){showAuth("signup");gAuth(tok,u,"signup")})')
++must('closeO();showAuth("signup");aAuth(tok,u,"signup")','closeO();ageThen(function(){showAuth("signup");aAuth(tok,u,"signup")})')
++must('closeO();showAuth("signup");submitPhone()','closeO();ageThen(function(){showAuth("signup");submitPhone()})')
++must('{id:"birth",label:"Geburtsdatum",type:"date",val:prof.birth},','prof.birth?{id:"birth",label:"Geburtsdatum",ro:birthTxt(prof.birth),val:prof.birth,hint:"Lässt sich nicht selbst ändern. Ist es falsch, schreib uns über „Problem melden“."}:{id:"birth",label:"Geburtsdatum",type:"date",val:prof.birth},')
++must('    else if(f.opts){var g=el("div","opts");vals[f.id]=f.val||"";','    else if(f.ro){vals[f.id]=f.val;var rb=el("div","robirth");rb.textContent=f.ro;w.appendChild(rb);if(f.hint)w.appendChild(el("p","fine fhint",f.hint))}\n    else if(f.opts){var g=el("div","opts");vals[f.id]=f.val||"";')
++must('''    if(prof.birth&&age(prof.birth)<18&&a>=18)return"Dein Alter kann nicht nachträglich erhöht werden. Ist es falsch, schreib uns über „Problem melden“.";''','')
++must('if(a<13)return"Du musst mindestens 13 Jahre alt sein.";','if(a<13)return"Du kannst LOOK GOOD gerade nicht nutzen";')
++must('if(a<13)return oerr("Du musst mindestens 13 Jahre alt sein.");','if(a<13)return oerr("Du kannst LOOK GOOD gerade nicht nutzen");')
+diff --git a/werkzeuge/v4/tr_93_tiktok.json b/werkzeuge/v4/tr_93_tiktok.json
+new file mode 100644
+index 0000000..dfb5239
+--- /dev/null
++++ b/werkzeuge/v4/tr_93_tiktok.json
+@@ -0,0 +1,191 @@
++{
++ "Wer darf dir schreiben": [
++  "Who can message you",
++  "Qui peut t’écrire",
++  "Quién puede escribirte",
++  "Quem te pode escrever",
++  "من يمكنه مراسلتك",
++  "आपको कौन मैसेज कर सकता है",
++  "谁可以给你发消息"
++ ],
++ "Konto anderen vorschlagen": [
++  "Suggest your account to others",
++  "Suggérer ton compte à d’autres",
++  "Sugerir tu cuenta a otros",
++  "Sugerir a tua conta a outros",
++  "اقتراح حسابك للآخرين",
++  "दूसरों को अपना अकाउंट सुझाएँ",
++  "向他人推荐你的账号"
++ ],
++ "Nur anderen unter 18, nie Erwachsenen": [
++  "Only to others under 18, never to adults",
++  "Seulement aux moins de 18 ans, jamais aux adultes",
++  "Solo a otros menores de 18, nunca a adultos",
++  "Só a outros menores de 18, nunca a adultos",
++  "فقط لمن هم دون 18 عامًا، وليس للبالغين أبدًا",
++  "केवल 18 से कम उम्र वालों को, वयस्कों को कभी नहीं",
++  "仅推荐给其他未满 18 岁的用户，绝不推荐给成年人"
++ ],
++ "Freunde deiner Freunde sehen dich als Vorschlag": [
++  "Friends of your friends see you as a suggestion",
++  "Les amis de tes amis te voient en suggestion",
++  "Los amigos de tus amigos te ven como sugerencia",
++  "Os amigos dos teus amigos veem-te como sugestão",
++  "يراك أصدقاء أصدقائك ضمن الاقتراحات",
++  "आपके दोस्तों के दोस्त आपको सुझाव में देखते हैं",
++  "你好友的好友会在推荐中看到你"
++ ],
++ "Du kannst LOOK GOOD gerade nicht nutzen": [
++  "You can’t use LOOK GOOD right now",
++  "Tu ne peux pas utiliser LOOK GOOD pour le moment",
++  "No puedes usar LOOK GOOD en este momento",
++  "Não podes usar o LOOK GOOD neste momento",
++  "لا يمكنك استخدام LOOK GOOD حاليًا",
++  "आप अभी LOOK GOOD इस्तेमाल नहीं कर सकते",
++  "你目前无法使用 LOOK GOOD"
++ ],
++ "Danke, dass du vorbeigeschaut hast.": [
++  "Thanks for stopping by.",
++  "Merci d’être passé.",
++  "Gracias por pasarte.",
++  "Obrigado por passares por cá.",
++  "شكرًا لزيارتك.",
++  "आने के लिए धन्यवाद।",
++  "感谢你的到访。"
++ ],
++ "Andere sehen dein Geburtsdatum nicht. Du kannst es später nicht selbst ändern.": [
++  "Others can’t see your date of birth. You can’t change it yourself later.",
++  "Les autres ne voient pas ta date de naissance. Tu ne pourras pas la modifier toi-même plus tard.",
++  "Los demás no ven tu fecha de nacimiento. Después no podrás cambiarla por tu cuenta.",
++  "Os outros não veem a tua data de nascimento. Depois não a podes alterar sozinho.",
++  "لا يرى الآخرون تاريخ ميلادك. ولن تتمكن من تغييره بنفسك لاحقًا.",
++  "दूसरों को आपकी जन्म तिथि नहीं दिखती। बाद में आप इसे खुद नहीं बदल सकते।",
++  "其他人看不到你的出生日期。之后你无法自行更改。"
++ ],
++ "Datum wählen": [
++  "Choose a date",
++  "Choisir une date",
++  "Elegir fecha",
++  "Escolher data",
++  "اختر التاريخ",
++  "तारीख चुनें",
++  "选择日期"
++ ],
++ "Ab 16 Jahren": [
++  "From age 16",
++  "À partir de 16 ans",
++  "A partir de los 16 años",
++  "A partir dos 16 anos",
++  "من عمر 16 عامًا",
++  "16 साल की उम्र से",
++  "16 岁起可用"
++ ],
++ "Nachrichten gibt es ab 16 Jahren": [
++  "Messages are available from age 16",
++  "Les messages sont disponibles à partir de 16 ans",
++  "Los mensajes están disponibles a partir de los 16 años",
++  "As mensagens estão disponíveis a partir dos 16 anos",
++  "الرسائل متاحة من عمر 16 عامًا",
++  "मैसेज 16 साल की उम्र से उपलब्ध हैं",
++  "消息功能 16 岁起可用"
++ ],
++ "Freunde hinzufügen und Storys ansehen kannst du jetzt schon.": [
++  "You can already add friends and watch stories.",
++  "Tu peux déjà ajouter des amis et regarder des stories.",
++  "Ya puedes añadir amigos y ver historias.",
++  "Já podes adicionar amigos e ver stories.",
++  "يمكنك الآن إضافة الأصدقاء ومشاهدة القصص.",
++  "आप अभी से दोस्त जोड़ सकते हैं और स्टोरी देख सकते हैं।",
++  "你现在就可以添加好友和观看快拍。"
++ ],
++ "Nachrichten von Fremden landen immer erst bei den Anfragen.": [
++  "Messages from people you don’t know always go to requests first.",
++  "Les messages d’inconnus arrivent toujours d’abord dans les demandes.",
++  "Los mensajes de desconocidos siempre llegan primero a solicitudes.",
++  "As mensagens de desconhecidos vão sempre primeiro para os pedidos.",
++  "رسائل الغرباء تصل دائمًا إلى الطلبات أولًا.",
++  "अजनबियों के मैसेज हमेशा पहले अनुरोधों में जाते हैं।",
++  "陌生人的消息总是先进入请求列表。"
++ ],
++ "Unter 18 können dir nur Freunde schreiben.": [
++  "Under 18, only friends can message you.",
++  "Avant 18 ans, seuls tes amis peuvent t’écrire.",
++  "Con menos de 18 años, solo tus amigos pueden escribirte.",
++  "Com menos de 18 anos, só os amigos te podem escrever.",
++  "دون 18 عامًا، يمكن للأصدقاء فقط مراسلتك.",
++  "18 से कम उम्र में केवल दोस्त आपको मैसेज कर सकते हैं।",
++  "未满 18 岁时，只有好友可以给你发消息。"
++ ],
++ "Alle können dir schreiben": [
++  "Everyone can message you",
++  "Tout le monde peut t’écrire",
++  "Todos pueden escribirte",
++  "Todos te podem escrever",
++  "يمكن للجميع مراسلتك",
++  "सभी आपको मैसेज कर सकते हैं",
++  "所有人都可以给你发消息"
++ ],
++ "Deine Freunde können dir schreiben": [
++  "Your friends can message you",
++  "Tes amis peuvent t’écrire",
++  "Tus amigos pueden escribirte",
++  "Os teus amigos podem escrever-te",
++  "يمكن لأصدقائك مراسلتك",
++  "आपके दोस्त आपको मैसेज कर सकते हैं",
++  "你的好友可以给你发消息"
++ ],
++ "Du hast Nachrichten ausgeschaltet.": [
++  "You turned messages off.",
++  "Tu as désactivé les messages.",
++  "Has desactivado los mensajes.",
++  "Desativaste as mensagens.",
++  "لقد أوقفت الرسائل.",
++  "आपने मैसेज बंद किए हैं।",
++  "你已关闭消息。"
++ ],
++ "Nachrichten sind aus": [
++  "Messages are off",
++  "Les messages sont désactivés",
++  "Los mensajes están desactivados",
++  "As mensagens estão desativadas",
++  "الرسائل متوقفة",
++  "मैसेज बंद हैं",
++  "消息已关闭"
++ ],
++ "Unter 18 sind Nachrichten erst mal ausgeschaltet. Du kannst sie für deine Freunde einschalten.": [
++  "Under 18, messages are off at first. You can turn them on for your friends.",
++  "Avant 18 ans, les messages sont d’abord désactivés. Tu peux les activer pour tes amis.",
++  "Con menos de 18 años, los mensajes están desactivados al principio. Puedes activarlos para tus amigos.",
++  "Com menos de 18 anos, as mensagens começam desativadas. Podes ativá-las para os teus amigos.",
++  "دون 18 عامًا تكون الرسائل متوقفة في البداية. يمكنك تشغيلها لأصدقائك.",
++  "18 से कम उम्र में मैसेज शुरू में बंद रहते हैं। आप इन्हें अपने दोस्तों के लिए चालू कर सकते हैं।",
++  "未满 18 岁时，消息默认关闭。你可以为好友开启。"
++ ],
++ "Könnte jünger als 13 sein": [
++  "Could be under 13",
++  "Pourrait avoir moins de 13 ans",
++  "Podría tener menos de 13 años",
++  "Pode ter menos de 13 anos",
++  "قد يكون عمره أقل من 13 عامًا",
++  "13 साल से कम उम्र हो सकती है",
++  "可能未满 13 岁"
++ ],
++ "# kann gerade keine Nachrichten empfangen.": [
++  "# can’t receive messages right now.",
++  "# ne peut pas recevoir de messages pour le moment.",
++  "# no puede recibir mensajes en este momento.",
++  "# não pode receber mensagens neste momento.",
++  "لا يمكن لـ # استقبال الرسائل حاليًا.",
++  "# को अभी मैसेज नहीं मिल सकते।",
++  "# 目前无法接收消息。"
++ ],
++ "Lässt sich nicht selbst ändern. Ist es falsch, schreib uns über „Problem melden“.": [
++  "You can’t change this yourself. If it’s wrong, write to us via “Report a problem”.",
++  "Tu ne peux pas la modifier toi-même. Si elle est fausse, écris-nous via « Signaler un problème ».",
++  "No puedes cambiarla por tu cuenta. Si está mal, escríbenos en «Informar de un problema».",
++  "Não a podes alterar sozinho. Se estiver errada, escreve-nos em “Comunicar um problema”.",
++  "لا يمكنك تغييره بنفسك. إذا كان خاطئًا، راسلنا عبر «الإبلاغ عن مشكلة».",
++  "इसे आप खुद नहीं बदल सकते। गलत है तो “समस्या बताएँ” से हमें लिखें।",
++  "你无法自行更改。如果有误，请通过“报告问题”联系我们。"
++ ]
++}
+\ No newline at end of file
+diff --git a/werkzeuge/v4/v4_50_settings.js b/werkzeuge/v4/v4_50_settings.js
+index 5029442..159209e 100644
+--- a/werkzeuge/v4/v4_50_settings.js
++++ b/werkzeuge/v4/v4_50_settings.js
+@@ -66,6 +66,8 @@ function pgKonto(){subPage("Konto",function(B){
+   setList(B,[{i:"trash",t:"Konto löschen",s:"Endgültig, mit allen Daten",go:function(){$("pdel").onclick()},cls:"warn"}])})}
+ function pgPriv(){subPage("Datenschutz und Sicherheit",function(B){
+   setList(B,[{i:"eye",t:"Wer sieht dein Profil",s:function(){return tr(prof.vis||"Nur Freunde")},go:function(){choose("Wer sieht dein Profil","vis",["Nur Freunde","Niemand"],function(){subRefresh()})},nav:1},
++    SRV&&soOn()?{svg:soSvg(SOI.msg),t:"Wer darf dir schreiben",s:function(){return dmSub()},go:function(){dmPick()},nav:1}:null,
++    SRV&&soOn()?{svg:soSvg(SOI.users),t:"Konto anderen vorschlagen",s:function(){return tr(myAge()<18?"Nur anderen unter 18, nie Erwachsenen":"Freunde deiner Freunde sehen dich als Vorschlag")},sw:"sug",on:function(){soProfSync()}}:null,
+     {i:"ban",t:"Blockierte Personen",s:"Wen du blockiert hast",go:function(){blockedSheet()},nav:1},
+     {i:"pin",t:"Standort für die KI",s:"Die KI darf deine Stadt für Vorschläge nutzen",sw:"loc"}]);
+   if(window.V4PRIV)V4PRIV.forEach(function(f){f(B)})})}
+diff --git a/werkzeuge/v4/v4_51_legal.js b/werkzeuge/v4/v4_51_legal.js
+index 38e391c..486a149 100644
+--- a/werkzeuge/v4/v4_51_legal.js
++++ b/werkzeuge/v4/v4_51_legal.js
+@@ -4,7 +4,7 @@
+ /*notr*/
+ var LEGAL={
+ privacy:{de:[
+-["","Stand: 24. Dezember 2026"],
++["","Stand: 27. Dezember 2026"],
+ ["1. Wer verantwortlich ist","{IMP}"],
+ ["2. Was LOOK GOOD speichert",
+  "• Konto: Telefonnummer und/oder E-Mail-Adresse; bei der Anmeldung mit Google deine Google-E-Mail-Adresse; bei Face ID einen Passkey. Das ist nur ein öffentlicher Schlüssel – dein Gesicht oder Fingerabdruck verlässt nie dein Gerät.",
+@@ -41,10 +41,15 @@ privacy:{de:[
+  "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch und kannst Einwilligungen jederzeit widerrufen.",
+  "Vieles geht direkt in der App: Einstellungen → Konto → „Meine Daten herunterladen“ und „Konto löschen“.",
+  "Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren."],
+-["7. Alter","LOOK GOOD ist ab 13 Jahren. Wenn du jünger als 16 bist, sprich bitte mit deinen Eltern, bevor du die App nutzt."],
++["7. Alter","LOOK GOOD ist ab 13 Jahren. Wenn du jünger als 16 bist, sprich bitte mit deinen Eltern, bevor du die App nutzt.",
++ "Beim Registrieren fragen wir nach deinem Geburtsdatum. Wir nutzen es nur für die Altersregeln, andere sehen es nicht, und du kannst es danach nicht selbst ändern. Wer zu jung ist, bekommt kein Konto; das Datum speichern wir dann nicht, nur ein Cookie auf dem Gerät, das einen neuen Versuch für 24 Stunden verhindert.",
++ "• 13 bis 15 Jahre: Freunde und Storys, aber keine Nachrichten",
++ "• 16 und 17 Jahre: Nachrichten sind zuerst aus und lassen sich nur für Freunde einschalten",
++ "• unter 18 Jahren: dein Konto wird anderen nur vorgeschlagen, wenn du das einschaltest, und nie Erwachsenen; nachts schicken wir keine Mitteilungen (dafür speichern wir deine Zeitzone)",
++ "Steht in einem Profiltext, dass jemand jünger als 13 ist, oder wird das gemeldet, merken wir das Konto zur Prüfung vor."],
+ ["8. Änderungen","Wenn sich etwas ändert, passen wir diese Seite an. Über wichtige Änderungen informieren wir dich in der App."]],
+ en:[
+-["","Last updated: 24 December 2026"],
++["","Last updated: 27 December 2026"],
+ ["1. Who is responsible","{IMP}"],
+ ["2. What LOOK GOOD stores",
+  "• Account: phone number and/or e-mail address; your Google e-mail address if you sign in with Google; a passkey if you use Face ID. That is only a public key – your face or fingerprint never leaves your device.",
+@@ -81,12 +86,17 @@ en:[
+  "You have the right of access, rectification, erasure, restriction, data portability and objection, and you can withdraw consent at any time.",
+  "Much of this works right in the app: Settings → Account → “Download my data” and “Delete account”.",
+  "You can also lodge a complaint with a data protection authority."],
+-["7. Age","LOOK GOOD is for people aged 13 and over. If you are under 16, please talk to your parents before using the app."],
++["7. Age","LOOK GOOD is for people aged 13 and over. If you are under 16, please talk to your parents before using the app.",
++ "When you sign up we ask for your date of birth. We only use it for the age rules, others cannot see it, and you cannot change it yourself afterwards. If someone is too young, no account is created; we do not store that date, only a cookie on the device that prevents another attempt for 24 hours.",
++ "• 13 to 15: friends and stories, but no messages",
++ "• 16 and 17: messages are off at first and can only be turned on for friends",
++ "• under 18: your account is only suggested to others if you turn this on, and never to adults; we send no notifications at night (we store your time zone for this)",
++ "If a profile text says that someone is under 13, or this is reported, we mark the account for review."],
+ ["8. Changes","If anything changes, we update this page. We tell you about important changes in the app."]]},
+ terms:{de:[
+-["","Stand: 24. Dezember 2026"],
++["","Stand: 27. Dezember 2026"],
+ ["1. Worum es geht","LOOK GOOD ist dein persönlicher Stylist: Wetter, deine digitale Garderobe, Chats mit Freunden und Mo, ein KI-Assistent. Die Nutzung ist kostenlos. Mit deinem Konto stimmst du diesen Bedingungen zu."],
+-["2. Dein Konto","Du musst mindestens 13 Jahre alt sein. Deine Angaben müssen stimmen, und ein Konto gehört genau einer Person. Schütze deinen Zugang und gib Codes niemals weiter."],
++["2. Dein Konto","Du musst mindestens 13 Jahre alt sein. Deine Angaben, auch dein Geburtsdatum, müssen stimmen, und ein Konto gehört genau einer Person. Schütze deinen Zugang und gib Codes niemals weiter."],
+ ["3. Was nicht erlaubt ist",
+  "• Beleidigungen, Drohungen, Belästigung oder Hetze",
+  "• Nacktheit oder sexuelle Inhalte",
+@@ -103,9 +113,9 @@ terms:{de:[
+ ["9. Ende","Du kannst dein Konto jederzeit löschen: Einstellungen → Konto → Konto löschen. Bei schweren Verstößen können wir ein Konto sperren."],
+ ["10. Änderungen und Recht","Wenn sich diese Bedingungen ändern, sagen wir es dir in der App. Es gilt deutsches Recht. Zwingende Verbraucherschutzrechte deines Landes bleiben unberührt."]],
+ en:[
+-["","Last updated: 24 December 2026"],
++["","Last updated: 27 December 2026"],
+ ["1. What this is about","LOOK GOOD is your personal stylist: weather, your digital wardrobe, chats with friends and Mo, an AI assistant. Using it is free. By creating an account you agree to these terms."],
+-["2. Your account","You must be at least 13 years old. Your details must be true, and an account belongs to exactly one person. Protect your access and never share codes."],
++["2. Your account","You must be at least 13 years old. Your details, including your date of birth, must be true, and an account belongs to exactly one person. Protect your access and never share codes."],
+ ["3. What is not allowed",
+  "• Insults, threats, harassment or hate",
+  "• Nudity or sexual content",
+diff --git a/werkzeuge/v4/v4_60_chat.js b/werkzeuge/v4/v4_60_chat.js
+index e7fc7de..830837e 100644
+--- a/werkzeuge/v4/v4_60_chat.js
++++ b/werkzeuge/v4/v4_60_chat.js
+@@ -1,5 +1,5 @@
+ /* ===== v4 Paket 6 (24.12.2026): Haken wie WhatsApp + Lesebestätigungen, drei Profilansichten, Kontaktinfo aus dem Chat,
+-   Nachrichtenanfragen (nur Erwachsene ↔ Erwachsene), Story-Publikum + Enge Freunde, keine Serien, Foto-Blatt mit runden Symbolen,
++   Nachrichtenanfragen (nur Erwachsene ↔ Erwachsene; Altersregeln siehe v4_93_tiktok.js), Story-Publikum + Enge Freunde, keine Serien, Foto-Blatt mit runden Symbolen,
+    Kamera-Erlaubnis erklärt, Aktivität ohne abgeschnittene Zeit, „Senden an“ ohne Flash ===== */
+ var STYLES=["Minimalistisch","Lässig","Klassisch","Elegant","Streetwear","Sportlich","Business","Vintage","Boho","Techwear","Preppy","Oversized","Monochrom","Farbenfroh","Skandinavisch","Y2K"];
+ var P6I={lock:"M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13z",globe:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 12h17M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3z",
+@@ -60,7 +60,7 @@ SOF.requests=[];
+ soInbox=function(cb){if(!soOn())return;SOF.n++;
+   var acts=SOF.n%2===1||!SOF.act?soApi("/api/activity").then(function(a){if(a.status===200)SOF.act=a}):Promise.resolve();
+   Promise.all([soApi("/api/inbox"),acts]).then(function(r){var j=r[0];if(j.status!==200)return;
+-    var prev=SOF.lm,prevReq=SOF.reqs;SOF.friends=j.friends||[];SOF.requests=j.requests||[];SOF.incoming=j.incoming||[];SOF.my=j.mystory||{n:0,views:0};SOF.ok=true;
++    var prev=SOF.lm,prevReq=SOF.reqs;dmSync(j.me);SOF.friends=j.friends||[];SOF.requests=j.requests||[];SOF.incoming=j.incoming||[];SOF.my=j.mystory||{n:0,views:0};SOF.ok=true;
+     var lm={};SOF.friends.concat(SOF.requests).forEach(function(f){lm[f.id]=f.lm?f.lm.id:""});SOF.lm=lm;SOF.reqs=SOF.incoming.map(function(u){return u.id});
+     if(prev){SOF.friends.forEach(function(f){if(f.lm&&!f.lm.mine&&f.lm.id!==prev[f.id]&&!(CH.u&&CH.u.id===f.id)&&!f.muted)soBanner(f,soPrev(f.lm,f),function(){showTab("friends");soCloseAll();f.newFlash?soOpenFlashes(f):soChat(f)})});
+       // Anfragen: kein Inhalt im Banner (Schutz vor unerwünschten Nachrichten)
+@@ -90,7 +90,7 @@ soChat=(function(o){return function(u){var isF=SOF.friends.some(function(x){retu
+   var hb=document.querySelector("#schat .chwho");if(hb)hb.onclick=function(){soContact(CH.u)};soReqUi()}})(soChat);
+ soChatPoll=function(first){if(!CH.u||!soOn()||document.hidden&&!first)return;var id=CH.u.id;CH.pt=Date.now();
+   soApi("/api/chat/"+id+"?open=1").then(function(j){if(!CH.u||CH.u.id!==id)return;
+-    if(j.status===403){var u0=CH.u;soChatClose();if(j.error==="minor")say(tr("Mit # kannst du erst schreiben, wenn ihr Freunde seid.").replace("#",soNm(u0)));return}if(j.status!==200)return;
++    if(j.status===403){var u0=CH.u;soChatClose();if(dmErr(j.error,u0))say(dmErr(j.error,u0));else if(j.error==="minor")say(tr("Mit # kannst du erst schreiben, wenn ihr Freunde seid.").replace("#",soNm(u0)));return}if(j.status!==200)return;
+     var rq=j.req||null;if(JSON.stringify(rq)!==JSON.stringify(CH.req)){CH.req=rq;soReqUi()}
+     var sg=JSON.stringify([j.messages,j.typing]);var ty=!!j.typing;if(ty!==CH.typing||CH.muted!==!!j.muted){CH.typing=ty;CH.muted=!!j.muted;soChatSub()}
+     if(sg===CH.sig)return;CH.sig=sg;var loc=CH.msgs.filter(function(x){return(x.pending||x.failed||x.sid)&&!j.messages.some(function(y){return y.id===x.sid})});CH.msgs=j.messages.concat(loc);soChatPaint()})};
+@@ -107,9 +107,9 @@ function soReqUi(){var o=$("schat");if(!o)return;var old=o.querySelector(".reqba
+ soPostMsg=function(u,tmp,body){tmp.pending=true;tmp.failed=false;tmp.body0=body;
+   soApi("/api/chat/"+u.id,"POST",body).then(function(j){tmp.pending=false;var here=CH.u&&CH.u.id===u.id;
+     if(j.status===200&&j.id){tmp.sid=String(j.id);if(body.media)SOMED[tmp.sid]=body.media;if(here){if(CH.req&&!CH.req.iWrote){CH.req.iWrote=true;soReqUi()}CH.sig="";soChatPoll(true)}return}
+-    var msg=j.error==="text_only"?tr("Bis # antwortet, geht nur Text.").replace("#",soNm(u)):j.error==="wait_reply"?tr("Warte, bis # antwortet. Bis dahin gehen höchstens 5 Nachrichten.").replace("#",soNm(u))
++    var msg=dmErr(j.error,u)||(j.error==="text_only"?tr("Bis # antwortet, geht nur Text.").replace("#",soNm(u)):j.error==="wait_reply"?tr("Warte, bis # antwortet. Bis dahin gehen höchstens 5 Nachrichten.").replace("#",soNm(u))
+       :j.error==="minor"||j.error==="not_friends"?tr("Mit # kannst du erst schreiben, wenn ihr Freunde seid.").replace("#",soNm(u)):j.error==="blocked"?tr("Ihr könnt euch gerade nicht schreiben.")
+-      :j.status===429&&CH.req?tr("Heute hast du schon vielen neuen Personen geschrieben. Versuch es morgen wieder."):"";
++      :j.status===429&&CH.req?tr("Heute hast du schon vielen neuen Personen geschrieben. Versuch es morgen wieder."):"");
+     if(msg){CH.msgs=CH.msgs.filter(function(x){return x!==tmp});if(here)soChatPaint();say(msg);return}
+     tmp.failed=true;if(here)soChatPaint()})};
+ soChatMenu=function(u){soSheet(u,[[{i:"user",t:"Kontaktinfo",fn:function(){soContact(u)}},{i:"search",t:"Im Chat suchen",fn:soFindOpen},
+@@ -193,13 +193,14 @@ soProfile=function(id,hint,byName){var o=soOver("sprof"),top=el("div","otop clea
+     var A=el("div","pacts");
+     var rq=function(){soApi("/api/friends/request","POST",{to:u.id}).then(function(j){if(j.status===200){u.rel=j.rel;if(j.rel==="friend")u.since=new Date().toISOString();paint(u);soInbox()}})};
+     if(me){pbtn(A,"Profil bearbeiten","pen",function(){o.remove();editProfile()},true);pbtn(A,"Profil teilen","share",soShareMe)}
+-    else if(fr){pbtn(A,"Nachricht","msg",function(){msg(u)},true)}
++    else if(fr){if(u.canMsg!==false)pbtn(A,"Nachricht","msg",function(){msg(u)},true)}
+     else if(u.rel==="sent"){pbtn(A,"Angefragt","addUser",null,false,true);pbtn(A,"Zurückziehen","x",function(){soApi("/api/friends/"+u.id,"DELETE").then(function(){u.rel="none";paint(u)})})}
+     else if(u.rel==="incoming"){pbtn(A,"Annehmen","addUser",function(){soApi("/api/friends/accept","POST",{from:u.id}).then(function(){u.rel="friend";u.since=new Date().toISOString();paint(u);soInbox()})},true);pbtn(A,"Ablehnen","x",function(){soApi("/api/friends/decline","POST",{from:u.id}).then(function(){u.rel="none";paint(u);soInbox()})})}
+     else if(u.rel==="blocked"){pbtn(A,"Entblocken","block",function(){soApi("/api/blocks/"+u.id,"DELETE").then(function(){u.rel="none";paint(u)})})}
+     else if(u.rel==="none"){pbtn(A,"Als Freund hinzufügen","addUser",rq,true)}
+     if(stranger&&u.rel!=="blocked"&&u.canMsg)pbtn(A,"Nachricht","msg",function(){msg(u)});
+-    if(u.rel){A.classList.toggle("one",A.children.length===1);box.appendChild(A)}
++    if(u.rel&&A.children.length){A.classList.toggle("one",A.children.length===1);box.appendChild(A)}
++    if(fr&&u.canMsg===false&&dmErr(u.why,u)){var nd=el("div","pnodm");nd.appendChild(el("span",""));nd.firstChild.textContent=dmErr(u.why,u);if(u.why==="me_off"){var nb2=el("button","link mini","Einschalten");nb2.type="button";nb2.onclick=dmPick;nd.appendChild(nb2)}box.appendChild(nd)}
+     if(fr&&u.since){var L=el("div","pinfo");var r=el("div","pinf");var i=el("span","pinic");i.innerHTML=soSvg("M4 6h16v14H4zM4 10h16M8 3.5v4M16 3.5v4");r.appendChild(i);var t=el("div","sti");var b=el("b");
+       b.textContent=tr("Befreundet seit #").replace("#",new Date(u.since).toLocaleDateString(SOL[li()]||undefined,{month:"long",year:"numeric"}));t.appendChild(b);r.appendChild(t);L.appendChild(r);box.appendChild(L)}
+     if(stranger&&u.rel!=="blocked"){var lk=el("div","plock");var li2=el("span","plic");li2.innerHTML=soSvg(P6I.lock);lk.appendChild(li2);lk.appendChild(el("p","","Dieses Profil ist privat."));box.appendChild(lk)}}
+@@ -259,8 +260,8 @@ soSendScreen=function(f){var o=soOver("fsend");var sel={},story=false,aud=storyA
+   var sc=document.createElement("input");sc.type="checkbox";sc.setAttribute("aria-label",tr("Meine Story"));sc.onchange=function(){story=sc.checked;upd()};srow.appendChild(sc);L.appendChild(srow);
+   var ar=el("button","audpick");ar.type="button";ar.onclick=function(){audSheet(function(a){aud=a;story=true;sc.checked=true;upd()},"Fertig")};L.appendChild(ar);
+   L.appendChild(el("small","wlab","Freunde"));
+-  if(!SOF.friends.length)L.appendChild(el("p","fine snote","Noch keine Freunde."));
+-  SOF.friends.forEach(function(u){var r=el("label","spick");r.appendChild(soAv(u,44));var t=el("div","sti");var n=el("b");n.textContent=soFull(u);t.appendChild(n);r.appendChild(t);var c=document.createElement("input");c.type="checkbox";c.setAttribute("aria-label",soFull(u));c.onchange=function(){if(c.checked)sel[u.id]=u;else delete sel[u.id];upd()};r.appendChild(c);L.appendChild(r)});
++  var mf=SOF.friends.filter(canMsg);if(!mf.length){var ne=el("p","fine snote");ne.textContent=dmErr({young:"me_young",none:"me_off"}[dmMe()],null)||tr("Noch keine Freunde.");L.appendChild(ne)}
++  mf.forEach(function(u){var r=el("label","spick");r.appendChild(soAv(u,44));var t=el("div","sti");var n=el("b");n.textContent=soFull(u);t.appendChild(n);r.appendChild(t);var c=document.createElement("input");c.type="checkbox";c.setAttribute("aria-label",soFull(u));c.onchange=function(){if(c.checked)sel[u.id]=u;else delete sel[u.id];upd()};r.appendChild(c);L.appendChild(r)});
+   o.appendChild(L);var bar=el("div","sendbar");var lab=el("span","");bar.appendChild(lab);var b=el("button","cpill main");b.type="button";b.innerHTML=soSvg(SOI.send);b.disabled=true;b.setAttribute("aria-label",tr("Senden"));
+   b.onclick=function(){b.disabled=true;soPost(f,Object.keys(sel),story,aud)};bar.appendChild(b);o.appendChild(bar);
+   function upd(){ss.textContent=tr("24 Stunden")+" · "+tr(AUDL[aud][0]);ar.textContent="";var ic=el("span","ic");ic.innerHTML=soSvg(AUDL[aud][2]);ar.appendChild(ic);var at=el("span","");at.textContent=tr("Wer sieht sie: #").replace("#",tr(AUDL[aud][0]));ar.appendChild(at);ar.insertAdjacentHTML("beforeend",'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>');
+@@ -268,7 +269,7 @@ soSendScreen=function(f){var o=soOver("fsend");var sel={},story=false,aud=storyA
+   closeLoad();upd()};
+ /* Storys einer Person: Antworten nur, wenn ihr euch schreiben dürft */
+ soStory=function(u,mine){var go=function(uidv){soApi("/api/stories/"+uidv).then(function(j){if(j.status!==200||!(j.items||[]).length){say("Keine Story vorhanden.");return}var nr=!mine&&j.canReply===false;
+-    soPlayer(j.items.map(function(s){return{u:u,at:s.at,dur:5,story:true,id:s.id,mine:!!mine,views:s.views||0,likes:s.likes||0,liked:!!s.liked,media:s.media,noReply:nr,aud:s.aud,
++    soPlayer(j.items.map(function(s){return{u:u,at:s.at,dur:5,story:true,id:s.id,mine:!!mine,views:s.views||0,likes:s.likes||0,liked:!!s.liked,media:s.media,noReply:nr,frd:!mine&&SOF.friends.some(function(x){return x.id===u.id}),aud:s.aud,
+       load:function(){return soApi("/api/media/"+s.media).then(function(r){return r.status===200?{data:r.data,meta:s.meta||{}}:null})}}}),function(it){if(!mine)soApi("/api/stories/item/"+it.id+"/view","POST",{})},function(){soInbox(soPaint)})})};
+   if(mine)soApi("/api/me").then(function(p){go(p.uid)});else go(u.id)};
+ /* Einstellungen → Datenschutz: Enge Freunde */
+diff --git a/werkzeuge/v4/v4_70_mo.js b/werkzeuge/v4/v4_70_mo.js
+index 5bd4374..f7c866f 100644
+--- a/werkzeuge/v4/v4_70_mo.js
++++ b/werkzeuge/v4/v4_70_mo.js
+@@ -59,14 +59,14 @@ function moQ(s){return"'"+tr(s)+"'"}
+ function moFacts(){var q=moQ;
+   return"APP FACTS (LOOK GOOD as it is now; use only these, never invent buttons or features. Button and screen names are given in quotes exactly as the app shows them in the app language): "
+   +"Four tabs at the bottom: "+q("Home")+" (weather for the chosen cities: now, the next hours and the next days, with a short line on what to wear for it; add cities with +, remove one with its x after confirming), "+q("Garderobe")+" (the wardrobe with the person's character), "+q("Chats")+" (friends, stories, messages) and Mo (that is you). "
+-  +"Profile: tap the round profile picture at the top right. There: "+q("Profil bearbeiten")+" (photo, name, @username, "+q("Über mich")+", "+q("Mein Stil")+" = up to 3 style words, birthday, gender) and "+q("Profil teilen")+". The gear icon opens "+q("Einstellungen")+": "
++  +"Profile: tap the round profile picture at the top right. There: "+q("Profil bearbeiten")+" (photo, name, @username, "+q("Über mich")+", "+q("Mein Stil")+" = up to 3 style words, gender; the date of birth is only shown there, it cannot be changed – if it is wrong, use "+q("Problem melden")+") and "+q("Profil teilen")+". The gear icon opens "+q("Einstellungen")+": "
+   +q("Konto")+" ("+q("Anmeldemethoden")+": phone, e-mail, Google, Apple/Face ID – connect another one or remove one, at least one always stays, every connected method opens the same account; "+q("Geräte")+": where the account is signed in, sign out one device or all; "+q("Meine Daten herunterladen")+"; "+q("Konto löschen")+" at the bottom), "
+-  +q("Datenschutz und Sicherheit")+" ("+q("Wer sieht dein Profil")+": friends only or nobody; "+q("Blockierte Personen")+"; "+q("Standort für die KI")+"; "+q("Enge Freunde")+"), "
++  +q("Datenschutz und Sicherheit")+" ("+q("Wer sieht dein Profil")+": friends only or nobody; "+q("Wer darf dir schreiben")+": from 18 everyone, friends or nobody; at 16–17 friends or nobody, off at first; under 16 there are no messages; "+q("Konto anderen vorschlagen")+": off at first under 18, and minors are never suggested to adults; "+q("Blockierte Personen")+"; "+q("Standort für die KI")+"; "+q("Enge Freunde")+"), "
+   +q("Chats")+" ("+q("Lesebestätigungen")+", off means off in both directions; "+q("Sende-Ton")+"; "+q("Verlauf mit Mo")+": save or delete the chats with you), "
+   +q("Mitteilungen")+", "+q("Darstellung")+" (colours "+q("Farbig")+" or "+q("Schwarz-Weiß")+", mode "+q("Hell")+", "+q("Dunkel")+" or "+q("Wie das Handy")+"), "+q("Sprache")+" (8 languages), "+q("Hilfe")+" (ask Mo, "+q("Problem melden")+"), "+q("Rechtliches")+" (privacy policy, terms, imprint) and "+q("Abmelden")+". "
+   +"Sign-in: phone number with an SMS code (valid 2 minutes, then a new code can be sent), Google or Apple. One phone number = one account; signing in again brings back everything (cities, character, wardrobe, friends, chats). The app stays signed in until the person taps "+q("Abmelden")+". Lost access to everything: on the sign-in screen "+q("Kein Zugriff mehr auf dein Konto?")+" sends a recovery request to the team. "
+   +"Wardrobe: the person picks one of 12 characters (later: the round person button on the character = "+q("Charakter wechseln")+"). Buttons on the left (big pieces): "+[q("Tops"),q("Hosen & Röcke"),q("Kleider"),q("Jacken"),q("Schuhe"),q("Taschen")].join(", ")+"; on the right (small pieces): "+[q("Accessoires"),q("Schmuck"),q("Uhren"),q("Brillen"),q("Socken"),q("Mehr")].join(", ")+". With a male character there is no "+q("Kleider")+" button and the trousers button is called "+q("Hosen")+" (without skirts). "+q("Mehr")+" is only for adding a clothing type that is missing: type the real name (e.g. abaya, thobe, kimono, bikini, macawiis) and tap "+q("Hinzufügen")+"; the type then gets its own button in the columns (big pieces on the left, small ones on the right, added at the bottom; the columns scroll when they get long, "+q("Mehr")+" stays at the bottom right). "+q("Bearbeiten")+" in "+q("Mehr")+" lists the added types with "+q("Entfernen")+"; "+q("Diese Art entfernen")+" at the bottom of such a type does the same. There is no underwear category. Inside a category the sheet opens on the first type that has pieces; the chips at the top show only types that already have pieces. Tap a category, then + to photograph a piece (lying on the floor or bed is fine, ideally the whole piece in the picture); the app cuts it out for free right on the phone and turns it into a clean product picture (straight, centred, soft light and shadow, colours and prints kept). Older items: edit (three dots) → "+q("Foto verbessern")+" shows before/after, then "+q("Übernehmen")+". "+q("Bearbeiten")+" in a category, then tap a piece: "+q("Verschieben")+" (choose another button and type, e.g. a T-shirt that landed in the wrong place) or "+q("Löschen")+". Tapping a piece puts it on the character right away with an AI try-on; if the try-on is not available at the moment, the outfit is still saved. A dress replaces top and trousers. "
+-  +"Friends and chats: the person+ icon in "+q("Chats")+" = "+q("Freunde hinzufügen")+": search by @username at the top (results show only the @username, never real names); below it the own QR code (tap it to show it big for scanning), "+q("Link teilen")+" and "+q("Kopieren")+" for the invite link; the bell shows friend requests. Adults can also write to adults who are not their friends: these chats stay under "+q("Anfragen")+" at the top of the chat list until both are friends, and until the first reply only text works. People under 18 can only chat with friends. Ticks in a chat: one grey tick = sent, two grey = delivered, two in colour = read. In a chat: + for a photo from the gallery or camera, tap the microphone once for a voice message, long press a message to reply, react, copy or delete it for everyone, swipe it to the right to reply. Tapping the name at the top opens "+q("Kontaktinfo")+" (photos and videos, voice messages, links, "+q("Im Chat suchen")+", mute, block, report). Profiles of people who are not friends are private: only photo, first name, @username, style and mutual friends. "
++  +"Friends and chats: the person+ icon in "+q("Chats")+" = "+q("Freunde hinzufügen")+": search by @username at the top (results show only the @username, never real names); below it the own QR code (tap it to show it big for scanning), "+q("Link teilen")+" and "+q("Kopieren")+" for the invite link; the bell shows friend requests. Adults can also write to adults who are not their friends: these chats stay under "+q("Anfragen")+" at the top of the chat list until both are friends, and until the first reply only text works. People aged 13–15 cannot send or receive messages, not even with friends or family, but they can add friends of any age and watch and like their stories. At 16–17 messages are off until the person turns them on, and then only friends can write. If someone cannot receive messages, the app does not say why. Under 18 there are no push notifications at night. Ticks in a chat: one grey tick = sent, two grey = delivered, two in colour = read. In a chat: + for a photo from the gallery or camera, tap the microphone once for a voice message, long press a message to reply, react, copy or delete it for everyone, swipe it to the right to reply. Tapping the name at the top opens "+q("Kontaktinfo")+" (photos and videos, voice messages, links, "+q("Im Chat suchen")+", mute, block, report). Profiles of people who are not friends are private: only photo, first name, @username, style and mutual friends. "
+   +"Stories: in "+q("Chats")+" tap "+q("Deine Story")+", take a photo or video, then choose who may see it: "+q("Öffentlich")+", "+q("Freunde")+", "+q("Enge Freunde")+" or "+q("Nur ich")+" (under 18 never public). Stories disappear after 24 hours. In the story row a coloured ring (one piece per story) means a new story, grey means already seen, and the circle shows a small picture of the newest story. The small + on the own circle (or the + at the top while watching the own story) adds another story; single stories are deleted with ⋯ then "+q("Story löschen")+". A photo or video can also go straight to friends with "+q("Senden an")+". "
+   +"Chats with you: the pen icon at the top starts a new chat, the list icon shows all earlier chats (rename, delete, search). "
+   +"iPhone: notifications only arrive after adding LOOK GOOD to the Home Screen (Safari: Share, then Add to Home Screen). "
+diff --git a/werkzeuge/v4/v4_93_tiktok.css b/werkzeuge/v4/v4_93_tiktok.css
+new file mode 100644
+index 0000000..bf1ec3e
+--- /dev/null
++++ b/werkzeuge/v4/v4_93_tiktok.css
+@@ -0,0 +1,13 @@
++/* 27.12.: Geburtsdatum als erster Schritt beim Registrieren */
++.agf input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:16px;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent}
++.agf .ph{color:var(--muted)}
++.agl{text-align:center;margin-top:2px}
++.step.nobirth #oBirthF,.step.nobirth h3{display:none}
++.robirth{min-height:52px;border-radius:16px;border:1.5px solid var(--line);display:flex;align-items:center;padding:0 16px;color:var(--muted)}
++.dmnote{margin-top:2px}
++.pnodm{color:var(--muted);font-size:.9rem;text-align:center;margin:14px 0 4px;display:flex;flex-direction:column;align-items:center;gap:4px}
++/* Story eines Freundes, dem man nicht schreiben kann: nur das Herz */
++.vfoot.lonly .vrx,.lonly .vrx,.lonly .vreply,.lonly .vsend{display:none}
++.lonly .vrow{justify-content:flex-end}
++/* wie auf der Anmeldeseite: ohne Datum grau */
++#ag .btn.primary:disabled{background:var(--line);border-color:var(--line);color:var(--muted);cursor:default;transform:none}
+diff --git a/werkzeuge/v4/v4_93_tiktok.js b/werkzeuge/v4/v4_93_tiktok.js
+new file mode 100644
+index 0000000..facb803
+--- /dev/null
++++ b/werkzeuge/v4/v4_93_tiktok.js
+@@ -0,0 +1,65 @@
++/* ===== 27.12.2026: Alters- und Kontaktregeln eins zu eins wie TikTok (Entscheidung des Inhabers) =====
++   Folgen/Befreunden geht in jedem Alter, die andere Person nimmt an. Nur das Schreiben hängt am Alter:
++   13–15 keine Nachrichten · 16–17 zuerst „Niemand“, einschaltbar für Freunde · ab 18 „Alle“, „Freunde“ oder „Niemand“.
++   Der Server entscheidet (server/social.js dmMode/chatOk, server/server.js ageGate); hier steht nur die Anzeige. */
++
++/* ---------- Registrieren: zuerst das Geburtsdatum (neutral, ohne Hinweis auf ein Mindestalter) ---------- */
++var AGE={b:"",next:null};
++function ageLocked(){return(ls("lg_ag")||0)>Date.now()}
++(function(){var d=el("div","astep hidden");d.id="ag";$("login").appendChild(d);var am=$("am");am.parentNode.insertBefore(d,am)})();
++showA=(function(o){return function(id){var g=$("ag");if(id==="ag"){astep="ag";["am","ae","ac","ap"].forEach(function(x){$(x).classList.add("hidden")});g.classList.remove("hidden");$("login").scrollTop=0;return}g.classList.add("hidden");return o.apply(this,arguments)}})(showA);
++function ageThen(cb){if(AGE.b&&!ageLocked())return cb();AGE.next=cb;welcome.classList.add("hidden");login.classList.remove("hidden");mode="signup";agePage()}
++function ageLoginLink(P){var p=el("p","fine agl");p.appendChild(el("span","","Schon ein Konto?"));p.appendChild(document.createTextNode(" "));var b=el("button","link","Anmelden");b.type="button";b.onclick=function(){showAuth("login")};p.appendChild(b);P.appendChild(p)}
++function agePage(){var P=$("ag");P.textContent="";showA("ag");
++  if(ageLocked()){P.appendChild(el("h2","","Du kannst LOOK GOOD gerade nicht nutzen"));P.appendChild(el("p","sub","Danke, dass du vorbeigeschaut hast."));
++    var z=el("button","btn primary","Zurück");z.type="button";z.onclick=ageBack;P.appendChild(z);ageLoginLink(P);return}
++  P.appendChild(el("h2","","Wann hast du Geburtstag?"));P.appendChild(el("p","sub","Andere sehen dein Geburtsdatum nicht. Du kannst es später nicht selbst ändern."));
++  var f=el("div","datef agf");var t=el("span","");f.appendChild(t);f.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
++  var i=el("input");i.type="date";i.id="agB";i.min="1920-01-01";i.max=new Date().toISOString().slice(0,10);i.value=AGE.b||"";i.setAttribute("aria-label",tr("Geburtsdatum"));f.appendChild(i);P.appendChild(f);
++  var e=el("p","err");e.setAttribute("role","alert");P.appendChild(e);
++  var go=el("button","btn primary","Weiter");go.type="button";go.id="agGo";P.appendChild(go);ageLoginLink(P);
++  function paint(){t.textContent=birthTxt(i.value)||tr("Datum wählen");t.classList.toggle("ph",!i.value);go.disabled=!i.value;e.textContent=""}
++  ["input","change"].forEach(function(n){i.addEventListener(n,paint)});i.addEventListener("click",function(){if(matchMedia("(pointer:fine)").matches&&i.showPicker)try{i.showPicker()}catch(x){}});paint();
++  go.onclick=function(){var v=i.value,a=age(v);if(!v||isNaN(a)||a<0||a>110){e.textContent=tr("Bitte prüfe dein Geburtsdatum.");return}
++    function no(){AGE.b="";ls("lg_ag",Date.now()+864e5);agePage()}
++    function yes(){AGE.b=v;var n=AGE.next;AGE.next=null;if(n)n();else showAuth("signup")}
++    if(!SRV)return a<13?no():yes();
++    go.disabled=true;api("/api/auth/age","POST",{birth:v}).then(function(j){go.disabled=false;if(j.status===200)return yes();if(j.error==="not_eligible")return no();if(j.status===429)return slow();e.textContent=tr("Bitte prüfe dein Geburtsdatum.")}).catch(function(){go.disabled=false;offline()})}}
++function ageBack(){AGE.next=null;login.classList.add("hidden");welcome.classList.remove("hidden")}
++function birthTxt(v){return v?new Date(v+"T12:00:00").toLocaleDateString(LC[li()],{day:"numeric",month:"long",year:"numeric"}):""}
++showAuth=(function(o){return function(m){if(m==="signup"&&(!AGE.b||ageLocked()))return ageThen(function(){showAuth("signup")});$("ag").classList.add("hidden");return o.apply(this,arguments)}})(showAuth);
++$("aback").onclick=(function(o){return function(e){if(astep==="ag")return ageBack();if(astep==="am"&&mode==="signup"){AGE.next=null;return agePage()}return o.call(this,e)}})($("aback").onclick);
++V4LANG.push(function(){if(!login.classList.contains("hidden")&&astep==="ag")agePage()});
++/* das Datum geht bei jeder Registrierung mit; der Server prüft es noch einmal */
++api=(function(o){return function(p,m,b){if(AGE.b&&b&&((p==="/api/auth"&&b.mode==="signup")||(p==="/api/passkey/finish"&&b.kind==="signup")))b=Object.assign({},b,{birth:AGE.b});return o.call(this,p,m,b)}})(api);
++srvIn=(function(o){return function(p,label,apply){var s=mode==="signup"&&AGE.b;return o.call(this,p,label,s?function(){if(!prof.birth)prof.birth=AGE.b;if(apply)apply()}:apply)}})(srvIn);
++/* danach fragt das Kennenlernen nur noch nach dem Geschlecht */
++startOnb=(function(o){return function(){if(AGE.b&&!prof.birth)prof.birth=AGE.b;var k=!!prof.birth;if(k)$("oBirth").value=prof.birth;var S=document.querySelector('#onb .step[data-s="2"]');S.classList.toggle("nobirth",k);S.querySelector("h2").textContent=tr(k?"Geschlecht":"Wann hast du Geburtstag?");return o.apply(this,arguments)}})(startOnb);
++V4LANG.push(function(){var S=document.querySelector('#onb .step[data-s="2"]');if(S.classList.contains("nobirth"))S.querySelector("h2").textContent=tr("Geschlecht")});
++
++/* ---------- Wer darf dir schreiben ---------- */
++if(prof.sug===undefined&&prof.birth&&myAge()<18)prof.sug=false;
++var DMN={all:"Alle",friends:"Freunde",none:"Niemand"};
++function dmMe(){var a=myAge();if(a<16)return"young";if(a<18)return prof.dm==="friends"?"friends":"none";return prof.dm==="friends"||prof.dm==="none"?prof.dm:"all"}
++function dmSub(){var m=dmMe();return tr(m==="young"?"Ab 16 Jahren":DMN[m])}
++function dmYoung(){osheet(function(P){P.appendChild(el("h3","","Nachrichten gibt es ab 16 Jahren"));P.appendChild(el("p","fine","Freunde hinzufügen und Storys ansehen kannst du jetzt schon."))},"Fertig")}
++function dmPick(){var m=dmMe();if(m==="young")return dmYoung();var adult=myAge()>=18;
++  menu("Wer darf dir schreiben",adult?"Nachrichten von Fremden landen immer erst bei den Anfragen.":"Unter 18 können dir nur Freunde schreiben.",(adult?["all","friends","none"]:["friends","none"]).map(function(k){return{t:(m===k?"✓ ":"")+tr(DMN[k]),fn:function(){dmSet(k)}}}))}
++function dmSet(k){prof.dm=k;saveProf();subRefresh();if(!SRV||!soOn())return;soApi("/api/me/profile","PUT",soProfData()).then(function(j){if(j.status!==200)return say("Keine Verbindung zum Server. Versuch es gleich noch mal.");SOF.sig="";soInbox(function(){if(cur==="friends"&&!document.querySelector("#app>.sover"))soPaint()});if(k!=="none")say(k==="all"?"Alle können dir schreiben":"Deine Freunde können dir schreiben")})}
++soProfData=(function(o){return function(x){var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var d={sug:prof.sug!==false,tz:tz};if(prof.dm)d.dm=prof.dm;return o(Object.assign(d,x||{}))}})(soProfData);
++/* der Server kennt das festgelegte Geburtsdatum: das Gerät richtet sich danach */
++function dmSync(me){if(!me)return;SOF.me=me;if(me.birth&&prof.birth!==me.birth){prof.birth=me.birth;saveProf()}}
++function canMsg(u){var f=u&&SOF.friends.filter(function(x){return x.id===u.id})[0];return!((f||u||{}).canMsg===false)}
++function dmErr(e,u){return e==="me_young"?tr("Nachrichten gibt es ab 16 Jahren"):e==="me_off"?tr("Du hast Nachrichten ausgeschaltet."):e==="other_off"?tr("# kann gerade keine Nachrichten empfangen.").replace("#",soNm(u)):""}
++/* Freund ohne Chat: Tippen öffnet das Profil statt eines Chats, in dem man nicht schreiben kann */
++soChat=(function(o){return function(u){if(!canMsg(u))return soProfile(u.id,u);return o.apply(this,arguments)}})(soChat);
++soStatus=(function(o){return function(f){if(f.canMsg===false)return{t:f.user?"@"+f.user:"",cls:"nodm"};return o(f)}})(soStatus);
++soRowMenu=(function(o){return function(f){if(f.canMsg!==false)return o(f);soSheet(f,[[{i:"user",t:"Profil ansehen",fn:function(){soProfile(f.id,f)}}],[{i:"block",t:"Blockieren",fn:function(){soBlock(f)},warn:1},{i:"flag",t:"Melden",fn:function(){soReport(f)},warn:1}]])}})(soRowMenu);
++soPickFriends=(function(o){return function(){var a=SOF.friends;SOF.friends=a.filter(canMsg);try{return o.apply(this,arguments)}finally{SOF.friends=a}}})(soPickFriends);
++/* ruhiger Hinweis über der Liste: unter 16 „ab 16“, sonst „ausgeschaltet“ mit Einschalten */
++soPaint=(function(o){return function(){o.apply(this,arguments);var r=$("srow2");if(!r||!soOn()||!SRV)return;var m=dmMe();if(m!=="young"&&m!=="none")return;if(ls("lg_dmhide")===m)return;
++  var n=m==="young"?soNote("msg","Nachrichten gibt es ab 16 Jahren","Freunde hinzufügen und Storys ansehen kannst du jetzt schon.","Verstanden",hide)
++    :soNote("msg","Nachrichten sind aus",myAge()<18?"Unter 18 sind Nachrichten erst mal ausgeschaltet. Du kannst sie für deine Freunde einschalten.":"Du hast Nachrichten ausgeschaltet.","Einschalten",function(){myAge()<18?dmSet("friends"):dmPick()},hide);
++  function hide(){ls("lg_dmhide",m);n.remove()}n.classList.add("dmnote");r.parentNode.insertBefore(n,r)}})(soPaint);
++/* Melden: Verdacht auf unter 13 (wie bei TikTok) */
++REASONS.splice(REASONS.length-1,0,"Könnte jünger als 13 sein");

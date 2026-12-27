@@ -1,0 +1,4 @@
+Entwurf "Alters- und Kontaktregeln wie TikTok" (27.12.2026) - NICHT live, wartet auf das Ja des Inhabers.
+Einspielen: git apply docs/vorschau/tiktok-regeln-27dez/entwurf/aenderungen.patch
+danach: python3 werkzeuge/v4/patch_v4.py && python3 werkzeuge/v4/check_tr.py   (muss "0 fehlen" sagen)
+Tests: werkzeuge/tests/altersregeln-test.js, login5-test.js, werkzeuge/sicherheit/angriffs-test.js, merk-cookie-test.js
