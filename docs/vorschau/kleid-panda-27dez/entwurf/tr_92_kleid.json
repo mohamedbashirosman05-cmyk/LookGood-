@@ -1,0 +1,92 @@
+{
+ "Wird aufbereitet …": [
+  "Enhancing …",
+  "Retouche …",
+  "Mejorando …",
+  "Melhorando …",
+  "جارٍ التحسين …",
+  "बेहतर किया जा रहा है …",
+  "正在优化 …"
+ ],
+ "Dein Foto wird aufbereitet …": [
+  "Enhancing your photo …",
+  "Retouche de ta photo …",
+  "Mejorando tu foto …",
+  "Melhorando sua foto …",
+  "جارٍ تحسين صورتك …",
+  "आपकी फ़ोटो बेहतर की जा रही है …",
+  "正在优化你的照片 …"
+ ],
+ "Tipp: Das Teil ist am Bildrand abgeschnitten. Fotografiere es ganz, dann wird das Bild noch schöner.": [
+  "Tip: the item is cut off at the edge of the photo. Photograph all of it and the picture will look even better.",
+  "Astuce : la pièce est coupée au bord de la photo. Photographie-la en entier, l’image sera encore plus belle.",
+  "Consejo: la prenda está cortada en el borde de la foto. Fotografíala entera y la imagen quedará aún mejor.",
+  "Dica: a peça está cortada na borda da foto. Fotografe-a inteira e a imagem ficará ainda melhor.",
+  "نصيحة: القطعة مقطوعة عند حافة الصورة. صوّرها كاملة لتبدو الصورة أجمل.",
+  "सुझाव: आइटम फ़ोटो के किनारे पर कटा हुआ है। पूरा आइटम फ़ोटो में लें, तो तस्वीर और भी अच्छी बनेगी।",
+  "提示：这件衣物在照片边缘被裁掉了。拍下完整的衣物，图片会更好看。"
+ ],
+ "Foto verbessern": [
+  "Enhance photo",
+  "Améliorer la photo",
+  "Mejorar foto",
+  "Melhorar foto",
+  "تحسين الصورة",
+  "फ़ोटो बेहतर करें",
+  "优化照片"
+ ],
+ "Vorher": [
+  "Before",
+  "Avant",
+  "Antes",
+  "Antes",
+  "قبل",
+  "पहले",
+  "之前"
+ ],
+ "Nachher": [
+  "After",
+  "Après",
+  "Después",
+  "Depois",
+  "بعد",
+  "बाद में",
+  "之后"
+ ],
+ "Übernehmen": [
+  "Use this",
+  "Utiliser",
+  "Usar esta",
+  "Usar esta",
+  "استخدام هذه",
+  "यही रखें",
+  "使用此图"
+ ],
+ "Kostenlos, direkt auf deinem Handy.": [
+  "Free, right on your phone.",
+  "Gratuit, directement sur ton téléphone.",
+  "Gratis, directamente en tu móvil.",
+  "Grátis, direto no seu celular.",
+  "مجانًا، مباشرة على هاتفك.",
+  "मुफ़्त, सीधे आपके फ़ोन पर।",
+  "免费，直接在你的手机上完成。"
+ ],
+ "Das Foto konnte nicht verbessert werden.": [
+  "The photo couldn’t be enhanced.",
+  "La photo n’a pas pu être améliorée.",
+  "No se pudo mejorar la foto.",
+  "Não foi possível melhorar a foto.",
+  "تعذّر تحسين الصورة.",
+  "फ़ोटो बेहतर नहीं की जा सकी।",
+  "无法优化这张照片。"
+ ],
+ "Foto verbessert": [
+  "Photo enhanced",
+  "Photo améliorée",
+  "Foto mejorada",
+  "Foto melhorada",
+  "تم تحسين الصورة",
+  "फ़ोटो बेहतर की गई",
+  "照片已优化"
+ ]
+}

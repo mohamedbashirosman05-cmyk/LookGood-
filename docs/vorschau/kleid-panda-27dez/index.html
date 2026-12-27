@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LOOK GOOD – Kleidungsfotos und Panda</title>
+<meta name="claude:search" content="Vorschau für die App LOOK GOOD: Kleidungsfotos werden kostenlos auf dem Handy freigestellt und wie Produktbilder aufbereitet, mit Vorher und Nachher in der App. Dazu Mos neues Zeichen, ein ruhiger Panda ohne Rot, in hell, dunkel und Schwarz-Weiß. Am Ende Fragen zum Freigeben.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#F4F1FA,#0E0B14);--ink:light-dark(#241A38,#F3EEFA);--muted:light-dark(#625979,#AFA4C6);--card:light-dark(#FFFFFF,#1B1625);--line:light-dark(#DDD6EC,#2E2640);--acc:#E0275F;--ok:light-dark(#1F6B4A,#7FD3A8);--okbg:light-dark(#E4F3EB,#16271F);--du:light-dark(#8A4B00,#F5C88A);--dubg:light-dark(#FBEEDC,#2E2212)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(16px,4vw)}
+.hero{background:var(--ink);color:var(--bg);padding:44px 0 36px}
+.hero h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 14px;letter-spacing:-.02em}
+.hero p{max-width:68ch;margin:0 0 10px;opacity:.9}
+.nav{display:flex;gap:8px;margin:20px 0 0;overflow-x:auto;padding-bottom:4px}
+.nav a{flex:none;color:var(--bg);border:1px solid color-mix(in srgb,var(--bg) 35%,transparent);border-radius:999px;padding:7px 14px;text-decoration:none;font-size:14px}
+h2{font-size:clamp(26px,3.4vw,34px);line-height:1.1;margin:46px 0 6px;letter-spacing:-.01em}
+.lead{color:var(--muted);margin:0 0 18px;max-width:70ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,520px),1fr));gap:16px}
+.pt{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px}
+.pt header{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.nr{min-width:34px;height:34px;padding:0 8px;border-radius:999px;background:var(--bg);display:grid;place-items:center;font-weight:700;flex:none;font-size:14px}
+.pt h3{margin:0;font-size:18px;flex:1;line-height:1.25}
+.st{font-size:13px;font-weight:600;border-radius:999px;padding:4px 10px;white-space:nowrap}
+.st.ok{background:var(--okbg);color:var(--ok)}.st.du{background:var(--dubg);color:var(--du)}
+.pt p{margin:10px 0}.pt ul{margin:8px 0;padding-inline-start:20px}.pt li{margin:3px 0}
+.mut{color:var(--muted);font-size:15px}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:12px}
+.pair.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+figure{margin:0}figcaption{font-size:13px;font-weight:700;color:var(--muted);margin:0 0 6px}
+figcaption.n{color:var(--acc)}
+.pair img,.one img,video{width:100%;height:auto;border-radius:12px;border:1px solid var(--line);display:block;background:var(--bg)}
+.one{margin-top:12px}
+.big{background:var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin-bottom:16px}
+.big h3{margin:0 0 8px;font-size:22px;line-height:1.2}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:18px;align-items:start}
+.cost{display:flex;flex-direction:column;gap:8px;margin:12px 0}
+.cost div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:6px 0}
+.cost b{text-align:end;flex:none;max-width:42%}
+.q{counter-reset:q;list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.q li{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px 56px;position:relative}
+.q li::before{counter-increment:q;content:counter(q);position:absolute;left:14px;top:12px;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;font-weight:700;font-size:14px}
+.q b{display:block}
+.op{background:var(--okbg);border-radius:16px;padding:14px 16px;margin:12px 0}
+.op.w{background:var(--dubg)}
+footer{color:var(--muted);font-size:14px;padding:40px 0 60px}
+@media(max-width:520px){.pair.three{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.pair.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.hon{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px 20px;margin-top:16px}
+.hon h3{margin:0 0 6px;font-size:18px}.hon ul{margin:6px 0;padding-inline-start:20px}.hon li{margin:4px 0}
+.ask{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px 22px;margin:22px 0 0}
+.ask h3{margin:0 0 6px;font-size:22px}.ask p{margin:6px 0}
+.pair.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pair.five{grid-template-columns:repeat(5,minmax(0,1fr))}
+.wide{grid-column:1/-1}
+@media(max-width:700px){.pair.four,.pair.five{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:6px;padding:2px 7px;background:var(--bg);color:var(--muted);margin-inline-end:6px}
+
+.pair.four{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:700px){.pair.four{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fig-hero{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:22px;max-width:760px}
+.fig-hero img{width:100%;border-radius:16px;display:block;border:1px solid color-mix(in srgb,var(--bg) 25%,transparent)}
+.fig-hero figcaption{color:var(--bg);opacity:.85}
+.fig-hero figcaption.n{color:#ff8fb0;opacity:1}
+</style></head><body>
+<section class="hero"><div class="wrap">
+<h1>Kleidungsfotos wie im Shop – kostenlos, auf dem Handy</h1>
+<p>Beide Punkte sind in einer Test-Kopie der App fertig gebaut und getestet. In deiner App auf Render ist noch nichts geändert. Erst nach deinem „Ja“ geht es live.</p>
+<div class="fig-hero">
+<figure><figcaption>Vorher (so wie bei dir)</figcaption><img src="b/k1h_vorher.jpg" alt="Tops mit verrauschten Teppich-Resten um die Shirts"></figure>
+<figure><figcaption class="n">Neu</figcaption><img src="b/k1h_nachher.jpg" alt="Tops mit sauberen, geraden Shirts auf ruhiger Kachel"></figure>
+</div>
+<nav class="nav"><a href="#kleidung">1 · Kleidungsfotos</a><a href="#panda">2 · Panda</a><a href="#ehrlich">Ehrlich gesagt</a><a href="#fragen">Deine Antwort</a></nav>
+</div></section>
+<main class="wrap">
+
+<h2 id="kleidung">1 · Kleidungsfotos – die kostenlose Stufe</h2>
+<p class="lead">Du fotografierst ein Teil, egal ob es auf Teppich, Bett oder Boden liegt. Das Handy schneidet es selbst aus, ganz ohne Internet-KI und ohne Kosten. Danach wird es aufbereitet: Rand sauber, Reste weg, gerade gedreht, Licht gleichmäßig, Falten ruhiger, leichter 3D-Look mit weichem Schatten. Jedes Teil ist gleich groß und mittig. Farben und Aufdrucke bleiben echt.</p>
+
+<div class="big"><h3>Dieselben 6 Shirts in der App – ganzer Bildschirm, hell und dunkel</h3>
+<div class="pair four"><figure><figcaption>Hell · vorher</figcaption><img src="b/k1_vorher.jpg" alt=""></figure><figure><figcaption class="n">Hell · neu</figcaption><img src="b/k1_nachher.jpg" alt=""></figure><figure><figcaption>Dunkel · vorher</figcaption><img src="b/k2_vorher.jpg" alt=""></figure><figure><figcaption class="n">Dunkel · neu</figcaption><img src="b/k2_nachher.jpg" alt=""></figure></div></div>
+
+<div class="grid">
+<article class="pt"><header><span class="nr">a</span><h3>So läuft es beim Hinzufügen</h3><span class="st ok">getestet</span></header>
+<p>Du wählst das Foto aus. „Wird aufbereitet …“ läuft etwa 2 Sekunden (am Computer gemessen), dann erscheint das fertige Bild. Danach tippst du auf Speichern.</p>
+<div class="pair three"><figure><figcaption>1 · aufbereiten</figcaption><img src="b/k3_a.jpg" alt=""></figure><figure><figcaption>2 · fertig</figcaption><img src="b/k3_b.jpg" alt=""></figure><figure><figcaption class="n">3 · in Tops</figcaption><img src="b/k3_c.jpg" alt=""></figure></div></article>
+<article class="pt"><header><span class="nr">b</span><h3>Deine alten Teile: „Foto verbessern“</h3><span class="st ok">getestet</span></header>
+<p>Bei schon gespeicherten Teilen tippst du auf <b>Bearbeiten → das Teil → Foto verbessern</b>. Du siehst Vorher und Nachher und tippst dann auf <b>Übernehmen</b> oder Abbrechen. So kannst du dein schwarzes Shirt ohne neues Foto reparieren.</p>
+<div class="pair"><figure><figcaption>Knopf</figcaption><img src="b/k4_a.jpg" alt=""></figure><figure><figcaption class="n">Vorher / Nachher</figcaption><img src="b/k4_b.jpg" alt=""></figure></div></article>
+</div>
+
+<div class="big" style="margin-top:16px"><h3>8 schwierige Fotos (dunkle Shirts auf Teppich, Bett, Decke)</h3>
+<p class="mut">Spalte 1: das Foto · Spalte 2: so zeigt es die App heute · Spalte 3 und 4: neu, hell und dunkel</p>
+<div class="one"><img src="b/k5_tabelle.jpg" alt="Tabelle mit 8 Shirts vorher und nachher" style="max-width:760px"></div></div>
+
+<h2 id="panda">2 · Mo als Panda – ohne Rot</h2>
+<p class="lead">Ich habe meinen Tipp „Panda 1 · ruhig“ eingebaut: weißes Gesicht, dunkle Ohren und Augenflecken, kein Rot. Er steht überall, wo vorher der Fuchs war: im Tab, oben im Mo-Chat, bei der Begrüßung und auf dem iPad. Panda 2 (lächelnd) oder 3 (schlicht) kann ich in wenigen Minuten tauschen.</p>
+<div class="pair four"><figure><figcaption>Farbig · hell</figcaption><img src="b/p_hell.jpg" alt=""></figure><figure><figcaption>Farbig · dunkel</figcaption><img src="b/p_dunkel.jpg" alt=""></figure><figure><figcaption>Schwarz-Weiß · hell</figcaption><img src="b/p_sw.jpg" alt=""></figure><figure><figcaption>Schwarz-Weiß · dunkel</figcaption><img src="b/p_swd.jpg" alt=""></figure></div>
+<div class="one"><figcaption style="margin-top:12px">Ganz nah: Begrüßung hell und dunkel, Mo-Kopf, Tab hell und dunkel</figcaption><img src="b/p_zoom.jpg" alt="Panda-Zeichen vergrößert"></div>
+<div class="op w"><b>Hinweis zum Tab:</b> Ist Mo geöffnet, wird der Panda unten pink, genau wie Home, Garderobe und Chats, wenn sie offen sind. Das ist nur die Farbe für den offenen Tab, kein Rot im Panda selbst. In Schwarz-Weiß ist er schwarz bzw. weiß.</div>
+<div class="one"><figcaption>iPad</figcaption><img src="b/p_ipad.jpg" alt="Mo auf dem iPad mit Panda" style="max-width:520px"></div>
+
+<section class="hon" id="ehrlich"><h3>Ehrlich gesagt</h3><ul>
+<li><b>Kostet nichts:</b> Alles läuft auf dem Handy. Es gibt keine Google-Kosten und kein Guthaben.</li>
+<li><b>Beim ersten Mal</b> lädt die App einmalig etwa 8 MB (das „Gehirn“ zum Ausschneiden). Danach ist es auf dem Handy gespeichert.</li>
+<li><b>Getestet:</b> in Chrome am Computer, als iPhone, iPhone SE und iPad, hell, dunkel, Schwarz-Weiß, Arabisch. Dazu die Sicherheitstests (40/40) und die Login-Tests. <b>Nicht getestet auf einem echten iPhone.</b> Dort kann es 3–6 Sekunden dauern. Auf sehr alten iPhones (vor iOS 16.4) nimmt die App automatisch das alte Ausschneiden.</li>
+<li><b>Grenzen:</b> Es bleibt <i>dein</i> Foto, nur sauber gemacht. Ein zerknülltes Shirt bleibt zerknüllt, und ein Kleiderbügel bleibt sichtbar. Wenn das Teil am Bildrand abgeschnitten ist, sagt die App: „Fotografiere es ganz“.</li>
+<li><b>Ganz wie PUBG</b> (perfekt glatt, wie neu gerendert) schafft nur die KI-Stufe 2: Google erzeugt dann ein neues Produktbild. Das kostet etwa 4 Cent pro Teil und braucht Google-Guthaben. Die App ist dafür schon vorbereitet: Sobald Guthaben da ist, nimmt sie automatisch die KI-Version.</li>
+<li>Das Originalfoto wird klein mitgespeichert. So kann man das Bild später neu machen, wenn die Technik noch besser wird.</li>
+</ul></section>
+
+<section class="ask" id="fragen"><h3>Deine Antwort</h3>
+<p><b>1.</b> Kleidungsfotos so live stellen? (Ja / Nein / was anders)</p>
+<p><b>2.</b> Panda 1 so live stellen? Oder lieber 2 (lächelnd) oder 3 (schlicht)?</p>
+<p><b>3.</b> Auf deinem Bild hast du „Hoodies“ durchgestrichen. Soll der Knopf weg, solange du keinen Hoodie hast?</p>
+<p><b>4.</b> Wenn du magst, schick mir das Originalfoto von deinem schwarzen T-Shirt aus der Galerie. Dann teste ich genau dein Foto.</p>
+</section>
+<footer>LOOK GOOD · Vorschau 27.12.2026 · Bilder aus einer Test-Kopie der App (Testkonto, Test-Fotos). Freistellen: U²-Net (Apache 2.0) über ONNX Runtime Web (MIT).</footer>
+</main></body></html>

@@ -1,0 +1,385 @@
+diff --git a/server/package-lock.json b/server/package-lock.json
+index de72203..7a1fa90 100644
+--- a/server/package-lock.json
++++ b/server/package-lock.json
+@@ -8,6 +8,7 @@
+       "name": "look-good",
+       "version": "1.0.0",
+       "dependencies": {
++        "onnxruntime-web": "1.31.1",
+         "pg": "^8.23.1",
+         "web-push": "^3.6.7"
+       },
+@@ -15,6 +16,72 @@
+         "node": ">=18"
+       }
+     },
++    "node_modules/@protobufjs/aspromise": {
++      "version": "1.1.2",
++      "resolved": "https://registry.npmjs.org/@protobufjs/aspromise/-/aspromise-1.1.2.tgz",
++      "integrity": "sha512-j+gKExEuLmKwvz3OgROXtrJ2UG2x8Ch2YZUxahh+s1F2HZ+wAceUNLkvy6zKCPVRkU++ZWQrdxsUeQXmcg4uoQ==",
++      "license": "BSD-3-Clause"
++    },
++    "node_modules/@protobufjs/base64": {
++      "version": "1.1.2",
++      "resolved": "https://registry.npmjs.org/@protobufjs/base64/-/base64-1.1.2.tgz",
++      "integrity": "sha512-AZkcAA5vnN/v4PDqKyMR5lx7hZttPDgClv83E//FMNhR2TMcLUhfRUBHCmSl0oi9zMgDDqRUJkSxO3wm85+XLg==",
++      "license": "BSD-3-Clause"
++    },
++    "node_modules/@protobufjs/codegen": {
++      "version": "2.0.5",
++      "resolved": "https://registry.npmjs.org/@protobufjs/codegen/-/codegen-2.0.5.tgz",
++      "integrity": "sha512-zgXFLzW3Ap33e6d0Wlj4MGIm6Ce8O89n/apUaGNB/jx+hw+ruWEp7EwGUshdLKVRCxZW12fp9r40E1mQrf/34g==",
++      "license": "BSD-3-Clause"
++    },
++    "node_modules/@protobufjs/eventemitter": {
++      "version": "1.1.1",
++      "resolved": "https://registry.npmjs.org/@protobufjs/eventemitter/-/eventemitter-1.1.1.tgz",
++      "integrity": "sha512-vW1GmwMZNnL+gMRaovlh9yZX74kc+TTU3FObkkurpMaRtBfLP3ldjS9KQWlwZgraRE0+dheEEoAxdzcJQ8eXZg==",
++      "license": "BSD-3-Clause"
++    },
++    "node_modules/@protobufjs/fetch": {
++      "version": "1.1.1",
++      "resolved": "https://registry.npmjs.org/@protobufjs/fetch/-/fetch-1.1.1.tgz",
++      "integrity": "sha512-GpptLrs57adMSuHi3VNj0mAF8dwh36LMaYF6XyJ6JMWlVsc+t42tm1HSEDmOs3A8fC9yyeisgLhsTVQokOZ0zw==",
++      "license": "BSD-3-Clause",
++      "dependencies": {
++        "@protobufjs/aspromise": "^1.1.1"
++      }
++    },
++    "node_modules/@protobufjs/float": {
++      "version": "1.0.2",
++      "resolved": "https://registry.npmjs.org/@protobufjs/float/-/float-1.0.2.tgz",
++      "integrity": "sha512-Ddb+kVXlXst9d+R9PfTIxh1EdNkgoRe5tOX6t01f1lYWOvJnSPDBlG241QLzcyPdoNTsblLUdujGSE4RzrTZGQ==",
++      "license": "BSD-3-Clause"
++    },
++    "node_modules/@protobufjs/path": {
++      "version": "1.1.2",
++      "resolved": "https://registry.npmjs.org/@protobufjs/path/-/path-1.1.2.tgz",
++      "integrity": "sha512-6JOcJ5Tm08dOHAbdR3GrvP+yUUfkjG5ePsHYczMFLq3ZmMkAD98cDgcT2iA1lJ9NVwFd4tH/iSSoe44YWkltEA==",
++      "license": "BSD-3-Clause"
++    },
++    "node_modules/@protobufjs/pool": {
++      "version": "1.1.0",
++      "resolved": "https://registry.npmjs.org/@protobufjs/pool/-/pool-1.1.0.tgz",
++      "integrity": "sha512-0kELaGSIDBKvcgS4zkjz1PeddatrjYcmMWOlAuAPwAeccUrPHdUqo/J6LiymHHEiJT5NrF1UVwxY14f+fy4WQw==",
++      "license": "BSD-3-Clause"
++    },
++    "node_modules/@protobufjs/utf8": {
++      "version": "1.1.2",
++      "resolved": "https://registry.npmjs.org/@protobufjs/utf8/-/utf8-1.1.2.tgz",
++      "integrity": "sha512-b1UQwcEZ4yCnMCD8DAL1VlbvBJE9/IX4FTIp7BG1xYpf29SLazLSrqUkj4w7Y5y7cCVP6E5tcqqcI0xemPkHug==",
++      "license": "BSD-3-Clause"
++    },
++    "node_modules/@types/node": {
++      "version": "26.6.12",
++      "resolved": "https://registry.npmjs.org/@types/node/-/node-26.6.12.tgz",
++      "integrity": "sha512-h66s0eBOU3ft10iH445vz5xkINr7pxStqYUwrKDsTPlSFX8cpr95NvPL7//EXRZSWHAS5lhQMp+sRWO5a3teXg==",
++      "license": "MIT",
++      "dependencies": {
++        "undici-types": "~8.9.0"
++      }
++    },
+     "node_modules/agent-base": {
+       "version": "7.1.4",
+       "resolved": "https://registry.npmjs.org/agent-base/-/agent-base-7.1.4.tgz",
+@@ -74,6 +141,18 @@
+         "safe-buffer": "^5.0.1"
+       }
+     },
++    "node_modules/flatbuffers": {
++      "version": "25.9.23",
++      "resolved": "https://registry.npmjs.org/flatbuffers/-/flatbuffers-25.9.23.tgz",
++      "integrity": "sha512-MI1qs7Lo4Syw0EOzUl0xjs2lsoeqFku44KpngfIduHBYvzm8h2+7K8YMQh1JtVVVrUvhLpNwqVi4DERegUJhPQ==",
++      "license": "Apache-2.0"
++    },
++    "node_modules/guid-typescript": {
++      "version": "1.0.9",
++      "resolved": "https://registry.npmjs.org/guid-typescript/-/guid-typescript-1.0.9.tgz",
++      "integrity": "sha512-Y8T4vYhEfwJOTbouREvG+3XDsjr8E3kIr7uf+JZ0BYloFsttiHU0WfvANVsR7TxNUJa/WpCnw/Ino/p+DeBhBQ==",
++      "license": "ISC"
++    },
+     "node_modules/http_ece": {
+       "version": "1.2.0",
+       "resolved": "https://registry.npmjs.org/http_ece/-/http_ece-1.2.0.tgz",
+@@ -123,6 +202,12 @@
+         "safe-buffer": "^5.0.1"
+       }
+     },
++    "node_modules/long": {
++      "version": "5.3.2",
++      "resolved": "https://registry.npmjs.org/long/-/long-5.3.2.tgz",
++      "integrity": "sha512-mNAgZ1GmyNhD7AuqnTG3/VQ26o760+ZYBPKjPvugO8+nLbYfX6TVpJPseBvopbdY+qpZ/lKUnmEc1LeZYS3QAA==",
++      "license": "Apache-2.0"
++    },
+     "node_modules/minimalistic-assert": {
+       "version": "1.0.1",
+       "resolved": "https://registry.npmjs.org/minimalistic-assert/-/minimalistic-assert-1.0.1.tgz",
+@@ -144,6 +229,26 @@
+       "integrity": "sha512-6FlzubTLZG3J2a/NVCAleEhjzq5oxgHyaCU9yYXvcLsvoVaHJq/s5xXI6/XXP6tz7R9xAOtHnSO/tXtF3WRTlA==",
+       "license": "MIT"
+     },
++    "node_modules/onnxruntime-common": {
++      "version": "1.31.1",
++      "resolved": "https://registry.npmjs.org/onnxruntime-common/-/onnxruntime-common-1.31.1.tgz",
++      "integrity": "sha512-F+nnYNiQtmNJ95V6R/isBJqiVpdANCrsMEg1OaF+Bkbl3GAtzWLR7Ng17Ld0QtYtYJyotOHPJzOQn1Y6PLZjpg==",
++      "license": "MIT"
++    },
++    "node_modules/onnxruntime-web": {
++      "version": "1.31.1",
++      "resolved": "https://registry.npmjs.org/onnxruntime-web/-/onnxruntime-web-1.31.1.tgz",
++      "integrity": "sha512-5GeH+bWQ+HxM10z7erGlsWqryrwMbSvm/1tkIsKTT48g0fI19VXVVC435t4t7VsPdSQeS7NmuZPXrQ73k82URw==",
++      "license": "MIT",
++      "dependencies": {
++        "flatbuffers": "^25.1.24",
++        "guid-typescript": "^1.0.9",
++        "long": "^5.2.3",
++        "onnxruntime-common": "1.31.1",
++        "platform": "^1.3.6",
++        "protobufjs": "^7.2.4"
++      }
++    },
+     "node_modules/pg": {
+       "version": "8.23.1",
+       "resolved": "https://registry.npmjs.org/pg/-/pg-8.23.1.tgz",
+@@ -233,6 +338,12 @@
+         "split2": "^4.1.0"
+       }
+     },
++    "node_modules/platform": {
++      "version": "1.3.6",
++      "resolved": "https://registry.npmjs.org/platform/-/platform-1.3.6.tgz",
++      "integrity": "sha512-fnWVljUchTro6RiCFvCXBbNhJc2NijN7oIQxbwsyL0buWJPG85v81ehlHI9fXrJsMNgTofEoWIQeClKpgxFLrg==",
++      "license": "MIT"
++    },
+     "node_modules/postgres-array": {
+       "version": "2.0.0",
+       "resolved": "https://registry.npmjs.org/postgres-array/-/postgres-array-2.0.0.tgz",
+@@ -272,6 +383,29 @@
+         "node": ">=0.10.0"
+       }
+     },
++    "node_modules/protobufjs": {
++      "version": "7.6.6",
++      "resolved": "https://registry.npmjs.org/protobufjs/-/protobufjs-7.6.6.tgz",
++      "integrity": "sha512-dYDWdjSl5RNb7SgPxGQcRU+GtvP7s2fpkrY0r432PcOIaZ0/rBcxEZnQN67iJhFuQiVw754JDoPruPCNdGsbjg==",
++      "hasInstallScript": true,
++      "license": "BSD-3-Clause",
++      "dependencies": {
++        "@protobufjs/aspromise": "^1.1.2",
++        "@protobufjs/base64": "^1.1.2",
++        "@protobufjs/codegen": "^2.0.5",
++        "@protobufjs/eventemitter": "^1.1.1",
++        "@protobufjs/fetch": "^1.1.1",
++        "@protobufjs/float": "^1.0.2",
++        "@protobufjs/path": "^1.1.2",
++        "@protobufjs/pool": "^1.1.0",
++        "@protobufjs/utf8": "^1.1.1",
++        "@types/node": ">=13.7.0",
++        "long": "^5.3.2"
++      },
++      "engines": {
++        "node": ">=12.0.0"
++      }
++    },
+     "node_modules/safe-buffer": {
+       "version": "5.2.1",
+       "resolved": "https://registry.npmjs.org/safe-buffer/-/safe-buffer-5.2.1.tgz",
+@@ -307,6 +441,12 @@
+         "node": ">= 10.x"
+       }
+     },
++    "node_modules/undici-types": {
++      "version": "8.9.0",
++      "resolved": "https://registry.npmjs.org/undici-types/-/undici-types-8.9.0.tgz",
++      "integrity": "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg==",
++      "license": "MIT"
++    },
+     "node_modules/web-push": {
+       "version": "3.6.7",
+       "resolved": "https://registry.npmjs.org/web-push/-/web-push-3.6.7.tgz",
+diff --git a/server/package.json b/server/package.json
+index 6c427ec..6933877 100644
+--- a/server/package.json
++++ b/server/package.json
+@@ -10,6 +10,7 @@
+   },
+   "dependencies": {
+     "pg": "^8.23.1",
+-    "web-push": "^3.6.7"
++    "web-push": "^3.6.7",
++    "onnxruntime-web": "1.31.1"
+   }
+ }
+diff --git a/server/server.js b/server/server.js
+index d24116d..6828391 100644
+--- a/server/server.js
++++ b/server/server.js
+@@ -23,6 +23,7 @@ const http = require("http");
+ const fs = require("fs");
+ const path = require("path");
+ const crypto = require("crypto");
++const zlib = require("zlib");
+ const social = require("./social");
+ const tryon = require("./tryon");
+ const passkey = require("./passkey");
+@@ -560,9 +561,34 @@ async function chat(req, res) {
+   } catch (e) { send(res, 502, { error: e && e.message === "no_credit" ? "no_credit" : "upstream" }); }
+ }
+ 
++/* ---------- Dateien für das Freistellen auf dem Gerät (einmal geladen, danach im Browser zwischengespeichert) ---------- */
++const MDIST = path.join(__dirname, "node_modules", "onnxruntime-web", "dist");
++const MFILES = {
++  "ort.wasm.min.js": ["application/javascript", path.join(MDIST, "ort.wasm.min.js")],
++  "ort-wasm-simd-threaded.mjs": ["text/javascript", path.join(MDIST, "ort-wasm-simd-threaded.mjs")],
++  "ort-wasm-simd-threaded.wasm": ["application/wasm", path.join(MDIST, "ort-wasm-simd-threaded.wasm")],
++  "u2netp.onnx": ["application/octet-stream", path.join(__dirname, "public", "m", "u2netp.onnx")]
++};
++const MCACHE = {};
++function mload(name) {
++  if (!MCACHE[name]) MCACHE[name] = new Promise((ok, no) => fs.readFile(MFILES[name][1], (e, raw) => {
++    if (e) return no(e);
++    zlib.gzip(raw, { level: 9 }, (e2, gz) => ok({ raw, gz: e2 ? null : gz }));
++  })).catch(e => { delete MCACHE[name]; throw e; });
++  return MCACHE[name];
++}
++function mfile(req, res, name) {
++  if (!Object.prototype.hasOwnProperty.call(MFILES, name)) return send(res, 404, { error: "not found" });
++  mload(name).then(f => {
++    const useGz = f.gz && /\bgzip\b/.test(String(req.headers["accept-encoding"] || "")), body = useGz ? f.gz : f.raw;
++    res.writeHead(200, { "Content-Type": MFILES[name][0], "Content-Length": body.length, "Cache-Control": "public, max-age=2592000, immutable", "Vary": "Accept-Encoding", ...(useGz ? { "Content-Encoding": "gzip" } : {}) });
++    res.end(req.method === "HEAD" ? undefined : body);
++  }).catch(() => send(res, 404, { error: "not found" }));
++}
++
+ /* ---------- start ---------- */
+ /* Sicherheits-Header für jede Antwort (Schutz gegen fremde Skripte, Einbetten in fremde Seiten, MIME-Tricks) */
+-const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://appleid.cdn-apple.com", "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
++const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client https://appleid.cdn-apple.com", "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
+   "font-src 'self' data:", "img-src 'self' data: blob: https:", "media-src 'self' data: blob:",
+   "connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://photon.komoot.io https://images.unsplash.com https://accounts.google.com https://www.googleapis.com https://appleid.apple.com",
+   "frame-src https://accounts.google.com https://appleid.apple.com", "worker-src 'self' blob:", "manifest-src 'self'",
+@@ -589,6 +615,8 @@ const server = http.createServer((req, res) => {
+     return send(res, 200, { ok: true, chat: !!(KEY || GKEY), db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), google: ENV.GOOGLE_CLIENT_ID || null, apple: ENV.APPLE_CLIENT_ID || null, appleRedirect: ENV.APPLE_REDIRECT_URI || null, passkey: true, codeTtl: CODE_TTL, strict: STRICT });
+   if (req.method === "POST" && url === "/api/chat") return chat(req, res);
+   if (url.startsWith("/api/")) return api(req, res, url).catch(e => { console.error(e); send(res, 500, { error: "server" }); });
++  // Kleidungsfotos kostenlos auf dem Gerät freistellen: Laufzeit (onnxruntime-web, MIT) + Modell u2netp (Apache-2.0)
++  if ((req.method === "GET" || req.method === "HEAD") && url.startsWith("/m/v1/")) return mfile(req, res, url.slice(6));
+   // App-Dateien für den Home-Bildschirm (Symbol, Manifest) und Benachrichtigungen (Service Worker)
+   const STATIC = { "/sw.js": "application/javascript", "/manifest.webmanifest": "application/manifest+json", "/icon-192.png": "image/png", "/icon-512.png": "image/png", "/apple-touch-icon.png": "image/png" };
+   if (req.method === "GET" && STATIC[url]) {
+diff --git a/werkzeuge/v4/repl.py b/werkzeuge/v4/repl.py
+index d6e4669..1c8fe37 100644
+--- a/werkzeuge/v4/repl.py
++++ b/werkzeuge/v4/repl.py
+@@ -26,7 +26,7 @@ must('$("t-flash").onclick=function(){soCam(null,false)};', '')
+ must('<path d="M8 10h8"/></svg>Chat<span class="tbadge hidden" id="sbadge"></span></button>',
+      '<path d="M8 10h8"/></svg>Chats<span class="tbadge hidden" id="sbadge"></span></button>')
+ must('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>AI</button>',
+-     '<path d="M4.2 3.8 9 8.3h6l4.8-4.5-.5 8.2c-.4 4.1-3.4 7.4-7.3 9-3.9-1.6-6.9-4.9-7.3-9z"/><path d="M7.6 12.6 12 16.6l4.4-4"/><path d="M9.2 11h.01M14.8 11h.01"/></svg>Mo</button>')
++     '<ellipse cx="12" cy="13.3" rx="7.7" ry="7.0"/><path class="pf pe" d="M5.57 9.45A2.55 2.55 0 1 1 8.13 7.25A7.7 7.0 0 0 0 5.57 9.45zM15.87 7.25A2.55 2.55 0 1 1 18.43 9.45A7.7 7.0 0 0 0 15.87 7.25z"/><path class="pf" fill-rule="evenodd" d="M10.57 14.21A1.85 2.55 35 0 1 7.59 15.24A1.85 2.55 35 0 1 7.53 12.09A1.85 2.55 35 0 1 10.51 11.06A1.85 2.55 35 0 1 10.57 14.21zM9.96 12.8A0.66 0.66 0 0 1 9.3 13.46A0.66 0.66 0 0 1 8.64 12.8A0.66 0.66 0 0 1 9.3 12.14A0.66 0.66 0 0 1 9.96 12.8zM16.47 12.09A1.85 2.55 -35 0 1 16.41 15.24A1.85 2.55 -35 0 1 13.43 14.21A1.85 2.55 -35 0 1 13.49 11.06A1.85 2.55 -35 0 1 16.47 12.09zM15.36 12.8A0.66 0.66 0 0 1 14.7 13.46A0.66 0.66 0 0 1 14.04 12.8A0.66 0.66 0 0 1 14.7 12.14A0.66 0.66 0 0 1 15.36 12.8z"/><path class="pf" d="M13.15 16.35A1.15 0.78 0 0 1 12 17.13A1.15 0.78 0 0 1 10.85 16.35A1.15 0.78 0 0 1 12 15.57A1.15 0.78 0 0 1 13.15 16.35z"/><path d="M11 17.6q1 .75 2 0"/></svg>Mo</button>')
+ # Start-Animation: lang nur beim allerersten Start auf diesem Gerät, danach kurz (Logo steht, kein Knopf)
+ must('''if(QUICK)splash.classList.add("quick");
+ setTimeout(finish,QUICK?40:matchMedia("(prefers-reduced-motion: reduce)").matches?900:2900);''',
+@@ -144,3 +144,19 @@ must('''      idbDo("readwrite",function(s){return s.put(it)}).then(function(ok)
+       WD.items.push(it);WD.fit[slotOf(it)]=it.id;saveFit();wsub="Alle";''',
+ '''      idbDo("readwrite",function(s){return s.put(it)}).then(function(ok){if(!ok)say("Auf diesem Gerät kann gerade nichts dauerhaft gespeichert werden.")});
+       WD.items.push(it);WD.fit[slotOf(it)]=it.id;saveFit();wsub=it.sub;WSUB[it.cat]=it.sub;WNEW=it.id;''')
++
++# ---- 27.12.: Kleidungsfotos kostenlos auf dem Gerät schön machen (v4_92_kleid.js) ----
++must('loadImg(f).then(function(im){var r=cutout(im);r.big=bigJpg(im);itemForm(k,r,sub||null)})',
++     'loadImg(f).then(function(im){var r=cutout(im);r.big=bigJpg(im);r.im=im;itemForm(k,r,sub||null)})')
++must('color:r.color,color2:r.color2,img:img,clean:st.clean,at:Date.now()};',
++     'color:r.color,color2:r.color2,img:img,clean:st.clean,at:Date.now()};if(st.stu){it.stu=1;if(r.photo)it.photo=r.photo}')
++must('sv.onclick=function(){if(st.busy)return;', 'sv.onclick=function(){if(st.busy||st.kbusy)return;')
++must('if(!(SRV&&SRV.tryon&&soOn())){if(!r.cut)ai.textContent=tr("Tipp: Mit einem ruhigen, hellen Hintergrund wird das Teil sauber ausgeschnitten.");return}',
++     'var kl=kldForm(st,pv,im,ai,r,sv);if(!(SRV&&SRV.tryon&&soOn())){if(!r.cut&&!kl)ai.textContent=tr("Tipp: Mit einem ruhigen, hellen Hintergrund wird das Teil sauber ausgeschnitten.");return}')
++must('if(j.status!==200){ai.textContent=tr("Das automatische Freistellen ist gerade nicht verfügbar. Das Teil wird auf dem Gerät ausgeschnitten.");return}',
++     'if(j.status!==200){if(!kl)ai.textContent=tr("Das automatische Freistellen ist gerade nicht verfügbar. Das Teil wird auf dem Gerät ausgeschnitten.");else if(st.kbusy)ai.textContent=tr("Dein Foto wird aufbereitet …");return}')
++must('if(j.img){st.img=j.img;st.clean=true;im.src=j.img;pv.classList.add("clean")}',
++     'if(j.img){st.img=j.img;st.clean=true;st.stu=false;st.srv=true;im.src=j.img;pv.classList.remove("stu");pv.classList.add("clean")}')
++must('function setBusy(b){st.busy=b;pv.classList.toggle("busy",b);sv.disabled=b;sv.textContent=tr(b?"Wird freigestellt …":"Speichern")}',
++     'function setBusy(b){st.busy=b;pv.classList.toggle("busy",b||!!st.kbusy);sv.disabled=b||!!st.kbusy;sv.textContent=tr(b?"Wird freigestellt …":st.kbusy?"Wird aufbereitet …":"Speichern")}')
++must('b=el("button","wit"+(on?" on":"")+(it.clean?" cl":""));', 'b=el("button","wit"+(on?" on":"")+(it.clean?" cl":"")+(it.stu?" stu":""));')
+diff --git a/werkzeuge/v4/v4_00_core.js b/werkzeuge/v4/v4_00_core.js
+index 5d2be11..5f4fbc1 100644
+--- a/werkzeuge/v4/v4_00_core.js
++++ b/werkzeuge/v4/v4_00_core.js
+@@ -1,7 +1,8 @@
+ /* ---------- v4 Grundlagen ---------- */
+-/* Mos Zeichen: gezeichneter Fuchs in Linien (statt Emoji). Nase in der Akzentfarbe. */
+-var FOX_P='<path d="M4.2 3.8 9 8.3h6l4.8-4.5-.5 8.2c-.4 4.1-3.4 7.4-7.3 9-3.9-1.6-6.9-4.9-7.3-9z"/><path d="M7.6 12.6 12 16.6l4.4-4"/><path d="M9.2 11h.01M14.8 11h.01"/>';
+-var FOX_SVG='<svg class="fox" viewBox="0 0 24 24" aria-hidden="true">'+FOX_P+'<path class="fxn" d="M11.2 16.4h1.6"/></svg>';
++/* Mos Zeichen (27.12.2026): ruhiger Panda statt Fuchs (Owner: Fuchs wirkt aggressiv, kein Rot). Kopf-Umriss + gefüllte Ohren, Augenflecken, Nase.
++   Namen FOX_* bleiben intern, damit alle Stellen gleich bleiben. Auf dem Mo-Bild weißes Gesicht, im Tab nur Linien. */
++var FOX_P='<ellipse cx="12" cy="13.3" rx="7.7" ry="7.0"/><path class="pf pe" d="M5.57 9.45A2.55 2.55 0 1 1 8.13 7.25A7.7 7.0 0 0 0 5.57 9.45zM15.87 7.25A2.55 2.55 0 1 1 18.43 9.45A7.7 7.0 0 0 0 15.87 7.25z"/><path class="pf" fill-rule="evenodd" d="M10.57 14.21A1.85 2.55 35 0 1 7.59 15.24A1.85 2.55 35 0 1 7.53 12.09A1.85 2.55 35 0 1 10.51 11.06A1.85 2.55 35 0 1 10.57 14.21zM9.96 12.8A0.66 0.66 0 0 1 9.3 13.46A0.66 0.66 0 0 1 8.64 12.8A0.66 0.66 0 0 1 9.3 12.14A0.66 0.66 0 0 1 9.96 12.8zM16.47 12.09A1.85 2.55 -35 0 1 16.41 15.24A1.85 2.55 -35 0 1 13.43 14.21A1.85 2.55 -35 0 1 13.49 11.06A1.85 2.55 -35 0 1 16.47 12.09zM15.36 12.8A0.66 0.66 0 0 1 14.7 13.46A0.66 0.66 0 0 1 14.04 12.8A0.66 0.66 0 0 1 14.7 12.14A0.66 0.66 0 0 1 15.36 12.8z"/><path class="pf" d="M13.15 16.35A1.15 0.78 0 0 1 12 17.13A1.15 0.78 0 0 1 10.85 16.35A1.15 0.78 0 0 1 12 15.57A1.15 0.78 0 0 1 13.15 16.35z"/><path d="M11 17.6q1 .75 2 0"/>';
++var FOX_SVG='<svg class="fox" viewBox="0 0 24 24" aria-hidden="true">'+FOX_P+'</svg>';
+ /* Blätter: jedes Blatt beginnt ohne Sonder-Klassen vom vorigen */
+ var _osheet=osheet;osheet=function(b,c){$("opanel").className="panel";return _osheet(b,c)};
+ /* Nach dem Sprachwechsel: v4-Teile neu beschriften */
+diff --git a/werkzeuge/v4/v4_51_legal.js b/werkzeuge/v4/v4_51_legal.js
+index 4c51744..38e391c 100644
+--- a/werkzeuge/v4/v4_51_legal.js
++++ b/werkzeuge/v4/v4_51_legal.js
+@@ -128,6 +128,7 @@ lic:{de:[["Daten und Software",
+  "• Ortssuche: Photon von komoot; Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
+  "• Stadtbilder: Unsplash (Unsplash-Lizenz)",
+  "• QR-Codes: qrcode-generator, © Kazuhiko Arase (MIT-Lizenz)",
++ "• Freistellen von Kleidungsfotos auf dem Gerät: U²-Net (Modell u2netp), © Xuebin Qin u. a. (Apache-Lizenz 2.0), bereitgestellt über rembg; ONNX Runtime Web, © Microsoft Corporation (MIT-Lizenz)",
+  "• Schrift: Bricolage Grotesque, © The Bricolage Grotesque Project Authors (SIL Open Font License 1.1)",
+  "• Figuren und Hintergründe: mit KI erstellt für LOOK GOOD"]],
+  en:[["Data and software",
+@@ -135,6 +136,7 @@ lic:{de:[["Daten und Software",
+  "• Place search: Photon by komoot; map data © OpenStreetMap contributors (ODbL)",
+  "• City photos: Unsplash (Unsplash License)",
+  "• QR codes: qrcode-generator, © Kazuhiko Arase (MIT License)",
++ "• On-device cut-out of clothing photos: U²-Net (u2netp model), © Xuebin Qin et al. (Apache License 2.0), provided via rembg; ONNX Runtime Web, © Microsoft Corporation (MIT License)",
+  "• Font: Bricolage Grotesque, © The Bricolage Grotesque Project Authors (SIL Open Font License 1.1)",
+  "• Characters and backgrounds: made with AI for LOOK GOOD"]]}};
+ var LEGALPH="The provider details are being added.";
+diff --git a/werkzeuge/v4/v4_70_mo.css b/werkzeuge/v4/v4_70_mo.css
+index 36fa153..ae59b24 100644
+--- a/werkzeuge/v4/v4_70_mo.css
++++ b/werkzeuge/v4/v4_70_mo.css
+@@ -21,3 +21,13 @@
+ .mretry svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ :root[data-scheme="bw"] #cav,:root[data-scheme="bw"] .mwfx,:root[data-scheme="bw"] .mstart .msi{background:var(--soft)}
+ :root[data-scheme="bw"] .m.err{color:var(--muted)}
++/* 27.12.: Panda – gefüllte Flächen (Ohren, Augenflecken, Nase) in Tintenfarbe; auf Mos Bild weißes Gesicht, im Tab nur Linien */
++svg .pf{fill:currentColor;stroke:none}
++#cav svg.fox,.mwfx svg.fox,.wmh .fx svg{color:#1d1726;stroke:#1d1726}
++#cav svg.fox ellipse,.mwfx svg.fox ellipse,.wmh .fx svg ellipse{fill:#fff}
++:root[data-theme="dark"] #cav svg.fox,:root[data-theme="dark"] .mwfx svg.fox,:root[data-theme="dark"] .wmh .fx svg{color:#0e0b13;stroke:#0e0b13}
++:root[data-theme="dark"] #cav svg.fox ellipse,:root[data-theme="dark"] .mwfx svg.fox ellipse,:root[data-theme="dark"] .wmh .fx svg ellipse{stroke:#fff}
++:root[data-theme="dark"] #cav svg.fox .pe,:root[data-theme="dark"] .mwfx svg.fox .pe,:root[data-theme="dark"] .wmh .fx svg .pe{stroke:#F3EEFA;stroke-width:1.1}
++:root[data-scheme="bw"] #cav svg.fox,:root[data-scheme="bw"] .mwfx svg.fox,:root[data-scheme="bw"] .wmh .fx svg{color:#000;stroke:#000}
++:root[data-scheme="bw"][data-theme="dark"] #cav svg.fox ellipse,:root[data-scheme="bw"][data-theme="dark"] .mwfx svg.fox ellipse,:root[data-scheme="bw"][data-theme="dark"] .wmh .fx svg ellipse{stroke:#fff}
++:root[data-scheme="bw"][data-theme="dark"] #cav svg.fox .pe,:root[data-scheme="bw"][data-theme="dark"] .mwfx svg.fox .pe,:root[data-scheme="bw"][data-theme="dark"] .wmh .fx svg .pe{stroke:#fff}
+diff --git a/werkzeuge/v4/v4_70_mo.js b/werkzeuge/v4/v4_70_mo.js
+index 7f9ff6b..5bd4374 100644
+--- a/werkzeuge/v4/v4_70_mo.js
++++ b/werkzeuge/v4/v4_70_mo.js
+@@ -1,4 +1,4 @@
+-/* ===== Paket 7: Mo – gezeichneter Fuchs, Begrüßung mit Vorschlägen, ruhige Fehler mit „Erneut versuchen“,
++/* ===== Paket 7: Mo – gezeichneter Panda (seit 27.12., vorher Fuchs), Begrüßung mit Vorschlägen, ruhige Fehler mit „Erneut versuchen“,
+    neues App-Wissen (Stand Paket 1–6), Sprachregel ===== */
+ AV={Fuchs:""};prof.skin="Fuchs";
+ var MOI={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
+@@ -8,7 +8,7 @@ var MOI={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.
+   cam:'<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.4-2h4.8l1.4 2h1.7A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.4" r="3.4"/>',
+   redo:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4.5V11h-6.5"/>'};
+ function moSvg(k){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+MOI[k]+'</svg>'}
+-/* Kopfzeile: Fuchs-Zeichen statt Emoji, keine Bildauswahl mehr */
++/* Kopfzeile: Panda-Zeichen statt Emoji, keine Bildauswahl mehr */
+ (function(){var c=$("cav");if(!c)return;c.onclick=null;c.tabIndex=-1;c.setAttribute("aria-hidden","true");c.innerHTML=FOX_SVG})();
+ chatHead=function(){if(!msgs||!CUR)return;var c=$("cav");if(c&&!c.querySelector("svg"))c.innerHTML=FOX_SVG;$("cnm").textContent="Mo";aiSub();if(!H.length||!msgs.firstChild)aiPaint()};
+ /* Leerer Chat: Begrüßung + vier Vorschläge (wie bei großen KI-Apps), danach normaler Verlauf */
+@@ -65,7 +65,7 @@ function moFacts(){var q=moQ;
+   +q("Chats")+" ("+q("Lesebestätigungen")+", off means off in both directions; "+q("Sende-Ton")+"; "+q("Verlauf mit Mo")+": save or delete the chats with you), "
+   +q("Mitteilungen")+", "+q("Darstellung")+" (colours "+q("Farbig")+" or "+q("Schwarz-Weiß")+", mode "+q("Hell")+", "+q("Dunkel")+" or "+q("Wie das Handy")+"), "+q("Sprache")+" (8 languages), "+q("Hilfe")+" (ask Mo, "+q("Problem melden")+"), "+q("Rechtliches")+" (privacy policy, terms, imprint) and "+q("Abmelden")+". "
+   +"Sign-in: phone number with an SMS code (valid 2 minutes, then a new code can be sent), Google or Apple. One phone number = one account; signing in again brings back everything (cities, character, wardrobe, friends, chats). The app stays signed in until the person taps "+q("Abmelden")+". Lost access to everything: on the sign-in screen "+q("Kein Zugriff mehr auf dein Konto?")+" sends a recovery request to the team. "
+-  +"Wardrobe: the person picks one of 12 characters (later: the round person button on the character = "+q("Charakter wechseln")+"). Buttons on the left (big pieces): "+[q("Tops"),q("Hosen & Röcke"),q("Kleider"),q("Jacken"),q("Schuhe"),q("Taschen")].join(", ")+"; on the right (small pieces): "+[q("Accessoires"),q("Schmuck"),q("Uhren"),q("Brillen"),q("Socken"),q("Mehr")].join(", ")+". With a male character there is no "+q("Kleider")+" button and the trousers button is called "+q("Hosen")+" (without skirts). "+q("Mehr")+" is only for adding a clothing type that is missing: type the real name (e.g. abaya, thobe, kimono, bikini, macawiis) and tap "+q("Hinzufügen")+"; the type then gets its own button in the columns (big pieces on the left, small ones on the right, added at the bottom; the columns scroll when they get long, "+q("Mehr")+" stays at the bottom right). "+q("Bearbeiten")+" in "+q("Mehr")+" lists the added types with "+q("Entfernen")+"; "+q("Diese Art entfernen")+" at the bottom of such a type does the same. There is no underwear category. Inside a category the sheet opens on the first type that has pieces; the chips at the top show only types that already have pieces. Tap a category, then + to photograph a piece from the front on a calm background; the app cuts it out and recognises it. "+q("Bearbeiten")+" in a category, then tap a piece: "+q("Verschieben")+" (choose another button and type, e.g. a T-shirt that landed in the wrong place) or "+q("Löschen")+". Tapping a piece puts it on the character right away with an AI try-on; if the try-on is not available at the moment, the outfit is still saved. A dress replaces top and trousers. "
++  +"Wardrobe: the person picks one of 12 characters (later: the round person button on the character = "+q("Charakter wechseln")+"). Buttons on the left (big pieces): "+[q("Tops"),q("Hosen & Röcke"),q("Kleider"),q("Jacken"),q("Schuhe"),q("Taschen")].join(", ")+"; on the right (small pieces): "+[q("Accessoires"),q("Schmuck"),q("Uhren"),q("Brillen"),q("Socken"),q("Mehr")].join(", ")+". With a male character there is no "+q("Kleider")+" button and the trousers button is called "+q("Hosen")+" (without skirts). "+q("Mehr")+" is only for adding a clothing type that is missing: type the real name (e.g. abaya, thobe, kimono, bikini, macawiis) and tap "+q("Hinzufügen")+"; the type then gets its own button in the columns (big pieces on the left, small ones on the right, added at the bottom; the columns scroll when they get long, "+q("Mehr")+" stays at the bottom right). "+q("Bearbeiten")+" in "+q("Mehr")+" lists the added types with "+q("Entfernen")+"; "+q("Diese Art entfernen")+" at the bottom of such a type does the same. There is no underwear category. Inside a category the sheet opens on the first type that has pieces; the chips at the top show only types that already have pieces. Tap a category, then + to photograph a piece (lying on the floor or bed is fine, ideally the whole piece in the picture); the app cuts it out for free right on the phone and turns it into a clean product picture (straight, centred, soft light and shadow, colours and prints kept). Older items: edit (three dots) → "+q("Foto verbessern")+" shows before/after, then "+q("Übernehmen")+". "+q("Bearbeiten")+" in a category, then tap a piece: "+q("Verschieben")+" (choose another button and type, e.g. a T-shirt that landed in the wrong place) or "+q("Löschen")+". Tapping a piece puts it on the character right away with an AI try-on; if the try-on is not available at the moment, the outfit is still saved. A dress replaces top and trousers. "
+   +"Friends and chats: the person+ icon in "+q("Chats")+" = "+q("Freunde hinzufügen")+": search by @username at the top (results show only the @username, never real names); below it the own QR code (tap it to show it big for scanning), "+q("Link teilen")+" and "+q("Kopieren")+" for the invite link; the bell shows friend requests. Adults can also write to adults who are not their friends: these chats stay under "+q("Anfragen")+" at the top of the chat list until both are friends, and until the first reply only text works. People under 18 can only chat with friends. Ticks in a chat: one grey tick = sent, two grey = delivered, two in colour = read. In a chat: + for a photo from the gallery or camera, tap the microphone once for a voice message, long press a message to reply, react, copy or delete it for everyone, swipe it to the right to reply. Tapping the name at the top opens "+q("Kontaktinfo")+" (photos and videos, voice messages, links, "+q("Im Chat suchen")+", mute, block, report). Profiles of people who are not friends are private: only photo, first name, @username, style and mutual friends. "
+   +"Stories: in "+q("Chats")+" tap "+q("Deine Story")+", take a photo or video, then choose who may see it: "+q("Öffentlich")+", "+q("Freunde")+", "+q("Enge Freunde")+" or "+q("Nur ich")+" (under 18 never public). Stories disappear after 24 hours. In the story row a coloured ring (one piece per story) means a new story, grey means already seen, and the circle shows a small picture of the newest story. The small + on the own circle (or the + at the top while watching the own story) adds another story; single stories are deleted with ⋯ then "+q("Story löschen")+". A photo or video can also go straight to friends with "+q("Senden an")+". "
+   +"Chats with you: the pen icon at the top starts a new chat, the list icon shows all earlier chats (rename, delete, search). "

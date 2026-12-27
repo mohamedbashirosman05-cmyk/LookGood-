@@ -1,0 +1,18 @@
+Entwurf 27.12.2026 – NICHT live (wartet auf "Ja" vom Owner)
+1) Kleidungsfotos kostenlos auf dem Gerät (Freistellen + Produkt-Look)
+2) Mo als Panda 1 (ohne Rot) statt Fuchs
+
+So einspielen (vom Stand des Branches aus):
+  git apply docs/vorschau/kleid-panda-27dez/entwurf/aenderungen.patch
+  cp docs/vorschau/kleid-panda-27dez/entwurf/v4_92_kleid.* docs/vorschau/kleid-panda-27dez/entwurf/tr_92_kleid.json werkzeuge/v4/
+  mkdir -p server/public/m && Modell holen:
+    curl -L -o server/public/m/u2netp.onnx https://github.com/danielgatis/rembg/releases/download/v0.0.0/u2netp.onnx
+    sha256 = 309c8469258dda742793dce0ebea8e6dd393174f89934733ecc8b14c76f4ddd8 (4 574 861 Bytes, Apache-2.0)
+  (cd server && npm install)       # onnxruntime-web 1.31.1 (MIT)
+  python3 werkzeuge/v4/patch_v4.py && python3 werkzeuge/v4/check_tr.py
+
+Inhalt des Patches: server.js (Route /m/v1/ für ORT-Dateien + Modell, gzip, CSP 'wasm-unsafe-eval'),
+package.json (+onnxruntime-web), repl.py (itemForm-Haken, Kachel-Klasse stu, Panda im Tab),
+v4_00_core.js (FOX_P = Panda 1), v4_70_mo.js/.css (Panda-Farben, moFacts), v4_51_legal.js (Lizenzen).
+Tests: t31.js (Hinzufügen + Foto verbessern, alle Ansichten), t33.js (6 Shirts vorher/nachher).
+Panda 2/3: panda_entwuerfe.json (Schlüssel p2/p3 → FOX_P und Tab-Zeile in repl.py tauschen).

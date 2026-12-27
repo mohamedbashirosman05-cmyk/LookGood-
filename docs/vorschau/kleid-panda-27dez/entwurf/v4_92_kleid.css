@@ -1,0 +1,33 @@
+/* ===== 27.12.: Kleidungsfotos wie im Shop – ruhige Kachel mit Licht von oben, Teil mittig mit weichem Schatten ===== */
+.wgrid .wit{background:radial-gradient(120% 90% at 50% 38%,#ffffff 0%,#f6f2fa 58%,#ebe5f2 100%)}
+.wgrid .wit.stu{padding:4px}
+.wgrid .wit.stu img{width:100%;height:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(36,26,56,.22)) drop-shadow(0 1px 2px rgba(36,26,56,.16))}
+:root[data-theme="dark"] .wgrid .wit{background:radial-gradient(120% 90% at 50% 36%,#4d4364 0%,#2e263e 55%,#1f1a2a 100%)}
+:root[data-theme="dark"] .wgrid .wit.stu img{filter:drop-shadow(0 7px 9px rgba(0,0,0,.5)) drop-shadow(0 0 1px rgba(255,255,255,.28)) drop-shadow(0 0 10px rgba(200,182,240,.2))}
+:root[data-scheme="bw"] .wgrid .wit{background:radial-gradient(120% 90% at 50% 38%,#ffffff 0%,#f4f4f4 58%,#e7e7e7 100%)}
+:root[data-scheme="bw"][data-theme="dark"] .wgrid .wit{background:radial-gradient(120% 90% at 50% 36%,#3c3c3c 0%,#222 55%,#141414 100%)}
+:root[data-scheme="bw"] .wgrid .wit.stu img{filter:drop-shadow(0 6px 8px rgba(0,0,0,.22)) drop-shadow(0 1px 2px rgba(0,0,0,.16))}
+:root[data-scheme="bw"][data-theme="dark"] .wgrid .wit.stu img{filter:drop-shadow(0 7px 9px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(255,255,255,.3)) drop-shadow(0 0 10px rgba(255,255,255,.14))}
+.wgrid .wit.cl{background:#fff}
+/* Vorschau im Formular „Neues Teil“ */
+.wprev.stu{background:radial-gradient(120% 90% at 50% 38%,#ffffff 0%,#f6f2fa 58%,#ebe5f2 100%)}
+.wprev.stu img{max-height:158px;filter:drop-shadow(0 6px 8px rgba(36,26,56,.22))}
+:root[data-theme="dark"] .wprev.stu{background:radial-gradient(120% 90% at 50% 36%,#4d4364 0%,#2e263e 55%,#1f1a2a 100%)}
+:root[data-scheme="bw"] .wprev.stu{background:radial-gradient(120% 90% at 50% 38%,#fff 0%,#f4f4f4 58%,#e7e7e7 100%)}
+:root[data-scheme="bw"][data-theme="dark"] .wprev.stu{background:radial-gradient(120% 90% at 50% 36%,#3c3c3c 0%,#222 55%,#141414 100%)}
+/* „Foto verbessern“: Vorher / Nachher */
+.kldab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}
+.kldab figure{margin:0;position:relative;aspect-ratio:1;border-radius:18px;border:1.5px solid var(--line);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 38%,#ffffff 0%,#f6f2fa 58%,#ebe5f2 100%)}
+:root[data-theme="dark"] .kldab figure{background:radial-gradient(120% 90% at 50% 36%,#4d4364 0%,#2e263e 55%,#1f1a2a 100%)}
+:root[data-scheme="bw"] .kldab figure{background:radial-gradient(120% 90% at 50% 38%,#fff 0%,#f4f4f4 58%,#e7e7e7 100%)}
+:root[data-scheme="bw"][data-theme="dark"] .kldab figure{background:radial-gradient(120% 90% at 50% 36%,#3c3c3c 0%,#222 55%,#141414 100%)}
+.kldab img{width:86%;height:76%;object-fit:contain}
+.kldab .kldnew img{width:94%;height:80%;filter:drop-shadow(0 6px 8px rgba(36,26,56,.22))}
+.kldab figcaption{position:absolute;bottom:7px;inset-inline-start:9px;font-size:.72rem;font-weight:700;color:var(--muted)}
+.kldab .kldnew .wpvshim{position:absolute;inset:0;opacity:0}
+.kldab .kldnew.busy .wpvshim{opacity:1;animation:wshim 1.6s linear infinite}
+.kldab .kldnew.busy img{opacity:0}
+.kldmsg{text-align:center;margin:0 0 12px;min-height:1.2em}
+.wacts .btn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wacts .btn.kldb{grid-column:1/-1}
