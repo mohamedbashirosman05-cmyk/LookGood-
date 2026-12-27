@@ -133,6 +133,7 @@ At the end: report 1–6 one by one with proof (screenshot/video) per point.
 - Open questions to owner: 1 clothing live? 2 Panda 1/2/3? 3 "Hoodies" crossed out = hide? 4 send original T-shirt photo.
 
 ### Owner's to-do list (27 Dec 2026, ~00:45 UTC, "bevor wir es vergessen") – OPEN, do not forget
+**Owner (27 Dec ~00:48): "Ja" to points 6+7 as named, BUT ONLY PLANNING – change nothing in the app, build nothing until he says so; first think everything through together.**
 1. **Login fix everything:** real SMS (Twilio keys, ~0.14 $/code), real Google (his free GOOGLE_CLIENT_ID, steps already sent), real Apple (Apple Developer 99/yr → Sign in with Apple, APPLE_CLIENT_ID), then STRICT_AUTH=1 (test mode is unsafe for real users). Also "irgendwas mit Kleiderschrank, muss man noch gucken" – unclear, ask.
 2. **Impressum:** his name, address, contact → Render env IMPRESSUM_NAME/ADDRESS/EMAIL/PHONE (he types them, never in git); privacy policy names the providers; lawyer check advised.
 3. **Colour filter** in the wardrobe (colours are already stored per item, G7 – no filter UI yet). Show preview first.
