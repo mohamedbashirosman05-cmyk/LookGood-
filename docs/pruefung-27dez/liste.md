@@ -55,6 +55,7 @@
 36. **Nur 36 Länder bei der Telefonnummer** Zum Beispiel Japan, Mexiko, Syrien und die Ukraine fehlen.
 37. **Alte Entwickler-Texte im Code** „README“, „Render-Link“, „Google AI Studio“. Ich habe sie auf keinem Bildschirm gesehen, sie sollen trotzdem raus.
 38. **Rechtstexte nur auf Deutsch und Englisch** Die App hat 8 Sprachen. In den anderen 6 kommt Englisch mit Hinweis.
+39. **Hilfe hat keine festen Antworten** Dort gibt es nur „Frag Mo“ und „Problem melden“. Solange Mo kein Guthaben hat, bekommt man keine Hilfe. Besser: die häufigsten Fragen fest aufschreiben.
 
 ## Grün – geprüft und gut
 - Fremde Erwachsene können unter 18 nicht schreiben, in keiner Richtung. Unter 18 schreibt nur mit Freunden.
