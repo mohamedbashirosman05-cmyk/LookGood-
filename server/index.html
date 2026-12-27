@@ -1505,6 +1505,16 @@ video.mirror{transform:scaleX(-1)}
 .mretry svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 :root[data-scheme="bw"] #cav,:root[data-scheme="bw"] .mwfx,:root[data-scheme="bw"] .mstart .msi{background:var(--soft)}
 :root[data-scheme="bw"] .m.err{color:var(--muted)}
+/* 27.12.: Panda – gefüllte Flächen (Ohren, Augenflecken, Nase) in Tintenfarbe; auf Mos Bild weißes Gesicht, im Tab nur Linien */
+svg .pf{fill:currentColor;stroke:none}
+#cav svg.fox,.mwfx svg.fox,.wmh .fx svg{color:#1d1726;stroke:#1d1726}
+#cav svg.fox ellipse,.mwfx svg.fox ellipse,.wmh .fx svg ellipse{fill:#fff}
+:root[data-theme="dark"] #cav svg.fox,:root[data-theme="dark"] .mwfx svg.fox,:root[data-theme="dark"] .wmh .fx svg{color:#0e0b13;stroke:#0e0b13}
+:root[data-theme="dark"] #cav svg.fox ellipse,:root[data-theme="dark"] .mwfx svg.fox ellipse,:root[data-theme="dark"] .wmh .fx svg ellipse{stroke:#fff}
+:root[data-theme="dark"] #cav svg.fox .pe,:root[data-theme="dark"] .mwfx svg.fox .pe,:root[data-theme="dark"] .wmh .fx svg .pe{stroke:#F3EEFA;stroke-width:1.1}
+:root[data-scheme="bw"] #cav svg.fox,:root[data-scheme="bw"] .mwfx svg.fox,:root[data-scheme="bw"] .wmh .fx svg{color:#000;stroke:#000}
+:root[data-scheme="bw"][data-theme="dark"] #cav svg.fox ellipse,:root[data-scheme="bw"][data-theme="dark"] .mwfx svg.fox ellipse,:root[data-scheme="bw"][data-theme="dark"] .wmh .fx svg ellipse{stroke:#fff}
+:root[data-scheme="bw"][data-theme="dark"] #cav svg.fox .pe,:root[data-scheme="bw"][data-theme="dark"] .mwfx svg.fox .pe,:root[data-scheme="bw"][data-theme="dark"] .wmh .fx svg .pe{stroke:#fff}
 
 /* ===== Paket 8: große Bildschirme (iPad, Computer) – Handy unverändert ===== */
 #bigph{display:none}
@@ -1663,6 +1673,40 @@ video.mirror{transform:scaleX(-1)}
 .wchips.wrap{flex-wrap:wrap;overflow:visible;-webkit-mask-image:none;mask-image:none}
 .wtrr.red{color:var(--bad,#C62828);background:none;border-color:transparent}
 
+/* ===== 27.12.: Kleidungsfotos wie im Shop – ruhige Kachel mit Licht von oben, Teil mittig mit weichem Schatten ===== */
+.wgrid .wit{background:radial-gradient(120% 90% at 50% 38%,#ffffff 0%,#f6f2fa 58%,#ebe5f2 100%)}
+.wgrid .wit.stu{padding:4px}
+.wgrid .wit.stu img{width:100%;height:100%;max-height:100%;object-fit:contain;filter:drop-shadow(0 6px 8px rgba(36,26,56,.22)) drop-shadow(0 1px 2px rgba(36,26,56,.16))}
+:root[data-theme="dark"] .wgrid .wit{background:radial-gradient(120% 90% at 50% 36%,#4d4364 0%,#2e263e 55%,#1f1a2a 100%)}
+:root[data-theme="dark"] .wgrid .wit.stu img{filter:drop-shadow(0 7px 9px rgba(0,0,0,.5)) drop-shadow(0 0 1px rgba(255,255,255,.28)) drop-shadow(0 0 10px rgba(200,182,240,.2))}
+:root[data-scheme="bw"] .wgrid .wit{background:radial-gradient(120% 90% at 50% 38%,#ffffff 0%,#f4f4f4 58%,#e7e7e7 100%)}
+:root[data-scheme="bw"][data-theme="dark"] .wgrid .wit{background:radial-gradient(120% 90% at 50% 36%,#3c3c3c 0%,#222 55%,#141414 100%)}
+:root[data-scheme="bw"] .wgrid .wit.stu img{filter:drop-shadow(0 6px 8px rgba(0,0,0,.22)) drop-shadow(0 1px 2px rgba(0,0,0,.16))}
+:root[data-scheme="bw"][data-theme="dark"] .wgrid .wit.stu img{filter:drop-shadow(0 7px 9px rgba(0,0,0,.55)) drop-shadow(0 0 1px rgba(255,255,255,.3)) drop-shadow(0 0 10px rgba(255,255,255,.14))}
+.wgrid .wit.cl{background:#fff}
+/* Vorschau im Formular „Neues Teil“ */
+.wprev.stu{background:radial-gradient(120% 90% at 50% 38%,#ffffff 0%,#f6f2fa 58%,#ebe5f2 100%)}
+.wprev.stu img{max-height:158px;filter:drop-shadow(0 6px 8px rgba(36,26,56,.22))}
+:root[data-theme="dark"] .wprev.stu{background:radial-gradient(120% 90% at 50% 36%,#4d4364 0%,#2e263e 55%,#1f1a2a 100%)}
+:root[data-scheme="bw"] .wprev.stu{background:radial-gradient(120% 90% at 50% 38%,#fff 0%,#f4f4f4 58%,#e7e7e7 100%)}
+:root[data-scheme="bw"][data-theme="dark"] .wprev.stu{background:radial-gradient(120% 90% at 50% 36%,#3c3c3c 0%,#222 55%,#141414 100%)}
+/* „Foto verbessern“: Vorher / Nachher */
+.kldab{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 10px}
+.kldab figure{margin:0;position:relative;aspect-ratio:1;border-radius:18px;border:1.5px solid var(--line);overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:radial-gradient(120% 90% at 50% 38%,#ffffff 0%,#f6f2fa 58%,#ebe5f2 100%)}
+:root[data-theme="dark"] .kldab figure{background:radial-gradient(120% 90% at 50% 36%,#4d4364 0%,#2e263e 55%,#1f1a2a 100%)}
+:root[data-scheme="bw"] .kldab figure{background:radial-gradient(120% 90% at 50% 38%,#fff 0%,#f4f4f4 58%,#e7e7e7 100%)}
+:root[data-scheme="bw"][data-theme="dark"] .kldab figure{background:radial-gradient(120% 90% at 50% 36%,#3c3c3c 0%,#222 55%,#141414 100%)}
+.kldab img{width:86%;height:76%;object-fit:contain}
+.kldab .kldnew img{width:94%;height:80%;filter:drop-shadow(0 6px 8px rgba(36,26,56,.22))}
+.kldab figcaption{position:absolute;bottom:7px;inset-inline-start:9px;font-size:.72rem;font-weight:700;color:var(--muted)}
+.kldab .kldnew .wpvshim{position:absolute;inset:0;opacity:0}
+.kldab .kldnew.busy .wpvshim{opacity:1;animation:wshim 1.6s linear infinite}
+.kldab .kldnew.busy img{opacity:0}
+.kldmsg{text-align:center;margin:0 0 12px;min-height:1.2em}
+.wacts .btn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.wacts .btn.kldb{grid-column:1/-1}
+
 </style>
 </head>
 <body>
@@ -1800,7 +1844,7 @@ video.mirror{transform:scaleX(-1)}
     <button class="tab" id="t-home" role="tab" type="button"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h14V10"/></svg>Home</button>
     <button class="tab" id="t-wardrobe" role="tab" type="button"><svg viewBox="0 0 24 24"><path d="M12 7a2.5 2.5 0 1 0-2.5-2.5M12 7v2l9 6a1.5 1.5 0 0 1-.8 2.7H3.8A1.5 1.5 0 0 1 3 15l9-6"/></svg>Garderobe</button>
     <button class="tab" id="t-friends" role="tab" type="button"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 10h8"/></svg>Chats<span class="tbadge hidden" id="sbadge"></span></button>
-    <button class="tab" id="t-chat" role="tab" type="button"><svg viewBox="0 0 24 24"><path d="M4.2 3.8 9 8.3h6l4.8-4.5-.5 8.2c-.4 4.1-3.4 7.4-7.3 9-3.9-1.6-6.9-4.9-7.3-9z"/><path d="M7.6 12.6 12 16.6l4.4-4"/><path d="M9.2 11h.01M14.8 11h.01"/></svg>Mo</button>
+    <button class="tab" id="t-chat" role="tab" type="button"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13.3" rx="7.7" ry="7.0"/><path class="pf pe" d="M5.57 9.45A2.55 2.55 0 1 1 8.13 7.25A7.7 7.0 0 0 0 5.57 9.45zM15.87 7.25A2.55 2.55 0 1 1 18.43 9.45A7.7 7.0 0 0 0 15.87 7.25z"/><path class="pf" fill-rule="evenodd" d="M10.57 14.21A1.85 2.55 35 0 1 7.59 15.24A1.85 2.55 35 0 1 7.53 12.09A1.85 2.55 35 0 1 10.51 11.06A1.85 2.55 35 0 1 10.57 14.21zM8.35 13.4Q9.2 11.9 10.05 13.4Q9.2 13 8.35 13.4zM16.47 12.09A1.85 2.55 -35 0 1 16.41 15.24A1.85 2.55 -35 0 1 13.43 14.21A1.85 2.55 -35 0 1 13.49 11.06A1.85 2.55 -35 0 1 16.47 12.09zM13.95 13.4Q14.8 11.9 15.65 13.4Q14.8 13 13.95 13.4z"/><path class="pf" d="M13.15 16.35A1.15 0.78 0 0 1 12 17.13A1.15 0.78 0 0 1 10.85 16.35A1.15 0.78 0 0 1 12 15.57A1.15 0.78 0 0 1 13.15 16.35z"/><path d="M10.7 17.75q.65.7 1.3 0q.65.7 1.3 0"/></svg>Mo</button>
       </nav>
   <div id="profile" class="screen hidden" role="dialog" aria-label="Profil">
     <div class="pwrap">
@@ -2979,6 +3023,16 @@ D["Links in der Garderobe"]="On the left in your wardrobe|À gauche dans ta gard
 D["Rechts in der Garderobe"]="On the right in your wardrobe|À droite dans ta garde-robe|A la derecha en tu armario|À direita no teu guarda-roupa|على اليمين في خزانتك|वॉर्डरोब में दाईं ओर|在衣橱右侧";
 D["Tippe den Namen ein. Die Art bekommt dann einen eigenen Knopf in deiner Garderobe."]="Type the name. The type then gets its own button in your wardrobe.|Tape le nom. Le type aura alors son propre bouton dans ta garde-robe.|Escribe el nombre. El tipo tendrá su propio botón en tu armario.|Escreve o nome. O tipo passa a ter o seu próprio botão no teu guarda-roupa.|اكتب الاسم. سيحصل النوع بعدها على زر خاص في خزانتك.|नाम लिखें। फिर इस प्रकार का आपकी वॉर्डरोब में अपना बटन होगा।|输入名称，该类型会在你的衣橱中获得自己的按钮。";
 D["Benutzername suchen"]="Search username|Rechercher un nom d'utilisateur|Buscar usuario|Pesquisar nome de utilizador|ابحث عن اسم المستخدم|यूज़रनेम खोजें|搜索用户名";
+D["Wird aufbereitet …"]="Enhancing …|Retouche …|Mejorando …|Melhorando …|جارٍ التحسين …|बेहतर किया जा रहा है …|正在优化 …";
+D["Dein Foto wird aufbereitet …"]="Enhancing your photo …|Retouche de ta photo …|Mejorando tu foto …|Melhorando sua foto …|جارٍ تحسين صورتك …|आपकी फ़ोटो बेहतर की जा रही है …|正在优化你的照片 …";
+D["Tipp: Das Teil ist am Bildrand abgeschnitten. Fotografiere es ganz, dann wird das Bild noch schöner."]="Tip: the item is cut off at the edge of the photo. Photograph all of it and the picture will look even better.|Astuce : la pièce est coupée au bord de la photo. Photographie-la en entier, l’image sera encore plus belle.|Consejo: la prenda está cortada en el borde de la foto. Fotografíala entera y la imagen quedará aún mejor.|Dica: a peça está cortada na borda da foto. Fotografe-a inteira e a imagem ficará ainda melhor.|نصيحة: القطعة مقطوعة عند حافة الصورة. صوّرها كاملة لتبدو الصورة أجمل.|सुझाव: आइटम फ़ोटो के किनारे पर कटा हुआ है। पूरा आइटम फ़ोटो में लें, तो तस्वीर और भी अच्छी बनेगी।|提示：这件衣物在照片边缘被裁掉了。拍下完整的衣物，图片会更好看。";
+D["Foto verbessern"]="Enhance photo|Améliorer la photo|Mejorar foto|Melhorar foto|تحسين الصورة|फ़ोटो बेहतर करें|优化照片";
+D["Vorher"]="Before|Avant|Antes|Antes|قبل|पहले|之前";
+D["Nachher"]="After|Après|Después|Depois|بعد|बाद में|之后";
+D["Übernehmen"]="Use this|Utiliser|Usar esta|Usar esta|استخدام هذه|यही रखें|使用此图";
+D["Kostenlos, direkt auf deinem Handy."]="Free, right on your phone.|Gratuit, directement sur ton téléphone.|Gratis, directamente en tu móvil.|Grátis, direto no seu celular.|مجانًا، مباشرة على هاتفك.|मुफ़्त, सीधे आपके फ़ोन पर।|免费，直接在你的手机上完成。";
+D["Das Foto konnte nicht verbessert werden."]="The photo couldn’t be enhanced.|La photo n’a pas pu être améliorée.|No se pudo mejorar la foto.|Não foi possível melhorar a foto.|تعذّر تحسين الصورة.|फ़ोटो बेहतर नहीं की जा सकी।|无法优化这张照片。";
+D["Foto verbessert"]="Photo enhanced|Photo améliorée|Foto mejorada|Foto melhorada|تم تحسين الصورة|फ़ोटो बेहतर की गई|照片已优化";
 D["Wie das Handy"]="Same as device|Comme l'appareil|Como el dispositivo|Como o dispositivo|مثل الجهاز|डिवाइस जैसा|跟随设备";
 D["Schwarz-Weiß"]="Black & white|Noir et blanc|Blanco y negro|Preto e branco|أبيض وأسود|ब्लैक एंड व्हाइट|黑白";
 D["Farbig"]="Colour|Couleur|Color|Cor|ملوّن|रंगीन|彩色";
@@ -4332,7 +4386,7 @@ function catSheet(k,keepSub){TRY.auto=false;var c=CATS.filter(function(q){return
   var list=items.filter(function(i){return wsub==="Alle"||i.sub===wsub});
   if(!list.length){var e=el("div","wnone");e.innerHTML=wico(k);e.appendChild(el("b","",items.length?"Hier ist noch nichts.":"Hier ist noch alles leer."));
     e.appendChild(el("p","",items.length?"Füge ein Teil in dieser Art hinzu.":"Mach ein Foto von deinem ersten Teil. Die App stellt es frei und sortiert es ein."));panel.appendChild(e)}
-  else{var gr=el("div","wgrid");list.forEach(function(it){var on=WD.fit[slotOf(it)]===it.id,b=el("button","wit"+(on?" on":"")+(it.clean?" cl":""));b.type="button";
+  else{var gr=el("div","wgrid");list.forEach(function(it){var on=WD.fit[slotOf(it)]===it.id,b=el("button","wit"+(on?" on":"")+(it.clean?" cl":"")+(it.stu?" stu":""));b.type="button";
       var im=document.createElement("img");im.src=it.img;im.alt=itLabel(it);b.appendChild(im);if(it.name)b.appendChild(el("small","",it.name));
       if(on&&!WD.edit){var ck=el("span","wck","✓");b.appendChild(ck)}
       if(WD.edit){var dx=el("span","wdel");dx.innerHTML=wico("x");b.appendChild(dx)}
@@ -4380,7 +4434,7 @@ function bigJpg(im){var s=Math.min(1,1024/Math.max(im.width,im.height)),c=docume
 function shrinkTo(src,px,cb){var im=new Image();im.onload=function(){var s=Math.min(1,px/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality="high";g.drawImage(im,0,0,c.width,c.height);cb(c.toDataURL("image/jpeg",.9))};im.onerror=function(){cb("")};im.src=src}
 function addItem(k,sub){var c=CATS.filter(function(q){return q.k===k})[0];
   pickPhoto(tr(c.n)+": "+tr("Teil hinzufügen"),"Fotografiere das Teil von vorne. Die KI stellt es frei und erkennt, was es ist.",function(f){
-    loadImg(f).then(function(im){var r=cutout(im);r.big=bigJpg(im);itemForm(k,r,sub||null)}).catch(function(){say("Das Foto konnte nicht geöffnet werden.")})})}
+    loadImg(f).then(function(im){var r=cutout(im);r.big=bigJpg(im);r.im=im;itemForm(k,r,sub||null)}).catch(function(){say("Das Foto konnte nicht geöffnet werden.")})})}
 function itemForm(k,r,sub){var st={k:k,sub:sub,img:r.img,clean:false,busy:false,touched:false};panel.textContent="";
   var h=el("div","wsh-h");h.appendChild(el("h3","","Neues Teil"));var x=el("button","wclose");x.type="button";x.innerHTML=wico("x");x.onclick=function(){TRY.auto=false;catSheet(st.k,true)};h.appendChild(x);panel.appendChild(h);
   var pv=el("div","wprev"),im=document.createElement("img");im.src=r.img;im.alt="";pv.appendChild(im);pv.appendChild(el("div","wpvshim"));panel.appendChild(pv);
@@ -4391,20 +4445,20 @@ function itemForm(k,r,sub){var st={k:k,sub:sub,img:r.img,clean:false,busy:false,
     c.s.forEach(function(s){var b=el("button","",s);b.type="button";b.setAttribute("aria-pressed",String(s===st.sub));b.onclick=function(){st.sub=s;st.touched=true;paintSubs()};subs.appendChild(b)})}
   paintSubs();
   var sv=el("button","btn primary","Speichern");sv.type="button";
-  function setBusy(b){st.busy=b;pv.classList.toggle("busy",b);sv.disabled=b;sv.textContent=tr(b?"Wird freigestellt …":"Speichern")}
-  sv.onclick=function(){if(st.busy)return;var c=cat(),fin=function(img){
-      var it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),cat:st.k,sub:st.sub,name:"",no:nextNo(st.sub),color:r.color,color2:r.color2,img:img,clean:st.clean,at:Date.now()};
+  function setBusy(b){st.busy=b;pv.classList.toggle("busy",b||!!st.kbusy);sv.disabled=b||!!st.kbusy;sv.textContent=tr(b?"Wird freigestellt …":st.kbusy?"Wird aufbereitet …":"Speichern")}
+  sv.onclick=function(){if(st.busy||st.kbusy)return;var c=cat(),fin=function(img){
+      var it={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),cat:st.k,sub:st.sub,name:"",no:nextNo(st.sub),color:r.color,color2:r.color2,img:img,clean:st.clean,at:Date.now()};if(st.stu){it.stu=1;if(r.photo)it.photo=r.photo}
       idbDo("readwrite",function(s){return s.put(it)}).then(function(ok){if(!ok)say("Auf diesem Gerät kann gerade nichts dauerhaft gespeichert werden.")});
       WD.items.push(it);WD.fit[slotOf(it)]=it.id;saveFit();wsub=it.sub;WSUB[it.cat]=it.sub;WNEW=it.id;
       if(TRY.auto){TRY.auto=false;closeSheet();if(cur!=="wardrobe")showTab("wardrobe");tGet(tryKey()).then(function(x){if(!x&&tryReady())tryOn();else if(!x)tryNote()})}else{catSheet(st.k,true);say(tr("Gespeichert und angezogen")+" · "+itLabel(it))}};
     if(st.clean)shrinkTo(st.img,640,function(d){fin(d||st.img)});else fin(st.img)};
   panel.appendChild(sv);var cn=el("button","link","Abbrechen");cn.type="button";cn.onclick=function(){TRY.auto=false;catSheet(st.k,true)};panel.appendChild(cn);wSheet();
-  if(!(SRV&&SRV.tryon&&soOn())){if(!r.cut)ai.textContent=tr("Tipp: Mit einem ruhigen, hellen Hintergrund wird das Teil sauber ausgeschnitten.");return}
+  var kl=kldForm(st,pv,im,ai,r,sv);if(!(SRV&&SRV.tryon&&soOn())){if(!r.cut&&!kl)ai.textContent=tr("Tipp: Mit einem ruhigen, hellen Hintergrund wird das Teil sauber ausgeschnitten.");return}
   setBusy(true);ai.textContent=tr("Die KI stellt dein Teil frei und erkennt, was es ist …");
   var tm=setTimeout(function(){if(st.busy){setBusy(false);ai.textContent=""}},45000);
   api("/api/tryon/item","POST",{img:r.big,cat:catBase({cat:k})}).then(function(j){clearTimeout(tm);if(!panel.contains(ai))return;setBusy(false);
-    if(j.status!==200){ai.textContent=tr("Das automatische Freistellen ist gerade nicht verfügbar. Das Teil wird auf dem Gerät ausgeschnitten.");return}
-    if(j.img){st.img=j.img;st.clean=true;im.src=j.img;pv.classList.add("clean")}
+    if(j.status!==200){if(!kl)ai.textContent=tr("Das automatische Freistellen ist gerade nicht verfügbar. Das Teil wird auf dem Gerät ausgeschnitten.");else if(st.kbusy)ai.textContent=tr("Dein Foto wird aufbereitet …");return}
+    if(j.img){st.img=j.img;st.clean=true;st.stu=false;st.srv=true;im.src=j.img;pv.classList.remove("stu");pv.classList.add("clean")}
     var txt="";if(j.cat&&j.cat!=="under"&&CATS.some(function(q){return q.k===j.cat})){if(st.k.indexOf("x:")===0){}else if(j.cat!==st.k){st.k=j.cat;st.sub=j.sub}else if(!st.touched&&j.sub)st.sub=j.sub;paintSubs();
       txt=tr("Erkannt")+": "+tr(cat().n)+(cat().s.length>1&&st.sub!==cat().n?" · "+tr(st.sub):"")}
     if(j.ok===false)txt=tr("Das sieht nicht nach Kleidung aus. Du kannst es trotzdem speichern.");ai.textContent=txt})
@@ -5388,9 +5442,10 @@ setTimeout(function(){soProfSync();soInbox(soPending);soPushOn(false)},2500);
 /* ===== LOOK GOOD v4 (24.12.2026) ===== */
 var WTYPES=[["thobe", "dresses", "robe", "Thobe", "thobe (ankle-length robe)", "thobe|thobe|thobe|thobe|thobe|ثوب|थोब|阿拉伯长袍|thawb|dishdasha|kandura|kandoura|dishdash|qamis|kamis|khamis|دشداشة|كندورة"], ["jalabiya", "dresses", "robe", "Dschallabija", "jalabiya (loose ankle-length robe)", "dschallabija|jalabiya|galabeya|chilaba egipcia|jalabiya|جلابية|जलाबिया|加拉比亚长袍|galabia|galabiya|jellabiya|jalabia|galabeya"], ["djellaba", "dresses", "robe", "Djellaba", "djellaba (hooded long robe)", "djellaba|djellaba|djellaba|chilaba|djellaba|جلابة|जलाबा|吉拉巴长袍|jellaba|chilaba"], ["kaftan", "dresses", "robe", "Kaftan", "kaftan (long loose robe)", "kaftan|kaftan|caftan|caftan|cafeta|قفطان|कफतान|卡夫坦长袍|caftan|qaftan"], ["abaya", "outer", "abaya", "Abaya", "abaya (floor-length, loose and flowing robe worn over clothes, reaching down to the feet)", "abaya|abaya|abaya|abaya|abaya|عباية|अबाया|阿拜亚长袍|abayah|abaaya"], ["bisht", "outer", "abaya", "Bisht", "bisht (cloak worn over a thobe)", "bisht|bisht|bisht|bisht|bisht|بشت|बिशत|比什特斗篷|mishlah|mishla"], ["macawiis", "bottoms", "skirt", "Macawiis", "macawiis (Somali men's sarong)", "macawiis|macawiis|macawiis|macawiis|macawiis|معوز|मकावीस|索马里纱笼|macawis|maawis|maawis|maawiis|معويس"], ["guntiino", "dresses", "dress", "Guntiino", "guntiino (Somali draped dress)", "guntiino|guntiino|guntiino|guntiino|guntiino|غونتينو|गटीनो|贡蒂诺长裙|guntino"], ["dirac", "dresses", "dress", "Dirac", "dirac (long light Somali dress)", "dirac|dirac|dirac|dirac|dirac|دراعة|दिराक|迪拉克长裙|diric|diraa|daraa"], ["garbasaar", "acc", "scarf", "Garbasaar", "garbasaar (shawl over the shoulders)", "garbasaar|garbasaar|garbasaar|garbasaar|garbasaar|غربسار|गरबासार|索马里披肩|garbosaar|shawl"], ["hijab", "acc", "headscarf", "Hijab", "hijab (headscarf)", "hijab|hijab|hijab|hiyab|hijab|حجاب|हिजाब|希贾布头巾|kopftuch|headscarf|hidschab|khimar|شيلة|طرحة|foulard"], ["keffiyeh", "acc", "headscarf", "Kufiya", "keffiyeh (headscarf)", "kufiya|keffiyeh|keffieh|kufiya|keffiyeh|كوفية|कफिय|阿拉伯头巾|shemagh|ghutra|kufiya|kafiya|شماغ|غترة"], ["kufi", "acc", "cap", "Kufi", "kufi (brimless cap)", "kufi|kufi|kufi|kufi|kufi|طاقية|कफी टोपी|库菲帽|taqiyah|taqiya|koofiyad|koofiyada|topi|skullcap"], ["turban", "acc", "headscarf", "Turban", "turban", "turban|turban|turban|turbante|turbante|عمامة|पगडी|缠头巾|dastar|pagri|pagdi|imama"], ["fez", "acc", "cap", "Fes", "fez", "fes|fez|fez|fez|fez|طربوش|फज टोपी|菲斯帽|tarboosh|tarbush"], ["kimono", "dresses", "robe", "Kimono", "kimono", "kimono|kimono|kimono|kimono|quimono|كيمونو|किमोनो|和服|kimono"], ["yukata", "dresses", "robe", "Yukata", "yukata (light cotton kimono)", "yukata|yukata|yukata|yukata|yukata|يوكاتا|यकाता|浴衣|yukata"], ["hakama", "bottoms", "bottoms", "Hakama", "hakama (wide pleated trousers)", "hakama|hakama|hakama|hakama|hakama|هاكاما|हाकामा|袴|hakama"], ["hanbok", "dresses", "dress", "Hanbok", "hanbok", "hanbok|hanbok|hanbok|hanbok|hanbok|هانبوك|हानबोक|韩服|chima|jeogori"], ["qipao", "dresses", "dress", "Qipao", "qipao (fitted Chinese dress)", "qipao|qipao|qipao|qipao|qipao|تشيباو|चीपाओ|旗袍|cheongsam|chipao"], ["aodai", "dresses", "dress", "Áo dài", "ao dai (long Vietnamese tunic over trousers)", "ao dai|ao dai|ao dai|ao dai|ao dai|او داي|आओ दाई|奥黛|ao dai|aodai"], ["deel", "dresses", "robe", "Deel", "deel (Mongolian robe)", "deel|deel|deel|deel|deel|ديل|डील|蒙古袍|del"], ["sari", "dresses", "dress", "Sari", "sari (draped garment)", "sari|sari|sari|sari|sari|ساري|साडी|纱丽|saree|sadi"], ["lehenga", "dresses", "dress", "Lehenga", "lehenga (long skirt with blouse)", "lehenga|lehenga|lehenga|lehenga|lehenga|ليهنغا|लहगा|伦加裙|lehnga|ghagra|chaniya choli"], ["kurta", "tops", "tops", "Kurta", "kurta (long collarless tunic)", "kurta|kurta|kurta|kurta|kurta|كورتا|करता|库尔塔长衫|kurti|kameez"], ["salwar", "dresses", "robe", "Salwar Kamiz", "salwar kameez (tunic with loose trousers)", "salwar kamiz|salwar kameez|salwar kameez|salwar kameez|salwar kameez|شلوار قميص|सलवार कमीज|沙丽瓦卡米兹|shalwar kameez|punjabi suit|churidar"], ["sherwani", "outer", "robe", "Sherwani", "sherwani (long coat)", "sherwani|sherwani|sherwani|sherwani|sherwani|شيرواني|शरवानी|舍瓦尼长外套|achkan"], ["dhoti", "bottoms", "skirt", "Dhoti", "dhoti (wrapped lower garment)", "dhoti|dhoti|dhoti|dhoti|dhoti|دوتي|धोती|腰布|dhuti|veshti|mundu"], ["sarong", "bottoms", "skirt", "Sarong", "sarong (wrapped lower garment)", "sarong|sarong|pareo|sarong|sarongue|سارونغ|लगी|纱笼|lungi|kikoi|kanga|pareo|izaar|izar|ازار"], ["boubou", "dresses", "robe", "Boubou", "boubou (wide flowing robe)", "boubou|boubou|boubou|bubu|bubu|بوبو|बब|布布长袍|grand boubou|mbubb"], ["agbada", "dresses", "robe", "Agbada", "agbada (wide-sleeved robe set)", "agbada|agbada|agbada|agbada|agbada|اغبادا|अगबाडा|阿格巴达长袍|babban riga"], ["dashiki", "tops", "tops", "Dashiki", "dashiki (colourful tunic)", "dashiki|dashiki|dashiki|dashiki|dashiki|داشيكي|दाशिकी|达西奇衫|dashiki"], ["kanzu", "dresses", "robe", "Kanzu", "kanzu (long white robe)", "kanzu|kanzu|kanzu|kanzu|kanzu|كانزو|काज|坎祖长袍|kanzu"], ["barong", "tops", "tops", "Barong Tagalog", "barong tagalog (sheer embroidered shirt)", "barong tagalog|barong tagalog|barong tagalog|barong tagalo|barong tagalog|بارونغ تاغالوغ|बारोग तागालोग|巴隆他加禄衫|barong"], ["poncho", "outer", "outer", "Poncho", "poncho", "poncho|poncho|poncho|poncho|poncho|بونشو|पोचो|斗篷|ruana"], ["kilt", "bottoms", "skirt", "Kilt", "kilt", "kilt|kilt|kilt|kilt|kilt|كيلت|किलट|苏格兰裙|kilt"], ["dirndl", "dresses", "dress", "Dirndl", "dirndl", "dirndl|dirndl|dirndl|dirndl|dirndl|دريندل|डिरडल|德式传统连衣裙|tracht"], ["lederhose", "bottoms", "bottoms", "Lederhose", "lederhosen (leather shorts)", "lederhose|lederhosen|culotte de peau|pantalon de cuero bavaro|calcas de couro bavaras|ليدرهوزن|लडरहोजन|巴伐利亚皮短裤|lederhosen"], ["sombrero", "acc", "hat", "Sombrero", "sombrero", "sombrero|sombrero|sombrero|sombrero mexicano|sombrero|سومبريرو|सोमबररो|墨西哥宽边帽|sombrero"], ["hat", "acc", "hat", "Hut", "hat", "hut|hat|chapeau|sombrero|chapeu|قبعة|हट|帽子|fedora|panama|trilby|borsalino"], ["bucket", "acc", "hat", "Fischerhut", "bucket hat", "fischerhut|bucket hat|bob|gorro de pescador|chapeu bucket|قبعة باكت|बकट हट|渔夫帽|bob|anglerhut"], ["beret", "acc", "cap", "Baskenmütze", "beret", "baskenmutze|beret|beret|boina|boina|بيريه|बरट|贝雷帽|barett"], ["headband", "acc", "headscarf", "Stirnband", "headband", "stirnband|headband|bandeau|cinta para el pelo|fita de cabelo|عصابة راس|हडबड|发带|haarband"], ["durag", "acc", "headscarf", "Durag", "durag", "durag|durag|durag|durag|durag|دوراغ|डयरग|头巾帽|durag|doo rag|wave cap"], ["bandana", "acc", "headscarf", "Bandana", "bandana", "bandana|bandana|bandana|bandana|bandana|باندانا|बदाना|方巾|nickituch"], ["tie", "acc", "tie", "Krawatte", "necktie", "krawatte|tie|cravate|corbata|gravata|ربطة عنق|टाई|领带|schlips|necktie"], ["bowtie", "acc", "tie", "Fliege", "bow tie", "fliege|bow tie|nœud papillon|pajarita|laco|ببيون|बो टाई|领结|schleife|papillon"], ["gloves", "acc", "glove", "Handschuhe", "gloves", "handschuhe|gloves|gants|guantes|luvas|قفازات|दसतान|手套|faustlinge|mittens"], ["braces", "acc", "acc", "Hosenträger", "braces (suspenders)", "hosentrager|braces|bretelles|tirantes|suspensorios|حمالات بنطال|ससपडरस|背带|suspenders"], ["blazer", "outer", "outer", "Blazer", "blazer", "blazer|blazer|blazer|blazer|blazer|بليزر|बलजर|西装外套|sakko|sportcoat|jackett"], ["suit", "dresses", "suit", "Anzug", "suit (jacket and trousers)", "anzug|suit|costume|traje|fato|بدلة|सट|西装套装|kostum|hosenanzug"], ["tuxedo", "dresses", "suit", "Smoking", "tuxedo", "smoking|tuxedo|smoking|esmoquin|smoking|بدلة توكسيدو|टकसीडो|无尾礼服|dinner jacket|frack"], ["cardigan", "tops", "outer", "Strickjacke", "cardigan", "strickjacke|cardigan|cardigan|cardigan|casaco de malha|كارديغان|कारडिगन|开衫|cardigan"], ["polo", "tops", "tops", "Poloshirt", "polo shirt", "poloshirt|polo shirt|polo|polo|polo|قميص بولو|पोलो शरट|polo衫|polo"], ["blouse", "tops", "tops", "Bluse", "blouse", "bluse|blouse|chemisier|blusa|blusa|بلوزة|बलाउज|女式衬衫|tunika|tunic"], ["sweatshirt", "tops", "tops", "Sweatshirt", "sweatshirt", "sweatshirt|sweatshirt|sweat|sudadera|sweatshirt|سويت شيرت|सवटशरट|圆领卫衣|crewneck"], ["turtleneck", "tops", "tops", "Rollkragenpullover", "turtleneck", "rollkragenpullover|turtleneck|col roule|jersey de cuello alto|camisola de gola alta|كنزة بياقة عالية|टरटलनक|高领毛衣|rolli|polo neck"], ["croptop", "tops", "tops", "Crop-Top", "crop top", "croptop|crop top|crop top|top corto|top cropped|توب قصير|करॉप टॉप|露脐上衣|bauchfrei"], ["bodysuit", "tops", "tops", "Body", "bodysuit", "body|bodysuit|body|body|body|بودي سوت|बॉडीसट|连体衣|body"], ["jersey", "tops", "tops", "Trikot", "sports jersey", "trikot|sports jersey|maillot|camiseta deportiva|camisola desportiva|قميص رياضي|जरसी|球衣|fußballtrikot|shirt"], ["leggings", "bottoms", "bottoms", "Leggings", "leggings", "leggings|leggings|legging|leggings|leggings|ليقنز|लगिगस|打底裤|tights"], ["chinos", "bottoms", "bottoms", "Chinohose", "chinos", "chinohose|chinos|chino|chinos|chinos|بنطال تشينو|चिनोज|卡其裤|chino"], ["cargo", "bottoms", "bottoms", "Cargohose", "cargo trousers", "cargohose|cargo trousers|pantalon cargo|pantalon cargo|calcas cargo|بنطال كارغو|कारगो पट|工装裤|cargo pants"], ["dungarees", "dresses", "bottoms", "Latzhose", "dungarees", "latzhose|dungarees|salopette|peto|jardineiras|اوفرول|डगरी|背带裤|overall|overalls"], ["tracksuit", "dresses", "suit", "Trainingsanzug", "tracksuit", "trainingsanzug|tracksuit|survetement|chandal|fato de treino|بدلة رياضية|टरकसट|运动套装|jogginganzug"], ["pyjamas", "dresses", "suit", "Schlafanzug", "pyjamas", "schlafanzug|pyjamas|pyjama|pijama|pijama|بيجامة|नाइट सट|睡衣|pyjama|pajamas"], ["bathrobe", "outer", "robe", "Bademantel", "bathrobe", "bademantel|bathrobe|peignoir|albornoz|roupao|روب حمام|बाथरोब|浴袍|morgenmantel"], ["uniform", "dresses", "suit", "Uniform", "uniform", "uniform|uniform|uniforme|uniforme|uniforme|زي موحد|वरदी|制服|schuluniform|arbeitskleidung"], ["weddingdress", "dresses", "dress", "Brautkleid", "wedding dress", "brautkleid|wedding dress|robe de mariee|vestido de novia|vestido de noiva|فستان زفاف|शादी का जोडा|婚纱|hochzeitskleid"], ["rainjacket", "outer", "outer", "Regenjacke", "rain jacket", "regenjacke|rain jacket|impermeable|chubasquero|impermeavel|جاكيت مطر|रनकोट|雨衣|regenmantel|raincoat"], ["leatherjacket", "outer", "outer", "Lederjacke", "leather jacket", "lederjacke|leather jacket|veste en cuir|chaqueta de cuero|casaco de cabedal|جاكيت جلد|लदर जकट|皮夹克|biker"], ["denimjacket", "outer", "outer", "Jeansjacke", "denim jacket", "jeansjacke|denim jacket|veste en jean|chaqueta vaquera|casaco de ganga|جاكيت جينز|डनिम जकट|牛仔夹克|jean jacket"], ["trench", "outer", "outer", "Trenchcoat", "trench coat", "trenchcoat|trench coat|trench|gabardina|gabardine|معطف ترنش|टरच कोट|风衣|trench"], ["tights", "socks", "socks", "Strumpfhose", "tights", "strumpfhose|tights|collants|medias|collants|جوارب طويلة|टाइटस|连裤袜|nylons|pantyhose"], ["slippers", "shoes", "shoes", "Hausschuhe", "slippers", "hausschuhe|slippers|chaussons|zapatillas de casa|chinelos de casa|شبشب|चपपल|拖鞋|pantoffeln|latschen"], ["loafers", "shoes", "shoes", "Loafer", "loafers", "loafer|loafers|mocassins|mocasines|mocassins|حذاء لوفر|लोफरस|乐福鞋|slipper|mokassins"], ["heels", "shoes", "shoes", "High Heels", "high heels", "high heels|high heels|talons hauts|tacones|saltos altos|كعب عال|हाई हीलस|高跟鞋|pumps|stockelschuhe"], ["flipflops", "shoes", "shoes", "Flip-Flops", "flip-flops", "flipflops|flipflops|tongs|chanclas|chinelos|شبشب اصبع|फलिपफलॉप|人字拖|zehentrenner|thongs"], ["dressshoes", "shoes", "shoes", "Anzugschuhe", "dress shoes", "anzugschuhe|dress shoes|chaussures de ville|zapatos de vestir|sapatos sociais|حذاء رسمي|फॉरमल जत|正装鞋|oxford|derby|lederschuhe"], ["hairacc", "jewelry", "jewelry", "Haarschmuck", "hair accessory", "haarschmuck|hair accessories|accessoires cheveux|accesorios para el pelo|acessorios de cabelo|اكسسوارات شعر|बालो क गहन|发饰|haarspange|haarreif|clip"], ["brooch", "jewelry", "jewelry", "Brosche", "brooch", "brosche|brooch|broche|broche|broche|بروش|बरोच|胸针|anstecknadel|pin"], ["anklet", "jewelry", "jewelry", "Fußkettchen", "anklet", "fußkettchen|anklet|chaine de cheville|tobillera|pulseira de tornozelo|خلخال|पायल|脚链|fußkette"], ["wallet", "bags", "bags", "Geldbörse", "wallet", "geldborse|wallet|portefeuille|cartera|carteira|محفظة|बटआ|钱包|portemonnaie|brieftasche"], ["clutch", "bags", "bags", "Clutch", "clutch bag", "clutch|clutch|pochette|bolso de mano|clutch|حقيبة سهرة|कलच|手拿包|abendtasche"], ["swimsuit", "under", "swim", "Badeanzug", "swimsuit", "badeanzug|swimsuit|maillot de bain|banador|fato de banho|ملابس سباحة|सविमसट|泳衣|burkini"], ["bikini", "under", "swim", "Bikini", "bikini", "bikini|bikini|bikini|bikini|biquini|بكيني|बिकिनी|比基尼|bikini"], ["swimshorts", "under", "swim", "Badehose", "swim shorts", "badehose|swim shorts|short de bain|banador de hombre|calcoes de banho|شورت سباحة|सविम शॉरटस|泳裤|boardshorts|badeshorts"], ["sportsbra", "under", "under", "Sport-BH", "sports bra", "sportbh|sports bra|brassiere de sport|sujetador deportivo|soutien desportivo|حمالة صدر رياضية|सपोरटस बरा|运动内衣|bra"]];
 /* ---------- v4 Grundlagen ---------- */
-/* Mos Zeichen: gezeichneter Fuchs in Linien (statt Emoji). Nase in der Akzentfarbe. */
-var FOX_P='<path d="M4.2 3.8 9 8.3h6l4.8-4.5-.5 8.2c-.4 4.1-3.4 7.4-7.3 9-3.9-1.6-6.9-4.9-7.3-9z"/><path d="M7.6 12.6 12 16.6l4.4-4"/><path d="M9.2 11h.01M14.8 11h.01"/>';
-var FOX_SVG='<svg class="fox" viewBox="0 0 24 24" aria-hidden="true">'+FOX_P+'<path class="fxn" d="M11.2 16.4h1.6"/></svg>';
+/* Mos Zeichen (27.12.2026): ruhiger Panda statt Fuchs (Owner: Fuchs wirkt aggressiv, kein Rot). Kopf-Umriss + gefüllte Ohren, Augenflecken, Nase.
+   Namen FOX_* bleiben intern, damit alle Stellen gleich bleiben. Auf dem Mo-Bild weißes Gesicht, im Tab nur Linien. */
+var FOX_P='<ellipse cx="12" cy="13.3" rx="7.7" ry="7.0"/><path class="pf pe" d="M5.57 9.45A2.55 2.55 0 1 1 8.13 7.25A7.7 7.0 0 0 0 5.57 9.45zM15.87 7.25A2.55 2.55 0 1 1 18.43 9.45A7.7 7.0 0 0 0 15.87 7.25z"/><path class="pf" fill-rule="evenodd" d="M10.57 14.21A1.85 2.55 35 0 1 7.59 15.24A1.85 2.55 35 0 1 7.53 12.09A1.85 2.55 35 0 1 10.51 11.06A1.85 2.55 35 0 1 10.57 14.21zM8.35 13.4Q9.2 11.9 10.05 13.4Q9.2 13 8.35 13.4zM16.47 12.09A1.85 2.55 -35 0 1 16.41 15.24A1.85 2.55 -35 0 1 13.43 14.21A1.85 2.55 -35 0 1 13.49 11.06A1.85 2.55 -35 0 1 16.47 12.09zM13.95 13.4Q14.8 11.9 15.65 13.4Q14.8 13 13.95 13.4z"/><path class="pf" d="M13.15 16.35A1.15 0.78 0 0 1 12 17.13A1.15 0.78 0 0 1 10.85 16.35A1.15 0.78 0 0 1 12 15.57A1.15 0.78 0 0 1 13.15 16.35z"/><path d="M10.7 17.75q.65.7 1.3 0q.65.7 1.3 0"/>';
+var FOX_SVG='<svg class="fox" viewBox="0 0 24 24" aria-hidden="true">'+FOX_P+'</svg>';
 /* Blätter: jedes Blatt beginnt ohne Sonder-Klassen vom vorigen */
 var _osheet=osheet;osheet=function(b,c){$("opanel").className="panel";return _osheet(b,c)};
 /* Nach dem Sprachwechsel: v4-Teile neu beschriften */
@@ -6015,6 +6070,7 @@ lic:{de:[["Daten und Software",
  "• Ortssuche: Photon von komoot; Kartendaten © OpenStreetMap-Mitwirkende (ODbL)",
  "• Stadtbilder: Unsplash (Unsplash-Lizenz)",
  "• QR-Codes: qrcode-generator, © Kazuhiko Arase (MIT-Lizenz)",
+ "• Freistellen von Kleidungsfotos auf dem Gerät: U²-Net (Modell u2netp), © Xuebin Qin u. a. (Apache-Lizenz 2.0), bereitgestellt über rembg; ONNX Runtime Web, © Microsoft Corporation (MIT-Lizenz)",
  "• Schrift: Bricolage Grotesque, © The Bricolage Grotesque Project Authors (SIL Open Font License 1.1)",
  "• Figuren und Hintergründe: mit KI erstellt für LOOK GOOD"]],
  en:[["Data and software",
@@ -6022,6 +6078,7 @@ lic:{de:[["Daten und Software",
  "• Place search: Photon by komoot; map data © OpenStreetMap contributors (ODbL)",
  "• City photos: Unsplash (Unsplash License)",
  "• QR codes: qrcode-generator, © Kazuhiko Arase (MIT License)",
+ "• On-device cut-out of clothing photos: U²-Net (u2netp model), © Xuebin Qin et al. (Apache License 2.0), provided via rembg; ONNX Runtime Web, © Microsoft Corporation (MIT License)",
  "• Font: Bricolage Grotesque, © The Bricolage Grotesque Project Authors (SIL Open Font License 1.1)",
  "• Characters and backgrounds: made with AI for LOOK GOOD"]]}};
 var LEGALPH="The provider details are being added.";
@@ -6348,7 +6405,7 @@ soActPaint=(function(o){return function(){o();document.querySelectorAll("#sactl 
 soChatPaint=(function(o){return function(){o();var L=$("clist");if(!L)return;L.querySelectorAll("img,video").forEach(function(x){if(x.dataset.sk)return;x.dataset.sk=1;
   x.addEventListener((x instanceof HTMLVideoElement)?"loadedmetadata":"load",function(){if(CH.stick)L.scrollTop=L.scrollHeight},{once:true})})}})(soChatPaint);
 
-/* ===== Paket 7: Mo – gezeichneter Fuchs, Begrüßung mit Vorschlägen, ruhige Fehler mit „Erneut versuchen“,
+/* ===== Paket 7: Mo – gezeichneter Panda (seit 27.12., vorher Fuchs), Begrüßung mit Vorschlägen, ruhige Fehler mit „Erneut versuchen“,
    neues App-Wissen (Stand Paket 1–6), Sprachregel ===== */
 AV={Fuchs:""};prof.skin="Fuchs";
 var MOI={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.6l1.4 1.4M18 18l1.4 1.4M2.5 12h2M19.5 12h2M4.6 19.4 6 18M18 6l1.4-1.4"/>',
@@ -6358,7 +6415,7 @@ var MOI={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.
   cam:'<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.4-2h4.8l1.4 2h1.7A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.4" r="3.4"/>',
   redo:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4.5V11h-6.5"/>'};
 function moSvg(k){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+MOI[k]+'</svg>'}
-/* Kopfzeile: Fuchs-Zeichen statt Emoji, keine Bildauswahl mehr */
+/* Kopfzeile: Panda-Zeichen statt Emoji, keine Bildauswahl mehr */
 (function(){var c=$("cav");if(!c)return;c.onclick=null;c.tabIndex=-1;c.setAttribute("aria-hidden","true");c.innerHTML=FOX_SVG})();
 chatHead=function(){if(!msgs||!CUR)return;var c=$("cav");if(c&&!c.querySelector("svg"))c.innerHTML=FOX_SVG;$("cnm").textContent="Mo";aiSub();if(!H.length||!msgs.firstChild)aiPaint()};
 /* Leerer Chat: Begrüßung + vier Vorschläge (wie bei großen KI-Apps), danach normaler Verlauf */
@@ -6415,7 +6472,7 @@ function moFacts(){var q=moQ;
   +q("Chats")+" ("+q("Lesebestätigungen")+", off means off in both directions; "+q("Sende-Ton")+"; "+q("Verlauf mit Mo")+": save or delete the chats with you), "
   +q("Mitteilungen")+", "+q("Darstellung")+" (colours "+q("Farbig")+" or "+q("Schwarz-Weiß")+", mode "+q("Hell")+", "+q("Dunkel")+" or "+q("Wie das Handy")+"), "+q("Sprache")+" (8 languages), "+q("Hilfe")+" (ask Mo, "+q("Problem melden")+"), "+q("Rechtliches")+" (privacy policy, terms, imprint) and "+q("Abmelden")+". "
   +"Sign-in: phone number with an SMS code (valid 2 minutes, then a new code can be sent), Google or Apple. One phone number = one account; signing in again brings back everything (cities, character, wardrobe, friends, chats). The app stays signed in until the person taps "+q("Abmelden")+". Lost access to everything: on the sign-in screen "+q("Kein Zugriff mehr auf dein Konto?")+" sends a recovery request to the team. "
-  +"Wardrobe: the person picks one of 12 characters (later: the round person button on the character = "+q("Charakter wechseln")+"). Buttons on the left (big pieces): "+[q("Tops"),q("Hosen & Röcke"),q("Kleider"),q("Jacken"),q("Schuhe"),q("Taschen")].join(", ")+"; on the right (small pieces): "+[q("Accessoires"),q("Schmuck"),q("Uhren"),q("Brillen"),q("Socken"),q("Mehr")].join(", ")+". With a male character there is no "+q("Kleider")+" button and the trousers button is called "+q("Hosen")+" (without skirts). "+q("Mehr")+" is only for adding a clothing type that is missing: type the real name (e.g. abaya, thobe, kimono, bikini, macawiis) and tap "+q("Hinzufügen")+"; the type then gets its own button in the columns (big pieces on the left, small ones on the right, added at the bottom; the columns scroll when they get long, "+q("Mehr")+" stays at the bottom right). "+q("Bearbeiten")+" in "+q("Mehr")+" lists the added types with "+q("Entfernen")+"; "+q("Diese Art entfernen")+" at the bottom of such a type does the same. There is no underwear category. Inside a category the sheet opens on the first type that has pieces; the chips at the top show only types that already have pieces. Tap a category, then + to photograph a piece from the front on a calm background; the app cuts it out and recognises it. "+q("Bearbeiten")+" in a category, then tap a piece: "+q("Verschieben")+" (choose another button and type, e.g. a T-shirt that landed in the wrong place) or "+q("Löschen")+". Tapping a piece puts it on the character right away with an AI try-on; if the try-on is not available at the moment, the outfit is still saved. A dress replaces top and trousers. "
+  +"Wardrobe: the person picks one of 12 characters (later: the round person button on the character = "+q("Charakter wechseln")+"). Buttons on the left (big pieces): "+[q("Tops"),q("Hosen & Röcke"),q("Kleider"),q("Jacken"),q("Schuhe"),q("Taschen")].join(", ")+"; on the right (small pieces): "+[q("Accessoires"),q("Schmuck"),q("Uhren"),q("Brillen"),q("Socken"),q("Mehr")].join(", ")+". With a male character there is no "+q("Kleider")+" button and the trousers button is called "+q("Hosen")+" (without skirts). "+q("Mehr")+" is only for adding a clothing type that is missing: type the real name (e.g. abaya, thobe, kimono, bikini, macawiis) and tap "+q("Hinzufügen")+"; the type then gets its own button in the columns (big pieces on the left, small ones on the right, added at the bottom; the columns scroll when they get long, "+q("Mehr")+" stays at the bottom right). "+q("Bearbeiten")+" in "+q("Mehr")+" lists the added types with "+q("Entfernen")+"; "+q("Diese Art entfernen")+" at the bottom of such a type does the same. There is no underwear category. Inside a category the sheet opens on the first type that has pieces; the chips at the top show only types that already have pieces. Tap a category, then + to photograph a piece (lying on the floor or bed is fine, ideally the whole piece in the picture); the app cuts it out for free right on the phone and turns it into a clean product picture (straight, centred, soft light and shadow, colours and prints kept). Older items: edit (three dots) → "+q("Foto verbessern")+" shows before/after, then "+q("Übernehmen")+". "+q("Bearbeiten")+" in a category, then tap a piece: "+q("Verschieben")+" (choose another button and type, e.g. a T-shirt that landed in the wrong place) or "+q("Löschen")+". Tapping a piece puts it on the character right away with an AI try-on; if the try-on is not available at the moment, the outfit is still saved. A dress replaces top and trousers. "
   +"Friends and chats: the person+ icon in "+q("Chats")+" = "+q("Freunde hinzufügen")+": search by @username at the top (results show only the @username, never real names); below it the own QR code (tap it to show it big for scanning), "+q("Link teilen")+" and "+q("Kopieren")+" for the invite link; the bell shows friend requests. Adults can also write to adults who are not their friends: these chats stay under "+q("Anfragen")+" at the top of the chat list until both are friends, and until the first reply only text works. People under 18 can only chat with friends. Ticks in a chat: one grey tick = sent, two grey = delivered, two in colour = read. In a chat: + for a photo from the gallery or camera, tap the microphone once for a voice message, long press a message to reply, react, copy or delete it for everyone, swipe it to the right to reply. Tapping the name at the top opens "+q("Kontaktinfo")+" (photos and videos, voice messages, links, "+q("Im Chat suchen")+", mute, block, report). Profiles of people who are not friends are private: only photo, first name, @username, style and mutual friends. "
   +"Stories: in "+q("Chats")+" tap "+q("Deine Story")+", take a photo or video, then choose who may see it: "+q("Öffentlich")+", "+q("Freunde")+", "+q("Enge Freunde")+" or "+q("Nur ich")+" (under 18 never public). Stories disappear after 24 hours. In the story row a coloured ring (one piece per story) means a new story, grey means already seen, and the circle shows a small picture of the newest story. The small + on the own circle (or the + at the top while watching the own story) adds another story; single stories are deleted with ⋯ then "+q("Story löschen")+". A photo or video can also go straight to friends with "+q("Senden an")+". "
   +"Chats with you: the pen icon at the top starts a new chat, the list icon shows all earlier chats (rename, delete, search). "
@@ -6767,6 +6824,199 @@ soUserRow=(function(o){return function(u,after){var r=o(u,after);if(!u||!u.user)
   var m=u.mutual?(u.mutual===1?tr("1 gemeinsamer Freund"):tr("# gemeinsame Freunde").replace("#",u.mutual)):"";if(s){if(m)s.textContent=m;else s.remove()}return r}})(soUserRow);
 soAddPaint=(function(o){return function(){o();var t=document.querySelector("#sfrl .stip");if(t)t.remove()}})(soAddPaint);
 soAdd=(function(o){return function(q0){o(q0);var i=$("sq");if(i){i.placeholder=tr("Benutzername suchen");i.setAttribute("aria-label",tr("Benutzername suchen"))}}})(soAdd);
+
+/* ===== Kleidungsfotos kostenlos schön machen (27.12.2026) =====
+   Auf dem Handy, ohne Kosten: Freistell-KI u2netp (rembg, Apache-2.0) über onnxruntime-web (MIT), Dateien vom eigenen Server (/m/v1/).
+   Danach lgRefine (sauberer Rand, Krümel weg, Farbsaum weg) und lgStudio (gerade, Licht, Form, Schatten, mittig, gleich groß).
+   Bezahlte KI (Server /api/tryon/item, Google) hat Vorrang, sobald Guthaben da ist. Ohne Server (Datei, GitHub Pages, Online-Ansicht) bleibt das alte Ausschneiden. */
+/* LOOK GOOD – Kleidungsfoto aufbereiten (läuft auf dem Gerät). Eingabe: RGBA-Bild (w,h) + Maske (0..255, gleiche Größe).
+   Ausgabe: {rgba, w, h, cut:{t,r,b,l}} – freigestellt, Kanten weich, Farbsaum entfernt, Licht/Farbe sanft korrigiert, geschärft, zugeschnitten. */
+function lgRefine(px,w,h,mask,o){o=o||{};var N=w*h,i,j,x,y;
+ /* 1) binär + Komponenten: größte behalten (+ große Nebenteile wie zweiter Schuh) */
+ var B=new Uint8Array(N);for(i=0;i<N;i++)B[i]=mask[i]>127?1:0;
+ function comps(M,val){var lab=new Int32Array(N).fill(-1),sizes=[],q=new Int32Array(N),touch=[];for(var s=0;s<N;s++){if(M[s]!==val||lab[s]>=0)continue;var id=sizes.length,qh=0,qt=0,n=0,tb=false;q[qt++]=s;lab[s]=id;
+   while(qh<qt){var k=q[qh++];n++;var kx=k%w,ky=(k/w)|0;if(kx===0||ky===0||kx===w-1||ky===h-1)tb=true;
+    if(kx>0&&M[k-1]===val&&lab[k-1]<0){lab[k-1]=id;q[qt++]=k-1}if(kx<w-1&&M[k+1]===val&&lab[k+1]<0){lab[k+1]=id;q[qt++]=k+1}
+    if(ky>0&&M[k-w]===val&&lab[k-w]<0){lab[k-w]=id;q[qt++]=k-w}if(ky<h-1&&M[k+w]===val&&lab[k+w]<0){lab[k+w]=id;q[qt++]=k+w}}
+   sizes.push(n);touch.push(tb)}return{lab:lab,sizes:sizes,touch:touch}}
+ /* dünne Linien weg: Öffnen (Erosion+Dilatation) mit Radius r */
+ var r=Math.max(1,Math.round(Math.min(w,h)*.006));
+ function erode(M,r){var T=new Uint8Array(N),O=new Uint8Array(N);for(y=0;y<h;y++){var run=0;for(x=0;x<w;x++){}}
+   /* horizontal */for(y=0;y<h;y++)for(x=0;x<w;x++){var ok=1;for(var d=-r;d<=r;d++){var xx=x+d;if(xx<0||xx>=w||!M[y*w+xx]){ok=0;break}}T[y*w+x]=ok}
+   for(y=0;y<h;y++)for(x=0;x<w;x++){var ok2=1;for(var d2=-r;d2<=r;d2++){var yy=y+d2;if(yy<0||yy>=h||!T[yy*w+x]){ok2=0;break}}O[y*w+x]=ok2}return O}
+ function dilate(M,r){var T=new Uint8Array(N),O=new Uint8Array(N);for(y=0;y<h;y++)for(x=0;x<w;x++){var on=0;for(var d=-r;d<=r;d++){var xx=x+d;if(xx>=0&&xx<w&&M[y*w+xx]){on=1;break}}T[y*w+x]=on}
+   for(y=0;y<h;y++)for(x=0;x<w;x++){var on2=0;for(var d2=-r;d2<=r;d2++){var yy=y+d2;if(yy>=0&&yy<h&&T[yy*w+x]){on2=1;break}}O[y*w+x]=on2}return O}
+ var Op=dilate(erode(B,r),r);
+ var C=comps(Op,1),big=0;for(i=0;i<C.sizes.length;i++)if(C.sizes[i]>C.sizes[big])big=i;
+ var keep={};for(i=0;i<C.sizes.length;i++)if(i===big||C.sizes[i]>C.sizes[big]*.18)keep[i]=1;
+ var F=new Uint8Array(N);for(i=0;i<N;i++)F[i]=(C.lab[i]>=0&&keep[C.lab[i]])?1:0;
+ /* was das Öffnen an echten Kanten weggenommen hat, zurückholen (nur nahe am behaltenen Teil) */
+ var Fd=dilate(F,r+1);for(i=0;i<N;i++)if(B[i]&&Fd[i])F[i]=1;
+ /* 2) kleine Löcher füllen (z. B. weiße Streifen auf weißem Boden) */
+ var area=0;for(i=0;i<N;i++)area+=F[i];var H=comps(F,0);for(i=0;i<N;i++){var L=H.lab[i];if(L>=0&&!H.touch[L]&&H.sizes[L]<area*.02)F[i]=1}
+ /* 3) weiche Kante, die dem Bild folgt: Guided Filter (Grauwert als Führung) */
+ var I=new Float32Array(N),P=new Float32Array(N);for(i=0;i<N;i++){I[i]=(px[i*4]*.299+px[i*4+1]*.587+px[i*4+2]*.114)/255;P[i]=F[i]}
+ function box(A,r){var T=new Float32Array(N),O=new Float32Array(N);for(y=0;y<h;y++){var s=0,row=y*w;for(x=-r;x<=r;x++)s+=A[row+Math.min(w-1,Math.max(0,x))];for(x=0;x<w;x++){T[row+x]=s/(2*r+1);s+=A[row+Math.min(w-1,x+r+1)]-A[row+Math.max(0,x-r)]}}
+   for(x=0;x<w;x++){var s2=0;for(y=-r;y<=r;y++)s2+=T[Math.min(h-1,Math.max(0,y))*w+x];for(y=0;y<h;y++){O[y*w+x]=s2/(2*r+1);s2+=T[Math.min(h-1,y+r+1)*w+x]-T[Math.max(0,y-r)*w+x]}}return O}
+ var gr=Math.max(2,Math.round(Math.min(w,h)*.004)),eps=2e-3;
+ var mI=box(I,gr),mP=box(P,gr),II=new Float32Array(N),IP=new Float32Array(N);for(i=0;i<N;i++){II[i]=I[i]*I[i];IP[i]=I[i]*P[i]}
+ var mII=box(II,gr),mIP=box(IP,gr),A=new Float32Array(N),Bb=new Float32Array(N);for(i=0;i<N;i++){var v=mII[i]-mI[i]*mI[i],cv=mIP[i]-mI[i]*mP[i];A[i]=cv/(v+eps);Bb[i]=mP[i]-A[i]*mI[i]}
+ var mA=box(A,gr),mB=box(Bb,gr),al=new Float32Array(N);for(i=0;i<N;i++){var a=mA[i]*I[i]+mB[i];a=(a-.08)/.84;al[i]=a<0?0:a>1?1:a}
+ /* 4) Farbsaum entfernen: Hintergrundfarbe in der Nähe schätzen, Vordergrund zurückrechnen */
+ var bgM=new Float32Array(N),fgM=new Float32Array(N);for(i=0;i<N;i++){bgM[i]=al[i]<.02?1:0;fgM[i]=al[i]>.98?1:0}
+ var er=Math.max(3,gr*3),cb=[0,1,2].map(function(c){var t=new Float32Array(N);for(i=0;i<N;i++)t[i]=px[i*4+c]*bgM[i];return box(t,er)}),nb=box(bgM,er);
+ var cf=[0,1,2].map(function(c){var t=new Float32Array(N);for(i=0;i<N;i++)t[i]=px[i*4+c]*fgM[i];return box(t,er)}),nf=box(fgM,er);
+ var out=new Uint8ClampedArray(N*4);
+ for(i=0;i<N;i++){var a2=al[i];for(var c=0;c<3;c++){var v0=px[i*4+c];if(a2>0&&a2<.98){var Bg=nb[i]>1e-3?cb[c][i]/nb[i]:v0,Fe=nf[i]>1e-3?cf[c][i]/nf[i]:v0,Fd2=(v0-(1-a2)*Bg)/Math.max(a2,.15);
+     Fd2=Fd2<0?0:Fd2>255?255:Fd2;v0=Fd2*.5+Fe*.5}out[i*4+c]=v0}out[i*4+3]=Math.round(a2*255)}
+ /* 5) Licht + Farbe sanft: Weißabgleich nur bei neutralem Hintergrund, Kontrast leicht strecken */
+ var sb=[0,0,0],ns=0;for(i=0;i<N;i++)if(al[i]<.02){sb[0]+=px[i*4];sb[1]+=px[i*4+1];sb[2]+=px[i*4+2];ns++}
+ var gain=[1,1,1];if(ns>N*.05){var m3=[sb[0]/ns,sb[1]/ns,sb[2]/ns],mm=(m3[0]+m3[1]+m3[2])/3,mxv=Math.max.apply(null,m3),mnv=Math.min.apply(null,m3);
+   if(mm>110&&(mxv-mnv)/mm<.28)gain=m3.map(function(v){return 1+(mm/v-1)*.6})}
+ var hist=new Uint32Array(256),nf2=0;for(i=0;i<N;i++)if(al[i]>.9){var Lm=(out[i*4]*gain[0]*.299+out[i*4+1]*gain[1]*.587+out[i*4+2]*gain[2]*.114)|0;hist[Lm>255?255:Lm]++;nf2++}
+ var acc=0,p99=255,p1=0;for(i=0;i<256;i++){acc+=hist[i];if(acc<nf2*.01)p1=i;if(acc<nf2*.99)p99=i}
+ var sc=Math.min(1.22,Math.max(1,240/Math.max(p99,1))),off=Math.min(10,p1)*.5;
+ for(i=0;i<N;i++){if(!out[i*4+3])continue;var r0=out[i*4]*gain[0],g0=out[i*4+1]*gain[1],b0=out[i*4+2]*gain[2];r0=(r0-off)*sc;g0=(g0-off)*sc;b0=(b0-off)*sc;
+   var l=(r0+g0+b0)/3;r0=l+(r0-l)*1.06;g0=l+(g0-l)*1.06;b0=l+(b0-l)*1.06;out[i*4]=r0;out[i*4+1]=g0;out[i*4+2]=b0}
+ /* 6) leicht schärfen (Unscharf maskieren auf dem Licht) */
+ var Lc=new Float32Array(N);for(i=0;i<N;i++)Lc[i]=(out[i*4]+out[i*4+1]+out[i*4+2])/3;var Lb=box(Lc,1);
+ for(i=0;i<N;i++){if(al[i]<.5)continue;var dlt=(Lc[i]-Lb[i])*.45;out[i*4]+=dlt;out[i*4+1]+=dlt;out[i*4+2]+=dlt}
+ /* 7) abgeschnitten? (Teil berührt den Bildrand) */
+ var cut={t:0,r:0,b:0,l:0};for(x=0;x<w;x++){if(al[x]>.5)cut.t++;if(al[(h-1)*w+x]>.5)cut.b++}for(y=0;y<h;y++){if(al[y*w]>.5)cut.l++;if(al[y*w+w-1]>.5)cut.r++}
+ cut.t/=w;cut.b/=w;cut.l/=h;cut.r/=h;
+ /* 8) zuschneiden mit Rand */
+ var x0=w,y0=h,x1=-1,y1=-1;for(y=0;y<h;y++)for(x=0;x<w;x++)if(out[(y*w+x)*4+3]>20){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ if(x1<0)return null;var bw=x1-x0+1,bh=y1-y0+1,m=Math.round(Math.max(bw,bh)*.04),W=bw+2*m,Hh=bh+2*m,res=new Uint8ClampedArray(W*Hh*4);
+ for(y=0;y<bh;y++)for(x=0;x<bw;x++){var si=((y0+y)*w+x0+x)*4,di=((y+m)*W+x+m)*4;res[di]=out[si];res[di+1]=out[si+1];res[di+2]=out[si+2];res[di+3]=out[si+3]}
+ return{rgba:res,w:W,h:Hh,cut:cut,area:area/N}}
+/* LOOK GOOD – Produktbild-Look für freigestellte Kleidung (läuft auf dem Gerät, kostenlos).
+   Eingabe: RGBA (Alpha = Freistellung), w, h. Ausgabe: {rgba, w, h} quadratisch, Teil mittig, gerade, Licht + Form + Schärfe. */
+function lgStudio(src,w,h,o){o=o||{};var i,x,y;
+ function boxF(A,w,h,r){var N=w*h,T=new Float32Array(N),O=new Float32Array(N),d=2*r+1;
+  for(y=0;y<h;y++){var row=y*w,s=0;for(x=-r;x<=r;x++)s+=A[row+(x<0?0:x>=w?w-1:x)];for(x=0;x<w;x++){T[row+x]=s/d;var xa=x+r+1,xr=x-r;s+=A[row+(xa>=w?w-1:xa)]-A[row+(xr<0?0:xr)]}}
+  for(x=0;x<w;x++){var s2=0;for(y=-r;y<=r;y++)s2+=T[(y<0?0:y>=h?h-1:y)*w+x];for(y=0;y<h;y++){O[y*w+x]=s2/d;var ya=y+r+1,yr=y-r;s2+=T[(ya>=h?h-1:ya)*w+x]-T[(yr<0?0:yr)*w+x]}}return O}
+ function blur(A,w,h,r){return boxF(boxF(A,w,h,Math.max(1,r>>1)),w,h,Math.max(1,r>>1))}
+ /* 1) gerade ausrichten: Kleidung ist links/rechts symmetrisch → Winkel mit der besten Spiegel-Symmetrie */
+ function alphaAt(A,w,h,fx,fy){var x0=Math.floor(fx),y0=Math.floor(fy);if(x0<0||y0<0||x0>=w-1||y0>=h-1)return 0;var dx=fx-x0,dy=fy-y0,k=y0*w+x0;
+  return A[k]*(1-dx)*(1-dy)+A[k+1]*dx*(1-dy)+A[k+w]*(1-dx)*dy+A[k+w+1]*dx*dy}
+ var sc=Math.min(1,140/Math.max(w,h)),sw=Math.max(8,Math.round(w*sc)),sh=Math.max(8,Math.round(h*sc)),A0=new Float32Array(w*h);for(i=0;i<w*h;i++)A0[i]=src[i*4+3]/255;
+ var sm=new Float32Array(sw*sh);for(y=0;y<sh;y++)for(x=0;x<sw;x++)sm[y*sw+x]=alphaAt(A0,w,h,(x+.5)/sc-.5,(y+.5)/sc-.5);
+ var cx=0,cy=0,ct=0;for(y=0;y<sh;y++)for(x=0;x<sw;x++){var v=sm[y*sw+x];cx+=v*x;cy+=v*y;ct+=v}cx/=ct||1;cy/=ct||1;
+ var G=Math.ceil(Math.hypot(sw,sh)),rot=new Float32Array(G*G);
+ function sym(deg){var t=deg*Math.PI/180,c=Math.cos(t),s=Math.sin(t),g2=G/2;rot.fill(0);var mx=0,n=0;
+  for(y=0;y<G;y++)for(x=0;x<G;x++){var X=x-g2,Y=y-g2,u=c*X+s*Y+cx,vv=-s*X+c*Y+cy,a=alphaAt(sm,sw,sh,u,vv);rot[y*G+x]=a;mx+=a*x;n+=a}
+  mx/=n||1;var inter=0;for(y=0;y<G;y++)for(x=0;x<G;x++){var a2=rot[y*G+x];if(!a2)continue;var xm=Math.round(2*mx-x);if(xm<0||xm>=G)continue;inter+=Math.min(a2,rot[y*G+xm])}return inter/(n||1)}
+ var s0=sym(0),best=0,bs=s0;for(var dg=-24;dg<=24;dg+=2){if(!dg)continue;var sv=sym(dg);if(sv>bs){bs=sv;best=dg}}
+ if(best){for(var d2=best-1.5;d2<=best+1.5;d2+=.5){var sv2=sym(d2);if(sv2>bs){bs=sv2;best=d2}}}
+ var ang=(bs-s0>.035&&bs>.8&&Math.abs(best)>=1.5&&Math.abs(best)<=18)?best:0;
+ /* drehen (bilinear), Leinwand passt sich an */
+ var W=w,H=h,P=src;if(ang){var t=ang*Math.PI/180,c=Math.cos(t),s=Math.sin(t);W=Math.ceil(Math.abs(w*c)+Math.abs(h*s));H=Math.ceil(Math.abs(w*s)+Math.abs(h*c));P=new Uint8ClampedArray(W*H*4);
+  for(y=0;y<H;y++)for(x=0;x<W;x++){var X=x-W/2,Y=y-H/2,u=c*X+s*Y+w/2,vv=-s*X+c*Y+h/2,x0=Math.floor(u),y0=Math.floor(vv);if(x0<0||y0<0||x0>=w-1||y0>=h-1)continue;
+   var dx=u-x0,dy=vv-y0,k=(y0*w+x0)*4,o4=(y*W+x)*4,w00=(1-dx)*(1-dy),w10=dx*(1-dy),w01=(1-dx)*dy,w11=dx*dy;
+   var a00=src[k+3]*w00,a10=src[k+7]*w10,a01=src[k+w*4+3]*w01,a11=src[k+w*4+7]*w11,as=a00+a10+a01+a11;if(as<=0)continue;
+   for(var q=0;q<3;q++)P[o4+q]=(src[k+q]*a00+src[k+4+q]*a10+src[k+w*4+q]*a01+src[k+w*4+4+q]*a11)/as;P[o4+3]=as}}
+ var N=W*H,A=new Float32Array(N);for(i=0;i<N;i++)A[i]=P[i*4+3]/255;
+ /* Umriss leicht glätten (kleine Zacken weg) */
+ var bx0=W,by0=H,bx1=0,by1=0;for(y=0;y<H;y++)for(x=0;x<W;x++)if(A[y*W+x]>.5){if(x<bx0)bx0=x;if(x>bx1)bx1=x;if(y<by0)by0=y;if(y>by1)by1=y}
+ var size=Math.max(bx1-bx0,by1-by0,8),rr=Math.max(1,Math.round(size*.004)),As=blur(A,W,H,rr*2);
+ for(i=0;i<N;i++){var e=(As[i]-.3)/.4;e=e<0?0:e>1?1:e;A[i]=Math.min(A[i],e*e*(3-2*e)*1.0+(A[i]>.98&&As[i]>.6?1:0))}
+ /* 2) Licht: Helligkeit L, großes Licht-Gefälle ausgleichen, Falten glätten (Aufdrucke bleiben scharf) */
+ var R=new Float32Array(N),Gc=new Float32Array(N),B=new Float32Array(N),L=new Float32Array(N),M=new Float32Array(N);
+ for(i=0;i<N;i++){R[i]=P[i*4]/255;Gc[i]=P[i*4+1]/255;B[i]=P[i*4+2]/255;L[i]=R[i]*.299+Gc[i]*.587+B[i]*.114;M[i]=A[i]>.6?1:0}
+ var LM=new Float32Array(N);for(i=0;i<N;i++)LM[i]=L[i]*M[i];
+ var r1=Math.max(4,Math.round(size*.09)),bL=blur(LM,W,H,r1),bM=blur(M,W,H,r1),mean=0,cnt=0;for(i=0;i<N;i++)if(M[i]){mean+=L[i];cnt++}mean/=cnt||1;
+ var F=new Float32Array(N);for(i=0;i<N;i++){var lb=bM[i]>.05?bL[i]/bM[i]:mean;F[i]=M[i]||A[i]>.05?L[i]*Math.pow((mean+.02)/(lb+.02),o.flat==null?.65:o.flat):L[i]}
+ /* Falten glätten: Guided Filter mit sich selbst (weiche Übergänge glätten, harte Kanten bleiben) */
+ var gr=Math.max(2,Math.round(size*.014)),eps=o.eps||.0016,mI=blur(F,W,H,gr),II=new Float32Array(N);for(i=0;i<N;i++)II[i]=F[i]*F[i];
+ var mII=blur(II,W,H,gr),a1=new Float32Array(N),b1=new Float32Array(N);for(i=0;i<N;i++){var vr=mII[i]-mI[i]*mI[i];a1[i]=vr/(vr+eps);b1[i]=mI[i]-a1[i]*mI[i]}
+ var ma=blur(a1,W,H,gr),mb=blur(b1,W,H,gr),S=new Float32Array(N),keep=o.keep==null?.42:o.keep;for(i=0;i<N;i++){var gs=ma[i]*F[i]+mb[i];S[i]=gs+(F[i]-gs)*keep}
+ /* dunkle Kleidung aufhellen (schwarz → sattes Dunkelgrau mit sichtbaren Details), helle nicht ausbrennen */
+ var hs=[];for(i=0;i<N;i+=3)if(M[i])hs.push(S[i]);hs.sort(function(p,q){return p-q});var med=hs.length?hs[hs.length>>1]:.5,p98=hs.length?hs[Math.floor(hs.length*.98)]:1;
+ var gam=1;if(med<.21)gam=Math.max(.5,Math.log(.2)/Math.log(Math.max(med,.01)));
+ var gain=p98>0&&gam===1&&med>.3&&p98<.88?Math.min(1.08,.92/p98):1;
+ /* Farbstich: dunkle, fast farblose Teile (schwarz, anthrazit) werden neutral – echte Farben (Navy, Rot) bleiben */
+ var mc=[0,0,0],nm=0;for(i=0;i<N;i+=2)if(M[i]){mc[0]+=R[i]-L[i];mc[1]+=Gc[i]-L[i];mc[2]+=B[i]-L[i];nm++}mc=mc.map(function(v){return v/(nm||1)});
+ var mcl=Math.hypot(mc[0],mc[1],mc[2]),rel=mcl/Math.max(med,.03),blu=mc[2]>.02&&mc[2]>mc[0]&&mc[2]>mc[1],kc=blu?(rel<.3?.35:0):Math.max(0,Math.min(1,1-(rel-.35)/.3));if(med>.45)kc*=.5;
+ for(i=0;i<N;i++){R[i]-=mc[0]*kc;Gc[i]-=mc[1]*kc;B[i]-=mc[2]*kc}
+ /* 3) Form: Kanten runden sich weg (wie ein getragenes, gefülltes Teil) – Abstand zum Rand → Höhe → Licht von oben links */
+ var D=new Float32Array(N),INF=1e9;for(i=0;i<N;i++)D[i]=A[i]>.5?INF:0;
+ for(y=0;y<H;y++)for(x=0;x<W;x++){var k2=y*W+x;if(!D[k2])continue;var m=D[k2];if(x>0)m=Math.min(m,D[k2-1]+1);if(y>0){m=Math.min(m,D[k2-W]+1);if(x>0)m=Math.min(m,D[k2-W-1]+1.414);if(x<W-1)m=Math.min(m,D[k2-W+1]+1.414)}D[k2]=m}
+ for(y=H-1;y>=0;y--)for(x=W-1;x>=0;x--){var k3=y*W+x;if(!D[k3])continue;var m2=D[k3];if(x<W-1)m2=Math.min(m2,D[k3+1]+1);if(y<H-1){m2=Math.min(m2,D[k3+W]+1);if(x<W-1)m2=Math.min(m2,D[k3+W+1]+1.414);if(x>0)m2=Math.min(m2,D[k3+W-1]+1.414)}D[k3]=m2}
+ var RD=size*(o.round||.065),Hm=new Float32Array(N);for(i=0;i<N;i++){var tt=Math.min(D[i]/RD,1);Hm[i]=Math.sqrt(1-(1-tt)*(1-tt))*RD*.55}
+ Hm=blur(Hm,W,H,Math.max(2,Math.round(size*.006)));
+ var lx=-.38,ly=-.52,lz=.76,ln=Math.hypot(lx,ly,lz);lx/=ln;ly/=ln;lz/=ln;var hx=lx,hy=ly,hz=lz+1,hn=Math.hypot(hx,hy,hz);hx/=hn;hy/=hn;hz/=hn;
+ var out=new Uint8ClampedArray(N*4),str=o.shade==null?(med>.55?.42:.55):o.shade,dark=med<.21;
+ for(y=0;y<H;y++)for(x=0;x<W;x++){var k4=y*W+x;if(A[k4]<=.003)continue;
+  var gx=(x>0&&x<W-1)?(Hm[k4+1]-Hm[k4-1])/2:0,gy=(y>0&&y<H-1)?(Hm[k4+W]-Hm[k4-W])/2:0,nz=1/Math.hypot(gx,gy,1),nx=-gx*nz,ny=-gy*nz;
+  var dif=Math.max(0,nx*lx+ny*ly+nz*lz)/lz,shade=1+str*(dif-1),tt2=Math.min(D[k4]/RD,1),ao=1-(med>.55?.1:.14)*(1-tt2)*(1-tt2),vert=1.05-.1*((y-by0)/Math.max(1,by1-by0));
+  var spec=Math.pow(Math.max(0,nx*hx+ny*hy+nz*hz),28)*(dark?.16:.07)*(1-tt2);
+  var lo=Math.pow(Math.max(S[k4],0),gam)*gain,li=L[k4]>.004?L[k4]:.004,ratio=lo/li,cf=Math.min(ratio,dark?1.25:1.08)*(dark?(1-.45*kc):1),f2=shade*ao*vert;
+  var rgb=[R[k4],Gc[k4],B[k4]];for(var q2=0;q2<3;q2++){var v2=(lo+(rgb[q2]-li)*cf)*f2+spec;if(v2>.9)v2=.9+.1*(1-Math.exp(-(v2-.9)/.1));out[k4*4+q2]=v2*255}
+  out[k4*4+3]=A[k4]*255}
+ /* 4) leicht schärfen */
+ var Lo=new Float32Array(N);for(i=0;i<N;i++)Lo[i]=(out[i*4]+out[i*4+1]+out[i*4+2])/3;var Lb2=boxF(Lo,W,H,1);
+ for(i=0;i<N;i++){if(A[i]<.5)continue;var dl=(Lo[i]-Lb2[i])*.5;out[i*4]+=dl;out[i*4+1]+=dl;out[i*4+2]+=dl}
+ /* 5) quadratisch, mittig, gleiche Größe (Teil füllt 84 %) */
+ var bw=bx1-bx0+1,bh=by1-by0+1,Q=Math.round(Math.max(bw,bh)/(o.fill||.84)),res=new Uint8ClampedArray(Q*Q*4),ox=Math.round((Q-bw)/2)-bx0,oy=Math.round((Q-bh)/2)-by0;
+ for(y=0;y<H;y++){var ty=y+oy;if(ty<0||ty>=Q)continue;for(x=0;x<W;x++){var tx=x+ox;if(tx<0||tx>=Q)continue;var si=(y*W+x)*4,di=(ty*Q+tx)*4;res[di]=out[si];res[di+1]=out[si+1];res[di+2]=out[si+2];res[di+3]=out[si+3]}}
+ return{rgba:res,w:Q,h:Q,angle:ang,dark:dark}}
+var KLD={p:null};
+function kldCan(){return /^https?:$/.test(location.protocol)&&!/claude|github\.io|usercontent/.test(location.hostname)&&!!window.WebAssembly&&!!window.Promise}
+function kldWait(){return new Promise(function(r){setTimeout(r,20)})}
+function kldOrt(){if(KLD.p)return KLD.p;
+  KLD.p=new Promise(function(ok,no){if(!kldCan()){no(new Error("off"));return}if(window.ort){ok(window.ort);return}
+    var s=document.createElement("script");s.src="/m/v1/ort.wasm.min.js";s.async=true;s.onload=function(){window.ort?ok(window.ort):no(new Error("ort"))};s.onerror=function(){no(new Error("load"))};document.head.appendChild(s)})
+  .then(function(ort){ort.env.wasm.wasmPaths="/m/v1/";ort.env.wasm.numThreads=1;ort.env.wasm.proxy=false;
+    return ort.InferenceSession.create("/m/v1/u2netp.onnx",{executionProviders:["wasm"],graphOptimizationLevel:"all"})})
+  .catch(function(e){KLD.p=null;throw e});return KLD.p}
+/* Maske 320×320 → auf Arbeitsgröße */
+function kldMask(ses,cv){var S=320,c=document.createElement("canvas");c.width=S;c.height=S;var g=c.getContext("2d",{willReadFrequently:true});g.imageSmoothingQuality="high";g.drawImage(cv,0,0,S,S);
+  var d=g.getImageData(0,0,S,S).data,N=S*S,x=new Float32Array(3*N),mx=1,i,k;for(i=0;i<N;i++)for(k=0;k<3;k++)if(d[i*4+k]>mx)mx=d[i*4+k];
+  var mean=[.485,.456,.406],sd=[.229,.224,.225];for(i=0;i<N;i++)for(k=0;k<3;k++)x[k*N+i]=(d[i*4+k]/mx-mean[k])/sd[k];
+  var feeds={};feeds[ses.inputNames[0]]=new window.ort.Tensor("float32",x,[1,3,S,S]);
+  return ses.run(feeds).then(function(o){var a=o[ses.outputNames[0]].data,lo=1e9,hi=-1e9;for(i=0;i<N;i++){if(a[i]<lo)lo=a[i];if(a[i]>hi)hi=a[i]}
+    var m=document.createElement("canvas");m.width=S;m.height=S;var mg=m.getContext("2d"),id=mg.createImageData(S,S);
+    for(i=0;i<N;i++){var v=Math.round(255*(a[i]-lo)/((hi-lo)||1));id.data[i*4]=id.data[i*4+1]=id.data[i*4+2]=v;id.data[i*4+3]=255}mg.putImageData(id,0,0);
+    var W=cv.width,H=cv.height,u=document.createElement("canvas");u.width=W;u.height=H;var ug=u.getContext("2d",{willReadFrequently:true});ug.imageSmoothingQuality="high";ug.drawImage(m,0,0,W,H);
+    var ud=ug.getImageData(0,0,W,H).data,M=new Uint8Array(W*H);for(i=0;i<W*H;i++)M[i]=ud[i*4];return M})}
+function kldJpg(im,px){var iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,s=Math.min(1,px/Math.max(iw,ih)),c=document.createElement("canvas");c.width=Math.round(iw*s);c.height=Math.round(ih*s);
+  var g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality="high";g.drawImage(im,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.85)}
+/* ganzes Foto → {img (Produktbild mit transparentem Grund), photo (Original klein), edge (am Bildrand abgeschnitten)} */
+function kldProcess(im,keepPhoto){return kldOrt().then(function(ses){
+  var iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height,s=Math.min(1,900/Math.max(iw,ih)),W=Math.max(1,Math.round(iw*s)),H=Math.max(1,Math.round(ih*s));
+  var c=document.createElement("canvas");c.width=W;c.height=H;var g=c.getContext("2d",{willReadFrequently:true});g.fillStyle="#fff";g.fillRect(0,0,W,H);g.imageSmoothingQuality="high";g.drawImage(im,0,0,W,H);
+  return kldMask(ses,c).then(function(M){return kldWait().then(function(){
+    var r=lgRefine(g.getImageData(0,0,W,H).data,W,H,M);if(!r||r.area<.015)throw new Error("empty");
+    return kldWait().then(function(){var st=lgStudio(r.rgba,r.w,r.h),o=document.createElement("canvas");o.width=st.w;o.height=st.h;o.getContext("2d").putImageData(new ImageData(st.rgba,st.w,st.h),0,0);
+      var T=Math.min(640,st.w),t=document.createElement("canvas");t.width=T;t.height=T;var tg=t.getContext("2d");tg.imageSmoothingQuality="high";tg.drawImage(o,0,0,T,T);
+      var img=t.toDataURL("image/webp",.92);if(img.indexOf("data:image/webp")!==0)img=t.toDataURL("image/png");
+      return{img:img,photo:keepPhoto?kldJpg(im,800):"",edge:Math.max(r.cut.t,r.cut.b,r.cut.l,r.cut.r)>.22}})})})})}
+/* Formular „Neues Teil“: Foto sofort aufbereiten (bezahlte KI hat Vorrang, wenn sie ein Bild liefert) */
+function kldForm(st,pv,im,ai,r,sv){if(!kldCan()||!r||!r.im)return false;
+  st.kbusy=true;pv.classList.add("busy");sv.disabled=true;sv.textContent=tr("Wird aufbereitet …");ai.textContent=tr("Dein Foto wird aufbereitet …");
+  var to=setTimeout(function(){fin(null)},60000),done=false;
+  function fin(o){if(done)return;done=true;clearTimeout(to);st.kbusy=false;if(!panel.contains(pv))return;
+    if(!st.busy){pv.classList.remove("busy");sv.disabled=false;sv.textContent=tr("Speichern")}
+    if(st.srv)return;
+    if(o){st.img=o.img;st.stu=true;st.clean=false;r.photo=o.photo;im.src=o.img;pv.classList.add("stu");
+      if(ai.textContent===tr("Dein Foto wird aufbereitet …")||ai.textContent===tr("Die KI stellt dein Teil frei und erkennt, was es ist …"))ai.textContent=o.edge?tr("Tipp: Das Teil ist am Bildrand abgeschnitten. Fotografiere es ganz, dann wird das Bild noch schöner."):""}
+    else if(ai.textContent===tr("Dein Foto wird aufbereitet …"))ai.textContent=r.cut?"":tr("Tipp: Mit einem ruhigen, hellen Hintergrund wird das Teil sauber ausgeschnitten.")}
+  kldWait().then(function(){return kldProcess(r.im,true)}).then(fin,function(){fin(null)});return true}
+/* schon im Hintergrund laden, sobald jemand ein Teil hinzufügen will */
+addItem=(function(o){return function(k,sub){if(kldCan())kldOrt().catch(function(){});return o.apply(this,arguments)}})(addItem);
+/* „Foto verbessern“ für Teile, die vorher gespeichert wurden */
+function kldImprove(it){panel.textContent="";var hd=el("div","wsh-h");hd.appendChild(el("h3","","Foto verbessern"));var x=el("button","wclose");x.type="button";x.innerHTML=wico("x");x.setAttribute("aria-label",tr("Schließen"));x.onclick=function(){catSheet(it.cat,true)};hd.appendChild(x);panel.appendChild(hd);
+  var row=el("div","kldab"),a=el("figure",""),b=el("figure","");var ia=document.createElement("img");ia.src=it.img;ia.alt="";a.appendChild(ia);a.appendChild(el("figcaption","","Vorher"));
+  var ib=document.createElement("img");ib.alt="";b.className="kldnew busy";b.appendChild(ib);b.appendChild(el("span","wpvshim"));b.appendChild(el("figcaption","","Nachher"));row.appendChild(a);row.appendChild(b);panel.appendChild(row);
+  var msg=el("p","fine kldmsg","Dein Foto wird aufbereitet …");panel.appendChild(msg);
+  var ok=el("button","btn primary","Übernehmen");ok.type="button";ok.disabled=true;panel.appendChild(ok);var cn=el("button","link","Abbrechen");cn.type="button";cn.onclick=function(){catSheet(it.cat,true)};panel.appendChild(cn);wSheet();
+  var src=new Image();src.onload=function(){kldWait().then(function(){return kldProcess(src,false)}).then(function(o){if(!panel.contains(ok))return;ib.src=o.img;b.classList.remove("busy");msg.textContent=tr("Kostenlos, direkt auf deinem Handy.");ok.disabled=false;
+      ok.onclick=function(){it.img=o.img;it.stu=1;it.clean=false;idbDo("readwrite",function(s){return s.put(it)});WNEW=it.id;catSheet(it.cat,true);say("Foto verbessert");if(typeof wdPhotoShow==="function")try{wdPhotoShow()}catch(e){}}},
+    function(){if(!panel.contains(ok))return;b.classList.remove("busy");msg.textContent=tr("Das Foto konnte nicht verbessert werden.")})};
+  src.onerror=function(){msg.textContent=tr("Das Foto konnte nicht verbessert werden.")};src.src=it.photo||it.img}
+delItem=(function(o){return function(it){o.apply(this,arguments);if(!kldCan()||it.stu||it.clean)return;var g=panel.querySelector(".wacts");if(!g)return;
+  var b=el("button","btn kldb");b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.6 8 18 9.6 13.6 11.2 12 15.7 10.4 11.2 6 9.6 10.4 8z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>';
+  b.appendChild(el("span","","Foto verbessern"));b.onclick=function(){kldImprove(it)};g.insertBefore(b,g.firstChild)}})(delItem);
 
 
 applyLang();

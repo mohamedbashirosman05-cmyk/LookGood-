@@ -21,3 +21,13 @@
 .mretry svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 :root[data-scheme="bw"] #cav,:root[data-scheme="bw"] .mwfx,:root[data-scheme="bw"] .mstart .msi{background:var(--soft)}
 :root[data-scheme="bw"] .m.err{color:var(--muted)}
+/* 27.12.: Panda – gefüllte Flächen (Ohren, Augenflecken, Nase) in Tintenfarbe; auf Mos Bild weißes Gesicht, im Tab nur Linien */
+svg .pf{fill:currentColor;stroke:none}
+#cav svg.fox,.mwfx svg.fox,.wmh .fx svg{color:#1d1726;stroke:#1d1726}
+#cav svg.fox ellipse,.mwfx svg.fox ellipse,.wmh .fx svg ellipse{fill:#fff}
+:root[data-theme="dark"] #cav svg.fox,:root[data-theme="dark"] .mwfx svg.fox,:root[data-theme="dark"] .wmh .fx svg{color:#0e0b13;stroke:#0e0b13}
+:root[data-theme="dark"] #cav svg.fox ellipse,:root[data-theme="dark"] .mwfx svg.fox ellipse,:root[data-theme="dark"] .wmh .fx svg ellipse{stroke:#fff}
+:root[data-theme="dark"] #cav svg.fox .pe,:root[data-theme="dark"] .mwfx svg.fox .pe,:root[data-theme="dark"] .wmh .fx svg .pe{stroke:#F3EEFA;stroke-width:1.1}
+:root[data-scheme="bw"] #cav svg.fox,:root[data-scheme="bw"] .mwfx svg.fox,:root[data-scheme="bw"] .wmh .fx svg{color:#000;stroke:#000}
+:root[data-scheme="bw"][data-theme="dark"] #cav svg.fox ellipse,:root[data-scheme="bw"][data-theme="dark"] .mwfx svg.fox ellipse,:root[data-scheme="bw"][data-theme="dark"] .wmh .fx svg ellipse{stroke:#fff}
+:root[data-scheme="bw"][data-theme="dark"] #cav svg.fox .pe,:root[data-scheme="bw"][data-theme="dark"] .mwfx svg.fox .pe,:root[data-scheme="bw"][data-theme="dark"] .wmh .fx svg .pe{stroke:#fff}

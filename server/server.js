@@ -23,6 +23,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const zlib = require("zlib");
 const social = require("./social");
 const tryon = require("./tryon");
 const passkey = require("./passkey");
@@ -560,9 +561,34 @@ async function chat(req, res) {
   } catch (e) { send(res, 502, { error: e && e.message === "no_credit" ? "no_credit" : "upstream" }); }
 }
 
+/* ---------- Dateien für das Freistellen auf dem Gerät (einmal geladen, danach im Browser zwischengespeichert) ---------- */
+const MDIST = path.join(__dirname, "node_modules", "onnxruntime-web", "dist");
+const MFILES = {
+  "ort.wasm.min.js": ["application/javascript", path.join(MDIST, "ort.wasm.min.js")],
+  "ort-wasm-simd-threaded.mjs": ["text/javascript", path.join(MDIST, "ort-wasm-simd-threaded.mjs")],
+  "ort-wasm-simd-threaded.wasm": ["application/wasm", path.join(MDIST, "ort-wasm-simd-threaded.wasm")],
+  "u2netp.onnx": ["application/octet-stream", path.join(__dirname, "public", "m", "u2netp.onnx")]
+};
+const MCACHE = {};
+function mload(name) {
+  if (!MCACHE[name]) MCACHE[name] = new Promise((ok, no) => fs.readFile(MFILES[name][1], (e, raw) => {
+    if (e) return no(e);
+    zlib.gzip(raw, { level: 9 }, (e2, gz) => ok({ raw, gz: e2 ? null : gz }));
+  })).catch(e => { delete MCACHE[name]; throw e; });
+  return MCACHE[name];
+}
+function mfile(req, res, name) {
+  if (!Object.prototype.hasOwnProperty.call(MFILES, name)) return send(res, 404, { error: "not found" });
+  mload(name).then(f => {
+    const useGz = f.gz && /\bgzip\b/.test(String(req.headers["accept-encoding"] || "")), body = useGz ? f.gz : f.raw;
+    res.writeHead(200, { "Content-Type": MFILES[name][0], "Content-Length": body.length, "Cache-Control": "public, max-age=2592000, immutable", "Vary": "Accept-Encoding", ...(useGz ? { "Content-Encoding": "gzip" } : {}) });
+    res.end(req.method === "HEAD" ? undefined : body);
+  }).catch(() => send(res, 404, { error: "not found" }));
+}
+
 /* ---------- start ---------- */
 /* Sicherheits-Header für jede Antwort (Schutz gegen fremde Skripte, Einbetten in fremde Seiten, MIME-Tricks) */
-const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/client https://appleid.cdn-apple.com", "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
+const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client https://appleid.cdn-apple.com", "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
   "font-src 'self' data:", "img-src 'self' data: blob: https:", "media-src 'self' data: blob:",
   "connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://photon.komoot.io https://images.unsplash.com https://accounts.google.com https://www.googleapis.com https://appleid.apple.com",
   "frame-src https://accounts.google.com https://appleid.apple.com", "worker-src 'self' blob:", "manifest-src 'self'",
@@ -589,6 +615,8 @@ const server = http.createServer((req, res) => {
     return send(res, 200, { ok: true, chat: !!(KEY || GKEY), db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), google: ENV.GOOGLE_CLIENT_ID || null, apple: ENV.APPLE_CLIENT_ID || null, appleRedirect: ENV.APPLE_REDIRECT_URI || null, passkey: true, codeTtl: CODE_TTL, strict: STRICT });
   if (req.method === "POST" && url === "/api/chat") return chat(req, res);
   if (url.startsWith("/api/")) return api(req, res, url).catch(e => { console.error(e); send(res, 500, { error: "server" }); });
+  // Kleidungsfotos kostenlos auf dem Gerät freistellen: Laufzeit (onnxruntime-web, MIT) + Modell u2netp (Apache-2.0)
+  if ((req.method === "GET" || req.method === "HEAD") && url.startsWith("/m/v1/")) return mfile(req, res, url.slice(6));
   // App-Dateien für den Home-Bildschirm (Symbol, Manifest) und Benachrichtigungen (Service Worker)
   const STATIC = { "/sw.js": "application/javascript", "/manifest.webmanifest": "application/manifest+json", "/icon-192.png": "image/png", "/icon-512.png": "image/png", "/apple-touch-icon.png": "image/png" };
   if (req.method === "GET" && STATIC[url]) {

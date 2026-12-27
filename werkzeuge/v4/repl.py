@@ -26,7 +26,7 @@ must('$("t-flash").onclick=function(){soCam(null,false)};', '')
 must('<path d="M8 10h8"/></svg>Chat<span class="tbadge hidden" id="sbadge"></span></button>',
      '<path d="M8 10h8"/></svg>Chats<span class="tbadge hidden" id="sbadge"></span></button>')
 must('<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/></svg>AI</button>',
-     '<path d="M4.2 3.8 9 8.3h6l4.8-4.5-.5 8.2c-.4 4.1-3.4 7.4-7.3 9-3.9-1.6-6.9-4.9-7.3-9z"/><path d="M7.6 12.6 12 16.6l4.4-4"/><path d="M9.2 11h.01M14.8 11h.01"/></svg>Mo</button>')
+     '<ellipse cx="12" cy="13.3" rx="7.7" ry="7.0"/><path class="pf pe" d="M5.57 9.45A2.55 2.55 0 1 1 8.13 7.25A7.7 7.0 0 0 0 5.57 9.45zM15.87 7.25A2.55 2.55 0 1 1 18.43 9.45A7.7 7.0 0 0 0 15.87 7.25z"/><path class="pf" fill-rule="evenodd" d="M10.57 14.21A1.85 2.55 35 0 1 7.59 15.24A1.85 2.55 35 0 1 7.53 12.09A1.85 2.55 35 0 1 10.51 11.06A1.85 2.55 35 0 1 10.57 14.21zM8.35 13.4Q9.2 11.9 10.05 13.4Q9.2 13 8.35 13.4zM16.47 12.09A1.85 2.55 -35 0 1 16.41 15.24A1.85 2.55 -35 0 1 13.43 14.21A1.85 2.55 -35 0 1 13.49 11.06A1.85 2.55 -35 0 1 16.47 12.09zM13.95 13.4Q14.8 11.9 15.65 13.4Q14.8 13 13.95 13.4z"/><path class="pf" d="M13.15 16.35A1.15 0.78 0 0 1 12 17.13A1.15 0.78 0 0 1 10.85 16.35A1.15 0.78 0 0 1 12 15.57A1.15 0.78 0 0 1 13.15 16.35z"/><path d="M10.7 17.75q.65.7 1.3 0q.65.7 1.3 0"/></svg>Mo</button>')
 # Start-Animation: lang nur beim allerersten Start auf diesem Gerät, danach kurz (Logo steht, kein Knopf)
 must('''if(QUICK)splash.classList.add("quick");
 setTimeout(finish,QUICK?40:matchMedia("(prefers-reduced-motion: reduce)").matches?900:2900);''',
@@ -144,3 +144,19 @@ must('''      idbDo("readwrite",function(s){return s.put(it)}).then(function(ok)
       WD.items.push(it);WD.fit[slotOf(it)]=it.id;saveFit();wsub="Alle";''',
 '''      idbDo("readwrite",function(s){return s.put(it)}).then(function(ok){if(!ok)say("Auf diesem Gerät kann gerade nichts dauerhaft gespeichert werden.")});
       WD.items.push(it);WD.fit[slotOf(it)]=it.id;saveFit();wsub=it.sub;WSUB[it.cat]=it.sub;WNEW=it.id;''')
+
+# ---- 27.12.: Kleidungsfotos kostenlos auf dem Gerät schön machen (v4_92_kleid.js) ----
+must('loadImg(f).then(function(im){var r=cutout(im);r.big=bigJpg(im);itemForm(k,r,sub||null)})',
+     'loadImg(f).then(function(im){var r=cutout(im);r.big=bigJpg(im);r.im=im;itemForm(k,r,sub||null)})')
+must('color:r.color,color2:r.color2,img:img,clean:st.clean,at:Date.now()};',
+     'color:r.color,color2:r.color2,img:img,clean:st.clean,at:Date.now()};if(st.stu){it.stu=1;if(r.photo)it.photo=r.photo}')
+must('sv.onclick=function(){if(st.busy)return;', 'sv.onclick=function(){if(st.busy||st.kbusy)return;')
+must('if(!(SRV&&SRV.tryon&&soOn())){if(!r.cut)ai.textContent=tr("Tipp: Mit einem ruhigen, hellen Hintergrund wird das Teil sauber ausgeschnitten.");return}',
+     'var kl=kldForm(st,pv,im,ai,r,sv);if(!(SRV&&SRV.tryon&&soOn())){if(!r.cut&&!kl)ai.textContent=tr("Tipp: Mit einem ruhigen, hellen Hintergrund wird das Teil sauber ausgeschnitten.");return}')
+must('if(j.status!==200){ai.textContent=tr("Das automatische Freistellen ist gerade nicht verfügbar. Das Teil wird auf dem Gerät ausgeschnitten.");return}',
+     'if(j.status!==200){if(!kl)ai.textContent=tr("Das automatische Freistellen ist gerade nicht verfügbar. Das Teil wird auf dem Gerät ausgeschnitten.");else if(st.kbusy)ai.textContent=tr("Dein Foto wird aufbereitet …");return}')
+must('if(j.img){st.img=j.img;st.clean=true;im.src=j.img;pv.classList.add("clean")}',
+     'if(j.img){st.img=j.img;st.clean=true;st.stu=false;st.srv=true;im.src=j.img;pv.classList.remove("stu");pv.classList.add("clean")}')
+must('function setBusy(b){st.busy=b;pv.classList.toggle("busy",b);sv.disabled=b;sv.textContent=tr(b?"Wird freigestellt …":"Speichern")}',
+     'function setBusy(b){st.busy=b;pv.classList.toggle("busy",b||!!st.kbusy);sv.disabled=b||!!st.kbusy;sv.textContent=tr(b?"Wird freigestellt …":st.kbusy?"Wird aufbereitet …":"Speichern")}')
+must('b=el("button","wit"+(on?" on":"")+(it.clean?" cl":""));', 'b=el("button","wit"+(on?" on":"")+(it.clean?" cl":"")+(it.stu?" stu":""));')
