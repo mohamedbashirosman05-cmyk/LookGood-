@@ -33,7 +33,7 @@ TAGE = [
      "Geheime Schlüssel nur bei Render, nie im Code (nochmal prüfen).",
      "Angriffs-Test wiederholen (bisher 40 von 40 bestanden) und auf neue Teile erweitern (Kontrollzentrum).",
      "Grenzen gegen Missbrauch: Login-Versuche, SMS-Betrug (bei Twilio nur erlaubte Länder), KI-Tagesgrenzen.",
-     "Passwort ändern nur mit Code; danach alle anderen Geräte abmelden (vorhanden – prüfen).",
+     "Passwort ändern nur mit dem alten Passwort, „Passwort vergessen“ nur mit Code; danach werden die anderen Geräte abgemeldet (vorhanden – nochmal prüfen).",
      "Datensicherung (Backups) einrichten und einmal testen, ob Zurückholen klappt.",
      "Pakete aktuell halten (Sicherheits-Updates), Warnungen im Server-Protokoll."]},
    {"t":"Datenschutz (DSGVO)","k":"Was mit den Daten passiert, ist erklärt und erlaubt.","u":[

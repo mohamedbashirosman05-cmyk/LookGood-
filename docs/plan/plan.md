@@ -36,7 +36,7 @@ Was der Owner beitragen muss: Nichts – das prüfe ich. Danach eine Liste „pa
    - Geheime Schlüssel nur bei Render, nie im Code (nochmal prüfen).
    - Angriffs-Test wiederholen (bisher 40 von 40 bestanden) und auf neue Teile erweitern (Kontrollzentrum).
    - Grenzen gegen Missbrauch: Login-Versuche, SMS-Betrug (bei Twilio nur erlaubte Länder), KI-Tagesgrenzen.
-   - Passwort ändern nur mit Code; danach alle anderen Geräte abmelden (vorhanden – prüfen).
+   - Passwort ändern nur mit dem alten Passwort, „Passwort vergessen“ nur mit Code; danach werden die anderen Geräte abgemeldet (vorhanden – nochmal prüfen).
    - Datensicherung (Backups) einrichten und einmal testen, ob Zurückholen klappt.
    - Pakete aktuell halten (Sicherheits-Updates), Warnungen im Server-Protokoll.
 4. **Datenschutz (DSGVO)** – Was mit den Daten passiert, ist erklärt und erlaubt.
@@ -264,12 +264,12 @@ Szenario A – viel Nutzung: jeden Monat 100 neue Leute, alle bleiben aktiv, jed
 | Monat | aktive Leute | Mo | Anprobe | KI-Fotos | SMS | fest | einmalig | Summe |
 |---|---|---|---|---|---|---|---|---|
 | 1 | 100 | 290 € | 180 € | 80 € | 40 € | 45 € | 162 € | **800 €** |
-| 2 | 200 | 585 € | 360 € | 100 € | 45 € | 45 € | 0 € | **1140 €** |
-| 3 | 300 | 875 € | 545 € | 120 € | 50 € | 45 € | 0 € | **1635 €** |
-| 4 | 400 | 1165 € | 725 € | 140 € | 60 € | 75 € | 0 € | **2165 €** |
-| 5 | 500 | 1460 € | 905 € | 160 € | 65 € | 75 € | 0 € | **2665 €** |
-| 6 | 600 | 1750 € | 1085 € | 180 € | 70 € | 75 € | 0 € | **3165 €** |
-| 12 | 1200 | 3500 € | 2170 € | 305 € | 110 € | 75 € | 0 € | **6160 €** |
+| 2 | 200 | 585 € | 360 € | 100 € | 45 € | 45 € | 0 € | **1.140 €** |
+| 3 | 300 | 875 € | 545 € | 120 € | 50 € | 45 € | 0 € | **1.635 €** |
+| 4 | 400 | 1.165 € | 725 € | 140 € | 60 € | 75 € | 0 € | **2.165 €** |
+| 5 | 500 | 1.460 € | 905 € | 160 € | 65 € | 75 € | 0 € | **2.665 €** |
+| 6 | 600 | 1.750 € | 1.085 € | 180 € | 70 € | 75 € | 0 € | **3.165 €** |
+| 12 | 1200 | 3.500 € | 2.170 € | 305 € | 110 € | 75 € | 0 € | **6.160 €** |
 
 Szenario B – sparsam mit Tagesgrenzen: jeden Monat 100 neue Leute, 40 % der früheren bleiben aktiv, 5 Mo-Nachrichten am Tag, 3 Anproben pro Woche, 20 Teile mit KI-Foto beim Start + 2 pro Monat. Mo mit Zwischenspeicher. Fest = Server + Datenbank + gemietete Adresse (30 €) + Domain. Einmalig (Monat 1) = Apple 99 € + Google Play 23 € + Gewerbe ca. 40 €.
 
@@ -281,6 +281,6 @@ Szenario B – sparsam mit Tagesgrenzen: jeden Monat 100 neue Leute, 40 % der fr
 | 4 | 220 | 265 € | 170 € | 90 € | 45 € | 45 € | 0 € | **625 €** |
 | 5 | 260 | 315 € | 205 € | 95 € | 50 € | 45 € | 0 € | **710 €** |
 | 6 | 300 | 365 € | 235 € | 95 € | 50 € | 45 € | 0 € | **795 €** |
-| 12 | 540 | 655 € | 425 € | 115 € | 65 € | 75 € | 0 € | **1340 €** |
+| 12 | 540 | 655 € | 425 € | 115 € | 65 € | 75 € | 0 € | **1.340 €** |
 
 Einnahmen: 0 €, solange es kein Premium gibt. Die Kosten wachsen mit jeder aktiven Person, weil KI pro Nutzung kostet.

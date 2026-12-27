@@ -16,6 +16,7 @@ def szen(n, mode):
     once = 162 if n == 1 else 0
     return dict(act=act, mo=mo, tr=tr, ph=ph, sm=sm, fix=fix, once=once, tot=mo+tr+ph+sm+fix+once)
 r5 = lambda x: int(5*round(x/5))
+eu = lambda x: f"{r5(x):,}".replace(',', '.')
 MON = [1, 2, 3, 4, 5, 6, 12]
 SZ = {m: [szen(n, m) for n in MON] for m in 'AB'}
 
@@ -63,7 +64,7 @@ for m in 'AB':
     md += ["", SZT[m] + " Mo mit Zwischenspeicher. Fest = Server + Datenbank + gemietete Adresse (30 €) + Domain. Einmalig (Monat 1) = Apple 99 € + Google Play 23 € + Gewerbe ca. 40 €.", "",
            "| Monat | aktive Leute | Mo | Anprobe | KI-Fotos | SMS | fest | einmalig | Summe |", "|---|---|---|---|---|---|---|---|---|"]
     for n, s in zip(MON, SZ[m]):
-        md.append(f"| {n} | {int(s['act'])} | {r5(s['mo'])} € | {r5(s['tr'])} € | {r5(s['ph'])} € | {r5(s['sm'])} € | {r5(s['fix'])} € | {s['once']} € | **{r5(s['tot'])} €** |")
+        md.append(f"| {n} | {int(s['act'])} | {eu(s['mo'])} € | {eu(s['tr'])} € | {eu(s['ph'])} € | {eu(s['sm'])} € | {eu(s['fix'])} € | {s['once']} € | **{eu(s['tot'])} €** |")
 md += ["", "Einnahmen: 0 €, solange es kein Premium gibt. Die Kosten wachsen mit jeder aktiven Person, weil KI pro Nutzung kostet.", ""]
 MD = "\n".join(md)
 open('/home/user/LookGood-/docs/plan/plan.md', 'w', encoding='utf-8').write(MD)
@@ -85,7 +86,7 @@ vor = "".join(f"<tr><td><b>{E(a)}</b></td><td>{E(b)}</td><td>{E(c)}</td></tr>" f
 fest = "".join("<tr>" + "".join(f"<td>{'<b>'+E(c)+'</b>' if j==0 else ('' if c=='–' else E(c))}</td>" for j, c in enumerate(r)) + "</tr>" for r in FEST)
 nutz = "".join(f"<tr><td><b>{E(a)}</b></td><td>{E(b)}</td><td>{E(c)}</td></tr>" for a, b, c in NUTZ)
 def sztab(m):
-    rows = "".join(f"<tr><td class=name>Monat {n}</td><td>{int(s['act'])}</td><td>{r5(s['mo'])} €</td><td>{r5(s['tr'])} €</td><td>{r5(s['ph'])} €</td><td>{r5(s['sm'])} €</td><td>{r5(s['fix'])} €</td><td>{s['once']} €</td><td class=sum>{r5(s['tot']):,} €</td></tr>".replace(',', '.') for n, s in zip(MON, SZ[m]))
+    rows = "".join(f"<tr><td class=name>Monat {n}</td><td>{int(s['act']):,}</td><td>{eu(s['mo'])} €</td><td>{eu(s['tr'])} €</td><td>{eu(s['ph'])} €</td><td>{eu(s['sm'])} €</td><td>{eu(s['fix'])} €</td><td>{s['once']} €</td><td class=sum>{eu(s['tot'])} €</td></tr>".replace(',', '.') for n, s in zip(MON, SZ[m]))
     return f"<div class=scroll><table class=cost><thead><tr><th class=name>Monat</th><th>aktive Leute</th><th>Mo</th><th>Anprobe</th><th>KI-Fotos</th><th>SMS</th><th>fest</th><th>einmalig</th><th>Summe</th></tr></thead><tbody>{rows}</tbody></table></div>"
 a1, b1 = r5(SZ['A'][0]['tot']), r5(SZ['B'][0]['tot'])
 a12, b12 = r5(SZ['A'][-1]['tot']), r5(SZ['B'][-1]['tot'])
