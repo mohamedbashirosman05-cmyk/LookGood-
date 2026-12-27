@@ -66,6 +66,8 @@ function pgKonto(){subPage("Konto",function(B){
   setList(B,[{i:"trash",t:"Konto löschen",s:"Endgültig, mit allen Daten",go:function(){$("pdel").onclick()},cls:"warn"}])})}
 function pgPriv(){subPage("Datenschutz und Sicherheit",function(B){
   setList(B,[{i:"eye",t:"Wer sieht dein Profil",s:function(){return tr(prof.vis||"Nur Freunde")},go:function(){choose("Wer sieht dein Profil","vis",["Nur Freunde","Niemand"],function(){subRefresh()})},nav:1},
+    SRV&&soOn()?{svg:soSvg(SOI.msg),t:"Wer darf dir schreiben",s:function(){return dmSub()},go:function(){dmPick()},nav:1}:null,
+    SRV&&soOn()?{svg:soSvg(SOI.users),t:"Konto anderen vorschlagen",s:function(){return tr(myAge()<18?"Nur anderen unter 18, nie Erwachsenen":"Freunde deiner Freunde sehen dich als Vorschlag")},sw:"sug",on:function(){soProfSync()}}:null,
     {i:"ban",t:"Blockierte Personen",s:"Wen du blockiert hast",go:function(){blockedSheet()},nav:1},
     {i:"pin",t:"Standort für die KI",s:"Die KI darf deine Stadt für Vorschläge nutzen",sw:"loc"}]);
   if(window.V4PRIV)V4PRIV.forEach(function(f){f(B)})})}

@@ -3,7 +3,7 @@ const B='http://localhost:3111';let f=0;const ok=(c,m)=>{console.log((c?'PASS ':
 async function call(m,u,b,{tok,ck}={}){const h={'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;if(ck)h.Cookie=ck;
  const r=await fetch(B+u,{method:m,headers:h,body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch(e){}j.status=r.status;j.sc=r.headers.get('set-cookie')||'';return j}
 (async()=>{const e='rt'+Date.now()+'@t.de',pw='Sicher!123';
- const c=await call('POST','/api/auth/code',{method:'email',email:e});const s=await call('POST','/api/auth',{mode:'signup',method:'email',email:e,password:pw,code:c.dev});
+ const c=await call('POST','/api/auth/code',{method:'email',email:e});const s=await call('POST','/api/auth',{mode:'signup',method:'email',email:e,password:pw,code:c.dev,birth:'2000-05-05'});
  ok(s.status===200,'Konto erstellt');const sc=s.sc;ok(/HttpOnly/.test(sc)&&/SameSite=Strict/.test(sc)&&/Path=\/api\/auth/.test(sc)&&/Secure/.test(sc),'Cookie: HttpOnly, SameSite=Strict, Path=/api/auth, Secure → '+sc.replace(/lg_rt=[^;]+/,'lg_rt=…'));
  const ck=sc.split(';')[0];
  ok((await call('POST','/api/auth/restore',{})).status===401,'Restore ohne Cookie → 401');

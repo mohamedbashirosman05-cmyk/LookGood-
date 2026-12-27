@@ -1707,6 +1707,20 @@ svg .pf{fill:currentColor;stroke:none}
 .wacts .btn svg{fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .wacts .btn.kldb{grid-column:1/-1}
 
+/* 27.12.: Geburtsdatum als erster Schritt beim Registrieren */
+.agf input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:16px;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent}
+.agf .ph{color:var(--muted)}
+.agl{text-align:center;margin-top:2px}
+.step.nobirth #oBirthF,.step.nobirth h3{display:none}
+.robirth{min-height:52px;border-radius:16px;border:1.5px solid var(--line);display:flex;align-items:center;padding:0 16px;color:var(--muted)}
+.dmnote{margin-top:2px}
+.pnodm{color:var(--muted);font-size:.9rem;text-align:center;margin:14px 0 4px;display:flex;flex-direction:column;align-items:center;gap:4px}
+/* Story eines Freundes, dem man nicht schreiben kann: nur das Herz */
+.vfoot.lonly .vrx,.lonly .vrx,.lonly .vreply,.lonly .vsend{display:none}
+.lonly .vrow{justify-content:flex-end}
+/* wie auf der Anmeldeseite: ohne Datum grau */
+#ag .btn.primary:disabled{background:var(--line);border-color:var(--line);color:var(--muted);cursor:default;transform:none}
+
 </style>
 </head>
 <body>
@@ -3033,6 +3047,26 @@ D["Übernehmen"]="Use this|Utiliser|Usar esta|Usar esta|استخدام هذه|�
 D["Kostenlos, direkt auf deinem Handy."]="Free, right on your phone.|Gratuit, directement sur ton téléphone.|Gratis, directamente en tu móvil.|Grátis, direto no seu celular.|مجانًا، مباشرة على هاتفك.|मुफ़्त, सीधे आपके फ़ोन पर।|免费，直接在你的手机上完成。";
 D["Das Foto konnte nicht verbessert werden."]="The photo couldn’t be enhanced.|La photo n’a pas pu être améliorée.|No se pudo mejorar la foto.|Não foi possível melhorar a foto.|تعذّر تحسين الصورة.|फ़ोटो बेहतर नहीं की जा सकी।|无法优化这张照片。";
 D["Foto verbessert"]="Photo enhanced|Photo améliorée|Foto mejorada|Foto melhorada|تم تحسين الصورة|फ़ोटो बेहतर की गई|照片已优化";
+D["Wer darf dir schreiben"]="Who can message you|Qui peut t’écrire|Quién puede escribirte|Quem te pode escrever|من يمكنه مراسلتك|आपको कौन मैसेज कर सकता है|谁可以给你发消息";
+D["Konto anderen vorschlagen"]="Suggest your account to others|Suggérer ton compte à d’autres|Sugerir tu cuenta a otros|Sugerir a tua conta a outros|اقتراح حسابك للآخرين|दूसरों को अपना अकाउंट सुझाएँ|向他人推荐你的账号";
+D["Nur anderen unter 18, nie Erwachsenen"]="Only to others under 18, never to adults|Seulement aux moins de 18 ans, jamais aux adultes|Solo a otros menores de 18, nunca a adultos|Só a outros menores de 18, nunca a adultos|فقط لمن هم دون 18 عامًا، وليس للبالغين أبدًا|केवल 18 से कम उम्र वालों को, वयस्कों को कभी नहीं|仅推荐给其他未满 18 岁的用户，绝不推荐给成年人";
+D["Freunde deiner Freunde sehen dich als Vorschlag"]="Friends of your friends see you as a suggestion|Les amis de tes amis te voient en suggestion|Los amigos de tus amigos te ven como sugerencia|Os amigos dos teus amigos veem-te como sugestão|يراك أصدقاء أصدقائك ضمن الاقتراحات|आपके दोस्तों के दोस्त आपको सुझाव में देखते हैं|你好友的好友会在推荐中看到你";
+D["Du kannst LOOK GOOD gerade nicht nutzen"]="You can’t use LOOK GOOD right now|Tu ne peux pas utiliser LOOK GOOD pour le moment|No puedes usar LOOK GOOD en este momento|Não podes usar o LOOK GOOD neste momento|لا يمكنك استخدام LOOK GOOD حاليًا|आप अभी LOOK GOOD इस्तेमाल नहीं कर सकते|你目前无法使用 LOOK GOOD";
+D["Danke, dass du vorbeigeschaut hast."]="Thanks for stopping by.|Merci d’être passé.|Gracias por pasarte.|Obrigado por passares por cá.|شكرًا لزيارتك.|आने के लिए धन्यवाद।|感谢你的到访。";
+D["Andere sehen dein Geburtsdatum nicht. Du kannst es später nicht selbst ändern."]="Others can’t see your date of birth. You can’t change it yourself later.|Les autres ne voient pas ta date de naissance. Tu ne pourras pas la modifier toi-même plus tard.|Los demás no ven tu fecha de nacimiento. Después no podrás cambiarla por tu cuenta.|Os outros não veem a tua data de nascimento. Depois não a podes alterar sozinho.|لا يرى الآخرون تاريخ ميلادك. ولن تتمكن من تغييره بنفسك لاحقًا.|दूसरों को आपकी जन्म तिथि नहीं दिखती। बाद में आप इसे खुद नहीं बदल सकते।|其他人看不到你的出生日期。之后你无法自行更改。";
+D["Datum wählen"]="Choose a date|Choisir une date|Elegir fecha|Escolher data|اختر التاريخ|तारीख चुनें|选择日期";
+D["Ab 16 Jahren"]="From age 16|À partir de 16 ans|A partir de los 16 años|A partir dos 16 anos|من عمر 16 عامًا|16 साल की उम्र से|16 岁起可用";
+D["Nachrichten gibt es ab 16 Jahren"]="Messages are available from age 16|Les messages sont disponibles à partir de 16 ans|Los mensajes están disponibles a partir de los 16 años|As mensagens estão disponíveis a partir dos 16 anos|الرسائل متاحة من عمر 16 عامًا|मैसेज 16 साल की उम्र से उपलब्ध हैं|消息功能 16 岁起可用";
+D["Freunde hinzufügen und Storys ansehen kannst du jetzt schon."]="You can already add friends and watch stories.|Tu peux déjà ajouter des amis et regarder des stories.|Ya puedes añadir amigos y ver historias.|Já podes adicionar amigos e ver stories.|يمكنك الآن إضافة الأصدقاء ومشاهدة القصص.|आप अभी से दोस्त जोड़ सकते हैं और स्टोरी देख सकते हैं।|你现在就可以添加好友和观看快拍。";
+D["Nachrichten von Fremden landen immer erst bei den Anfragen."]="Messages from people you don’t know always go to requests first.|Les messages d’inconnus arrivent toujours d’abord dans les demandes.|Los mensajes de desconocidos siempre llegan primero a solicitudes.|As mensagens de desconhecidos vão sempre primeiro para os pedidos.|رسائل الغرباء تصل دائمًا إلى الطلبات أولًا.|अजनबियों के मैसेज हमेशा पहले अनुरोधों में जाते हैं।|陌生人的消息总是先进入请求列表。";
+D["Unter 18 können dir nur Freunde schreiben."]="Under 18, only friends can message you.|Avant 18 ans, seuls tes amis peuvent t’écrire.|Con menos de 18 años, solo tus amigos pueden escribirte.|Com menos de 18 anos, só os amigos te podem escrever.|دون 18 عامًا، يمكن للأصدقاء فقط مراسلتك.|18 से कम उम्र में केवल दोस्त आपको मैसेज कर सकते हैं।|未满 18 岁时，只有好友可以给你发消息。";
+D["Alle können dir schreiben"]="Everyone can message you|Tout le monde peut t’écrire|Todos pueden escribirte|Todos te podem escrever|يمكن للجميع مراسلتك|सभी आपको मैसेज कर सकते हैं|所有人都可以给你发消息";
+D["Deine Freunde können dir schreiben"]="Your friends can message you|Tes amis peuvent t’écrire|Tus amigos pueden escribirte|Os teus amigos podem escrever-te|يمكن لأصدقائك مراسلتك|आपके दोस्त आपको मैसेज कर सकते हैं|你的好友可以给你发消息";
+D["Du hast Nachrichten ausgeschaltet."]="You turned messages off.|Tu as désactivé les messages.|Has desactivado los mensajes.|Desativaste as mensagens.|لقد أوقفت الرسائل.|आपने मैसेज बंद किए हैं।|你已关闭消息。";
+D["Nachrichten sind aus"]="Messages are off|Les messages sont désactivés|Los mensajes están desactivados|As mensagens estão desativadas|الرسائل متوقفة|मैसेज बंद हैं|消息已关闭";
+D["Könnte jünger als 13 sein"]="Could be under 13|Pourrait avoir moins de 13 ans|Podría tener menos de 13 años|Pode ter menos de 13 anos|قد يكون عمره أقل من 13 عامًا|13 साल से कम उम्र हो सकती है|可能未满 13 岁";
+D["# kann gerade keine Nachrichten empfangen."]="# can’t receive messages right now.|# ne peut pas recevoir de messages pour le moment.|# no puede recibir mensajes en este momento.|# não pode receber mensagens neste momento.|لا يمكن لـ # استقبال الرسائل حاليًا.|# को अभी मैसेज नहीं मिल सकते।|# 目前无法接收消息。";
+D["Lässt sich nicht selbst ändern. Ist es falsch, schreib uns über „Problem melden“."]="You can’t change this yourself. If it’s wrong, write to us via “Report a problem”.|Tu ne peux pas la modifier toi-même. Si elle est fausse, écris-nous via « Signaler un problème ».|No puedes cambiarla por tu cuenta. Si está mal, escríbenos en «Informar de un problema».|Não a podes alterar sozinho. Se estiver errada, escreve-nos em “Comunicar um problema”.|لا يمكنك تغييره بنفسك. إذا كان خاطئًا، راسلنا عبر «الإبلاغ عن مشكلة».|इसे आप खुद नहीं बदल सकते। गलत है तो “समस्या बताएँ” से हमें लिखें।|你无法自行更改。如果有误，请通过“报告问题”联系我们。";
 D["Wie das Handy"]="Same as device|Comme l'appareil|Como el dispositivo|Como o dispositivo|مثل الجهاز|डिवाइस जैसा|跟随设备";
 D["Schwarz-Weiß"]="Black & white|Noir et blanc|Blanco y negro|Preto e branco|أبيض وأسود|ब्लैक एंड व्हाइट|黑白";
 D["Farbig"]="Colour|Couleur|Color|Cor|ملوّن|रंगीन|彩色";
@@ -3366,7 +3400,7 @@ function osheet(build,closeTxt){var P=$("opanel");P.textContent="";build(P);
 function closeO(){$("osheet").classList.add("hidden")}
 $("osheet").addEventListener("click",function(e){if(e.target===this)closeO()});
 function noAcc(go){osheet(function(P){P.appendChild(el("h3","","Kein Konto gefunden"));P.appendChild(el("p","fine","Mit diesen Daten gibt es noch kein Konto. Möchtest du eins erstellen?"));
-  var b=el("button","btn primary","Konto erstellen");b.type="button";b.onclick=function(){closeO();var ast=astep;showAuth("signup");if(ast==="ae")openMail();if(go)go()};P.appendChild(b)})}
+  var b=el("button","btn primary","Konto erstellen");b.type="button";b.onclick=function(){closeO();var ast=astep;ageThen(function(){showAuth("signup");if(ast==="ae")openMail();if(go)go()})};P.appendChild(b)})}
 function hasAcc(go){osheet(function(P){P.appendChild(el("h3","","Du hast schon ein Konto"));P.appendChild(el("p","fine","Damit wurde schon ein Konto erstellt. Pro Telefonnummer, Google- und Apple-Konto gibt es nur ein Konto."));
   var b=el("button","btn primary","Anmelden");b.type="button";b.onclick=function(){closeO();var ast=astep;showAuth("login");if(ast==="ae")openMail();if(go)go()};P.appendChild(b)})}
 /* Apple / Google: Systemfenster wie auf dem Handy */
@@ -3397,7 +3431,7 @@ function gAuth(tok,u,md){say("Einen Moment …");
     if(j.error==="exists")return osheet(function(P){P.appendChild(el("h3","","Du hast schon ein Konto"));P.appendChild(el("p","fine",tr("Mit diesem Google-Konto gibt es schon ein LOOK GOOD-Konto.")+(u.email?" ("+u.email+")":"")));
       var b=el("button","btn primary","Anmelden");b.type="button";b.onclick=function(){closeO();showAuth("login");gAuth(tok,u,"login")};P.appendChild(b)});
     if(j.error==="no_account")return osheet(function(P){P.appendChild(el("h3","","Kein Konto gefunden"));P.appendChild(el("p","fine",tr("Mit diesem Google-Konto gibt es noch kein LOOK GOOD-Konto.")+(u.email?" ("+u.email+")":"")));
-      var b=el("button","btn primary","Konto erstellen");b.type="button";b.onclick=function(){closeO();showAuth("signup");gAuth(tok,u,"signup")};P.appendChild(b)});
+      var b=el("button","btn primary","Konto erstellen");b.type="button";b.onclick=function(){closeO();ageThen(function(){showAuth("signup");gAuth(tok,u,"signup")})};P.appendChild(b)});
     if(j.status===429)return slow();
     if(j.error==="bad_token")return say("Die Anmeldung mit Google hat nicht geklappt. Versuch es noch mal.");
     offline()}).catch(offline)}
@@ -3420,7 +3454,7 @@ function aAuth(tok,u,md){say("Einen Moment …");var nm=u.name||{};
     if(j.error==="exists")return osheet(function(P){P.appendChild(el("h3","","Du hast schon ein Konto"));P.appendChild(el("p","fine","Mit dieser Apple-ID gibt es schon ein LOOK GOOD-Konto."));
       var b=el("button","btn primary","Anmelden");b.type="button";b.onclick=function(){closeO();showAuth("login");aAuth(tok,u,"login")};P.appendChild(b)});
     if(j.error==="no_account")return osheet(function(P){P.appendChild(el("h3","","Kein Konto gefunden"));P.appendChild(el("p","fine","Mit dieser Apple-ID gibt es noch kein LOOK GOOD-Konto."));
-      var b=el("button","btn primary","Konto erstellen");b.type="button";b.onclick=function(){closeO();showAuth("signup");aAuth(tok,u,"signup")};P.appendChild(b)});
+      var b=el("button","btn primary","Konto erstellen");b.type="button";b.onclick=function(){closeO();ageThen(function(){showAuth("signup");aAuth(tok,u,"signup")})};P.appendChild(b)});
     if(j.status===429)return slow();
     if(j.error==="bad_token")return aErr();
     offline()}).catch(offline)}
@@ -3486,7 +3520,7 @@ function telUsed(n){osheet(function(P){P.appendChild(el("h3","","Diese Nummer wi
   var b=el("button","btn primary","Anmelden");b.type="button";b.onclick=function(){closeO();showAuth("login");submitPhone()};P.appendChild(b)})}
 function telNone(n){osheet(function(P){P.appendChild(el("h3","","Kein Konto gefunden"));
   P.appendChild(el("p","fine",tr("Mit # gibt es noch kein LOOK GOOD-Konto. Möchtest du eins erstellen?").replace("#","\u2066"+n+"\u2069")));
-  var b=el("button","btn primary","Konto erstellen");b.type="button";b.onclick=function(){closeO();showAuth("signup");submitPhone()};P.appendChild(b)})}
+  var b=el("button","btn primary","Konto erstellen");b.type="button";b.onclick=function(){closeO();ageThen(function(){showAuth("signup");submitPhone()})};P.appendChild(b)})}
 /* Nummer mit Ländervorwahl eingefügt (+49 151 …, 0049 151 …)? Dann das Land automatisch wählen */
 $("tel").addEventListener("input",function(){var v=$("tel").value.replace(/[^\d+]/g,"").replace(/^00/,"+");if(v.charAt(0)!=="+")return;
   var best="";CC.forEach(function(c){if(v.indexOf(c[1])===0&&c[1].length>best.length)best=c[1]});if(!best)return;
@@ -3607,6 +3641,7 @@ function form(title,fields,ok,onOk,note){
       f.multi.forEach(function(o){var b=el("button","",o);b.type="button";b.dataset.v=o;b.setAttribute("aria-pressed",String(vals[fid].indexOf(o)>=0));
         b.onclick=function(){var a=vals[fid],k=a.indexOf(o);if(k>=0)a.splice(k,1);else{if(a.length>=mx){say(tr("Höchstens # auswählen.").replace("#",mx));return}a.push(o)}b.setAttribute("aria-pressed",String(a.indexOf(o)>=0))};gm.appendChild(b)});
       w.appendChild(gm);if(f.hint)w.appendChild(el("p","fine fhint",f.hint))}
+    else if(f.ro){vals[f.id]=f.val;var rb=el("div","robirth");rb.textContent=f.ro;w.appendChild(rb);if(f.hint)w.appendChild(el("p","fine fhint",f.hint))}
     else if(f.opts){var g=el("div","opts");vals[f.id]=f.val||"";
       f.opts.forEach(function(o){var b=el("button","",o);b.type="button";b.setAttribute("aria-pressed",String(o===vals[f.id]));
         b.onclick=function(){vals[f.id]=o;Array.prototype.forEach.call(g.children,function(x){x.setAttribute("aria-pressed",String(x===b))});if(oi)oi.classList.toggle("hidden",o!==f.other.opt)};g.appendChild(b)});
@@ -3631,7 +3666,7 @@ function editProfile(){
     {id:"user",label:"Benutzername",val:prof.user},
     {id:"bio",label:"Über mich",type:"area",val:prof.bio},
     {id:"style",label:"Mein Stil",multi:STYLES,max:3,val:prof.style||[],hint:"Bis zu 3 – Freunde und andere sehen es in deinem Profil."},
-    {id:"birth",label:"Geburtsdatum",type:"date",val:prof.birth},
+    prof.birth?{id:"birth",label:"Geburtsdatum",ro:birthTxt(prof.birth),val:prof.birth,hint:"Lässt sich nicht selbst ändern. Ist es falsch, schreib uns über „Problem melden“."}:{id:"birth",label:"Geburtsdatum",type:"date",val:prof.birth},
     {id:"gender",label:"Geschlecht",opts:GEN.concat("Keine Angabe"),val:prof.gender }],
   "Speichern",function(v){
     if(!v.name)return"Gib deinen Vornamen ein.";
@@ -3639,8 +3674,8 @@ function editProfile(){
     if(v.user&&!unOk(unNorm(v.user)))return"Der Benutzername braucht 3–20 Zeichen: a–z, 0–9, Punkt oder Unterstrich.";
     if(v.user&&UNC[unNorm(v.user)]&&UNC[unNorm(v.user)].available===false&&unNorm(v.user)!==prof.user)return"Dieser Benutzername ist schon vergeben.";
     if(!v.birth)return"Wähle dein Geburtsdatum.";
-    var a=age(v.birth);if(isNaN(a)||a>110)return"Bitte prüfe dein Geburtsdatum.";if(a<13)return"Du musst mindestens 13 Jahre alt sein.";
-    if(prof.birth&&age(prof.birth)<18&&a>=18)return"Dein Alter kann nicht nachträglich erhöht werden. Ist es falsch, schreib uns über „Problem melden“.";
+    var a=age(v.birth);if(isNaN(a)||a>110)return"Bitte prüfe dein Geburtsdatum.";if(a<13)return"Du kannst LOOK GOOD gerade nicht nutzen";
+
     if(!v.gender)return"Bitte wähle eine Option.";if(v.gender==="Eigene Angabe"&&!v.gc)return"Beschreibe dein Geschlecht.";prof.gcustom=v.gender==="Eigene Angabe"?v.gc:"";
     prof.nick="";prof.name=v.name;prof.last=v.last;prof.user=unNorm(v.user);prof.bio=String(v.bio||"").slice(0,150);prof.style=(v.style||[]).slice(0,3);setTimeout(function(){if(soOn())soProfSync()},50);prof.birth=v.birth;prof.gender=v.gender;
     saveProf();paintProf();say("Profil gespeichert");return""})}
@@ -3810,7 +3845,7 @@ function valid(i){
       if(!c.available)return oerr("Dieser Benutzername ist schon vergeben.")}
     prof.user=u;return true}
   var b=$("oBirth").value;if(!b)return oerr("Wähle dein Geburtsdatum.");var a=age(b);
-  if(isNaN(a)||a>110)return oerr("Bitte prüfe dein Geburtsdatum.");if(a<13)return oerr("Du musst mindestens 13 Jahre alt sein.");
+  if(isNaN(a)||a>110)return oerr("Bitte prüfe dein Geburtsdatum.");if(a<13)return oerr("Du kannst LOOK GOOD gerade nicht nutzen");
   if(!ob.gender)return oerr("Bitte wähle eine Option.");var gc=$("oGC").value.trim();if(ob.gender==="Eigene Angabe"&&!gc)return oerr("Beschreibe dein Geschlecht.");
   prof.birth=b;prof.gender=ob.gender;prof.gcustom=ob.gender==="Eigene Angabe"?gc:"";return true}
 function nextStep(){if(!valid(step))return;saveProf();if(step<2)showStep(step+1);else{prof.done=true;saveProf();paintProf();goHome()}}
@@ -5155,7 +5190,7 @@ function soPlayer(items,onSeen,onEnd){if(!items.length)return;var o=soOver("fvie
         if(meta.ov){var im=document.createElement("img");im.src=meta.ov;im.className="vov";stage.appendChild(im)}
         curDur=it.dur||5;v.onloadedmetadata=function(){curDur=it.dur===0&&!it.story?0:(v.duration&&isFinite(v.duration)?v.duration:5);el0=0}}
       else{var im2=document.createElement("img");im2.src=r.data;stage.appendChild(im2);curDur=it.story?5:(it.dur||0)}});
-    if(it.story&&!it.mine){if(!it.noReply)friendFoot(it)}
+    if(it.story&&!it.mine){if(!it.noReply||it.frd){friendFoot(it);if(it.noReply)foot.classList.add("lonly")}}
     else if(it.mine)ownFoot(it);
     else{var cb=el("button","cpill");cb.type="button";cb.appendChild(el("span","","Antworten im Chat"));cb.onclick=function(e){e.stopPropagation();close()};foot.appendChild(cb)}
     el0=0;curDur=it.dur||0}
@@ -5801,6 +5836,8 @@ function pgKonto(){subPage("Konto",function(B){
   setList(B,[{i:"trash",t:"Konto löschen",s:"Endgültig, mit allen Daten",go:function(){$("pdel").onclick()},cls:"warn"}])})}
 function pgPriv(){subPage("Datenschutz und Sicherheit",function(B){
   setList(B,[{i:"eye",t:"Wer sieht dein Profil",s:function(){return tr(prof.vis||"Nur Freunde")},go:function(){choose("Wer sieht dein Profil","vis",["Nur Freunde","Niemand"],function(){subRefresh()})},nav:1},
+    SRV&&soOn()?{svg:soSvg(SOI.msg),t:"Wer darf dir schreiben",s:function(){return dmSub()},go:function(){dmPick()},nav:1}:null,
+    SRV&&soOn()?{svg:soSvg(SOI.users),t:"Konto anderen vorschlagen",s:function(){return tr(myAge()<18?"Nur anderen unter 18, nie Erwachsenen":"Freunde deiner Freunde sehen dich als Vorschlag")},sw:"sug",on:function(){soProfSync()}}:null,
     {i:"ban",t:"Blockierte Personen",s:"Wen du blockiert hast",go:function(){blockedSheet()},nav:1},
     {i:"pin",t:"Standort für die KI",s:"Die KI darf deine Stadt für Vorschläge nutzen",sw:"loc"}]);
   if(window.V4PRIV)V4PRIV.forEach(function(f){f(B)})})}
@@ -5946,7 +5983,7 @@ if(navigator.onLine===false)offPaint("Keine Verbindung");
 /*notr*/
 var LEGAL={
 privacy:{de:[
-["","Stand: 24. Dezember 2026"],
+["","Stand: 27. Dezember 2026"],
 ["1. Wer verantwortlich ist","{IMP}"],
 ["2. Was LOOK GOOD speichert",
  "• Konto: Telefonnummer und/oder E-Mail-Adresse; bei der Anmeldung mit Google deine Google-E-Mail-Adresse; bei Face ID einen Passkey. Das ist nur ein öffentlicher Schlüssel – dein Gesicht oder Fingerabdruck verlässt nie dein Gerät.",
@@ -5983,10 +6020,15 @@ privacy:{de:[
  "Du hast das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung, Datenübertragbarkeit und Widerspruch und kannst Einwilligungen jederzeit widerrufen.",
  "Vieles geht direkt in der App: Einstellungen → Konto → „Meine Daten herunterladen“ und „Konto löschen“.",
  "Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren."],
-["7. Alter","LOOK GOOD ist ab 13 Jahren. Wenn du jünger als 16 bist, sprich bitte mit deinen Eltern, bevor du die App nutzt."],
+["7. Alter","LOOK GOOD ist ab 13 Jahren. Wenn du jünger als 16 bist, sprich bitte mit deinen Eltern, bevor du die App nutzt.",
+ "Beim Registrieren fragen wir nach deinem Geburtsdatum. Wir nutzen es nur für die Altersregeln, andere sehen es nicht, und du kannst es danach nicht selbst ändern. Wer zu jung ist, bekommt kein Konto; das Datum speichern wir dann nicht, nur ein Cookie auf dem Gerät, das einen neuen Versuch für 24 Stunden verhindert.",
+ "• 13 bis 15 Jahre: Freunde und Storys, aber keine Nachrichten",
+ "• 16 und 17 Jahre: Nachrichten nur mit Freunden, jederzeit abschaltbar",
+ "• unter 18 Jahren: dein Konto wird anderen nur vorgeschlagen, wenn du das einschaltest, und nie Erwachsenen; nachts schicken wir keine Mitteilungen (dafür speichern wir deine Zeitzone)",
+ "Steht in einem Profiltext, dass jemand jünger als 13 ist, oder wird das gemeldet, merken wir das Konto zur Prüfung vor."],
 ["8. Änderungen","Wenn sich etwas ändert, passen wir diese Seite an. Über wichtige Änderungen informieren wir dich in der App."]],
 en:[
-["","Last updated: 24 December 2026"],
+["","Last updated: 27 December 2026"],
 ["1. Who is responsible","{IMP}"],
 ["2. What LOOK GOOD stores",
  "• Account: phone number and/or e-mail address; your Google e-mail address if you sign in with Google; a passkey if you use Face ID. That is only a public key – your face or fingerprint never leaves your device.",
@@ -6023,12 +6065,17 @@ en:[
  "You have the right of access, rectification, erasure, restriction, data portability and objection, and you can withdraw consent at any time.",
  "Much of this works right in the app: Settings → Account → “Download my data” and “Delete account”.",
  "You can also lodge a complaint with a data protection authority."],
-["7. Age","LOOK GOOD is for people aged 13 and over. If you are under 16, please talk to your parents before using the app."],
+["7. Age","LOOK GOOD is for people aged 13 and over. If you are under 16, please talk to your parents before using the app.",
+ "When you sign up we ask for your date of birth. We only use it for the age rules, others cannot see it, and you cannot change it yourself afterwards. If someone is too young, no account is created; we do not store that date, only a cookie on the device that prevents another attempt for 24 hours.",
+ "• 13 to 15: friends and stories, but no messages",
+ "• 16 and 17: messages with friends only, can be turned off at any time",
+ "• under 18: your account is only suggested to others if you turn this on, and never to adults; we send no notifications at night (we store your time zone for this)",
+ "If a profile text says that someone is under 13, or this is reported, we mark the account for review."],
 ["8. Changes","If anything changes, we update this page. We tell you about important changes in the app."]]},
 terms:{de:[
-["","Stand: 24. Dezember 2026"],
+["","Stand: 27. Dezember 2026"],
 ["1. Worum es geht","LOOK GOOD ist dein persönlicher Stylist: Wetter, deine digitale Garderobe, Chats mit Freunden und Mo, ein KI-Assistent. Die Nutzung ist kostenlos. Mit deinem Konto stimmst du diesen Bedingungen zu."],
-["2. Dein Konto","Du musst mindestens 13 Jahre alt sein. Deine Angaben müssen stimmen, und ein Konto gehört genau einer Person. Schütze deinen Zugang und gib Codes niemals weiter."],
+["2. Dein Konto","Du musst mindestens 13 Jahre alt sein. Deine Angaben, auch dein Geburtsdatum, müssen stimmen, und ein Konto gehört genau einer Person. Schütze deinen Zugang und gib Codes niemals weiter."],
 ["3. Was nicht erlaubt ist",
  "• Beleidigungen, Drohungen, Belästigung oder Hetze",
  "• Nacktheit oder sexuelle Inhalte",
@@ -6045,9 +6092,9 @@ terms:{de:[
 ["9. Ende","Du kannst dein Konto jederzeit löschen: Einstellungen → Konto → Konto löschen. Bei schweren Verstößen können wir ein Konto sperren."],
 ["10. Änderungen und Recht","Wenn sich diese Bedingungen ändern, sagen wir es dir in der App. Es gilt deutsches Recht. Zwingende Verbraucherschutzrechte deines Landes bleiben unberührt."]],
 en:[
-["","Last updated: 24 December 2026"],
+["","Last updated: 27 December 2026"],
 ["1. What this is about","LOOK GOOD is your personal stylist: weather, your digital wardrobe, chats with friends and Mo, an AI assistant. Using it is free. By creating an account you agree to these terms."],
-["2. Your account","You must be at least 13 years old. Your details must be true, and an account belongs to exactly one person. Protect your access and never share codes."],
+["2. Your account","You must be at least 13 years old. Your details, including your date of birth, must be true, and an account belongs to exactly one person. Protect your access and never share codes."],
 ["3. What is not allowed",
  "• Insults, threats, harassment or hate",
  "• Nudity or sexual content",
@@ -6106,7 +6153,7 @@ function termsPaint(){var t=document.querySelector("#am .terms");if(!t)return;t.
 termsPaint();V4LANG.push(termsPaint);
 
 /* ===== v4 Paket 6 (24.12.2026): Haken wie WhatsApp + Lesebestätigungen, drei Profilansichten, Kontaktinfo aus dem Chat,
-   Nachrichtenanfragen (nur Erwachsene ↔ Erwachsene), Story-Publikum + Enge Freunde, keine Serien, Foto-Blatt mit runden Symbolen,
+   Nachrichtenanfragen (nur Erwachsene ↔ Erwachsene; Altersregeln siehe v4_93_tiktok.js), Story-Publikum + Enge Freunde, keine Serien, Foto-Blatt mit runden Symbolen,
    Kamera-Erlaubnis erklärt, Aktivität ohne abgeschnittene Zeit, „Senden an“ ohne Flash ===== */
 var STYLES=["Minimalistisch","Lässig","Klassisch","Elegant","Streetwear","Sportlich","Business","Vintage","Boho","Techwear","Preppy","Oversized","Monochrom","Farbenfroh","Skandinavisch","Y2K"];
 var P6I={lock:"M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13z",globe:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 12h17M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3z",
@@ -6167,7 +6214,7 @@ SOF.requests=[];
 soInbox=function(cb){if(!soOn())return;SOF.n++;
   var acts=SOF.n%2===1||!SOF.act?soApi("/api/activity").then(function(a){if(a.status===200)SOF.act=a}):Promise.resolve();
   Promise.all([soApi("/api/inbox"),acts]).then(function(r){var j=r[0];if(j.status!==200)return;
-    var prev=SOF.lm,prevReq=SOF.reqs;SOF.friends=j.friends||[];SOF.requests=j.requests||[];SOF.incoming=j.incoming||[];SOF.my=j.mystory||{n:0,views:0};SOF.ok=true;
+    var prev=SOF.lm,prevReq=SOF.reqs;dmSync(j.me);SOF.friends=j.friends||[];SOF.requests=j.requests||[];SOF.incoming=j.incoming||[];SOF.my=j.mystory||{n:0,views:0};SOF.ok=true;
     var lm={};SOF.friends.concat(SOF.requests).forEach(function(f){lm[f.id]=f.lm?f.lm.id:""});SOF.lm=lm;SOF.reqs=SOF.incoming.map(function(u){return u.id});
     if(prev){SOF.friends.forEach(function(f){if(f.lm&&!f.lm.mine&&f.lm.id!==prev[f.id]&&!(CH.u&&CH.u.id===f.id)&&!f.muted)soBanner(f,soPrev(f.lm,f),function(){showTab("friends");soCloseAll();f.newFlash?soOpenFlashes(f):soChat(f)})});
       // Anfragen: kein Inhalt im Banner (Schutz vor unerwünschten Nachrichten)
@@ -6197,7 +6244,7 @@ soChat=(function(o){return function(u){var isF=SOF.friends.some(function(x){retu
   var hb=document.querySelector("#schat .chwho");if(hb)hb.onclick=function(){soContact(CH.u)};soReqUi()}})(soChat);
 soChatPoll=function(first){if(!CH.u||!soOn()||document.hidden&&!first)return;var id=CH.u.id;CH.pt=Date.now();
   soApi("/api/chat/"+id+"?open=1").then(function(j){if(!CH.u||CH.u.id!==id)return;
-    if(j.status===403){var u0=CH.u;soChatClose();if(j.error==="minor")say(tr("Mit # kannst du erst schreiben, wenn ihr Freunde seid.").replace("#",soNm(u0)));return}if(j.status!==200)return;
+    if(j.status===403){var u0=CH.u;soChatClose();if(dmErr(j.error,u0))say(dmErr(j.error,u0));else if(j.error==="minor")say(tr("Mit # kannst du erst schreiben, wenn ihr Freunde seid.").replace("#",soNm(u0)));return}if(j.status!==200)return;
     var rq=j.req||null;if(JSON.stringify(rq)!==JSON.stringify(CH.req)){CH.req=rq;soReqUi()}
     var sg=JSON.stringify([j.messages,j.typing]);var ty=!!j.typing;if(ty!==CH.typing||CH.muted!==!!j.muted){CH.typing=ty;CH.muted=!!j.muted;soChatSub()}
     if(sg===CH.sig)return;CH.sig=sg;var loc=CH.msgs.filter(function(x){return(x.pending||x.failed||x.sid)&&!j.messages.some(function(y){return y.id===x.sid})});CH.msgs=j.messages.concat(loc);soChatPaint()})};
@@ -6214,9 +6261,9 @@ function soReqUi(){var o=$("schat");if(!o)return;var old=o.querySelector(".reqba
 soPostMsg=function(u,tmp,body){tmp.pending=true;tmp.failed=false;tmp.body0=body;
   soApi("/api/chat/"+u.id,"POST",body).then(function(j){tmp.pending=false;var here=CH.u&&CH.u.id===u.id;
     if(j.status===200&&j.id){tmp.sid=String(j.id);if(body.media)SOMED[tmp.sid]=body.media;if(here){if(CH.req&&!CH.req.iWrote){CH.req.iWrote=true;soReqUi()}CH.sig="";soChatPoll(true)}return}
-    var msg=j.error==="text_only"?tr("Bis # antwortet, geht nur Text.").replace("#",soNm(u)):j.error==="wait_reply"?tr("Warte, bis # antwortet. Bis dahin gehen höchstens 5 Nachrichten.").replace("#",soNm(u))
+    var msg=dmErr(j.error,u)||(j.error==="text_only"?tr("Bis # antwortet, geht nur Text.").replace("#",soNm(u)):j.error==="wait_reply"?tr("Warte, bis # antwortet. Bis dahin gehen höchstens 5 Nachrichten.").replace("#",soNm(u))
       :j.error==="minor"||j.error==="not_friends"?tr("Mit # kannst du erst schreiben, wenn ihr Freunde seid.").replace("#",soNm(u)):j.error==="blocked"?tr("Ihr könnt euch gerade nicht schreiben.")
-      :j.status===429&&CH.req?tr("Heute hast du schon vielen neuen Personen geschrieben. Versuch es morgen wieder."):"";
+      :j.status===429&&CH.req?tr("Heute hast du schon vielen neuen Personen geschrieben. Versuch es morgen wieder."):"");
     if(msg){CH.msgs=CH.msgs.filter(function(x){return x!==tmp});if(here)soChatPaint();say(msg);return}
     tmp.failed=true;if(here)soChatPaint()})};
 soChatMenu=function(u){soSheet(u,[[{i:"user",t:"Kontaktinfo",fn:function(){soContact(u)}},{i:"search",t:"Im Chat suchen",fn:soFindOpen},
@@ -6300,13 +6347,14 @@ soProfile=function(id,hint,byName){var o=soOver("sprof"),top=el("div","otop clea
     var A=el("div","pacts");
     var rq=function(){soApi("/api/friends/request","POST",{to:u.id}).then(function(j){if(j.status===200){u.rel=j.rel;if(j.rel==="friend")u.since=new Date().toISOString();paint(u);soInbox()}})};
     if(me){pbtn(A,"Profil bearbeiten","pen",function(){o.remove();editProfile()},true);pbtn(A,"Profil teilen","share",soShareMe)}
-    else if(fr){pbtn(A,"Nachricht","msg",function(){msg(u)},true)}
+    else if(fr){if(u.canMsg!==false)pbtn(A,"Nachricht","msg",function(){msg(u)},true)}
     else if(u.rel==="sent"){pbtn(A,"Angefragt","addUser",null,false,true);pbtn(A,"Zurückziehen","x",function(){soApi("/api/friends/"+u.id,"DELETE").then(function(){u.rel="none";paint(u)})})}
     else if(u.rel==="incoming"){pbtn(A,"Annehmen","addUser",function(){soApi("/api/friends/accept","POST",{from:u.id}).then(function(){u.rel="friend";u.since=new Date().toISOString();paint(u);soInbox()})},true);pbtn(A,"Ablehnen","x",function(){soApi("/api/friends/decline","POST",{from:u.id}).then(function(){u.rel="none";paint(u);soInbox()})})}
     else if(u.rel==="blocked"){pbtn(A,"Entblocken","block",function(){soApi("/api/blocks/"+u.id,"DELETE").then(function(){u.rel="none";paint(u)})})}
     else if(u.rel==="none"){pbtn(A,"Als Freund hinzufügen","addUser",rq,true)}
     if(stranger&&u.rel!=="blocked"&&u.canMsg)pbtn(A,"Nachricht","msg",function(){msg(u)});
-    if(u.rel){A.classList.toggle("one",A.children.length===1);box.appendChild(A)}
+    if(u.rel&&A.children.length){A.classList.toggle("one",A.children.length===1);box.appendChild(A)}
+    if(fr&&u.canMsg===false&&dmErr(u.why,u)){var nd=el("div","pnodm");nd.appendChild(el("span",""));nd.firstChild.textContent=dmErr(u.why,u);if(u.why==="me_off"){var nb2=el("button","link mini","Einschalten");nb2.type="button";nb2.onclick=dmPick;nd.appendChild(nb2)}box.appendChild(nd)}
     if(fr&&u.since){var L=el("div","pinfo");var r=el("div","pinf");var i=el("span","pinic");i.innerHTML=soSvg("M4 6h16v14H4zM4 10h16M8 3.5v4M16 3.5v4");r.appendChild(i);var t=el("div","sti");var b=el("b");
       b.textContent=tr("Befreundet seit #").replace("#",new Date(u.since).toLocaleDateString(SOL[li()]||undefined,{month:"long",year:"numeric"}));t.appendChild(b);r.appendChild(t);L.appendChild(r);box.appendChild(L)}
     if(stranger&&u.rel!=="blocked"){var lk=el("div","plock");var li2=el("span","plic");li2.innerHTML=soSvg(P6I.lock);lk.appendChild(li2);lk.appendChild(el("p","","Dieses Profil ist privat."));box.appendChild(lk)}}
@@ -6366,8 +6414,8 @@ soSendScreen=function(f){var o=soOver("fsend");var sel={},story=false,aud=storyA
   var sc=document.createElement("input");sc.type="checkbox";sc.setAttribute("aria-label",tr("Meine Story"));sc.onchange=function(){story=sc.checked;upd()};srow.appendChild(sc);L.appendChild(srow);
   var ar=el("button","audpick");ar.type="button";ar.onclick=function(){audSheet(function(a){aud=a;story=true;sc.checked=true;upd()},"Fertig")};L.appendChild(ar);
   L.appendChild(el("small","wlab","Freunde"));
-  if(!SOF.friends.length)L.appendChild(el("p","fine snote","Noch keine Freunde."));
-  SOF.friends.forEach(function(u){var r=el("label","spick");r.appendChild(soAv(u,44));var t=el("div","sti");var n=el("b");n.textContent=soFull(u);t.appendChild(n);r.appendChild(t);var c=document.createElement("input");c.type="checkbox";c.setAttribute("aria-label",soFull(u));c.onchange=function(){if(c.checked)sel[u.id]=u;else delete sel[u.id];upd()};r.appendChild(c);L.appendChild(r)});
+  var mf=SOF.friends.filter(canMsg);if(!mf.length){var ne=el("p","fine snote");ne.textContent=dmErr({young:"me_young",none:"me_off"}[dmMe()],null)||tr("Noch keine Freunde.");L.appendChild(ne)}
+  mf.forEach(function(u){var r=el("label","spick");r.appendChild(soAv(u,44));var t=el("div","sti");var n=el("b");n.textContent=soFull(u);t.appendChild(n);r.appendChild(t);var c=document.createElement("input");c.type="checkbox";c.setAttribute("aria-label",soFull(u));c.onchange=function(){if(c.checked)sel[u.id]=u;else delete sel[u.id];upd()};r.appendChild(c);L.appendChild(r)});
   o.appendChild(L);var bar=el("div","sendbar");var lab=el("span","");bar.appendChild(lab);var b=el("button","cpill main");b.type="button";b.innerHTML=soSvg(SOI.send);b.disabled=true;b.setAttribute("aria-label",tr("Senden"));
   b.onclick=function(){b.disabled=true;soPost(f,Object.keys(sel),story,aud)};bar.appendChild(b);o.appendChild(bar);
   function upd(){ss.textContent=tr("24 Stunden")+" · "+tr(AUDL[aud][0]);ar.textContent="";var ic=el("span","ic");ic.innerHTML=soSvg(AUDL[aud][2]);ar.appendChild(ic);var at=el("span","");at.textContent=tr("Wer sieht sie: #").replace("#",tr(AUDL[aud][0]));ar.appendChild(at);ar.insertAdjacentHTML("beforeend",'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>');
@@ -6375,7 +6423,7 @@ soSendScreen=function(f){var o=soOver("fsend");var sel={},story=false,aud=storyA
   closeLoad();upd()};
 /* Storys einer Person: Antworten nur, wenn ihr euch schreiben dürft */
 soStory=function(u,mine){var go=function(uidv){soApi("/api/stories/"+uidv).then(function(j){if(j.status!==200||!(j.items||[]).length){say("Keine Story vorhanden.");return}var nr=!mine&&j.canReply===false;
-    soPlayer(j.items.map(function(s){return{u:u,at:s.at,dur:5,story:true,id:s.id,mine:!!mine,views:s.views||0,likes:s.likes||0,liked:!!s.liked,media:s.media,noReply:nr,aud:s.aud,
+    soPlayer(j.items.map(function(s){return{u:u,at:s.at,dur:5,story:true,id:s.id,mine:!!mine,views:s.views||0,likes:s.likes||0,liked:!!s.liked,media:s.media,noReply:nr,frd:!mine&&SOF.friends.some(function(x){return x.id===u.id}),aud:s.aud,
       load:function(){return soApi("/api/media/"+s.media).then(function(r){return r.status===200?{data:r.data,meta:s.meta||{}}:null})}}}),function(it){if(!mine)soApi("/api/stories/item/"+it.id+"/view","POST",{})},function(){soInbox(soPaint)})})};
   if(mine)soApi("/api/me").then(function(p){go(p.uid)});else go(u.id)};
 /* Einstellungen → Datenschutz: Enge Freunde */
@@ -6466,14 +6514,14 @@ function moQ(s){return"'"+tr(s)+"'"}
 function moFacts(){var q=moQ;
   return"APP FACTS (LOOK GOOD as it is now; use only these, never invent buttons or features. Button and screen names are given in quotes exactly as the app shows them in the app language): "
   +"Four tabs at the bottom: "+q("Home")+" (weather for the chosen cities: now, the next hours and the next days, with a short line on what to wear for it; add cities with +, remove one with its x after confirming), "+q("Garderobe")+" (the wardrobe with the person's character), "+q("Chats")+" (friends, stories, messages) and Mo (that is you). "
-  +"Profile: tap the round profile picture at the top right. There: "+q("Profil bearbeiten")+" (photo, name, @username, "+q("Über mich")+", "+q("Mein Stil")+" = up to 3 style words, birthday, gender) and "+q("Profil teilen")+". The gear icon opens "+q("Einstellungen")+": "
+  +"Profile: tap the round profile picture at the top right. There: "+q("Profil bearbeiten")+" (photo, name, @username, "+q("Über mich")+", "+q("Mein Stil")+" = up to 3 style words, gender; the date of birth is only shown there, it cannot be changed – if it is wrong, use "+q("Problem melden")+") and "+q("Profil teilen")+". The gear icon opens "+q("Einstellungen")+": "
   +q("Konto")+" ("+q("Anmeldemethoden")+": phone, e-mail, Google, Apple/Face ID – connect another one or remove one, at least one always stays, every connected method opens the same account; "+q("Geräte")+": where the account is signed in, sign out one device or all; "+q("Meine Daten herunterladen")+"; "+q("Konto löschen")+" at the bottom), "
-  +q("Datenschutz und Sicherheit")+" ("+q("Wer sieht dein Profil")+": friends only or nobody; "+q("Blockierte Personen")+"; "+q("Standort für die KI")+"; "+q("Enge Freunde")+"), "
+  +q("Datenschutz und Sicherheit")+" ("+q("Wer sieht dein Profil")+": friends only or nobody; "+q("Wer darf dir schreiben")+": from 18 everyone, friends or nobody; at 16–17 friends (on automatically from the 16th birthday) or nobody; under 16 there are no messages; "+q("Konto anderen vorschlagen")+": off at first under 18, and minors are never suggested to adults; "+q("Blockierte Personen")+"; "+q("Standort für die KI")+"; "+q("Enge Freunde")+"), "
   +q("Chats")+" ("+q("Lesebestätigungen")+", off means off in both directions; "+q("Sende-Ton")+"; "+q("Verlauf mit Mo")+": save or delete the chats with you), "
   +q("Mitteilungen")+", "+q("Darstellung")+" (colours "+q("Farbig")+" or "+q("Schwarz-Weiß")+", mode "+q("Hell")+", "+q("Dunkel")+" or "+q("Wie das Handy")+"), "+q("Sprache")+" (8 languages), "+q("Hilfe")+" (ask Mo, "+q("Problem melden")+"), "+q("Rechtliches")+" (privacy policy, terms, imprint) and "+q("Abmelden")+". "
   +"Sign-in: phone number with an SMS code (valid 2 minutes, then a new code can be sent), Google or Apple. One phone number = one account; signing in again brings back everything (cities, character, wardrobe, friends, chats). The app stays signed in until the person taps "+q("Abmelden")+". Lost access to everything: on the sign-in screen "+q("Kein Zugriff mehr auf dein Konto?")+" sends a recovery request to the team. "
   +"Wardrobe: the person picks one of 12 characters (later: the round person button on the character = "+q("Charakter wechseln")+"). Buttons on the left (big pieces): "+[q("Tops"),q("Hosen & Röcke"),q("Kleider"),q("Jacken"),q("Schuhe"),q("Taschen")].join(", ")+"; on the right (small pieces): "+[q("Accessoires"),q("Schmuck"),q("Uhren"),q("Brillen"),q("Socken"),q("Mehr")].join(", ")+". With a male character there is no "+q("Kleider")+" button and the trousers button is called "+q("Hosen")+" (without skirts). "+q("Mehr")+" is only for adding a clothing type that is missing: type the real name (e.g. abaya, thobe, kimono, bikini, macawiis) and tap "+q("Hinzufügen")+"; the type then gets its own button in the columns (big pieces on the left, small ones on the right, added at the bottom; the columns scroll when they get long, "+q("Mehr")+" stays at the bottom right). "+q("Bearbeiten")+" in "+q("Mehr")+" lists the added types with "+q("Entfernen")+"; "+q("Diese Art entfernen")+" at the bottom of such a type does the same. There is no underwear category. Inside a category the sheet opens on the first type that has pieces; the chips at the top show only types that already have pieces. Tap a category, then + to photograph a piece (lying on the floor or bed is fine, ideally the whole piece in the picture); the app cuts it out for free right on the phone and turns it into a clean product picture (straight, centred, soft light and shadow, colours and prints kept). Older items: edit (three dots) → "+q("Foto verbessern")+" shows before/after, then "+q("Übernehmen")+". "+q("Bearbeiten")+" in a category, then tap a piece: "+q("Verschieben")+" (choose another button and type, e.g. a T-shirt that landed in the wrong place) or "+q("Löschen")+". Tapping a piece puts it on the character right away with an AI try-on; if the try-on is not available at the moment, the outfit is still saved. A dress replaces top and trousers. "
-  +"Friends and chats: the person+ icon in "+q("Chats")+" = "+q("Freunde hinzufügen")+": search by @username at the top (results show only the @username, never real names); below it the own QR code (tap it to show it big for scanning), "+q("Link teilen")+" and "+q("Kopieren")+" for the invite link; the bell shows friend requests. Adults can also write to adults who are not their friends: these chats stay under "+q("Anfragen")+" at the top of the chat list until both are friends, and until the first reply only text works. People under 18 can only chat with friends. Ticks in a chat: one grey tick = sent, two grey = delivered, two in colour = read. In a chat: + for a photo from the gallery or camera, tap the microphone once for a voice message, long press a message to reply, react, copy or delete it for everyone, swipe it to the right to reply. Tapping the name at the top opens "+q("Kontaktinfo")+" (photos and videos, voice messages, links, "+q("Im Chat suchen")+", mute, block, report). Profiles of people who are not friends are private: only photo, first name, @username, style and mutual friends. "
+  +"Friends and chats: the person+ icon in "+q("Chats")+" = "+q("Freunde hinzufügen")+": search by @username at the top (results show only the @username, never real names); below it the own QR code (tap it to show it big for scanning), "+q("Link teilen")+" and "+q("Kopieren")+" for the invite link; the bell shows friend requests. Adults can also write to adults who are not their friends: these chats stay under "+q("Anfragen")+" at the top of the chat list until both are friends, and until the first reply only text works. People aged 13–15 cannot send or receive messages, not even with friends or family, but they can add friends of any age and watch and like their stories. From the 16th birthday messages with friends are on automatically (nothing to turn on); under 18 only friends can write. If someone cannot receive messages, the app does not say why. Under 18 there are no push notifications at night. Ticks in a chat: one grey tick = sent, two grey = delivered, two in colour = read. In a chat: + for a photo from the gallery or camera, tap the microphone once for a voice message, long press a message to reply, react, copy or delete it for everyone, swipe it to the right to reply. Tapping the name at the top opens "+q("Kontaktinfo")+" (photos and videos, voice messages, links, "+q("Im Chat suchen")+", mute, block, report). Profiles of people who are not friends are private: only photo, first name, @username, style and mutual friends. "
   +"Stories: in "+q("Chats")+" tap "+q("Deine Story")+", take a photo or video, then choose who may see it: "+q("Öffentlich")+", "+q("Freunde")+", "+q("Enge Freunde")+" or "+q("Nur ich")+" (under 18 never public). Stories disappear after 24 hours. In the story row a coloured ring (one piece per story) means a new story, grey means already seen, and the circle shows a small picture of the newest story. The small + on the own circle (or the + at the top while watching the own story) adds another story; single stories are deleted with ⋯ then "+q("Story löschen")+". A photo or video can also go straight to friends with "+q("Senden an")+". "
   +"Chats with you: the pen icon at the top starts a new chat, the list icon shows all earlier chats (rename, delete, search). "
   +"iPhone: notifications only arrive after adding LOOK GOOD to the Home Screen (Safari: Share, then Add to Home Screen). "
@@ -7017,6 +7065,72 @@ function kldImprove(it){panel.textContent="";var hd=el("div","wsh-h");hd.appendC
 delItem=(function(o){return function(it){o.apply(this,arguments);if(!kldCan()||it.stu||it.clean)return;var g=panel.querySelector(".wacts");if(!g)return;
   var b=el("button","btn kldb");b.type="button";b.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5 13.6 8 18 9.6 13.6 11.2 12 15.7 10.4 11.2 6 9.6 10.4 8z"/><path d="M18.5 14.5l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>';
   b.appendChild(el("span","","Foto verbessern"));b.onclick=function(){kldImprove(it)};g.insertBefore(b,g.firstChild)}})(delItem);
+
+/* ===== 27.12.2026: Alters- und Kontaktregeln eins zu eins wie TikTok (Entscheidung des Inhabers) =====
+   Folgen/Befreunden geht in jedem Alter, die andere Person nimmt an. Nur das Schreiben hängt am Alter:
+   13–15 keine Nachrichten · 16–17 automatisch an, nur für Freunde (abschaltbar) · ab 18 „Alle“, „Freunde“ oder „Niemand“.
+   Der Server entscheidet (server/social.js dmMode/chatOk, server/server.js ageGate); hier steht nur die Anzeige. */
+
+/* ---------- Registrieren: zuerst das Geburtsdatum (neutral, ohne Hinweis auf ein Mindestalter) ---------- */
+var AGE={b:"",next:null};
+function ageLocked(){return(ls("lg_ag")||0)>Date.now()}
+(function(){var d=el("div","astep hidden");d.id="ag";$("login").appendChild(d);var am=$("am");am.parentNode.insertBefore(d,am)})();
+showA=(function(o){return function(id){var g=$("ag");if(id==="ag"){astep="ag";["am","ae","ac","ap"].forEach(function(x){$(x).classList.add("hidden")});g.classList.remove("hidden");$("login").scrollTop=0;return}g.classList.add("hidden");return o.apply(this,arguments)}})(showA);
+function ageThen(cb){if(AGE.b&&!ageLocked())return cb();AGE.next=cb;welcome.classList.add("hidden");login.classList.remove("hidden");mode="signup";agePage()}
+function ageLoginLink(P){var p=el("p","fine agl");p.appendChild(el("span","","Schon ein Konto?"));p.appendChild(document.createTextNode(" "));var b=el("button","link","Anmelden");b.type="button";b.onclick=function(){showAuth("login")};p.appendChild(b);P.appendChild(p)}
+function agePage(){var P=$("ag");P.textContent="";showA("ag");
+  if(ageLocked()){P.appendChild(el("h2","","Du kannst LOOK GOOD gerade nicht nutzen"));P.appendChild(el("p","sub","Danke, dass du vorbeigeschaut hast."));
+    var z=el("button","btn primary","Zurück");z.type="button";z.onclick=ageBack;P.appendChild(z);ageLoginLink(P);return}
+  P.appendChild(el("h2","","Wann hast du Geburtstag?"));P.appendChild(el("p","sub","Andere sehen dein Geburtsdatum nicht. Du kannst es später nicht selbst ändern."));
+  var f=el("div","datef agf");var t=el("span","");f.appendChild(t);f.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');
+  var i=el("input");i.type="date";i.id="agB";i.min="1920-01-01";i.max=new Date().toISOString().slice(0,10);i.value=AGE.b||"";i.setAttribute("aria-label",tr("Geburtsdatum"));f.appendChild(i);P.appendChild(f);
+  var e=el("p","err");e.setAttribute("role","alert");P.appendChild(e);
+  var go=el("button","btn primary","Weiter");go.type="button";go.id="agGo";P.appendChild(go);ageLoginLink(P);
+  function paint(){t.textContent=birthTxt(i.value)||tr("Datum wählen");t.classList.toggle("ph",!i.value);go.disabled=!i.value;e.textContent=""}
+  ["input","change"].forEach(function(n){i.addEventListener(n,paint)});i.addEventListener("click",function(){if(matchMedia("(pointer:fine)").matches&&i.showPicker)try{i.showPicker()}catch(x){}});paint();
+  go.onclick=function(){var v=i.value,a=age(v);if(!v||isNaN(a)||a<0||a>110){e.textContent=tr("Bitte prüfe dein Geburtsdatum.");return}
+    function no(){AGE.b="";ls("lg_ag",Date.now()+864e5);agePage()}
+    function yes(){AGE.b=v;var n=AGE.next;AGE.next=null;if(n)n();else showAuth("signup")}
+    if(!SRV)return a<13?no():yes();
+    go.disabled=true;api("/api/auth/age","POST",{birth:v}).then(function(j){go.disabled=false;if(j.status===200)return yes();if(j.error==="not_eligible")return no();if(j.status===429)return slow();e.textContent=tr("Bitte prüfe dein Geburtsdatum.")}).catch(function(){go.disabled=false;offline()})}}
+function ageBack(){AGE.next=null;login.classList.add("hidden");welcome.classList.remove("hidden")}
+function birthTxt(v){return v?new Date(v+"T12:00:00").toLocaleDateString(LC[li()],{day:"numeric",month:"long",year:"numeric"}):""}
+showAuth=(function(o){return function(m){if(m==="signup"&&(!AGE.b||ageLocked()))return ageThen(function(){showAuth("signup")});$("ag").classList.add("hidden");return o.apply(this,arguments)}})(showAuth);
+$("aback").onclick=(function(o){return function(e){if(astep==="ag")return ageBack();if(astep==="am"&&mode==="signup"){AGE.next=null;return agePage()}return o.call(this,e)}})($("aback").onclick);
+V4LANG.push(function(){if(!login.classList.contains("hidden")&&astep==="ag")agePage()});
+/* das Datum geht bei jeder Registrierung mit; der Server prüft es noch einmal */
+api=(function(o){return function(p,m,b){if(AGE.b&&b&&((p==="/api/auth"&&b.mode==="signup")||(p==="/api/passkey/finish"&&b.kind==="signup")))b=Object.assign({},b,{birth:AGE.b});return o.call(this,p,m,b)}})(api);
+srvIn=(function(o){return function(p,label,apply){var s=mode==="signup"&&AGE.b;return o.call(this,p,label,s?function(){if(!prof.birth)prof.birth=AGE.b;if(apply)apply()}:apply)}})(srvIn);
+/* danach fragt das Kennenlernen nur noch nach dem Geschlecht */
+startOnb=(function(o){return function(){if(AGE.b&&!prof.birth)prof.birth=AGE.b;var k=!!prof.birth;if(k)$("oBirth").value=prof.birth;var S=document.querySelector('#onb .step[data-s="2"]');S.classList.toggle("nobirth",k);S.querySelector("h2").textContent=tr(k?"Geschlecht":"Wann hast du Geburtstag?");return o.apply(this,arguments)}})(startOnb);
+V4LANG.push(function(){var S=document.querySelector('#onb .step[data-s="2"]');if(S.classList.contains("nobirth"))S.querySelector("h2").textContent=tr("Geschlecht")});
+
+/* ---------- Wer darf dir schreiben ---------- */
+if(prof.sug===undefined&&prof.birth&&myAge()<18)prof.sug=false;
+var DMN={all:"Alle",friends:"Freunde",none:"Niemand"};
+function dmMe(){var a=myAge();if(a<16)return"young";if(a<18)return prof.dm==="none"?"none":"friends";return prof.dm==="friends"||prof.dm==="none"?prof.dm:"all"}
+function dmSub(){var m=dmMe();return tr(m==="young"?"Ab 16 Jahren":DMN[m])}
+function dmYoung(){osheet(function(P){P.appendChild(el("h3","","Nachrichten gibt es ab 16 Jahren"));P.appendChild(el("p","fine","Freunde hinzufügen und Storys ansehen kannst du jetzt schon."))},"Fertig")}
+function dmPick(){var m=dmMe();if(m==="young")return dmYoung();var adult=myAge()>=18;
+  menu("Wer darf dir schreiben",adult?"Nachrichten von Fremden landen immer erst bei den Anfragen.":"Unter 18 können dir nur Freunde schreiben.",(adult?["all","friends","none"]:["friends","none"]).map(function(k){return{t:(m===k?"✓ ":"")+tr(DMN[k]),fn:function(){dmSet(k)}}}))}
+function dmSet(k){prof.dm=k;saveProf();subRefresh();if(!SRV||!soOn())return;soApi("/api/me/profile","PUT",soProfData()).then(function(j){if(j.status!==200)return say("Keine Verbindung zum Server. Versuch es gleich noch mal.");SOF.sig="";soInbox(function(){if(cur==="friends"&&!document.querySelector("#app>.sover"))soPaint()});if(k!=="none")say(k==="all"?"Alle können dir schreiben":"Deine Freunde können dir schreiben")})}
+soProfData=(function(o){return function(x){var tz="";try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||""}catch(e){}var d={sug:prof.sug!==false,tz:tz};if(prof.dm)d.dm=prof.dm;return o(Object.assign(d,x||{}))}})(soProfData);
+/* der Server kennt das festgelegte Geburtsdatum: das Gerät richtet sich danach */
+function dmSync(me){if(!me)return;SOF.me=me;if(me.birth&&prof.birth!==me.birth){prof.birth=me.birth;saveProf()}}
+function canMsg(u){var f=u&&SOF.friends.filter(function(x){return x.id===u.id})[0];return!((f||u||{}).canMsg===false)}
+function dmErr(e,u){return e==="me_young"?tr("Nachrichten gibt es ab 16 Jahren"):e==="me_off"?tr("Du hast Nachrichten ausgeschaltet."):e==="other_off"?tr("# kann gerade keine Nachrichten empfangen.").replace("#",soNm(u)):""}
+/* Freund ohne Chat: Tippen öffnet das Profil statt eines Chats, in dem man nicht schreiben kann */
+soChat=(function(o){return function(u){if(!canMsg(u))return soProfile(u.id,u);return o.apply(this,arguments)}})(soChat);
+soStatus=(function(o){return function(f){if(f.canMsg===false)return{t:f.user?"@"+f.user:"",cls:"nodm"};return o(f)}})(soStatus);
+soRowMenu=(function(o){return function(f){if(f.canMsg!==false)return o(f);soSheet(f,[[{i:"user",t:"Profil ansehen",fn:function(){soProfile(f.id,f)}}],[{i:"block",t:"Blockieren",fn:function(){soBlock(f)},warn:1},{i:"flag",t:"Melden",fn:function(){soReport(f)},warn:1}]])}})(soRowMenu);
+soPickFriends=(function(o){return function(){var a=SOF.friends;SOF.friends=a.filter(canMsg);try{return o.apply(this,arguments)}finally{SOF.friends=a}}})(soPickFriends);
+/* ruhiger Hinweis über der Liste: unter 16 „ab 16“, sonst „ausgeschaltet“ mit Einschalten */
+soPaint=(function(o){return function(){o.apply(this,arguments);var r=$("srow2");if(!r||!soOn()||!SRV)return;var m=dmMe();if(m!=="young"&&m!=="none")return;if(ls("lg_dmhide")===m)return;
+  var n=m==="young"?soNote("msg","Nachrichten gibt es ab 16 Jahren","Freunde hinzufügen und Storys ansehen kannst du jetzt schon.","Verstanden",hide)
+    :soNote("msg","Nachrichten sind aus","Du hast Nachrichten ausgeschaltet.","Einschalten",function(){myAge()<18?dmSet("friends"):dmPick()},hide);
+  function hide(){ls("lg_dmhide",m);n.remove()}n.classList.add("dmnote");r.parentNode.insertBefore(n,r)}})(soPaint);
+/* Melden: Verdacht auf unter 13 (wie bei TikTok) */
+REASONS.splice(REASONS.length-1,0,"Könnte jünger als 13 sein");
 
 
 applyLang();

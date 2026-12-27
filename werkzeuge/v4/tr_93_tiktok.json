@@ -1,0 +1,182 @@
+{
+ "Wer darf dir schreiben": [
+  "Who can message you",
+  "Qui peut t’écrire",
+  "Quién puede escribirte",
+  "Quem te pode escrever",
+  "من يمكنه مراسلتك",
+  "आपको कौन मैसेज कर सकता है",
+  "谁可以给你发消息"
+ ],
+ "Konto anderen vorschlagen": [
+  "Suggest your account to others",
+  "Suggérer ton compte à d’autres",
+  "Sugerir tu cuenta a otros",
+  "Sugerir a tua conta a outros",
+  "اقتراح حسابك للآخرين",
+  "दूसरों को अपना अकाउंट सुझाएँ",
+  "向他人推荐你的账号"
+ ],
+ "Nur anderen unter 18, nie Erwachsenen": [
+  "Only to others under 18, never to adults",
+  "Seulement aux moins de 18 ans, jamais aux adultes",
+  "Solo a otros menores de 18, nunca a adultos",
+  "Só a outros menores de 18, nunca a adultos",
+  "فقط لمن هم دون 18 عامًا، وليس للبالغين أبدًا",
+  "केवल 18 से कम उम्र वालों को, वयस्कों को कभी नहीं",
+  "仅推荐给其他未满 18 岁的用户，绝不推荐给成年人"
+ ],
+ "Freunde deiner Freunde sehen dich als Vorschlag": [
+  "Friends of your friends see you as a suggestion",
+  "Les amis de tes amis te voient en suggestion",
+  "Los amigos de tus amigos te ven como sugerencia",
+  "Os amigos dos teus amigos veem-te como sugestão",
+  "يراك أصدقاء أصدقائك ضمن الاقتراحات",
+  "आपके दोस्तों के दोस्त आपको सुझाव में देखते हैं",
+  "你好友的好友会在推荐中看到你"
+ ],
+ "Du kannst LOOK GOOD gerade nicht nutzen": [
+  "You can’t use LOOK GOOD right now",
+  "Tu ne peux pas utiliser LOOK GOOD pour le moment",
+  "No puedes usar LOOK GOOD en este momento",
+  "Não podes usar o LOOK GOOD neste momento",
+  "لا يمكنك استخدام LOOK GOOD حاليًا",
+  "आप अभी LOOK GOOD इस्तेमाल नहीं कर सकते",
+  "你目前无法使用 LOOK GOOD"
+ ],
+ "Danke, dass du vorbeigeschaut hast.": [
+  "Thanks for stopping by.",
+  "Merci d’être passé.",
+  "Gracias por pasarte.",
+  "Obrigado por passares por cá.",
+  "شكرًا لزيارتك.",
+  "आने के लिए धन्यवाद।",
+  "感谢你的到访。"
+ ],
+ "Andere sehen dein Geburtsdatum nicht. Du kannst es später nicht selbst ändern.": [
+  "Others can’t see your date of birth. You can’t change it yourself later.",
+  "Les autres ne voient pas ta date de naissance. Tu ne pourras pas la modifier toi-même plus tard.",
+  "Los demás no ven tu fecha de nacimiento. Después no podrás cambiarla por tu cuenta.",
+  "Os outros não veem a tua data de nascimento. Depois não a podes alterar sozinho.",
+  "لا يرى الآخرون تاريخ ميلادك. ولن تتمكن من تغييره بنفسك لاحقًا.",
+  "दूसरों को आपकी जन्म तिथि नहीं दिखती। बाद में आप इसे खुद नहीं बदल सकते।",
+  "其他人看不到你的出生日期。之后你无法自行更改。"
+ ],
+ "Datum wählen": [
+  "Choose a date",
+  "Choisir une date",
+  "Elegir fecha",
+  "Escolher data",
+  "اختر التاريخ",
+  "तारीख चुनें",
+  "选择日期"
+ ],
+ "Ab 16 Jahren": [
+  "From age 16",
+  "À partir de 16 ans",
+  "A partir de los 16 años",
+  "A partir dos 16 anos",
+  "من عمر 16 عامًا",
+  "16 साल की उम्र से",
+  "16 岁起可用"
+ ],
+ "Nachrichten gibt es ab 16 Jahren": [
+  "Messages are available from age 16",
+  "Les messages sont disponibles à partir de 16 ans",
+  "Los mensajes están disponibles a partir de los 16 años",
+  "As mensagens estão disponíveis a partir dos 16 anos",
+  "الرسائل متاحة من عمر 16 عامًا",
+  "मैसेज 16 साल की उम्र से उपलब्ध हैं",
+  "消息功能 16 岁起可用"
+ ],
+ "Freunde hinzufügen und Storys ansehen kannst du jetzt schon.": [
+  "You can already add friends and watch stories.",
+  "Tu peux déjà ajouter des amis et regarder des stories.",
+  "Ya puedes añadir amigos y ver historias.",
+  "Já podes adicionar amigos e ver stories.",
+  "يمكنك الآن إضافة الأصدقاء ومشاهدة القصص.",
+  "आप अभी से दोस्त जोड़ सकते हैं और स्टोरी देख सकते हैं।",
+  "你现在就可以添加好友和观看快拍。"
+ ],
+ "Nachrichten von Fremden landen immer erst bei den Anfragen.": [
+  "Messages from people you don’t know always go to requests first.",
+  "Les messages d’inconnus arrivent toujours d’abord dans les demandes.",
+  "Los mensajes de desconocidos siempre llegan primero a solicitudes.",
+  "As mensagens de desconhecidos vão sempre primeiro para os pedidos.",
+  "رسائل الغرباء تصل دائمًا إلى الطلبات أولًا.",
+  "अजनबियों के मैसेज हमेशा पहले अनुरोधों में जाते हैं।",
+  "陌生人的消息总是先进入请求列表。"
+ ],
+ "Unter 18 können dir nur Freunde schreiben.": [
+  "Under 18, only friends can message you.",
+  "Avant 18 ans, seuls tes amis peuvent t’écrire.",
+  "Con menos de 18 años, solo tus amigos pueden escribirte.",
+  "Com menos de 18 anos, só os amigos te podem escrever.",
+  "دون 18 عامًا، يمكن للأصدقاء فقط مراسلتك.",
+  "18 से कम उम्र में केवल दोस्त आपको मैसेज कर सकते हैं।",
+  "未满 18 岁时，只有好友可以给你发消息。"
+ ],
+ "Alle können dir schreiben": [
+  "Everyone can message you",
+  "Tout le monde peut t’écrire",
+  "Todos pueden escribirte",
+  "Todos te podem escrever",
+  "يمكن للجميع مراسلتك",
+  "सभी आपको मैसेज कर सकते हैं",
+  "所有人都可以给你发消息"
+ ],
+ "Deine Freunde können dir schreiben": [
+  "Your friends can message you",
+  "Tes amis peuvent t’écrire",
+  "Tus amigos pueden escribirte",
+  "Os teus amigos podem escrever-te",
+  "يمكن لأصدقائك مراسلتك",
+  "आपके दोस्त आपको मैसेज कर सकते हैं",
+  "你的好友可以给你发消息"
+ ],
+ "Du hast Nachrichten ausgeschaltet.": [
+  "You turned messages off.",
+  "Tu as désactivé les messages.",
+  "Has desactivado los mensajes.",
+  "Desativaste as mensagens.",
+  "لقد أوقفت الرسائل.",
+  "आपने मैसेज बंद किए हैं।",
+  "你已关闭消息。"
+ ],
+ "Nachrichten sind aus": [
+  "Messages are off",
+  "Les messages sont désactivés",
+  "Los mensajes están desactivados",
+  "As mensagens estão desativadas",
+  "الرسائل متوقفة",
+  "मैसेज बंद हैं",
+  "消息已关闭"
+ ],
+ "Könnte jünger als 13 sein": [
+  "Could be under 13",
+  "Pourrait avoir moins de 13 ans",
+  "Podría tener menos de 13 años",
+  "Pode ter menos de 13 anos",
+  "قد يكون عمره أقل من 13 عامًا",
+  "13 साल से कम उम्र हो सकती है",
+  "可能未满 13 岁"
+ ],
+ "# kann gerade keine Nachrichten empfangen.": [
+  "# can’t receive messages right now.",
+  "# ne peut pas recevoir de messages pour le moment.",
+  "# no puede recibir mensajes en este momento.",
+  "# não pode receber mensagens neste momento.",
+  "لا يمكن لـ # استقبال الرسائل حاليًا.",
+  "# को अभी मैसेज नहीं मिल सकते।",
+  "# 目前无法接收消息。"
+ ],
+ "Lässt sich nicht selbst ändern. Ist es falsch, schreib uns über „Problem melden“.": [
+  "You can’t change this yourself. If it’s wrong, write to us via “Report a problem”.",
+  "Tu ne peux pas la modifier toi-même. Si elle est fausse, écris-nous via « Signaler un problème ».",
+  "No puedes cambiarla por tu cuenta. Si está mal, escríbenos en «Informar de un problema».",
+  "Não a podes alterar sozinho. Se estiver errada, escreve-nos em “Comunicar um problema”.",
+  "لا يمكنك تغييره بنفسك. إذا كان خاطئًا، راسلنا عبر «الإبلاغ عن مشكلة».",
+  "इसे आप खुद नहीं बदल सकते। गलत है तो “समस्या बताएँ” से हमें लिखें।",
+  "你无法自行更改。如果有误，请通过“报告问题”联系我们。"
+ ]
+}

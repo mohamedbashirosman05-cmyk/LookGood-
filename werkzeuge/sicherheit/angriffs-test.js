@@ -12,11 +12,17 @@ const R=[];const ok=(n,c,x)=>{R.push((c?'PASS ':'FAIL ')+n+(x?'  ('+x+')':''))};
  // 3 data access
  ok('Ohne Login kein Zugriff',(await call('GET','/api/me')).status===401);
  ok('Falsches Token abgelehnt',(await call('GET','/api/me',null,'x'.repeat(43))).status===401);
- ok('Fremder Chat ohne Freundschaft gesperrt',(await call('GET','/api/chat/'+Bb.uid,null,A.tok)).status===403);
+ // Seit 27.12. hat jedes Konto ein Geburtsdatum: Fremde erreichen unter 18 nie; Erwachsene nur als Nachrichtenanfrage (nur Text)
+ const y15=new Date();y15.setFullYear(y15.getFullYear()-15);const kE='kind'+Date.now()+'@test.de',kc=await call('POST','/api/auth/code',{method:'email',email:kE});
+ const Ki=await call('POST','/api/auth',{mode:'signup',method:'email',email:kE,password:'Sicher!123',code:kc.dev,birth:y15.toISOString().slice(0,10)});
+ ok('Fremder Chat mit Jugendlichem gesperrt',Ki.uid&&(await call('GET','/api/chat/'+Ki.uid,null,A.tok)).status===403);
  // Seit 24 Dez: Fremde sehen nur Storys mit Publikum "Öffentlich" – Freunde-Storys bleiben gesperrt
  { const jpg0='data:image/jpeg;base64,'+Buffer.from([0xff,0xd8,0xff,0xe0,0,16,74,70,73,70,0,1,1,1,0,72]).toString('base64');await call('POST','/api/flash',{media:jpg0,story:true,timer:5,aud:'friends'},Bb.tok);
    const sr=await call('GET','/api/stories/'+Bb.uid,null,A.tok);ok('Fremde Freunde-Story unsichtbar',sr.status===403||(sr.status===200&&Array.isArray(sr.items)&&sr.items.length===0),sr.status); }
- ok('Nachricht an Nicht-Freund gesperrt',(await call('POST','/api/chat/'+Bb.uid,{kind:'text',body:'hi'},A.tok)).status===403);
+ ok('Nachricht an fremden Jugendlichen gesperrt',(await call('POST','/api/chat/'+Ki.uid,{kind:'text',body:'hi'},A.tok)).status===403);
+ ok('Jugendlicher kann Fremden nicht schreiben',(await call('POST','/api/chat/'+A.uid,{kind:'text',body:'hi'},Ki.token)).status===403);
+ { const im='data:image/jpeg;base64,'+Buffer.from([0xff,0xd8,0xff,0xe0,0,16,74,70,73,70,0,1,1,1,0,72]).toString('base64');const x=await call('POST','/api/chat/'+Bb.uid,{kind:'photo',media:im},A.tok);ok('Foto an fremden Erwachsenen gesperrt (nur Text als Anfrage)',x.status===403||x.status===400,x.status+' '+x.error); }
+ ok('Registrieren ohne Geburtsdatum gesperrt',await (async()=>{const e='ohne'+Date.now()+'@test.de',c=await call('POST','/api/auth/code',{method:'email',email:e});return (await call('POST','/api/auth',{mode:'signup',method:'email',email:e,password:'Sicher!123',code:c.dev})).error==='age_required'})());
  // friends A-B, B sends photo; C must not read it
  await call('POST','/api/friends/request',{to:Bb.uid},A.tok);await call('POST','/api/friends/accept',{from:A.uid},Bb.tok);
  const jpg='data:image/jpeg;base64,'+Buffer.from([0xff,0xd8,0xff,0xe0,0,16,74,70,73,70,0,1,1,1,0,72]).toString('base64');
@@ -38,14 +44,14 @@ const R=[];const ok=(n,c,x)=>{R.push((c?'PASS ':'FAIL ')+n+(x?'  ('+x+')':''))};
  const inj=await call('GET','/api/users/search?q='+encodeURIComponent("' or 1=1; drop table users; --"),null,A.tok);ok('SQL-Injection wirkungslos',inj.status===200&&(await call('GET','/api/me',null,A.tok)).status===200);
  ok('SQL-Injection im Pfad wirkungslos',[404,403,400].includes((await call('GET','/api/chat/'+encodeURIComponent("1' or '1'='1"),null,A.tok)).status));
  // 5 password
- const w=await call('POST','/api/auth',{mode:'signup',method:'email',email:'weak'+s+'@t.de',password:'12345678',code:'000000'});ok('Schwaches Passwort abgelehnt',w.status===400);
+ const w=await call('POST','/api/auth',{mode:'signup',method:'email',email:'weak'+s+'@t.de',password:'12345678',code:'000000',birth:'2000-05-05'});ok('Schwaches Passwort abgelehnt',w.status===400);
  // brute force: 12 wrong passwords
  let st=[];for(let i=0;i<12;i++)st.push((await call('POST','/api/auth',{mode:'login',method:'email',email:A.email,password:'Falsch!'+i})).status);
  ok('Passwort-Raten wird gestoppt (429)',st.includes(429),st.join(','));
  ok('Auch richtiges Passwort während Sperre blockiert',(await call('POST','/api/auth',{mode:'login',method:'email',email:A.email,password:'Sicher!123'})).status===429);
  // code brute force
  await call('POST','/api/auth/code',{method:'email',email:'cb'+s+'@t.de'});
- st=[];for(let i=0;i<7;i++)st.push((await call('POST','/api/auth',{mode:'signup',method:'email',email:'cb'+s+'@t.de',password:'Sicher!123',code:String(100000+i)})).status);
+ st=[];for(let i=0;i<7;i++)st.push((await call('POST','/api/auth',{mode:'signup',method:'email',email:'cb'+s+'@t.de',password:'Sicher!123',code:String(100000+i),birth:'2000-05-05'})).status);
  ok('Code-Raten nach 5 Versuchen zu',st.slice(5).every(x=>x===401),st.join(','));
  // 17 code expiry: set expires in past
  // sessions: password change logs out other devices

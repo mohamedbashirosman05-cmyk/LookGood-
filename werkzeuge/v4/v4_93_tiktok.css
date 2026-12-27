@@ -1,0 +1,13 @@
+/* 27.12.: Geburtsdatum als erster Schritt beim Registrieren */
+.agf input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;padding:0;border:0;border-radius:16px;opacity:0;cursor:pointer;-webkit-appearance:none;appearance:none;background:transparent}
+.agf .ph{color:var(--muted)}
+.agl{text-align:center;margin-top:2px}
+.step.nobirth #oBirthF,.step.nobirth h3{display:none}
+.robirth{min-height:52px;border-radius:16px;border:1.5px solid var(--line);display:flex;align-items:center;padding:0 16px;color:var(--muted)}
+.dmnote{margin-top:2px}
+.pnodm{color:var(--muted);font-size:.9rem;text-align:center;margin:14px 0 4px;display:flex;flex-direction:column;align-items:center;gap:4px}
+/* Story eines Freundes, dem man nicht schreiben kann: nur das Herz */
+.vfoot.lonly .vrx,.lonly .vrx,.lonly .vreply,.lonly .vsend{display:none}
+.lonly .vrow{justify-content:flex-end}
+/* wie auf der Anmeldeseite: ohne Datum grau */
+#ag .btn.primary:disabled{background:var(--line);border-color:var(--line);color:var(--muted);cursor:default;transform:none}

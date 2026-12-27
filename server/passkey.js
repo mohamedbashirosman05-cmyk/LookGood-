@@ -128,7 +128,8 @@ async function route(x) {
         let uid = c.uid;
         if (kind === "add") { const me = await x.userOf(req); if (!me || me.uid !== uid) return send(res, 401, { error: "login_required" }); }
         else {
-          await q("insert into users(id, login) values($1, 'Face ID')", [uid]);
+          const ag = x.ageGate(req, res, b.birth); if (ag) return send(res, x.ageCode(ag), { error: ag });
+          await q("insert into users(id, login, birth) values($1, 'Face ID', $2)", [uid, b.birth]);
           await q("insert into identities(key, user_id) values($1,$2)", ["pk:" + id, uid]);
         }
         await q("insert into passkeys(id, user_id, jwk, alg, sign_count, name) values($1,$2,$3,$4,$5,$6)", [id, uid, key.jwk, key.alg, ad.count, clip(b.name, 40) || null]);

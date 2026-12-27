@@ -328,6 +328,22 @@ async function dropRestore(req, res) {
   res.setHeader("Set-Cookie", rtCookie(req, "", 0));
 }
 
+/* ---------- Altersfrage bei der Anmeldung (27.12.2026, wie TikTok) ----------
+   Neutral: niemand sagt, welches Alter nötig ist. Unter 13 = kein Konto; dasselbe Gerät kann es nicht sofort
+   mit einem anderen Datum neu versuchen (Cookie, AGE_LOCK_H Stunden). Anmelden mit einem bestehenden Konto geht immer. */
+const AGE_LOCK_H = +ENV.AGE_LOCK_H || 24;
+function ageGate(req, res, birth) {
+  if (cookieOf(req, "lg_ag") === "1") return "not_eligible";
+  const v = String(birth || ""), d = new Date(v + "T00:00:00Z");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(v) || isNaN(d) || d.toISOString().slice(0, 10) !== v) return "age_required";
+  const a = social.ageOf(v);
+  if (d > new Date() || a > 110) return "bad_birth";
+  if (a >= 13) return "";
+  res.setHeader("Set-Cookie", "lg_ag=1; Path=/api; Max-Age=" + Math.round(AGE_LOCK_H * 3600) + "; HttpOnly; SameSite=Strict" + (httpsReq(req) ? "; Secure" : ""));
+  return "not_eligible";
+}
+const ageCode = e => (e === "not_eligible" ? 403 : 400);
+
 /* ---------- account routes ---------- */
 async function api(req, res, url) {
   if (!db) return send(res, 503, { error: "no_db" });
@@ -344,7 +360,7 @@ async function api(req, res, url) {
     return send(r2, code, obj);
   };
   try {
-    if (url.startsWith("/api/passkey")) return passkey.route({ req, res, url, M, b, q, send: sendA, session, payload, newId, userOf, limited, ip });
+    if (url.startsWith("/api/passkey")) return passkey.route({ ageGate, ageCode, req, res, url, M, b, q, send: sendA, session, payload, newId, userOf, limited, ip });
     // Angemeldet bleiben: neue Sitzung über das Merk-Cookie (kein Passwort, kein Code)
     if (M === "POST" && url === "/api/auth/restore") {
       const r = await rtFind(req);
@@ -352,6 +368,8 @@ async function api(req, res, url) {
       secLog("restore", { uid: r.uid, ip });
       return sendA(res, 200, await payload(r.uid, await session(r.uid)));
     }
+    // Geburtsdatum prüfen (erster Schritt beim Registrieren)
+    if (M === "POST" && url === "/api/auth/age") { const e = ageGate(req, res, b.birth); return e ? send(res, ageCode(e), { error: e }) : send(res, 200, { ok: true }); }
     // Is this e-mail / number / Apple ID already in use?
     if (M === "POST" && url === "/api/auth/check") {
       const id = await identity(b), o = await ownerOf(id.key);
@@ -372,10 +390,11 @@ async function api(req, res, url) {
       const id = await identity(b), o = await ownerOf(id.key);
       if (b.mode === "signup") {
         if (o) return send(res, 409, { error: "exists", login: o.login });
+        const ag = ageGate(req, res, b.birth); if (ag) return send(res, ageCode(ag), { error: ag });
         if (b.method === "email" && !pwStrong(b.password)) return send(res, 400, { error: "weak_password" });
         if ((b.method === "email" || b.method === "phone") && !(await useCode(id.target, b.code))) return send(res, 401, { error: "bad_code" });
         const uid = newId();
-        await q("insert into users(id, login, pw_hash) values($1,$2,$3)", [uid, LABEL[b.method], b.method === "email" ? pwHash(b.password) : null]);
+        await q("insert into users(id, login, pw_hash, birth) values($1,$2,$3,$4)", [uid, LABEL[b.method], b.method === "email" ? pwHash(b.password) : null, b.birth]);
         try { await q("insert into identities(key, user_id) values($1,$2)", [id.key, uid]); }
         catch { await q("delete from users where id = $1", [uid]); return send(res, 409, { error: "exists" }); }
         if (id.email && id.key !== "mail:" + id.email) await q("insert into identities(key, user_id, kind) values($1,$2,'email') on conflict do nothing", ["mail:" + id.email, uid]);

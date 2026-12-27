@@ -9,13 +9,15 @@ const txt=(p,sel)=>p.evaluate(s=>{const e=document.querySelector(s);return e?e.i
 async function phone(ctx,nm){const p=await ctx.newPage();const errs=[];p.on('pageerror',e=>errs.push('JS '+e.message));
  p.on('console',m=>{if(m.type()==='error'&&!/status of (4|502)/.test(m.text()))errs.push(m.text().slice(0,200))});
  p.dev=null;p.on('response',async r=>{if(r.url().endsWith('/api/auth/code')){try{p.dev=(await r.json()).dev}catch(e){}}});p.errs=errs;p.nm=nm;return p}
+// seit 27.12.: beim Registrieren kommt zuerst das Geburtsdatum
+async function born(p,v){await p.evaluate(v=>{const i=document.getElementById('agB');i.value=v;i.dispatchEvent(new Event('change'))},v||'1999-04-04');await p.click('#agGo');await p.waitForTimeout(700)}
 async function boot(p){await p.goto(B+'/');await p.waitForTimeout(3600)}
 async function typeCode(p){for(let i=0;i<30&&!p.dev;i++)await p.waitForTimeout(150);await p.click('#otp input');await p.keyboard.type(p.dev);await p.waitForTimeout(300)}
 async function waitApp(p){for(let i=0;i<40;i++){await p.waitForTimeout(400);try{if(await p.evaluate(()=>!document.getElementById('app').classList.contains('hidden')))return true}catch(e){}}return false}
 (async()=>{const b=await chromium.launch();const num='15'+String(Date.now()).slice(-9);
  // ---------- 1) Login-Seite: Apple-Logo, kein Face ID ----------
  for(const nm of ['win','iphone']){const ctx=await b.newContext({viewport:{width:390,height:844},userAgent:UA[nm],hasTouch:true});const p=await phone(ctx,nm);await boot(p);
-  await p.click('#wSign');await p.waitForTimeout(500);
+  await p.click('#wSign');await p.waitForTimeout(500);await born(p);
   const t=await txt(p,'#bApple');ok(/Apple/.test(t)&&!/Face|Hello|Finger|Passkey/.test(t),nm+': Apple-Knopf = "'+t+'"');
   ok(await p.evaluate(()=>!!document.querySelector('#iApple svg.al')),nm+': Apple-Logo im Knopf');
   await p.screenshot({path:O+nm+'_signup.png'});
@@ -25,7 +27,7 @@ async function waitApp(p){for(let i=0;i<40;i++){await p.waitForTimeout(400);try{
   ok(p.errs.length===0,nm+': keine JS-Fehler '+p.errs.join(' | '));await ctx.close()}
  // ---------- 2) Handy A: Registrieren mit Nummer ----------
  const A=await b.newContext({viewport:{width:390,height:844},userAgent:UA.iphone,hasTouch:true});const pa=await phone(A,'A');await boot(pa);
- await pa.click('#wSign');await pa.waitForTimeout(400);await pa.fill('#tel','0'+num);await pa.waitForTimeout(200);
+ await pa.click('#wSign');await pa.waitForTimeout(400);await born(pa);await pa.fill('#tel','0'+num);await pa.waitForTimeout(200);
  ok(!(await pa.$eval('#pgo',e=>e.disabled)),'A: Weiter aktiv bei gültiger Nummer');await pa.click('#pgo');await pa.waitForTimeout(900);
  ok(await vis(pa,'#ac'),'A: Code-Seite');ok(/Falsche Nummer|Wrong number/.test(await txt(pa,'#cWrong')),'A: "Falsche Nummer?" da');await pa.screenshot({path:O+'A_code.png'});
  await typeCode(pa);await pa.waitForTimeout(2500);
@@ -34,7 +36,7 @@ async function waitApp(p){for(let i=0;i<40;i++){await p.waitForTimeout(400);try{
  ok(await vis(pa,'#onb'),'A: Onboarding nach Code');
  await pa.fill('#oFirst','Mohamed');await pa.fill('#oLast','Test');await pa.click('#onext');await pa.waitForTimeout(400);
  const un='mo'+String(Date.now()).slice(-7);await pa.fill('#oUser',un);await pa.waitForTimeout(1200);await pa.click('#onext');await pa.waitForTimeout(1500);
- await pa.evaluate(()=>{const i=document.getElementById('oBirth');i.value='1999-04-04';i.dispatchEvent(new Event('change'))});await pa.click('#oGender [data-v="Männlich"]');await pa.click('#onext');
+ ok(!(await vis(pa,'#oBirthF')),'A: Kennenlernen fragt das Datum nicht noch mal');await pa.click('#oGender [data-v="Männlich"]');await pa.click('#onext');
  // seit v4: Onboarding hat danach noch Aussehen, Stadt, Figur (+ Mitteilungen) – alle mit „Überspringen“
  for(let i=0;i<6;i++){await pa.waitForTimeout(500);if(await vis(pa,'#oskip'))await pa.click('#oskip');else break}
  ok(await waitApp(pa),'A: Home nach Onboarding');
@@ -43,7 +45,7 @@ async function waitApp(p){for(let i=0;i<40;i++){await p.waitForTimeout(400);try{
  await pa.waitForTimeout(4500);
  // ---------- 3) Handy B: "Konto erstellen" mit derselben Nummer → schon genutzt → Anmelden → dasselbe Konto ----------
  const Bc=await b.newContext({viewport:{width:390,height:844},userAgent:UA.win,hasTouch:true});const pb=await phone(Bc,'B');await boot(pb);
- await pb.click('#wSign');await pb.waitForTimeout(400);await pb.fill('#tel','+49 '+num);await pb.waitForTimeout(200);
+ await pb.click('#wSign');await pb.waitForTimeout(400);await born(pb);await pb.fill('#tel','+49 '+num);await pb.waitForTimeout(200);
  ok(await pb.$eval('#cc',e=>e.value)==='+49'&&await pb.$eval('#tel',e=>e.value)===num,'B: eingefügte +49-Nummer → Land erkannt');
  await pb.click('#pgo');await pb.waitForTimeout(900);const used=await txt(pb,'#opanel');ok(/schon genutzt|already in use/.test(used),'B: "Diese Nummer wird schon genutzt" – '+used.slice(0,90));
  await pb.screenshot({path:O+'B_used.png'});

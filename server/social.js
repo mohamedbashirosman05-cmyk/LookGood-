@@ -91,6 +91,10 @@ async function init(q) {
     alter table users add column if not exists birth date;
     alter table users add column if not exists style text[];
     alter table users add column if not exists rr boolean not null default true;
+    alter table users add column if not exists dm text;
+    alter table users add column if not exists sug boolean;
+    alter table users add column if not exists tz text;
+    create table if not exists age_flags(uid text primary key references users(id) on delete cascade, why text not null, created_at timestamptz not null default now());
     alter table stories add column if not exists aud text not null default 'friends';
     alter table stories add column if not exists thumb text;
     create table if not exists close_friends(
@@ -138,6 +142,8 @@ async function pushTo(q, uid, build, fromUid, exceptTh) {
   if (!webpush || !VAPID) return;
   try {
     if (fromUid) { const m = (await q("select muted from chat_prefs where uid = $1 and other = $2", [uid, fromUid])).rows[0]; if (m && m.muted) return; }
+    // Nachtruhe wie TikTok: 13–15 ab 21 Uhr, 16–17 ab 22 Uhr, jeweils bis 8 Uhr (Hinweise zu neuen Anmeldungen kommen immer)
+    if (!exceptTh) { const w = (await q("select birth, tz from users where id = $1", [uid])).rows[0]; if (w && quietNow(ageOf(w.birth), w.tz)) return; }
     const subs = (await q("select s.endpoint, s.keys, u.lang from push_subs s join users u on u.id = s.uid where s.uid = $1 and ($2::text is null or s.th is null or s.th <> $2)", [uid, exceptTh || null])).rows;
     for (const sub of subs) {
       const li = Math.max(0, LNAMES.indexOf(sub.lang || "English"));
@@ -166,6 +172,31 @@ function ageOf(birth) {
   return a;
 }
 
+/* Regeln wie TikTok (27.12.2026, Entscheidung des Inhabers „eins zu eins wie TikTok“):
+   Folgen/Befreunden geht in jedem Alter (mit Annehmen). Nur das Schreiben hängt am Alter:
+   13–15 keine Nachrichten · 16–17 automatisch „Freunde“ (Wunsch des Inhabers; TikTok startet mit „Niemand“), abschaltbar · ab 18 „Alle“ (Fremde → Anfragen), „Freunde“ oder „Niemand“. */
+const DMS = ["all", "friends", "none"];
+function dmMode(u) {
+  const a = ageOf(u && u.birth);
+  if (a < 16) return "young";
+  if (a < 18) return u.dm === "none" ? "none" : "friends";       // ab 16 automatisch an, nur für Freunde (Wunsch des Inhabers, 27.12.)
+  return u.dm === "friends" || u.dm === "none" ? u.dm : "all";
+}
+function dmFriends(m, o) { return m === "young" ? "me_young" : m === "none" ? "me_off" : o === "young" || o === "none" ? "other_off" : ""; }
+function tzOk(t) { try { new Intl.DateTimeFormat("en-GB", { timeZone: t }); return true; } catch (e) { return false; } }
+function quietNow(age, tz) {
+  if (age < 13 || age >= 18) return false;
+  let h = 12; try { h = +new Intl.DateTimeFormat("en-GB", { timeZone: tz || "Europe/Berlin", hour: "2-digit", hourCycle: "h23" }).format(new Date()); } catch (e) {}
+  return h < 8 || h >= (age < 16 ? 21 : 22);
+}
+// Hinweise auf Kinder unter 13 im Profiltext („ich bin 11“, „born 2016“): nur vormerken, ein Mensch entscheidet
+function youngHint(t) {
+  t = String(t || "").toLowerCase(); let m = /\b(?:ich bin|bin|i am|i'm|im|j'ai|tengo|tenho)\s+(\d{1,2})\b(?!\s*(?:cm|m\b|kg|%|km|min|h\b|std|sec|pro))/.exec(t);
+  if (m && +m[1] >= 5 && +m[1] <= 12) return "bio: " + m[0];
+  m = /\b(?:geboren|geb\.?|born|née?|nacid[oa]|nascid[oa])\s+(?:in\s+|en\s+|em\s+)?(20\d{2})\b/.exec(t);
+  return m && new Date().getFullYear() - +m[1] <= 12 ? "bio: " + m[0] : "";
+}
+
 // Serien (Streaks) wurden am 24.12.2026 entfernt (Entscheidung des Inhabers: „keine Serien, die App ist neu“).
 async function streakTick() {}
 
@@ -181,20 +212,26 @@ function makeRoute(q, send, limited) {
   }
   const isFriend = async (a, b) => (await relation(a, b)) === "friend";
   const adult = async id => { const r = (await q("select birth from users where id = $1", [id])).rows[0]; return !!r && ageOf(r.birth) >= 18; };
-  // Chat erlaubt? Freunde immer. Sonst nur Erwachsene ↔ Erwachsene als Nachrichtenanfrage (Minderjährige nie mit Nicht-Freunden).
+  // Chat erlaubt? (Regeln wie TikTok, siehe dmMode) – Fremde nur Erwachsene ↔ Erwachsene als Nachrichtenanfrage
   async function chatOk(meId, other) {
     if (meId === other) return { ok: false, err: "self" };
     const rel = await relation(meId, other);
-    if (rel === "friend") return { ok: true, req: false, rel };
     if (rel === "blocked" || rel === "blockedby") return { ok: false, err: "blocked", rel };
-    const u = (await q("select findable from users where id = $1", [other])).rows[0];
-    if (!u) return { ok: false, err: "no_user", rel };
-    if (!(await adult(meId)) || !(await adult(other))) return { ok: false, err: "minor", rel };
+    const us = (await q("select id, birth, dm, findable from users where id in ($1, $2)", [meId, other])).rows;
+    const mu = us.find(x => x.id === meId), u = us.find(x => x.id === other);
+    if (!u || !mu) return { ok: false, err: "no_user", rel };
+    const M = dmMode(mu), O = dmMode(u);
+    if (rel === "friend") { const e = dmFriends(M, O); return e ? { ok: false, err: e, rel } : { ok: true, req: false, rel }; }
+    if (M === "young") return { ok: false, err: "me_young", rel };
+    if (ageOf(mu.birth) < 18 || ageOf(u.birth) < 18) return { ok: false, err: "minor", rel };
+    if (M !== "all") return { ok: false, err: "me_off", rel };
+    if (O !== "all") return { ok: false, err: "other_off", rel };
     const replied = (await q("select 1 from messages where sender = $1 and rcpt = $2 and kind <> 'deleted' limit 1", [other, meId])).rows.length > 0;
     const started = replied || (await q("select 1 from messages where sender = $1 and rcpt = $2 limit 1", [meId, other])).rows.length > 0;
     if (!u.findable && !started) return { ok: false, err: "hidden", rel };
     return { ok: true, req: true, replied, rel };
   }
+  const ckErr = e => (["blocked", "minor", "me_young", "me_off", "other_off"].includes(e) ? e : "not_friends");
   // Lesebestätigungen: nur wenn beide sie an haben (wie WhatsApp)
   const rrBoth = async (a, b) => (await q("select bool_and(rr) as ok from users where id in ($1, $2)", [a, b])).rows[0].ok !== false;
   // Story-Publikum: was darf `viewer` von `owner` sehen?
@@ -253,10 +290,16 @@ function makeRoute(q, send, limited) {
       if (typeof b.bio === "string") await q("update users set bio = $1 where id = $2", [clip(b.bio, 150).replace(/\n{3,}/g, "\n\n").trim(), me.uid]);
       if (typeof b.lang === "string") await q("update users set lang = $1 where id = $2", [clip(b.lang, 20), me.uid]);
       if (typeof b.birth === "string" && BIRTH_RE.test(b.birth) && ageOf(b.birth) >= 13 && ageOf(b.birth) <= 110) {
-        // einmal festgelegt: wer unter 18 angegeben hat, kann sich nicht nachträglich älter machen (Schutz der Chat-Regeln)
-        const ob = (await q("select birth from users where id = $1", [me.uid])).rows[0];
-        if (!ob || !ob.birth || ageOf(ob.birth) >= 18 || ageOf(b.birth) < 18) await q("update users set birth = $1 where id = $2", [b.birth, me.uid]);
+        // einmal festgelegt: das Geburtsdatum lässt sich danach nicht mehr selbst ändern (wie TikTok; nur auf Anfrage)
+        await q("update users set birth = $1 where id = $2 and birth is null", [b.birth, me.uid]);
       }
+      if (DMS.includes(b.dm) || typeof b.sug === "boolean") {
+        const o = (await q("select dm, sug from users where id = $1", [me.uid])).rows[0] || {};
+        await q("update users set dm = $1, sug = $2 where id = $3", [DMS.includes(b.dm) ? b.dm : o.dm, typeof b.sug === "boolean" ? b.sug : o.sug, me.uid]);
+        if (DMS.includes(b.dm) && b.dm !== o.dm) (await q("select case when lo = $1 then hi else lo end as id from friendships where (lo = $1 or hi = $1) and status = 'accepted'", [me.uid])).rows.forEach(r => bump(r.id));
+      }
+      if (typeof b.tz === "string" && b.tz.length <= 60 && /^[\w+\-/]+$/.test(b.tz) && tzOk(b.tz)) await q("update users set tz = $1 where id = $2 and tz is distinct from $1", [b.tz, me.uid]);
+      { const yh = youngHint(b.bio); if (yh) { const r = await q("insert into age_flags(uid, why) values($1,$2) on conflict(uid) do nothing", [me.uid, clip(yh, 60)]); if (r.rowCount) console.log("AGEFLAG", me.uid, yh); } }
       if (Array.isArray(b.style)) await q("update users set style = $1 where id = $2", [[...new Set(b.style.map(String).filter(x => STYLES.includes(x)))].slice(0, 3), me.uid]);
       if (typeof b.rr === "boolean") { const o = (await q("select rr from users where id = $1", [me.uid])).rows[0]; await q("update users set rr = $1 where id = $2", [b.rr, me.uid]);
         if (o && o.rr !== b.rr) { const ps = (await q("select distinct case when sender = $1 then rcpt else sender end as o from messages where (sender = $1 or rcpt = $1) and created_at > now() - interval '30 days'", [me.uid])).rows; ps.forEach(r => bump(r.o)); } }
@@ -265,8 +308,8 @@ function makeRoute(q, send, limited) {
         const changed = !old || (old.photo || "") !== photo;
         await q("update users set first=$1,last=$2,nick=$3,findable=$4,photo=$5,photo_ver=photo_ver+$6 where id=$7", [first, last, nick, findable, photo, changed ? 1 : 0, me.uid]);
       } else await q("update users set first=$1,last=$2,nick=$3,findable=$4 where id=$5", [first, last, nick, findable, me.uid]);
-      const u = (await q("select username, bio from users where id = $1", [me.uid])).rows[0];
-      send(res, 200, { ok: true, user: u.username || "", bio: u.bio || "" }); return true;
+      const u = (await q("select username, bio, birth::text as birth from users where id = $1", [me.uid])).rows[0];
+      send(res, 200, { ok: true, user: u.username || "", bio: u.bio || "", birth: u.birth || "" }); return true;
     }
     // Ist der Benutzername frei?
     if (M === "GET" && url === "/api/users/check") {
@@ -311,9 +354,9 @@ function makeRoute(q, send, limited) {
       const auds = rel === "blocked" ? [] : await storyAuds(me.uid, u.id);
       const st = auds.length ? (await q(`select count(*)::int as n, count(*) filter (where not exists(select 1 from story_views v where v.story_id = s.id and v.viewer = $3))::int as unseen
           from stories s where s.owner = $1 and s.aud = any($2::text[]) and s.created_at > now() - interval '24 hours'`, [u.id, auds, me.uid])).rows[0] : null;
-      const ck = rel !== "me" && rel !== "friend" ? await chatOk(me.uid, u.id) : null;
+      const ck = rel !== "me" ? await chatOk(me.uid, u.id) : null;
       const out = Object.assign(pub(u), { bio: close ? (u.bio || "") : "", style: u.style || [], rel, since: rel === "friend" && f ? (f.accepted_at || f.created_at) : null,
-        muted: !!(pr && pr.muted), mutual, story: st && st.n ? { n: st.n, unseen: st.unseen } : null, canMsg: rel === "friend" || !!(ck && ck.ok), talked });
+        muted: !!(pr && pr.muted), mutual, story: st && st.n ? { n: st.n, unseen: st.unseen } : null, canMsg: !!(ck && ck.ok), why: ck && !ck.ok ? ckErr(ck.err) : "", talked });
       if (!close) out.last = "";
       send(res, 200, { user: out }); return true;
     }
@@ -342,15 +385,17 @@ function makeRoute(q, send, limited) {
       for (const u of rows) out.push(Object.assign(pub(u), { rel: await relation(me.uid, u.id), mutual: u.mutual }));
       send(res, 200, { users: out }); return true;
     }
-    // Leute, die du kennen könntest: Freunde von Freunden, sortiert nach gemeinsamen Freunden
+    // Leute, die du kennen könntest: Freunde von Freunden, sortiert nach gemeinsamen Freunden.
+    // Wie TikTok: Konten unter 18 werden nur vorgeschlagen, wenn sie es selbst einschalten – und nie Erwachsenen.
     if (M === "GET" && url === "/api/users/suggest") {
       const rows = (await q(`with mine as (select case when lo = $1 then hi else lo end as id from friendships where (lo = $1 or hi = $1) and status = 'accepted'),
           fof as (select case when f.lo = m.id then f.hi else f.lo end as id from friendships f join mine m on (f.lo = m.id or f.hi = m.id) where f.status = 'accepted')
         select ${USERCOLS}, count(*)::int as mutual from fof join users u on u.id = fof.id
         where u.id <> $1 and u.findable and u.id not in (select id from mine)
+          and case when u.birth <= current_date - interval '18 years' then coalesce(u.sug, true) else coalesce(u.sug, false) and $2 end
           and not exists(select 1 from friendships x where ((x.lo = $1 and x.hi = u.id) or (x.hi = $1 and x.lo = u.id)))
           and not exists(select 1 from blocks k where (k.blocker = $1 and k.blocked = u.id) or (k.blocker = u.id and k.blocked = $1))
-        group by u.id, u.first, u.last, u.nick, u.username, u.photo_ver order by mutual desc, u.first limit 10`, [me.uid])).rows;
+        group by u.id, u.first, u.last, u.nick, u.username, u.photo_ver order by mutual desc, u.first limit 10`, [me.uid, !(await adult(me.uid))])).rows;
       send(res, 200, { users: rows.map(u => Object.assign(pub(u), { rel: "none", mutual: u.mutual })) }); return true;
     }
 
@@ -443,7 +488,8 @@ function makeRoute(q, send, limited) {
       // was jetzt auf diesem Gerät angekommen ist, gilt als zugestellt (zweiter grauer Haken beim Absender)
       const dl = (await q("update messages set delivered_at = now() where rcpt = $1 and delivered_at is null returning sender", [me.uid])).rows;
       [...new Set(dl.map(r => r.sender))].forEach(bump);
-      const fr = (await q(`select ${USERCOLS}, f.status, f.requester from friendships f
+      const meM = (await q("select birth, birth::text as bt, dm, sug from users where id = $1", [me.uid])).rows[0] || {}, myDm = dmMode(meM);
+      const fr = (await q(`select ${USERCOLS}, u.birth, u.dm, f.status, f.requester from friendships f
           join users u on u.id = case when f.lo = $1 then f.hi else f.lo end
           where (f.lo = $1 or f.hi = $1) and not exists(select 1 from blocks k where (k.blocker = $1 and k.blocked = u.id) or (k.blocker = u.id and k.blocked = $1))`, [me.uid])).rows;
       const prefs = (await q("select other, muted, cleared_id from chat_prefs where uid = $1", [me.uid])).rows;
@@ -464,7 +510,7 @@ function makeRoute(q, send, limited) {
           where s.owner = $1 and s.created_at > now() - interval '24 hours' order by s.created_at`, [me.uid])).rows;
       const rrMe = (await q("select rr from users where id = $1", [me.uid])).rows[0];
       const others = [...new Set(last.map(l => l.sender === me.uid ? l.rcpt : l.sender))];
-      const ou = others.length ? (await q(`select ${USERCOLS}, u.rr from users u where u.id = any($1::text[])`, [others])).rows : [];
+      const ou = others.length ? (await q(`select ${USERCOLS}, u.rr, u.birth, u.dm from users u where u.id = any($1::text[])`, [others])).rows : [];
       const replied = new Set((await q("select distinct sender from messages where rcpt = $1 and kind <> 'deleted'", [me.uid])).rows.map(r => r.sender));
       const iWrote = new Set((await q("select distinct rcpt from messages where sender = $1 and kind <> 'deleted'", [me.uid])).rows.map(r => r.rcpt));
       const bl = new Set((await q("select blocked as id from blocks where blocker = $1 union select blocker from blocks where blocked = $1", [me.uid])).rows.map(r => r.id));
@@ -480,11 +526,12 @@ function makeRoute(q, send, limited) {
       const friends = [], fid = new Set();
       for (const u of fr.filter(r => r.status === "accepted")) {
         fid.add(u.id);
-        const l = last.find(x => (x.sender === me.uid ? x.rcpt : x.sender) === u.id), un = unread.find(x => x.sender === u.id), st = stories.find(x => x.owner === u.id);
+        const no = dmFriends(myDm, dmMode(u));       // Nachrichten zwischen uns nicht möglich: Freund bleibt in der Liste, ohne Chat
+        const l = no ? null : last.find(x => (x.sender === me.uid ? x.rcpt : x.sender) === u.id), un = no ? null : unread.find(x => x.sender === u.id), st = stories.find(x => x.owner === u.id);
         friends.push(Object.assign(pub(u), {
-          lm: lmOf(l, u.id, false),
+          canMsg: !no, why: no, lm: lmOf(l, u.id, false),
           newFlash: un ? un.fl : 0, newText: un ? un.tx : 0, muted: !!(prefs.find(x => x.other === u.id) || {}).muted,
-          typing: (now - (typing.get(u.id + ">" + me.uid) || 0)) < 5000,
+          typing: !no && (now - (typing.get(u.id + ">" + me.uid) || 0)) < 5000,
           story: st ? { n: st.n, unseen: st.unseen, sid: st.sid } : null
         }));
       }
@@ -493,14 +540,14 @@ function makeRoute(q, send, limited) {
       for (const l of last) {
         const other = l.sender === me.uid ? l.rcpt : l.sender;
         if (fid.has(other) || bl.has(other)) continue;
-        const u = ou.find(x => x.id === other); if (!u) continue;
+        const u = ou.find(x => x.id === other); if (!u || myDm !== "all" || dmMode(u) !== "all") continue;
         const un = unread.find(x => x.sender === other);
         requests.push(Object.assign(pub(u), { last: "", lm: lmOf(l, other, true), newFlash: 0, newText: un ? un.tx : 0,
           muted: !!(prefs.find(x => x.other === other) || {}).muted, req: true, theyWrote: replied.has(other), iWrote: iWrote.has(other),
           typing: replied.has(other) && iWrote.has(other) && (now - (typing.get(other + ">" + me.uid) || 0)) < 5000, story: null }));
       }
       send(res, 200, {
-        friends, requests,
+        friends, requests, me: { dm: myDm, birth: meM.bt || "", sug: meM.sug == null ? ageOf(meM.birth) >= 18 : meM.sug },
         incoming: fr.filter(r => r.status === "pending" && r.requester !== me.uid).map(pub),
         mystory: { n: mine.length, views: mine.reduce((a, r) => a + r.views, 0), sid: mine.length ? mine[mine.length - 1].id : null }
       }); return true;
@@ -510,7 +557,7 @@ function makeRoute(q, send, limited) {
     if (M === "GET" && (m = /^\/api\/chat\/([\w-]{1,40})$/.exec(url))) {
       const other = m[1];
       const ck = await chatOk(me.uid, other);
-      if (!ck.ok) { send(res, 403, { error: ck.err === "blocked" || ck.err === "minor" ? ck.err : "not_friends" }); return true; }
+      if (!ck.ok) { send(res, 403, { error: ckErr(ck.err) }); return true; }
       const dv = await q("update messages set delivered_at = now() where rcpt = $1 and sender = $2 and delivered_at is null", [me.uid, other]); if (dv.rowCount) bump(other);
       if (qs.get("open") === "1") { const ur = await q("update messages set read_at = now(), delivered_at = coalesce(delivered_at, now()) where rcpt = $1 and sender = $2 and read_at is null and kind <> 'flash'", [me.uid, other]); if (ur.rowCount) bump(other); }
       const iWrote = ck.req ? (await q("select 1 from messages where sender = $1 and rcpt = $2 and kind <> 'deleted' limit 1", [me.uid, other])).rows.length > 0 : true;
@@ -533,7 +580,7 @@ function makeRoute(q, send, limited) {
       const other = m[1];
       if (limited("msg:" + me.uid, 120, 60e3)) { send(res, 429, { error: "slow_down" }); return true; }
       const ck = await chatOk(me.uid, other);
-      if (!ck.ok) { send(res, 403, { error: ck.err === "blocked" || ck.err === "minor" ? ck.err : "not_friends" }); return true; }
+      if (!ck.ok) { send(res, 403, { error: ckErr(ck.err) }); return true; }
       const kind = ["text", "photo", "video", "voice", "weather", "outfit"].includes(b.kind) ? b.kind : "text";
       if (ck.req && !ck.replied) {
         // Nachrichtenanfrage: bis zur ersten Antwort nur Text, höchstens 5 Nachrichten, höchstens 20 neue Personen am Tag
@@ -585,6 +632,7 @@ function makeRoute(q, send, limited) {
     if (M === "POST" && (m = /^\/api\/messages\/(\d{1,18})\/react$/.exec(url))) {
       const msg = (await q("select sender, rcpt from messages where id = $1 and (sender = $2 or rcpt = $2) and kind <> 'deleted'", [m[1], me.uid])).rows[0];
       if (!msg) { send(res, 404, { error: "gone" }); return true; }
+      { const ck = await chatOk(me.uid, msg.sender === me.uid ? msg.rcpt : msg.sender); if (!ck.ok) { send(res, 403, { error: ckErr(ck.err) }); return true; } }
       const e = ["❤️", "😂", "😮", "😢", "🔥", "👍"].includes(b.emoji) ? b.emoji : "";
       const old = (await q("select emoji from reactions where msg_id = $1 and uid = $2", [m[1], me.uid])).rows[0];
       if (!e || (old && old.emoji === e)) await q("delete from reactions where msg_id = $1 and uid = $2", [m[1], me.uid]);
@@ -597,7 +645,7 @@ function makeRoute(q, send, limited) {
       bump(msg.sender); bump(msg.rcpt);
       send(res, 200, { ok: true }); return true;
     }
-    if (M === "POST" && url === "/api/typing") { const to = String(b.to || ""); typing.set(me.uid + ">" + to, Date.now()); if (await isFriend(me.uid, to)) bump(to); else { const ck = await chatOk(me.uid, to); if (ck.ok && ck.replied) bump(to); } send(res, 200, { ok: true }); return true; }
+    if (M === "POST" && url === "/api/typing") { const to = String(b.to || ""); typing.set(me.uid + ">" + to, Date.now()); { const ck = await chatOk(me.uid, to); if (ck.ok && (!ck.req || ck.replied)) bump(to); } send(res, 200, { ok: true }); return true; }
     /* ----- Kontaktinfo (aus dem Chat-Kopf, wie WhatsApp): Fotos und Videos, Sprachnachrichten, Links dieses Chats ----- */
     if (M === "GET" && (m = /^\/api\/chat\/([\w-]{1,40})\/info$/.exec(url))) {
       const other = m[1], ck = await chatOk(me.uid, other);
@@ -666,7 +714,8 @@ function makeRoute(q, send, limited) {
       const mid = await putMedia(me.uid, b.media);
       let sent = 0;
       for (const t of to) {
-        if (await isFriend(me.uid, t)) { await q("insert into messages(sender, rcpt, kind, media_id, meta) values($1,$2,'flash',$3,$4)", [me.uid, t, mid, meta]); sent++;
+        const ck = await chatOk(me.uid, t);
+        if (ck.ok && !ck.req) { await q("insert into messages(sender, rcpt, kind, media_id, meta) values($1,$2,'flash',$3,$4)", [me.uid, t, mid, meta]); sent++;
           const meU = (await q("select nick, first from users where id = $1", [me.uid])).rows[0];
           pushTo(q, t, T => ({ title: nameOf(meU), body: T("flash"), tag: "chat-" + me.uid, url: "/?chat=" + me.uid }), me.uid); }
       }
@@ -754,4 +803,4 @@ async function cleanup(q) {
            and not exists(select 1 from stories s where s.media_id = m.id) and m.created_at < now() - interval '1 hour'`);
 }
 
-module.exports = { init, makeRoute, cleanup, streakTick, pushTo };
+module.exports = { init, makeRoute, cleanup, streakTick, pushTo, ageOf };

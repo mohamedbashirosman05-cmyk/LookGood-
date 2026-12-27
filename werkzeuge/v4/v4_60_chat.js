@@ -1,5 +1,5 @@
 /* ===== v4 Paket 6 (24.12.2026): Haken wie WhatsApp + Lesebestätigungen, drei Profilansichten, Kontaktinfo aus dem Chat,
-   Nachrichtenanfragen (nur Erwachsene ↔ Erwachsene), Story-Publikum + Enge Freunde, keine Serien, Foto-Blatt mit runden Symbolen,
+   Nachrichtenanfragen (nur Erwachsene ↔ Erwachsene; Altersregeln siehe v4_93_tiktok.js), Story-Publikum + Enge Freunde, keine Serien, Foto-Blatt mit runden Symbolen,
    Kamera-Erlaubnis erklärt, Aktivität ohne abgeschnittene Zeit, „Senden an“ ohne Flash ===== */
 var STYLES=["Minimalistisch","Lässig","Klassisch","Elegant","Streetwear","Sportlich","Business","Vintage","Boho","Techwear","Preppy","Oversized","Monochrom","Farbenfroh","Skandinavisch","Y2K"];
 var P6I={lock:"M7 11V8a5 5 0 0 1 10 0v3M5.5 11h13v9.5h-13z",globe:"M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18zM3.5 12h17M12 3c2.5 2.6 3.6 5.6 3.6 9s-1.1 6.4-3.6 9c-2.5-2.6-3.6-5.6-3.6-9S9.5 5.6 12 3z",
@@ -60,7 +60,7 @@ SOF.requests=[];
 soInbox=function(cb){if(!soOn())return;SOF.n++;
   var acts=SOF.n%2===1||!SOF.act?soApi("/api/activity").then(function(a){if(a.status===200)SOF.act=a}):Promise.resolve();
   Promise.all([soApi("/api/inbox"),acts]).then(function(r){var j=r[0];if(j.status!==200)return;
-    var prev=SOF.lm,prevReq=SOF.reqs;SOF.friends=j.friends||[];SOF.requests=j.requests||[];SOF.incoming=j.incoming||[];SOF.my=j.mystory||{n:0,views:0};SOF.ok=true;
+    var prev=SOF.lm,prevReq=SOF.reqs;dmSync(j.me);SOF.friends=j.friends||[];SOF.requests=j.requests||[];SOF.incoming=j.incoming||[];SOF.my=j.mystory||{n:0,views:0};SOF.ok=true;
     var lm={};SOF.friends.concat(SOF.requests).forEach(function(f){lm[f.id]=f.lm?f.lm.id:""});SOF.lm=lm;SOF.reqs=SOF.incoming.map(function(u){return u.id});
     if(prev){SOF.friends.forEach(function(f){if(f.lm&&!f.lm.mine&&f.lm.id!==prev[f.id]&&!(CH.u&&CH.u.id===f.id)&&!f.muted)soBanner(f,soPrev(f.lm,f),function(){showTab("friends");soCloseAll();f.newFlash?soOpenFlashes(f):soChat(f)})});
       // Anfragen: kein Inhalt im Banner (Schutz vor unerwünschten Nachrichten)
@@ -90,7 +90,7 @@ soChat=(function(o){return function(u){var isF=SOF.friends.some(function(x){retu
   var hb=document.querySelector("#schat .chwho");if(hb)hb.onclick=function(){soContact(CH.u)};soReqUi()}})(soChat);
 soChatPoll=function(first){if(!CH.u||!soOn()||document.hidden&&!first)return;var id=CH.u.id;CH.pt=Date.now();
   soApi("/api/chat/"+id+"?open=1").then(function(j){if(!CH.u||CH.u.id!==id)return;
-    if(j.status===403){var u0=CH.u;soChatClose();if(j.error==="minor")say(tr("Mit # kannst du erst schreiben, wenn ihr Freunde seid.").replace("#",soNm(u0)));return}if(j.status!==200)return;
+    if(j.status===403){var u0=CH.u;soChatClose();if(dmErr(j.error,u0))say(dmErr(j.error,u0));else if(j.error==="minor")say(tr("Mit # kannst du erst schreiben, wenn ihr Freunde seid.").replace("#",soNm(u0)));return}if(j.status!==200)return;
     var rq=j.req||null;if(JSON.stringify(rq)!==JSON.stringify(CH.req)){CH.req=rq;soReqUi()}
     var sg=JSON.stringify([j.messages,j.typing]);var ty=!!j.typing;if(ty!==CH.typing||CH.muted!==!!j.muted){CH.typing=ty;CH.muted=!!j.muted;soChatSub()}
     if(sg===CH.sig)return;CH.sig=sg;var loc=CH.msgs.filter(function(x){return(x.pending||x.failed||x.sid)&&!j.messages.some(function(y){return y.id===x.sid})});CH.msgs=j.messages.concat(loc);soChatPaint()})};
@@ -107,9 +107,9 @@ function soReqUi(){var o=$("schat");if(!o)return;var old=o.querySelector(".reqba
 soPostMsg=function(u,tmp,body){tmp.pending=true;tmp.failed=false;tmp.body0=body;
   soApi("/api/chat/"+u.id,"POST",body).then(function(j){tmp.pending=false;var here=CH.u&&CH.u.id===u.id;
     if(j.status===200&&j.id){tmp.sid=String(j.id);if(body.media)SOMED[tmp.sid]=body.media;if(here){if(CH.req&&!CH.req.iWrote){CH.req.iWrote=true;soReqUi()}CH.sig="";soChatPoll(true)}return}
-    var msg=j.error==="text_only"?tr("Bis # antwortet, geht nur Text.").replace("#",soNm(u)):j.error==="wait_reply"?tr("Warte, bis # antwortet. Bis dahin gehen höchstens 5 Nachrichten.").replace("#",soNm(u))
+    var msg=dmErr(j.error,u)||(j.error==="text_only"?tr("Bis # antwortet, geht nur Text.").replace("#",soNm(u)):j.error==="wait_reply"?tr("Warte, bis # antwortet. Bis dahin gehen höchstens 5 Nachrichten.").replace("#",soNm(u))
       :j.error==="minor"||j.error==="not_friends"?tr("Mit # kannst du erst schreiben, wenn ihr Freunde seid.").replace("#",soNm(u)):j.error==="blocked"?tr("Ihr könnt euch gerade nicht schreiben.")
-      :j.status===429&&CH.req?tr("Heute hast du schon vielen neuen Personen geschrieben. Versuch es morgen wieder."):"";
+      :j.status===429&&CH.req?tr("Heute hast du schon vielen neuen Personen geschrieben. Versuch es morgen wieder."):"");
     if(msg){CH.msgs=CH.msgs.filter(function(x){return x!==tmp});if(here)soChatPaint();say(msg);return}
     tmp.failed=true;if(here)soChatPaint()})};
 soChatMenu=function(u){soSheet(u,[[{i:"user",t:"Kontaktinfo",fn:function(){soContact(u)}},{i:"search",t:"Im Chat suchen",fn:soFindOpen},
@@ -193,13 +193,14 @@ soProfile=function(id,hint,byName){var o=soOver("sprof"),top=el("div","otop clea
     var A=el("div","pacts");
     var rq=function(){soApi("/api/friends/request","POST",{to:u.id}).then(function(j){if(j.status===200){u.rel=j.rel;if(j.rel==="friend")u.since=new Date().toISOString();paint(u);soInbox()}})};
     if(me){pbtn(A,"Profil bearbeiten","pen",function(){o.remove();editProfile()},true);pbtn(A,"Profil teilen","share",soShareMe)}
-    else if(fr){pbtn(A,"Nachricht","msg",function(){msg(u)},true)}
+    else if(fr){if(u.canMsg!==false)pbtn(A,"Nachricht","msg",function(){msg(u)},true)}
     else if(u.rel==="sent"){pbtn(A,"Angefragt","addUser",null,false,true);pbtn(A,"Zurückziehen","x",function(){soApi("/api/friends/"+u.id,"DELETE").then(function(){u.rel="none";paint(u)})})}
     else if(u.rel==="incoming"){pbtn(A,"Annehmen","addUser",function(){soApi("/api/friends/accept","POST",{from:u.id}).then(function(){u.rel="friend";u.since=new Date().toISOString();paint(u);soInbox()})},true);pbtn(A,"Ablehnen","x",function(){soApi("/api/friends/decline","POST",{from:u.id}).then(function(){u.rel="none";paint(u);soInbox()})})}
     else if(u.rel==="blocked"){pbtn(A,"Entblocken","block",function(){soApi("/api/blocks/"+u.id,"DELETE").then(function(){u.rel="none";paint(u)})})}
     else if(u.rel==="none"){pbtn(A,"Als Freund hinzufügen","addUser",rq,true)}
     if(stranger&&u.rel!=="blocked"&&u.canMsg)pbtn(A,"Nachricht","msg",function(){msg(u)});
-    if(u.rel){A.classList.toggle("one",A.children.length===1);box.appendChild(A)}
+    if(u.rel&&A.children.length){A.classList.toggle("one",A.children.length===1);box.appendChild(A)}
+    if(fr&&u.canMsg===false&&dmErr(u.why,u)){var nd=el("div","pnodm");nd.appendChild(el("span",""));nd.firstChild.textContent=dmErr(u.why,u);if(u.why==="me_off"){var nb2=el("button","link mini","Einschalten");nb2.type="button";nb2.onclick=dmPick;nd.appendChild(nb2)}box.appendChild(nd)}
     if(fr&&u.since){var L=el("div","pinfo");var r=el("div","pinf");var i=el("span","pinic");i.innerHTML=soSvg("M4 6h16v14H4zM4 10h16M8 3.5v4M16 3.5v4");r.appendChild(i);var t=el("div","sti");var b=el("b");
       b.textContent=tr("Befreundet seit #").replace("#",new Date(u.since).toLocaleDateString(SOL[li()]||undefined,{month:"long",year:"numeric"}));t.appendChild(b);r.appendChild(t);L.appendChild(r);box.appendChild(L)}
     if(stranger&&u.rel!=="blocked"){var lk=el("div","plock");var li2=el("span","plic");li2.innerHTML=soSvg(P6I.lock);lk.appendChild(li2);lk.appendChild(el("p","","Dieses Profil ist privat."));box.appendChild(lk)}}
@@ -259,8 +260,8 @@ soSendScreen=function(f){var o=soOver("fsend");var sel={},story=false,aud=storyA
   var sc=document.createElement("input");sc.type="checkbox";sc.setAttribute("aria-label",tr("Meine Story"));sc.onchange=function(){story=sc.checked;upd()};srow.appendChild(sc);L.appendChild(srow);
   var ar=el("button","audpick");ar.type="button";ar.onclick=function(){audSheet(function(a){aud=a;story=true;sc.checked=true;upd()},"Fertig")};L.appendChild(ar);
   L.appendChild(el("small","wlab","Freunde"));
-  if(!SOF.friends.length)L.appendChild(el("p","fine snote","Noch keine Freunde."));
-  SOF.friends.forEach(function(u){var r=el("label","spick");r.appendChild(soAv(u,44));var t=el("div","sti");var n=el("b");n.textContent=soFull(u);t.appendChild(n);r.appendChild(t);var c=document.createElement("input");c.type="checkbox";c.setAttribute("aria-label",soFull(u));c.onchange=function(){if(c.checked)sel[u.id]=u;else delete sel[u.id];upd()};r.appendChild(c);L.appendChild(r)});
+  var mf=SOF.friends.filter(canMsg);if(!mf.length){var ne=el("p","fine snote");ne.textContent=dmErr({young:"me_young",none:"me_off"}[dmMe()],null)||tr("Noch keine Freunde.");L.appendChild(ne)}
+  mf.forEach(function(u){var r=el("label","spick");r.appendChild(soAv(u,44));var t=el("div","sti");var n=el("b");n.textContent=soFull(u);t.appendChild(n);r.appendChild(t);var c=document.createElement("input");c.type="checkbox";c.setAttribute("aria-label",soFull(u));c.onchange=function(){if(c.checked)sel[u.id]=u;else delete sel[u.id];upd()};r.appendChild(c);L.appendChild(r)});
   o.appendChild(L);var bar=el("div","sendbar");var lab=el("span","");bar.appendChild(lab);var b=el("button","cpill main");b.type="button";b.innerHTML=soSvg(SOI.send);b.disabled=true;b.setAttribute("aria-label",tr("Senden"));
   b.onclick=function(){b.disabled=true;soPost(f,Object.keys(sel),story,aud)};bar.appendChild(b);o.appendChild(bar);
   function upd(){ss.textContent=tr("24 Stunden")+" · "+tr(AUDL[aud][0]);ar.textContent="";var ic=el("span","ic");ic.innerHTML=soSvg(AUDL[aud][2]);ar.appendChild(ic);var at=el("span","");at.textContent=tr("Wer sieht sie: #").replace("#",tr(AUDL[aud][0]));ar.appendChild(at);ar.insertAdjacentHTML("beforeend",'<svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>');
@@ -268,7 +269,7 @@ soSendScreen=function(f){var o=soOver("fsend");var sel={},story=false,aud=storyA
   closeLoad();upd()};
 /* Storys einer Person: Antworten nur, wenn ihr euch schreiben dürft */
 soStory=function(u,mine){var go=function(uidv){soApi("/api/stories/"+uidv).then(function(j){if(j.status!==200||!(j.items||[]).length){say("Keine Story vorhanden.");return}var nr=!mine&&j.canReply===false;
-    soPlayer(j.items.map(function(s){return{u:u,at:s.at,dur:5,story:true,id:s.id,mine:!!mine,views:s.views||0,likes:s.likes||0,liked:!!s.liked,media:s.media,noReply:nr,aud:s.aud,
+    soPlayer(j.items.map(function(s){return{u:u,at:s.at,dur:5,story:true,id:s.id,mine:!!mine,views:s.views||0,likes:s.likes||0,liked:!!s.liked,media:s.media,noReply:nr,frd:!mine&&SOF.friends.some(function(x){return x.id===u.id}),aud:s.aud,
       load:function(){return soApi("/api/media/"+s.media).then(function(r){return r.status===200?{data:r.data,meta:s.meta||{}}:null})}}}),function(it){if(!mine)soApi("/api/stories/item/"+it.id+"/view","POST",{})},function(){soInbox(soPaint)})})};
   if(mine)soApi("/api/me").then(function(p){go(p.uid)});else go(u.id)};
 /* Einstellungen → Datenschutz: Enge Freunde */

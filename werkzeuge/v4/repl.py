@@ -160,3 +160,15 @@ must('if(j.img){st.img=j.img;st.clean=true;im.src=j.img;pv.classList.add("clean"
 must('function setBusy(b){st.busy=b;pv.classList.toggle("busy",b);sv.disabled=b;sv.textContent=tr(b?"Wird freigestellt …":"Speichern")}',
      'function setBusy(b){st.busy=b;pv.classList.toggle("busy",b||!!st.kbusy);sv.disabled=b||!!st.kbusy;sv.textContent=tr(b?"Wird freigestellt …":st.kbusy?"Wird aufbereitet …":"Speichern")}')
 must('b=el("button","wit"+(on?" on":"")+(it.clean?" cl":""));', 'b=el("button","wit"+(on?" on":"")+(it.clean?" cl":"")+(it.stu?" stu":""));')
+
+# ---- 27.12.: Alters- und Kontaktregeln wie TikTok (v4_93_tiktok.js) ----
+must('if(!it.noReply)friendFoot(it)}','if(!it.noReply||it.frd){friendFoot(it);if(it.noReply)foot.classList.add("lonly")}}')
+must('b.onclick=function(){closeO();var ast=astep;showAuth("signup");if(ast==="ae")openMail();if(go)go()}','b.onclick=function(){closeO();var ast=astep;ageThen(function(){showAuth("signup");if(ast==="ae")openMail();if(go)go()})}')
+must('closeO();showAuth("signup");gAuth(tok,u,"signup")','closeO();ageThen(function(){showAuth("signup");gAuth(tok,u,"signup")})')
+must('closeO();showAuth("signup");aAuth(tok,u,"signup")','closeO();ageThen(function(){showAuth("signup");aAuth(tok,u,"signup")})')
+must('closeO();showAuth("signup");submitPhone()','closeO();ageThen(function(){showAuth("signup");submitPhone()})')
+must('{id:"birth",label:"Geburtsdatum",type:"date",val:prof.birth},','prof.birth?{id:"birth",label:"Geburtsdatum",ro:birthTxt(prof.birth),val:prof.birth,hint:"Lässt sich nicht selbst ändern. Ist es falsch, schreib uns über „Problem melden“."}:{id:"birth",label:"Geburtsdatum",type:"date",val:prof.birth},')
+must('    else if(f.opts){var g=el("div","opts");vals[f.id]=f.val||"";','    else if(f.ro){vals[f.id]=f.val;var rb=el("div","robirth");rb.textContent=f.ro;w.appendChild(rb);if(f.hint)w.appendChild(el("p","fine fhint",f.hint))}\n    else if(f.opts){var g=el("div","opts");vals[f.id]=f.val||"";')
+must('''    if(prof.birth&&age(prof.birth)<18&&a>=18)return"Dein Alter kann nicht nachträglich erhöht werden. Ist es falsch, schreib uns über „Problem melden“.";''','')
+must('if(a<13)return"Du musst mindestens 13 Jahre alt sein.";','if(a<13)return"Du kannst LOOK GOOD gerade nicht nutzen";')
+must('if(a<13)return oerr("Du musst mindestens 13 Jahre alt sein.");','if(a<13)return oerr("Du kannst LOOK GOOD gerade nicht nutzen");')
