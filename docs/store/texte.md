@@ -16,7 +16,7 @@ Alles zum Kopieren. Name, Untertitel, Werbetext, Schlüsselwörter und Beschreib
 
 **Kurzbeschreibung** (Google, 74/80): Deine Garderobe, das Wetter und ein KI-Stylist, der dir beim Outfit hilft.
 
-**Beschreibung** (1318/4000):
+**Beschreibung** (1323/4000):
 
 ```
 Was ziehe ich heute an? LOOK GOOD hilft dir jeden Morgen dabei.
@@ -37,7 +37,7 @@ SICHER UND PRIVAT
 • Dein Profil sehen nur Freunde, wenn du das willst
 • Nachrichten gibt es ab 16 Jahren, unter 18 nur mit Freunden
 • Personen und Inhalte kannst du jederzeit melden und blockieren
-• PIN und Face ID schützen dein Konto
+• Anmelden mit Face ID, ganz ohne Passwort
 • Keine Werbung
 • Konto und alle Daten löschst du direkt in der App
 
@@ -56,7 +56,7 @@ LOOK GOOD ist ab 13 Jahren und spricht 8 Sprachen: Deutsch, Englisch, Französis
 
 **Kurzbeschreibung** (Google, 71/80): Your wardrobe, the weather and an AI stylist who helps you get dressed.
 
-**Beschreibung** (1240/4000):
+**Beschreibung** (1242/4000):
 
 ```
 What should I wear today? LOOK GOOD helps you decide every morning.
@@ -77,7 +77,7 @@ SAFE AND PRIVATE
 • Only friends see your profile if you want it that way
 • Messages start at 16, and under 18 only with friends
 • Report and block people or content at any time
-• A PIN and Face ID protect your account
+• Sign in with Face ID, no password needed
 • No ads
 • Delete your account and all data right in the app
 
@@ -96,7 +96,7 @@ LOOK GOOD is for ages 13 and up and speaks 8 languages: English, German, French,
 
 **Kurzbeschreibung** (Google, 72/80): Ta garde-robe, la météo et un styliste IA qui t’aide à choisir ta tenue.
 
-**Beschreibung** (1404/4000):
+**Beschreibung** (1402/4000):
 
 ```
 Qu’est-ce que je mets aujourd’hui ? LOOK GOOD t’aide chaque matin.
@@ -117,7 +117,7 @@ SÛR ET PRIVÉ
 • Seuls tes amis voient ton profil si tu le souhaites
 • Les messages sont disponibles à partir de 16 ans, et avant 18 ans uniquement entre amis
 • Tu peux signaler et bloquer des personnes ou des contenus à tout moment
-• Un code PIN et Face ID protègent ton compte
+• Connexion avec Face ID, sans mot de passe
 • Aucune publicité
 • Tu supprimes ton compte et toutes tes données directement dans l’app
 
@@ -136,7 +136,7 @@ LOOK GOOD s’adresse aux personnes de 13 ans et plus et parle 8 langues : fran�
 
 **Kurzbeschreibung** (Google, 76/80): Tu armario, el tiempo y un estilista con IA que te ayuda a elegir tu outfit.
 
-**Beschreibung** (1295/4000):
+**Beschreibung** (1301/4000):
 
 ```
 ¿Qué me pongo hoy? LOOK GOOD te ayuda cada mañana.
@@ -157,7 +157,7 @@ SEGURO Y PRIVADO
 • Solo tus amigos ven tu perfil, si así lo quieres
 • Los mensajes están disponibles a partir de los 16 años y, antes de los 18, solo con amigos
 • Puedes denunciar y bloquear personas o contenidos en cualquier momento
-• Un PIN y Face ID protegen tu cuenta
+• Inicia sesión con Face ID, sin contraseña
 • Sin publicidad
 • Eliminas tu cuenta y todos tus datos en la propia app
 
@@ -176,7 +176,7 @@ LOOK GOOD es para mayores de 13 años y habla 8 idiomas: español, alemán, ingl
 
 **Kurzbeschreibung** (Google, 76/80): O teu armário, o tempo e um estilista de IA que te ajuda a escolher a roupa.
 
-**Beschreibung** (1289/4000):
+**Beschreibung** (1294/4000):
 
 ```
 O que visto hoje? O LOOK GOOD ajuda-te todas as manhãs.
@@ -197,7 +197,7 @@ SEGURO E PRIVADO
 • Só os amigos veem o teu perfil, se quiseres
 • As mensagens estão disponíveis a partir dos 16 anos e, antes dos 18, só com amigos
 • Podes denunciar e bloquear pessoas ou conteúdos a qualquer momento
-• Um PIN e o Face ID protegem a tua conta
+• Inicia sessão com Face ID, sem palavra-passe
 • Sem publicidade
 • Eliminas a conta e todos os dados diretamente na app
 
@@ -216,7 +216,7 @@ O LOOK GOOD é para maiores de 13 anos e fala 8 línguas: português, alemão, i
 
 **Kurzbeschreibung** (Google, 77/80): خزانة ملابسك والطقس ومنسّق أزياء بالذكاء الاصطناعي يساعدك على اختيار إطلالتك.
 
-**Beschreibung** (1034/4000):
+**Beschreibung** (1040/4000):
 
 ```
 ماذا أرتدي اليوم؟ يساعدك LOOK GOOD كل صباح.
@@ -237,7 +237,7 @@ MO، منسّق أزيائك بالذكاء الاصطناعي
 • لا يرى ملفك الشخصي إلا أصدقاؤك إذا أردت ذلك
 • الرسائل متاحة من عمر 16 عامًا، وقبل 18 عامًا مع الأصدقاء فقط
 • يمكنك الإبلاغ عن الأشخاص والمحتوى وحظرهم في أي وقت
-• رمز PIN و Face ID يحميان حسابك
+• سجّل الدخول بـ Face ID دون كلمة مرور
 • بلا إعلانات
 • تحذف حسابك وكل بياناتك من داخل التطبيق مباشرة
 
@@ -256,7 +256,7 @@ LOOK GOOD لمن هم في سن 13 عامًا فما فوق، ويتحدث 8 ل�
 
 **Kurzbeschreibung** (Google, 71/80): आपका वॉर्डरोब, मौसम और एक AI स्टाइलिस्ट जो कपड़े चुनने में मदद करता है।
 
-**Beschreibung** (1208/4000):
+**Beschreibung** (1198/4000):
 
 ```
 आज क्या पहनूँ? LOOK GOOD हर सुबह आपकी मदद करता है।
@@ -277,7 +277,7 @@ Mo से दोस्त की तरह बात करें। Mo आप�
 • आप चाहें तो आपकी प्रोफ़ाइल सिर्फ़ दोस्त देखते हैं
 • मैसेज 16 साल की उम्र से, और 18 से कम उम्र में सिर्फ़ दोस्तों के साथ
 • लोगों और सामग्री की रिपोर्ट या ब्लॉक कभी भी करें
-• PIN और Face ID आपके अकाउंट की सुरक्षा करते हैं
+• Face ID से लॉग इन करें, बिना पासवर्ड
 • कोई विज्ञापन नहीं
 • अकाउंट और सारा डेटा सीधे ऐप में मिटाएँ
 
@@ -296,7 +296,7 @@ LOOK GOOD 13 साल और उससे ऊपर के लोगों क�
 
 **Kurzbeschreibung** (Google, 25/80): 你的衣橱、天气，以及帮你搭配穿着的 AI 造型师。
 
-**Beschreibung** (478/4000):
+**Beschreibung** (475/4000):
 
 ```
 今天穿什么？LOOK GOOD 每天早上帮你决定。
@@ -317,7 +317,7 @@ MO，你的 AI 造型师
 • 你可以设为只有朋友能看到你的个人资料
 • 满 16 岁才能使用消息功能，未满 18 岁只能与朋友聊天
 • 你可以随时举报或屏蔽他人和内容
-• PIN 和 Face ID 保护你的账号
+• 用 Face ID 登录，无需密码
 • 没有广告
 • 直接在应用内删除账号和所有数据
 

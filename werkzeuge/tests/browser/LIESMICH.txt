@@ -6,11 +6,12 @@ Achtung: Der Server merkt sich die App-Seite. Nach jedem Neubau den Testserver n
 Aufruf immer mit  XF=1 B=http://localhost:3120
 
 p96/perm.js <tag> <Sprache> <Alter> [Breite Höhe dark bw]   Erlaubnis-Fragen und Seite "Berechtigungen" (25 Prüfungen)
-p96/pin_ui.js, pin_pad.js, pin_api.js (DB=postgres://…)      PIN beim Anmelden
-p96/rec.js (DB=…)                                            Face ID ohne PIN-Frage, Konto zurückgeben löscht die PIN
+p96/rec.js (DB=postgres://…)                                Face ID anmelden, Konto im Kontrollzentrum zurückgeben
 p96/adm.js (TOK, UID_, zweiter leerer Server auf 3121)       Sicherung laden und zurückholen im Kontrollzentrum
 p96/bk.js <Datenbank>                                        Sicherung: jede Tabelle danach gleich, Fälschungen abgelehnt
 p96/codes.js                                                 Testmodus geht aus, sobald echte SMS/E-Mail eingerichtet sind
+p96/konto.js                                                 Einstellungen, Konto in allen 8 Sprachen
+p96/upd.js 1 (alte Version) dann upd.js 2 (neue Version)     Update mit alten Konten auf derselben Datenbank
 p96/seite.js, del.js                                         Laden/Komprimieren der Seite, Konto löschen im Internet
 aud/scan.sh                                                  alle 8 Sprachen, je 61 Bildschirme (dauert rund 4 Minuten)
 p96/store_cap.js + compose.js                                Bilder für die Stores neu aufnehmen

@@ -23,7 +23,7 @@ SICHER UND PRIVAT
 • Dein Profil sehen nur Freunde, wenn du das willst
 • Nachrichten gibt es ab 16 Jahren, unter 18 nur mit Freunden
 • Personen und Inhalte kannst du jederzeit melden und blockieren
-• PIN und Face ID schützen dein Konto
+• Anmelden mit Face ID, ganz ohne Passwort
 • Keine Werbung
 • Konto und alle Daten löschst du direkt in der App
 
@@ -48,7 +48,7 @@ SAFE AND PRIVATE
 • Only friends see your profile if you want it that way
 • Messages start at 16, and under 18 only with friends
 • Report and block people or content at any time
-• A PIN and Face ID protect your account
+• Sign in with Face ID, no password needed
 • No ads
 • Delete your account and all data right in the app
 
@@ -73,7 +73,7 @@ SÛR ET PRIVÉ
 • Seuls tes amis voient ton profil si tu le souhaites
 • Les messages sont disponibles à partir de 16 ans, et avant 18 ans uniquement entre amis
 • Tu peux signaler et bloquer des personnes ou des contenus à tout moment
-• Un code PIN et Face ID protègent ton compte
+• Connexion avec Face ID, sans mot de passe
 • Aucune publicité
 • Tu supprimes ton compte et toutes tes données directement dans l’app
 
@@ -98,7 +98,7 @@ SEGURO Y PRIVADO
 • Solo tus amigos ven tu perfil, si así lo quieres
 • Los mensajes están disponibles a partir de los 16 años y, antes de los 18, solo con amigos
 • Puedes denunciar y bloquear personas o contenidos en cualquier momento
-• Un PIN y Face ID protegen tu cuenta
+• Inicia sesión con Face ID, sin contraseña
 • Sin publicidad
 • Eliminas tu cuenta y todos tus datos en la propia app
 
@@ -123,7 +123,7 @@ SEGURO E PRIVADO
 • Só os amigos veem o teu perfil, se quiseres
 • As mensagens estão disponíveis a partir dos 16 anos e, antes dos 18, só com amigos
 • Podes denunciar e bloquear pessoas ou conteúdos a qualquer momento
-• Um PIN e o Face ID protegem a tua conta
+• Inicia sessão com Face ID, sem palavra-passe
 • Sem publicidade
 • Eliminas a conta e todos os dados diretamente na app
 
@@ -148,7 +148,7 @@ MO، منسّق أزيائك بالذكاء الاصطناعي
 • لا يرى ملفك الشخصي إلا أصدقاؤك إذا أردت ذلك
 • الرسائل متاحة من عمر 16 عامًا، وقبل 18 عامًا مع الأصدقاء فقط
 • يمكنك الإبلاغ عن الأشخاص والمحتوى وحظرهم في أي وقت
-• رمز PIN و Face ID يحميان حسابك
+• سجّل الدخول بـ Face ID دون كلمة مرور
 • بلا إعلانات
 • تحذف حسابك وكل بياناتك من داخل التطبيق مباشرة
 
@@ -173,7 +173,7 @@ Mo से दोस्त की तरह बात करें। Mo आप�
 • आप चाहें तो आपकी प्रोफ़ाइल सिर्फ़ दोस्त देखते हैं
 • मैसेज 16 साल की उम्र से, और 18 से कम उम्र में सिर्फ़ दोस्तों के साथ
 • लोगों और सामग्री की रिपोर्ट या ब्लॉक कभी भी करें
-• PIN और Face ID आपके अकाउंट की सुरक्षा करते हैं
+• Face ID से लॉग इन करें, बिना पासवर्ड
 • कोई विज्ञापन नहीं
 • अकाउंट और सारा डेटा सीधे ऐप में मिटाएँ
 
@@ -198,7 +198,7 @@ MO，你的 AI 造型师
 • 你可以设为只有朋友能看到你的个人资料
 • 满 16 岁才能使用消息功能，未满 18 岁只能与朋友聊天
 • 你可以随时举报或屏蔽他人和内容
-• PIN 和 Face ID 保护你的账号
+• 用 Face ID 登录，无需密码
 • 没有广告
 • 直接在应用内删除账号和所有数据
 

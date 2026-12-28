@@ -39,7 +39,7 @@ V4LANG.push(function(){var S=document.querySelector('#onb .step[data-s="2"]');if
 
 /* ---------- Wer darf dir schreiben ---------- */
 if(prof.sug===undefined&&prof.birth&&myAge()<18)prof.sug=false;
-var DMN={all:"Alle",friends:"Freunde",none:"Niemand"};
+var DMN={all:"Jeder",friends:"Freunde",none:"Niemand"};
 function dmMe(){var a=myAge();if(a<16)return"young";if(a<18)return prof.dm==="none"?"none":"friends";return prof.dm==="friends"||prof.dm==="none"?prof.dm:"all"}
 function dmSub(){var m=dmMe();return tr(m==="young"?"Ab 16 Jahren":DMN[m])}
 function dmYoung(){osheet(function(P){P.appendChild(el("h3","","Nachrichten gibt es ab 16 Jahren"));P.appendChild(el("p","fine","Freunde hinzufügen und Storys ansehen kannst du jetzt schon."))},"Fertig")}

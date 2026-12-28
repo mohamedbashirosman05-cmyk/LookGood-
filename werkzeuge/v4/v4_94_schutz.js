@@ -83,23 +83,40 @@ function stMenu(it,close){soSheet(it.u,[[{i:"user",t:"Profil ansehen",fn:functio
 /* ---------- Mo: Erlaubnis, bevor etwas an den KI-Anbieter geht ---------- */
 if(!prof.loc2){prof.loc=false;prof.loc2=1;if(prof.session)saveProf()}
 var SPARK='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l1.9 5.1 5.1 1.9-5.1 1.9L12 17.5l-1.9-5.1L5 10.5l5.1-1.9zM18.5 16l.8 2.2 2.2.8-2.2.8-.8 2.2-.8-2.2-2.2-.8 2.2-.8z"/></svg>';
-function moMay(then){if(!SRV||!soOn()||prof.aiok===true)return true;moAsk(then);return false}
-function moSet(on){return soApi("/api/me/ai","PUT",{on:on}).then(function(j){if(j.status!==200){offline();return false}prof.aiok=on;saveProf();return true})}
-function moAsk(then,no){var kid=myAge()<16;osheet(function(P){P.classList.add("moask");var f=el("span","mwfx");f.innerHTML=FOX_SVG;P.appendChild(f);
-  P.appendChild(el("h3","","Darf Mo dir antworten?"));
-  P.appendChild(el("p","fine","Mo ist eine KI. Damit er antworten kann, schickt LOOK GOOD diese Angaben an den KI-Anbieter Anthropic (USA):"));
-  var L=el("ul","molist");["Was du Mo schreibst und welche Fotos du ihm schickst","Vorname, Alter, Geschlecht und dein Stil","Die Liste deiner Teile in der Garderobe, ohne Fotos"].forEach(function(t){L.appendChild(el("li","",t))});P.appendChild(L);
-  P.appendChild(el("p","fine","Deine Chats mit Freunden sieht Mo nie."));
-  function chk(t){var l=el("label","mochk"),i=document.createElement("input");i.type="checkbox";l.appendChild(i);l.appendChild(el("span","",t));P.appendChild(l);return i}
-  var w=chk("Auch meine Stadt und das Wetter mitschicken"),par=kid?chk("Meine Eltern sind einverstanden"):null;w.checked=prof.loc===true;
-  var b=el("button","btn primary","Erlauben");b.type="button";b.disabled=kid;if(par)par.onchange=function(){b.disabled=!par.checked};
-  b.onclick=function(){b.disabled=true;moSet(true).then(function(ok){b.disabled=false;if(!ok)return;prof.loc=w.checked;saveProf();OCLOSE=null;closeO();if(then)then()})};P.appendChild(b);
-  P.appendChild(el("p","fine mofoot","Du kannst das jederzeit unter „Datenschutz und Sicherheit“ ausschalten."));
-  var d=el("button","link mini","Datenschutzerklärung");d.type="button";d.onclick=function(){closeO();legalDoc("privacy")};P.appendChild(d)},"Nicht erlauben");OCLOSE=no||null}
+/* Seit 28.12.: kein Fenster mehr mitten beim Schreiben. Wer Mo zum ersten Mal öffnet, sieht eine Begrüßung und unten einen Knopf (#mogate);
+   die Schreibleiste kommt erst danach. Der Anbieter und die Daten müssen genannt werden (Apple 5.1.2, DSGVO) */
+function moNeed(){return !!(SRV&&soOn()&&prof.aiok!==true)}
+var MOTHEN=null;
+function moMay(then){if(!moNeed())return true;MOTHEN=then||null;moGate();return false}
+function moSet(on){return soApi("/api/me/ai","PUT",{on:on}).then(function(j){if(j.status!==200){offline();return false}prof.aiok=on;if(on)prof.loc=true;saveProf();return true})}
+/* Text + Knopf, gleich in Mo und in den Einstellungen */
+function moAgree(P,done){var kid=myAge()<16,par=null;
+  var t=el("p","mogt","Mo ist eine KI. Damit er antworten kann, bekommt der KI-Anbieter Anthropic deine Nachrichten und Fotos an Mo, dein Profil und die Liste deiner Kleidung.");
+  t.appendChild(document.createTextNode(" "));var m=el("button","mogl","Mehr erfahren");m.type="button";m.onclick=moInfo;t.appendChild(m);P.appendChild(t);
+  if(kid){var l=el("label","mochk");par=document.createElement("input");par.type="checkbox";l.appendChild(par);l.appendChild(el("span","","Meine Eltern sind einverstanden"));P.appendChild(l)}
+  var b=el("button","btn primary","Zustimmen und weiter");b.type="button";b.disabled=kid;if(par)par.onchange=function(){b.disabled=!par.checked};
+  b.onclick=function(){b.disabled=true;moSet(true).then(function(ok){if(!ok){b.disabled=false;return}done()})};P.appendChild(b)}
+function moGate(){var v=$("v-chat"),g=$("mogate"),on=moNeed();if(!v)return;v.classList.toggle("mog",on);if(!on){if(g)g.remove();return}if(g)return;
+  g=el("div","");g.id="mogate";v.insertBefore(g,v.querySelector(".cbar"));
+  moAgree(g,function(){var f=MOTHEN;MOTHEN=null;moFresh();msgs.classList.add("moin");setTimeout(function(){msgs.classList.remove("moin")},500);if(f)f()});
+  if(H.length)msgs.scrollTop=msgs.scrollHeight}
+/* Beim Öffnen von Mo prüfen: ob der Server da ist, steht erst kurz nach dem Start fest */
+function moFresh(){if(!msgs||!CUR)return;moGate();var w=msgs.querySelector(".mwel");if(!H.length&&(!w||w.classList.contains("mwin")!==moNeed()))aiPaint()}
+showTab=(function(o){return function(k){if(k==="chat")moFresh();return o(k)}})(showTab);
+/* Mehr erfahren: genau, was wohin geht */
+function moInfo(){osheet(function(P){P.classList.add("moinf");P.appendChild(el("h3","","Deine Daten bei Mo"));
+  function part(t,A,no){P.appendChild(el("h4","",t));var L=el("ul",no?"no":"");A.forEach(function(x){var li=el("li",""),i=el("span","");i.innerHTML=no?'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 7l10 10M17 7L7 17"/></svg>':'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 12.5l4.2 4.2 8.8-9.2"/></svg>';li.appendChild(i);li.appendChild(el("span","",x));L.appendChild(li)});P.appendChild(L)}
+  part("Das geht an Anthropic (USA)",["Was du Mo schreibst und welche Fotos du ihm schickst","Vorname, Alter, Geschlecht und dein Stil","Die Liste deiner Teile in der Garderobe, ohne Fotos","Das Wetter, ohne deine Stadt"]);
+  part("Das sieht Mo nie",["Deine Chats mit Freunden","Nachname, Telefonnummer und E-Mail"],1);
+  P.appendChild(el("p","fine","Du kannst Mo jederzeit unter „Datenschutz und Sicherheit“ ausschalten."));
+  var d=el("button","link mini","Datenschutzerklärung");d.type="button";d.onclick=function(){closeO();legalDoc("privacy")};P.appendChild(d)},"Schließen")}
+/* Einstellungen: Mo wieder einschalten */
+function moAsk(then,no){osheet(function(P){P.classList.add("moask");var f=el("span","mwfx");f.innerHTML=FOX_SVG;P.appendChild(f);P.appendChild(el("h3","","Mo einschalten"));
+  moAgree(P,function(){OCLOSE=null;closeO();moFresh();if(then)then()})},"Nicht jetzt");OCLOSE=no||null}
 var OCLOSE=null;
-closeO=(function(o){return function(){$("opanel").classList.remove("moask");o();var f=OCLOSE;OCLOSE=null;if(f)f()}})(closeO);
+closeO=(function(o){return function(){$("opanel").classList.remove("moask","moinf");o();var f=OCLOSE;OCLOSE=null;if(f)f()}})(closeO);
 function moRow(){return{svg:SPARK,t:"Mo erlauben",s:"Was du Mo schreibst, darf an den KI-Anbieter gehen",sw:"aiok",on:function(v){
-  if(!v)return moSet(false).then(function(ok){if(ok)say("Mo ist aus");else{prof.aiok=true;saveProf()}subRefresh()});
+  if(!v)return moSet(false).then(function(ok){if(ok){say("Mo ist aus");moFresh()}else{prof.aiok=true;saveProf()}subRefresh()});
   prof.aiok=false;saveProf();moAsk(subRefresh,subRefresh)}}}
 /* Unter der neuesten Antwort: Kopieren und Melden; langes Drücken geht bei jeder Antwort */
 function moTxt(m){return m?m.content.map(function(p){return p.text||""}).join("").trim():""}
@@ -162,7 +179,7 @@ function noticeNext(){noticeShow.t=0;if(!NOTQ.length)return;if($("app").classLis
     if(k==="warn"||k==="removed"){var l=el("button","link mini","Nutzungsbedingungen");l.type="button";l.onclick=function(){closeO();legalDoc("terms")};P.appendChild(l)}},"Verstanden");
   /* erst beim Schließen als gelesen merken, sonst geht der Hinweis verloren, wenn die App gerade zugeht */
   OCLOSE=function(){soApi("/api/me/notices/seen","POST",{id:n.id});if(NOTQ.length)noticeShow.t=setTimeout(noticeNext,800)}}
-function meHook(p){if(p.ban)return banShow(p.ban);if(typeof p.ai==="boolean"&&prof.aiok!==p.ai){prof.aiok=p.ai;saveProf()}noticeShow(p.notices)}
+function meHook(p){if(p.ban)return banShow(p.ban);if(typeof p.ai==="boolean"&&prof.aiok!==p.ai){prof.aiok=p.ai;saveProf();moFresh()}noticeShow(p.notices)}
 dmSync=(function(o){return function(me){o(me);if(me&&me.notices)noticeShow(me.notices)}})(dmSync);
 
 /* ---------- Profilbild groß im Kreis ---------- */
@@ -231,9 +248,10 @@ var FAQ=[["Wie füge ich Kleidung hinzu?","Tippe in der Garderobe auf eine Kateg
   ["Wie blockiere oder melde ich jemanden?","Öffne das Profil und tippe oben auf die drei Punkte. Die Person erfährt nicht, dass du sie gemeldet hast."],
   ["Warum bekomme ich keine Mitteilungen?","Schalte sie unter Einstellungen, Mitteilungen ein. Auf dem iPhone muss LOOK GOOD dafür auf dem Home-Bildschirm liegen."],
   ["Wie ändere ich meine Nummer oder E-Mail?","Unter Einstellungen, Konto, Anmeldemethoden. Dein Konto bleibt dabei dasselbe."],
+  ["Wie erlaube ich Kamera, Mikrofon oder Fotos?","Unter Einstellungen, Berechtigungen siehst du alles auf einen Blick und schaltest es ein oder aus."],
   ["Ich komme nicht mehr in mein Konto","Tippe beim Anmelden auf „Kein Zugriff mehr auf dein Konto?“ und schreib uns. Wir prüfen, ob es dein Konto ist."],
   ["Mein Geburtsdatum ist falsch","Du kannst es nicht selbst ändern. Schreib uns über „Problem melden“."],
-  ["Was weiß Mo über mich?","Nur, was du erlaubst: was du ihm schreibst, Vorname, Alter, Geschlecht, dein Stil und die Liste deiner Teile. Deine Chats mit Freunden sieht er nie."],
+  ["Was weiß Mo über mich?","Nur, was du erlaubst: was du ihm schreibst, Vorname, Alter, Geschlecht, dein Stil, die Liste deiner Teile und das Wetter. Deine Stadt und deine Chats mit Freunden sieht er nie."],
   ["Wie lösche ich mein Konto?","Unter Einstellungen, Konto, ganz unten „Konto löschen“. Alles wird endgültig gelöscht."]];
 function faqList(B){B.appendChild(el("h3","sh","Häufige Fragen"));var L=el("div","list faq");FAQ.forEach(function(f){var d=document.createElement("details"),s=document.createElement("summary");s.appendChild(el("b","",f[0]));s.insertAdjacentHTML("beforeend",'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>');d.appendChild(s);d.appendChild(el("p","",f[1]));L.appendChild(d)});B.appendChild(L)}
 

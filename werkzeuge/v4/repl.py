@@ -230,3 +230,14 @@ for _k in ["Der KI-Server ist noch nicht eingerichtet. Öffne die Online-Ansicht
     "Fotografiere das Teil von vorne. Die KI stellt es frei und erkennt, was es ist.", "Die KI stellt dein Teil frei und erkennt, was es ist …",
     "Hier findest du bald deine Freunde und Snaps."]: drop(_k)
 must('"Mit Apple anmelden");$("bApple").classList.remove("hidden");', '"Mit Apple anmelden");srvUi();')
+
+# 28.12.2026: Erlaubnisse (v4_96_erlaubnis.js) – Kamera und Mikrofon in einer Frage, Ton aus bleibt aus, bei „gesperrt“ Schritte zeigen
+must('navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:face},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}},audio:false})', 'camGum({facingMode:{ideal:face},width:{ideal:1920},height:{ideal:1080},frameRate:{ideal:30}})')
+must('navigator.mediaDevices.getUserMedia({audio:true}).then(function(a){go(', 'micGum().then(function(a){go(')
+must('if(VREC!==R){st.getTracks().forEach(function(t){t.stop()});return}\n    R.stream=st;', 'if(VREC!==R){st.getTracks().forEach(function(t){t.stop()});return}\n    micOk();R.stream=st;')
+must('}).catch(function(){soRecEnd();say("Mikrofon nicht erlaubt. Erlaube es in den Einstellungen deines Handys.")})}', '}).catch(micFail)}')
+
+# 28.12.2026: Ladezeit – Reste der alten 360°-Ansicht (grüne Figuren, Straßenbild, zusammen ~500 KB) werden seit v4 nirgends mehr gezeigt
+s, _n = re.subn(r'(?m)^window\.LG_CHARS_G=\{.*\n', 'window.LG_CHARS_G={};\n', s)
+s, _m = re.subn(r'(?m)^window\.LG_BG_STREET=".*\n', '', s)
+if (_n, _m) != (1, 1): sys.exit('alte Figurbilder nicht gefunden: %s %s' % (_n, _m))

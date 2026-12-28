@@ -17,15 +17,6 @@
 "Mo को अनुमति दें",
 "允许 Mo"
 ],
-"Stadt und Wetter für Mo": [
-"City and weather for Mo",
-"Ville et météo pour Mo",
-"Ciudad y tiempo para Mo",
-"Cidade e tempo para o Mo",
-"المدينة والطقس لـ Mo",
-"Mo के लिए शहर और मौसम",
-"向 Mo 提供城市和天气"
-],
 "Ein Foto genügt. LOOK GOOD schneidet das Teil aus und legt es in deine Garderobe.": [
 "One photo is enough. LOOK GOOD cuts out the item and puts it in your wardrobe.",
 "Une photo suffit. LOOK GOOD détoure la pièce et la range dans ta garde-robe.",
@@ -61,33 +52,6 @@
 "أُضيف إلى إطلالتك",
 "आउटफ़िट में जोड़ा गया",
 "已加入穿搭"
-],
-"Mo sieht jetzt deine Stadt und das Wetter.": [
-"Mo can now see your city and the weather.",
-"Mo voit maintenant ta ville et la météo.",
-"Mo ya ve tu ciudad y el tiempo.",
-"O Mo já vê a tua cidade e o tempo.",
-"يرى Mo الآن مدينتك والطقس.",
-"Mo अब आपका शहर और मौसम देख सकता है।",
-"Mo 现在可以看到你的城市和天气。"
-],
-"Mo sieht deine Stadt nicht mehr.": [
-"Mo can't see your city any more.",
-"Mo ne voit plus ta ville.",
-"Mo ya no ve tu ciudad.",
-"O Mo já não vê a tua cidade.",
-"لم يعد Mo يرى مدينتك.",
-"Mo अब आपका शहर नहीं देख सकता।",
-"Mo 不再能看到你的城市。"
-],
-"Mo kann damit Outfits zum Wetter vorschlagen": [
-"So Mo can suggest outfits for the weather",
-"Pour que Mo propose des tenues selon la météo",
-"Así Mo puede proponer outfits según el tiempo",
-"Assim o Mo pode sugerir outfits conforme o tempo",
-"ليقترح Mo إطلالات تناسب الطقس",
-"ताकि Mo मौसम के हिसाब से आउटफ़िट सुझा सके",
-"让 Mo 根据天气推荐穿搭"
 ],
 "Profilbild ansehen": [
 "View profile picture",
@@ -485,24 +449,6 @@
 "हम इसे जाँचेंगे और आपको नतीजा बताएँगे। क्या आप इस व्यक्ति को ब्लॉक भी करना चाहते हैं?",
 "我们会核查并告诉你结果。你也想屏蔽此人吗？"
 ],
-"Darf Mo dir antworten?": [
-"May Mo answer you?",
-"Mo peut-il te répondre ?",
-"¿Puede responderte Mo?",
-"O Mo pode responder-te?",
-"هل تسمح لـ Mo بالرد عليك؟",
-"क्या Mo आपको जवाब दे सकता है?",
-"允许 Mo 回答你吗？"
-],
-"Mo ist eine KI. Damit er antworten kann, schickt LOOK GOOD diese Angaben an den KI-Anbieter Anthropic (USA):": [
-"Mo is an AI. So that it can answer, LOOK GOOD sends this information to the AI provider Anthropic (USA):",
-"Mo est une IA. Pour qu'il puisse répondre, LOOK GOOD envoie ces informations au fournisseur d'IA Anthropic (États-Unis) :",
-"Mo es una IA. Para que pueda responder, LOOK GOOD envía estos datos al proveedor de IA Anthropic (EE. UU.):",
-"O Mo é uma IA. Para poder responder, o LOOK GOOD envia estes dados ao fornecedor de IA Anthropic (EUA):",
-"Mo ذكاء اصطناعي. ليتمكّن من الرد، يرسل LOOK GOOD هذه المعلومات إلى مزوّد الذكاء الاصطناعي Anthropic (الولايات المتحدة):",
-"Mo एक AI है। जवाब देने के लिए LOOK GOOD यह जानकारी AI प्रदाता Anthropic (USA) को भेजता है:",
-"Mo 是 AI。为了让它回答，LOOK GOOD 会把以下信息发送给 AI 服务商 Anthropic（美国）："
-],
 "Was du Mo schreibst und welche Fotos du ihm schickst": [
 "What you write to Mo and the photos you send it",
 "Ce que tu écris à Mo et les photos que tu lui envoies",
@@ -530,24 +476,6 @@
 "आपके वॉर्डरोब के कपड़ों की सूची, बिना फ़ोटो के",
 "你衣橱里的单品清单，不含照片"
 ],
-"Deine Chats mit Freunden sieht Mo nie.": [
-"Mo never sees your chats with friends.",
-"Mo ne voit jamais tes discussions avec tes amis.",
-"Mo nunca ve tus chats con amigos.",
-"O Mo nunca vê as tuas conversas com amigos.",
-"لا يرى Mo محادثاتك مع أصدقائك أبدًا.",
-"दोस्तों के साथ आपकी चैट Mo कभी नहीं देखता।",
-"Mo 永远看不到你和好友的聊天。"
-],
-"Auch meine Stadt und das Wetter mitschicken": [
-"Also send my city and the weather",
-"Envoyer aussi ma ville et la météo",
-"Enviar también mi ciudad y el tiempo",
-"Enviar também a minha cidade e o tempo",
-"إرسال مدينتي والطقس أيضًا",
-"मेरा शहर और मौसम भी भेजें",
-"同时发送我的城市和天气"
-],
 "Meine Eltern sind einverstanden": [
 "My parents agree",
 "Mes parents sont d'accord",
@@ -565,15 +493,6 @@
 "سماح",
 "अनुमति दें",
 "允许"
-],
-"Du kannst das jederzeit unter „Datenschutz und Sicherheit“ ausschalten.": [
-"You can turn this off any time under “Privacy and security”.",
-"Tu peux désactiver cela à tout moment dans « Confidentialité et sécurité ».",
-"Puedes desactivarlo cuando quieras en «Privacidad y seguridad».",
-"Podes desligar isto a qualquer momento em «Privacidade e segurança».",
-"يمكنك إيقاف ذلك في أي وقت من «الخصوصية والأمان».",
-"आप इसे “गोपनीयता और सुरक्षा” में कभी भी बंद कर सकते हैं।",
-"你可以随时在“隐私与安全”中关闭。"
 ],
 "Nicht erlauben": [
 "Don't allow",
@@ -1043,15 +962,6 @@
 "Mo मेरे बारे में क्या जानता है?",
 "Mo 了解我哪些信息？"
 ],
-"Nur, was du erlaubst: was du ihm schreibst, Vorname, Alter, Geschlecht, dein Stil und die Liste deiner Teile. Deine Chats mit Freunden sieht er nie.": [
-"Only what you allow: what you write to it, your first name, age, gender, style and the list of your items. It never sees your chats with friends.",
-"Seulement ce que tu autorises : ce que tu lui écris, ton prénom, ton âge, ton genre, ton style et la liste de tes pièces. Il ne voit jamais tes discussions avec tes amis.",
-"Solo lo que permites: lo que le escribes, tu nombre, edad, género, estilo y la lista de tus prendas. Nunca ve tus chats con amigos.",
-"Só o que permites: o que lhe escreves, o teu nome, idade, género, estilo e a lista das tuas peças. Nunca vê as tuas conversas com amigos.",
-"فقط ما تسمح به: ما تكتبه له واسمك الأول وعمرك وجنسك وأسلوبك وقائمة قطعك. لا يرى محادثاتك مع أصدقائك أبدًا.",
-"सिर्फ़ वही जिसकी आप अनुमति दें: आप जो लिखते हैं, पहला नाम, उम्र, लिंग, आपका स्टाइल और आपके कपड़ों की सूची। दोस्तों के साथ आपकी चैट वह कभी नहीं देखता।",
-"只有你允许的内容：你写给它的话、名字、年龄、性别、风格和单品清单。它永远看不到你和好友的聊天。"
-],
 "Wie lösche ich mein Konto?": [
 "How do I delete my account?",
 "Comment supprimer mon compte ?",
@@ -1123,5 +1033,221 @@
 "هذه ترجمة. النسخة الألمانية هي المعتمدة.",
 "यह अनुवाद है। जर्मन संस्करण ही मान्य है।",
 "本页为译文，以德语版本为准。"
+],
+"Mo ist eine KI. Damit er antworten kann, bekommt der KI-Anbieter Anthropic deine Nachrichten und Fotos an Mo, dein Profil und die Liste deiner Kleidung.": [
+"Mo is an AI. To answer you, the AI provider Anthropic receives your messages and photos to Mo, your profile and the list of your clothes.",
+"Mo est une IA. Pour qu'il puisse répondre, le fournisseur d'IA Anthropic reçoit tes messages et photos envoyés à Mo, ton profil et la liste de tes vêtements.",
+"Mo es una IA. Para que pueda responder, el proveedor de IA Anthropic recibe tus mensajes y fotos a Mo, tu perfil y la lista de tu ropa.",
+"O Mo é uma IA. Para poder responder, o fornecedor de IA Anthropic recebe as tuas mensagens e fotos ao Mo, o teu perfil e a lista da tua roupa.",
+"Mo ذكاء اصطناعي. ليتمكن من الرد، يستلم مزوّد الذكاء الاصطناعي Anthropic رسائلك وصورك إلى Mo وملفك الشخصي وقائمة ملابسك.",
+"Mo एक AI है। जवाब देने के लिए AI प्रदाता Anthropic को Mo को भेजे आपके संदेश और फ़ोटो, आपकी प्रोफ़ाइल और आपके कपड़ों की सूची मिलती है।",
+"Mo 是 AI。为了回答你，AI 服务商 Anthropic 会收到你发给 Mo 的消息和照片、你的个人资料以及你的衣物清单。"
+],
+"Mehr erfahren": [
+"Learn more",
+"En savoir plus",
+"Más información",
+"Saber mais",
+"اعرف المزيد",
+"और जानें",
+"了解更多"
+],
+"Zustimmen und weiter": [
+"Agree and continue",
+"Accepter et continuer",
+"Aceptar y continuar",
+"Aceitar e continuar",
+"موافقة ومتابعة",
+"सहमत हों और आगे बढ़ें",
+"同意并继续"
+],
+"Deine Daten bei Mo": [
+"Your data with Mo",
+"Tes données avec Mo",
+"Tus datos con Mo",
+"Os teus dados com o Mo",
+"بياناتك مع Mo",
+"Mo के साथ आपका डेटा",
+"你在 Mo 的数据"
+],
+"Das geht an Anthropic (USA)": [
+"This goes to Anthropic (USA)",
+"Ce qui est envoyé à Anthropic (États-Unis)",
+"Esto se envía a Anthropic (EE. UU.)",
+"Isto vai para a Anthropic (EUA)",
+"ما يُرسل إلى Anthropic (الولايات المتحدة)",
+"यह Anthropic (USA) को जाता है",
+"发送给 Anthropic（美国）的内容"
+],
+"Das Wetter, ohne deine Stadt": [
+"The weather, without your city",
+"La météo, sans ta ville",
+"El tiempo, sin tu ciudad",
+"O tempo, sem a tua cidade",
+"الطقس، بدون مدينتك",
+"मौसम, आपके शहर के बिना",
+"天气，不含你的城市"
+],
+"Das sieht Mo nie": [
+"What Mo never sees",
+"Ce que Mo ne voit jamais",
+"Lo que Mo nunca ve",
+"O que o Mo nunca vê",
+"ما لا يراه Mo أبدًا",
+"यह Mo कभी नहीं देखता",
+"Mo 永远看不到的内容"
+],
+"Deine Chats mit Freunden": [
+"Your chats with friends",
+"Tes discussions avec tes amis",
+"Tus chats con amigos",
+"As tuas conversas com amigos",
+"محادثاتك مع أصدقائك",
+"दोस्तों के साथ आपकी चैट",
+"你和好友的聊天"
+],
+"Nachname, Telefonnummer und E-Mail": [
+"Last name, phone number and e-mail",
+"Nom de famille, numéro de téléphone et e-mail",
+"Apellidos, teléfono y correo",
+"Apelido, número de telefone e e-mail",
+"اسم العائلة ورقم الهاتف والبريد الإلكتروني",
+"उपनाम, फ़ोन नंबर और ईमेल",
+"姓氏、手机号和邮箱"
+],
+"Du kannst Mo jederzeit unter „Datenschutz und Sicherheit“ ausschalten.": [
+"You can turn Mo off any time under “Privacy and security”.",
+"Tu peux désactiver Mo à tout moment dans « Confidentialité et sécurité ».",
+"Puedes desactivar a Mo cuando quieras en «Privacidad y seguridad».",
+"Podes desligar o Mo a qualquer momento em «Privacidade e segurança».",
+"يمكنك إيقاف Mo في أي وقت من «الخصوصية والأمان».",
+"आप Mo को “गोपनीयता और सुरक्षा” में कभी भी बंद कर सकते हैं।",
+"你可以随时在“隐私与安全”中关闭 Mo。"
+],
+"Mo einschalten": [
+"Turn on Mo",
+"Activer Mo",
+"Activar a Mo",
+"Ligar o Mo",
+"تشغيل Mo",
+"Mo चालू करें",
+"开启 Mo"
+],
+"Nicht jetzt": [
+"Not now",
+"Pas maintenant",
+"Ahora no",
+"Agora não",
+"ليس الآن",
+"अभी नहीं",
+"暂不"
+],
+"Dein Stylist für jeden Tag.": [
+"Your stylist for every day.",
+"Ton styliste au quotidien.",
+"Tu estilista para cada día.",
+"O teu stylist para todos os dias.",
+"منسّق أزيائك لكل يوم.",
+"हर दिन के लिए आपका स्टाइलिस्ट।",
+"你每天的造型师。"
+],
+"Outfits aus deiner Garderobe": [
+"Outfits from your wardrobe",
+"Des tenues de ta garde-robe",
+"Outfits de tu armario",
+"Visuais do teu guarda-roupa",
+"إطلالات من خزانتك",
+"आपके वॉर्डरोब से आउटफ़िट",
+"用你衣橱里的衣服搭配"
+],
+"Mo kennt deine Teile und macht daraus passende Looks.": [
+"Mo knows your pieces and turns them into looks that fit.",
+"Mo connaît tes pièces et en fait des looks assortis.",
+"Mo conoce tus prendas y crea looks que combinan.",
+"O Mo conhece as tuas peças e cria looks a condizer.",
+"يعرف Mo قطعك ويصنع منها إطلالات متناسقة.",
+"Mo आपके कपड़े जानता है और उनसे सही लुक बनाता है।",
+"Mo 了解你的单品，并搭出合适的造型。"
+],
+"Ehrliche Meinung": [
+"An honest opinion",
+"Un avis honnête",
+"Una opinión sincera",
+"Uma opinião sincera",
+"رأي صادق",
+"सच्ची राय",
+"真实的意见"
+],
+"Schick ein Foto und frag, ob dein Outfit passt.": [
+"Send a photo and ask if your outfit works.",
+"Envoie une photo et demande si ta tenue va bien.",
+"Envía una foto y pregunta si tu outfit queda bien.",
+"Envia uma foto e pergunta se o teu visual resulta.",
+"أرسل صورة واسأل إن كانت إطلالتك مناسبة.",
+"फ़ोटो भेजें और पूछें कि आउटफ़िट ठीक है या नहीं।",
+"发张照片，问问这身搭配合不合适。"
+],
+"Deine Chats bleiben privat": [
+"Your chats stay private",
+"Tes discussions restent privées",
+"Tus chats siguen siendo privados",
+"As tuas conversas ficam privadas",
+"محادثاتك تبقى خاصة",
+"आपकी चैट निजी रहती हैं",
+"你的聊天保持私密"
+],
+"Was du mit Freunden schreibst, sieht Mo nie.": [
+"Mo never sees what you write with friends.",
+"Mo ne voit jamais ce que tu écris à tes amis.",
+"Mo nunca ve lo que escribes con tus amigos.",
+"O Mo nunca vê o que escreves com os amigos.",
+"لا يرى Mo أبدًا ما تكتبه مع أصدقائك.",
+"दोस्तों के साथ आप जो लिखते हैं, Mo कभी नहीं देखता।",
+"你和好友聊的内容，Mo 永远看不到。"
+],
+"Wetter für Mo": [
+"Weather for Mo",
+"Météo pour Mo",
+"Tiempo para Mo",
+"Tempo para o Mo",
+"الطقس لـ Mo",
+"Mo के लिए मौसम",
+"向 Mo 提供天气"
+],
+"Für Outfits zum Wetter. Deine Stadt sieht Mo nicht.": [
+"For outfits that suit the weather. Mo doesn't see your city.",
+"Pour des tenues selon la météo. Mo ne voit pas ta ville.",
+"Para outfits según el tiempo. Mo no ve tu ciudad.",
+"Para visuais a condizer com o tempo. O Mo não vê a tua cidade.",
+"لإطلالات تناسب الطقس. لا يرى Mo مدينتك.",
+"मौसम के हिसाब से आउटफ़िट के लिए। Mo आपका शहर नहीं देखता।",
+"用于按天气搭配。Mo 看不到你的城市。"
+],
+"Mo kennt jetzt das Wetter.": [
+"Mo now knows the weather.",
+"Mo connaît maintenant la météo.",
+"Mo ya conoce el tiempo.",
+"O Mo já sabe o tempo.",
+"يعرف Mo الطقس الآن.",
+"Mo अब मौसम जानता है।",
+"Mo 现在知道天气了。"
+],
+"Mo kennt das Wetter nicht mehr.": [
+"Mo no longer knows the weather.",
+"Mo ne connaît plus la météo.",
+"Mo ya no conoce el tiempo.",
+"O Mo já não sabe o tempo.",
+"لم يعد Mo يعرف الطقس.",
+"Mo अब मौसम नहीं जानता।",
+"Mo 不再知道天气。"
+],
+"Nur, was du erlaubst: was du ihm schreibst, Vorname, Alter, Geschlecht, dein Stil, die Liste deiner Teile und das Wetter. Deine Stadt und deine Chats mit Freunden sieht er nie.": [
+"Only what you allow: what you write to it, your first name, age, gender, style, the list of your items and the weather. It never sees your city or your chats with friends.",
+"Seulement ce que tu autorises : ce que tu lui écris, ton prénom, ton âge, ton genre, ton style, la liste de tes pièces et la météo. Il ne voit jamais ta ville ni tes discussions avec tes amis.",
+"Solo lo que permites: lo que le escribes, tu nombre, edad, género, estilo, la lista de tus prendas y el tiempo. Nunca ve tu ciudad ni tus chats con amigos.",
+"Só o que permites: o que lhe escreves, o teu nome, idade, género, estilo, a lista das tuas peças e o tempo. Nunca vê a tua cidade nem as tuas conversas com amigos.",
+"فقط ما تسمح به: ما تكتبه له واسمك الأول وعمرك وجنسك وأسلوبك وقائمة قطعك والطقس. لا يرى مدينتك ولا محادثاتك مع أصدقائك أبدًا.",
+"सिर्फ़ वही जिसकी आप अनुमति दें: आप जो लिखते हैं, पहला नाम, उम्र, लिंग, आपका स्टाइल, आपके कपड़ों की सूची और मौसम। आपका शहर और दोस्तों के साथ आपकी चैट वह कभी नहीं देखता।",
+"只有你允许的内容：你写给它的话、名字、年龄、性别、风格、单品清单和天气。它永远看不到你的城市以及你和好友的聊天。"
 ]
 }

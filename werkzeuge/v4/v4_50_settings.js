@@ -20,7 +20,7 @@ function setRow(r){var row=el(r.go?"button":"div","set"+(r.cls?" "+r.cls:""));if
   var tx=el("span","tx");tx.appendChild(el("b","",r.t));var s=typeof r.s==="function"?r.s():tr(r.s||"");if(s){var sm=document.createElement("small");sm.textContent=s;tx.appendChild(sm)}row.appendChild(tx);
   if(r.pill){row.appendChild(el("span","spill",r.pill))}
   if(r.sw){var tg=el("button","sw");tg.type="button";tg.setAttribute("role","switch");tg.setAttribute("aria-label",tr(r.t));tg.setAttribute("aria-checked",String(prof[r.sw]!==false));
-    tg.onclick=function(){prof[r.sw]=prof[r.sw]===false;saveProf();paintProf();if(r.sw==="loc")say(prof.loc?"Mo sieht jetzt deine Stadt und das Wetter.":"Mo sieht deine Stadt nicht mehr.");if(r.sw==="nF")soPushToggle(prof.nF);if(r.on)r.on(prof[r.sw])};row.appendChild(tg)}
+    tg.onclick=function(){prof[r.sw]=prof[r.sw]===false;saveProf();paintProf();if(r.sw==="loc")say(prof.loc?"Mo kennt jetzt das Wetter.":"Mo kennt das Wetter nicht mehr.");if(r.sw==="nF")soPushToggle(prof.nF);if(r.on)r.on(prof[r.sw])};row.appendChild(tg)}
   else if(r.go&&r.nav)row.insertAdjacentHTML("beforeend",CHEV);
   return row}
 function setList(B,rows,head){if(head)B.appendChild(el("h3","sh",head));var L=el("div","list");rows.forEach(function(r){if(r)L.appendChild(setRow(r))});B.appendChild(L);return L}
@@ -50,9 +50,10 @@ function methodSub(){var L=prof.login||"";if(prof.phone&&(L==="Telefonnummer"||!
   if(prof.phone)return tr("Telefon")+" · "+myTel();return L?tr(L):""}
 function pgSettings(){subPage("Einstellungen",function(B){
   setList(B,[{i:"key",t:"Konto",s:"Anmeldemethoden, Geräte, deine Daten",go:pgKonto,nav:1},
-    {i:"lock",t:"Datenschutz und Sicherheit",s:"Profil, blockierte Personen, Standort",go:pgPriv,nav:1},
+    {i:"lock",t:"Datenschutz und Sicherheit",s:"Profil, Nachrichten, blockierte Personen",go:pgPriv,nav:1},
     {i:"chat",t:"Chats",s:"Lesebestätigungen, Sende-Ton, Verlauf mit Mo",go:pgChats,nav:1},
     {i:"bell",t:"Mitteilungen",s:"Nachrichten und Freundschaftsanfragen",go:pgNote,nav:1},
+    {i:"shield",t:"Berechtigungen",s:"Kamera, Mikrofon, Fotos",go:function(){pgPerm()},nav:1},
     {i:"moon",t:"Darstellung",s:function(){return themeLabel()},go:pgAppear,nav:1},
     {i:"globe",t:"Sprache",s:function(){return prof.lang||"English"},go:pgLang,nav:1},
     {i:"help",t:"Hilfe",s:"Frag Mo, Problem melden",go:pgHelp,nav:1},
@@ -72,7 +73,7 @@ function pgPriv(){subPage("Datenschutz und Sicherheit",function(B){
     SRV&&soOn()?coverRow():null,
     SRV&&soOn()?moRow():null,
     SRV&&soOn()&&(SRV.tryon||prof.aitry)?tryRow():null,
-    {i:"pin",t:"Stadt und Wetter für Mo",s:"Mo kann damit Outfits zum Wetter vorschlagen",sw:"loc"}]);
+    {svg:moSvg("sun"),t:"Wetter für Mo",s:"Für Outfits zum Wetter. Deine Stadt sieht Mo nicht.",sw:"loc"}]);
   if(window.V4PRIV)V4PRIV.forEach(function(f){f(B)})})}
 function pgChats(){subPage("Chats",function(B){
   setList(B,[{i:"eye",t:"Lesebestätigungen",s:"Zeigt, wann ihr Nachrichten gelesen habt. Aus heißt: in beide Richtungen aus.",sw:"rr",on:function(v){if(typeof rrSync==="function")rrSync(v)}},
@@ -104,7 +105,7 @@ function pgMethods(){if(!SRV)return loginSheet();subPage("Anmeldemethoden",funct
     var rows=[
       {i:"phone",t:"Telefon",s:function(){return T?telShow(T.value):C},pill:T?null:"Verbinden",nav:!!T,go:function(){if(!T)return telLink(false);
         menu("Telefon",telShow(T.value),[{t:"Nummer ändern",fn:function(){telLink(true)}},{t:"Entfernen",fn:function(){mRm(T,"Telefon")}}])}},
-      {i:"mail",t:"E-Mail",s:function(){return E?ltr(E.value)+(j.hasPw?"":" · "+tr("ohne Passwort")):C},pill:E?null:"Verbinden",nav:!!E,go:function(){if(!E)return emailSheet();
+      !E&&SRV.strict&&!SRV.mail?null:{i:"mail",t:"E-Mail",s:function(){return E?ltr(E.value)+(j.hasPw?"":" · "+tr("ohne Passwort")):C},pill:E?null:"Verbinden",nav:!!E,go:function(){if(!E)return emailSheet();
         menu("E-Mail",ltr(E.value),[{t:"E-Mail ändern",fn:emailSheet},{t:j.hasPw?"Passwort ändern":"Passwort festlegen",fn:function(){prof.pw=j.hasPw?(prof.pw||"srv"):"";pwSheet()}},{t:"Entfernen",fn:function(){mRm(E,"E-Mail")}}])}},
       !G&&!(SRV&&SRV.google)?null:{svg:svgOf('.btn.sso[data-go="Google"] svg'),t:"Google",s:function(){return G?ltr(G.value):C},pill:G?null:"Verbinden",nav:!!G,go:function(){if(!G)return gLink();
         menu("Google",ltr(G.value),[{t:"Entfernen",fn:function(){mRm(G,"Google")}}])}},

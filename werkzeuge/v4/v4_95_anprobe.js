@@ -50,16 +50,15 @@ saveFit=(function(o){return function(){var n=tryIdSet(),g=(tryIds||[]).filter(fu
 /* ---------- Erlaubnis ---------- */
 function trySet(on){return soApi("/api/me/ai","PUT",{on:on,what:"try"}).then(function(j){if(j.status!==200){offline();return false}prof.aitry=on;prof.aitryno=on?0:1;saveProf();return true})}
 function tryAsk(then){if(tryAsk.on)return;tryAsk.on=true;var kid=myAge()<16,yes=false;osheet(function(P){P.classList.add("moask","tryask");
-  var f=el("span","tryic");f.innerHTML=wico("tops");P.appendChild(f);
-  P.appendChild(el("h3","","Soll dein Charakter deine Kleidung tragen?"));
-  P.appendChild(el("p","fine","Dafür schickt LOOK GOOD diese Bilder an den KI-Anbieter OpenAI:"));
-  var L=el("ul","molist");["Fotos der Teile in deinem Outfit","Das Bild deines Charakters"].forEach(function(t){L.appendChild(el("li","",t))});P.appendChild(L);
-  P.appendChild(el("p","fine","Dein Name, dein Alter und deine Chats gehen nicht mit."));
+  /* Bild statt Zeichen: dein Charakter und die Teile, die er gleich trägt */
+  var f=el("div","trypic"),c=el("span","trych"),ci=document.createElement("img");ci.alt="";ci.src=LG_CHARS[chrId()];c.appendChild(ci);f.appendChild(c);
+  var on=fitItems()||{};Object.keys(on).filter(function(k){return on[k]&&on[k].img}).slice(0,3).forEach(function(k){var s=el("span","tryit"),i=document.createElement("img");i.alt="";i.src=on[k].img;s.appendChild(i);f.appendChild(s)});P.appendChild(f);
+  P.appendChild(el("h3","","Dein Charakter zieht es an"));
+  P.appendChild(el("p","mogt","Eine KI macht daraus ein Bild. Dafür gehen die Fotos deiner Teile und dein Charakter an den KI-Anbieter OpenAI. Dein Name, dein Alter und deine Chats gehen nicht mit."));
   var par=null;if(kid){var l=el("label","mochk");par=document.createElement("input");par.type="checkbox";l.appendChild(par);l.appendChild(el("span","","Meine Eltern sind einverstanden"));P.appendChild(l)}
-  var b=el("button","btn primary","Erlauben");b.type="button";b.disabled=kid;if(par)par.onchange=function(){b.disabled=!par.checked};
+  var b=el("button","btn primary","Zustimmen und anziehen");b.type="button";b.disabled=kid;if(par)par.onchange=function(){b.disabled=!par.checked};
   b.onclick=function(){b.disabled=true;trySet(true).then(function(ok){b.disabled=false;if(!ok)return;yes=true;TRY.fail="";TRY.down=0;closeO()})};P.appendChild(b);
-  P.appendChild(el("p","fine mofoot","Du kannst das jederzeit unter „Datenschutz und Sicherheit“ ausschalten."));
-  var d=el("button","link mini","Datenschutzerklärung");d.type="button";d.onclick=function(){tryAsk.doc=1;closeO();legalDoc("privacy")};P.appendChild(d)},"Nicht erlauben");
+  var d=el("button","link mini","Datenschutzerklärung");d.type="button";d.onclick=function(){tryAsk.doc=1;closeO();legalDoc("privacy")};P.appendChild(d)},"Nicht jetzt");
   OCLOSE=function(){tryAsk.on=false;$("opanel").classList.remove("tryask");if(!yes&&!tryAsk.doc&&prof.aitry!==true){prof.aitryno=1;saveProf()}tryAsk.doc=0;if(then)then(yes)}}
 function tryRow(){return{svg:'<svg viewBox="0 0 24 24" aria-hidden="true">'+WIC.tops+'</svg>',t:"Anprobe erlauben",s:"Fotos deiner Kleidung dürfen an den KI-Anbieter gehen",sw:"aitry",on:function(v){
   if(!v)return trySet(false).then(function(ok){if(ok)say("Die Anprobe ist aus");else{prof.aitry=true;saveProf()}subRefresh()});

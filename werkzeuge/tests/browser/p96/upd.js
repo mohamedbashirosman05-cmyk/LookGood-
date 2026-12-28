@@ -1,0 +1,9 @@
+// Teil 1: Konten auf der Live-Version anlegen · Teil 2: dieselben Konten auf der neuen Version prüfen
+const fs=require('fs'),L=require('../pruef/lib.js');let f=0;const ok=(c,m,x)=>{if(!c)f++;console.log((c?'PASS ':'FAIL ')+m+(x!==undefined?'  ('+JSON.stringify(x)+')':''))};
+(async()=>{if(process.argv[2]==='1'){const a=await L.mk('Alt',24,{lang:'Deutsch'}),b=await L.mk('Lina',22,{lang:'English',g:'Weiblich'});await L.call('POST','/api/friends/request',{to:b.uid},a.tok);await L.call('POST','/api/friends/accept',{from:a.uid},b.tok);
+  await L.call('PUT','/api/me/items/i1',{item:{id:'i1',cat:'tops',sub:'Hoodies',name:'',no:1,img:L.IM.hoodie,clean:false,at:1}},a.tok);const m=await L.call('POST','/api/chat/'+b.uid,{kind:'text',body:'Nachricht von früher'},a.tok);console.log('gesendet',m.status);fs.writeFileSync('/tmp/upd.json',JSON.stringify({a,b}));return}
+ const {a,b}=JSON.parse(fs.readFileSync('/tmp/upd.json'));const me=await L.call('GET','/api/me',null,a.tok);ok(me.status===200&&me.uid===a.uid,'altes Konto noch angemeldet',me.status);
+ const c=await L.call('GET','/api/chat/'+a.uid,null,b.tok);ok(JSON.stringify(c).includes('Nachricht von früher'),'alter Chat da');ok(JSON.stringify(me).includes('i1'),'altes Kleidungsstück da');
+ const br=await L.chromium.launch(),p=await L.open(br,a,'/',{tz:'Europe/Berlin'});await L.sleep(3800);ok(await p.evaluate(()=>!document.querySelector('#app').classList.contains('hidden')),'App öffnet direkt');ok(!p.errs.length,'keine JS-Fehler',p.errs);
+ const cd=await L.call('POST','/api/auth/code',{method:'phone',phone:a.phone}),li=await L.call('POST','/api/auth',{mode:'login',method:'phone',phone:a.phone,code:cd.dev});ok(li.status===200&&li.uid===a.uid,'mit Nummer + Code sofort im selben Konto',[cd.status,li.status]);
+ console.log(f?f+' FEHLER':'ALLES OK');await br.close()})().catch(e=>{console.log('FEHLER',e.message);process.exit(1)});

@@ -1,7 +1,6 @@
-// Konto zurückgeben löscht die alte PIN; Face ID fragt keine PIN
+// Face ID anmelden; Konto über das Kontrollzentrum zurückgeben
 const L=require('../pruef/lib.js'),{Pool}=require('/home/user/LookGood-/server/node_modules/pg');let f=0;const ok=(c,m,x)=>{if(!c)f++;console.log((c?'PASS ':'FAIL ')+m+(x!==undefined?'  ('+JSON.stringify(x)+')':''))};
 (async()=>{const db=new Pool({connectionString:process.env.DB}),br=await L.chromium.launch();const a=await L.mk('Rita',30,{lang:'Deutsch'}),A={username:(await db.query('select username from users where id=$1',[a.uid])).rows[0].username};
- ok((await L.call('PUT','/api/me/pin',{pin:'739152'},a.tok)).status===200,'PIN gesetzt');
  // Face ID: im echten Browser mit Test-Gesicht
  const ctx=await br.newContext({viewport:{width:390,height:844}}),p=await ctx.newPage(),cdp=await ctx.newCDPSession(p);await cdp.send('WebAuthn.enable');await cdp.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true,automaticPresenceSimulation:true}});
  await p.goto(L.B+'/');const r=await p.evaluate(async tok=>{const J=(u,b,t)=>fetch(u,{method:'POST',headers:{'Content-Type':'application/json',...(t?{Authorization:'Bearer '+t}:{})},body:JSON.stringify(b)}).then(async r=>({status:r.status,...await r.json().catch(()=>({}))}));
@@ -10,14 +9,14 @@ const L=require('../pruef/lib.js'),{Pool}=require('/home/user/LookGood-/server/n
   const c=await navigator.credentials.create({publicKey:pk});const add=await J('/api/passkey/finish',{kind:'add',id:c.id,clientData:e(c.response.clientDataJSON),clientDataJSON:e(c.response.clientDataJSON),attestation:e(c.response.attestationObject),attestationObject:e(c.response.attestationObject)},tok);
   o=await J('/api/passkey/options',{kind:'login'});const q=o.publicKey||o.options||o;q.challenge=d(q.challenge);(q.allowCredentials||[]).forEach(c=>c.id=d(c.id));
   const g=await navigator.credentials.get({publicKey:q});const s=g.response,lo=await J('/api/passkey/finish',{kind:'login',id:g.id,clientData:e(s.clientDataJSON),clientDataJSON:e(s.clientDataJSON),authData:e(s.authenticatorData),authenticatorData:e(s.authenticatorData),signature:e(s.signature),userHandle:s.userHandle?e(s.userHandle):null});return{add:[add.status,add.error],login:[lo.status,lo.error],uid:lo.uid}},a.tok);
- ok(r.add[0]===200,'Face ID eingerichtet',r.add);ok(r.login[0]===200&&r.uid===a.uid,'mit Face ID angemeldet, keine PIN-Frage',r.login);
+ ok(r.add[0]===200,'Face ID eingerichtet',r.add);ok(r.login[0]===200&&r.uid===a.uid,'mit Face ID angemeldet',r.login);
  // Wiederherstellung
- ok((await L.call('POST','/api/recovery',{name:'Rita',username:A.username,contact:'rita@example.org',text:'Handy verloren, PIN vergessen'})).status===200,'Anfrage geschickt');
+ ok((await L.call('POST','/api/recovery',{name:'Rita',username:A.username,contact:'rita@example.org',text:'Handy verloren'})).status===200,'Anfrage geschickt');
  const w=await ctx.newPage();const c2=await ctx.newCDPSession(w);await c2.send('WebAuthn.enable');await c2.send('WebAuthn.addVirtualAuthenticator',{options:{protocol:'ctap2',transport:'internal',hasResidentKey:true,hasUserVerification:true,isUserVerified:true,automaticPresenceSimulation:true}});
  const id=(await db.query('select id from recovery where username=$1 order by id desc limit 1',[A.username])).rows[0].id;
  await db.query('delete from admin_keys');let at=null;w.on('request',q=>{const h=q.headers().authorization||'';if(q.url().includes('/api/admin/')&&h)at=h});await w.goto(L.B+'/admin');await L.sleep(700);const I=await w.$$('input');await I[0].fill('chef-test');await I[1].fill('nur-ein-testwort-123');await I[1].press('Enter');await L.sleep(1200);
  for(let i=0;i<3&&!at;i++){await w.evaluate(()=>{const b=[...document.querySelectorAll('button')].filter(b=>b.offsetWidth).pop();b&&b.click()});await L.sleep(1500)}
  const tel='+4915'+String(100000000+Math.floor(Math.random()*8e8));const g=await w.evaluate(async([id,uid,tel,at])=>{const r=await fetch('/api/admin/recovery/'+id,{method:'POST',headers:{'Content-Type':'application/json',...(at?{Authorization:at}:{})},body:JSON.stringify({do:'assign',uid,phone:tel})});return[r.status,await r.text()]},[String(id),a.uid,tel,at]);
- ok(g[0]===200,'Kontrollzentrum gibt das Konto zurück',g);ok((await db.query('select pin_hash from users where id=$1',[a.uid])).rows[0].pin_hash===null,'alte PIN ist weg');
- const cd=await L.call('POST','/api/auth/code',{method:'phone',phone:tel}),li=await L.call('POST','/api/auth',{mode:'login',method:'phone',phone:tel,code:cd.dev});ok(li.status===200&&li.uid===a.uid,'mit der neuen Nummer ins selbe Konto, ohne PIN',[li.status,li.error]);ok((await L.call('GET','/api/me',null,a.tok)).status===401,'altes Handy ist abgemeldet');
+ ok(g[0]===200,'Kontrollzentrum gibt das Konto zurück',g);
+ const cd=await L.call('POST','/api/auth/code',{method:'phone',phone:tel}),li=await L.call('POST','/api/auth',{mode:'login',method:'phone',phone:tel,code:cd.dev});ok(li.status===200&&li.uid===a.uid,'mit der neuen Nummer ins selbe Konto',[li.status,li.error]);ok((await L.call('GET','/api/me',null,a.tok)).status===401,'altes Handy ist abgemeldet');
  console.log(f?f+' FEHLER':'ALLES OK');await br.close();await db.end()})().catch(e=>{console.log('FEHLER',e.message);process.exit(1)});

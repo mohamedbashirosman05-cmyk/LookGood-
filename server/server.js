@@ -49,6 +49,9 @@ const GMODEL = ENV.GEMINI_TEXT_MODEL || "gemini-flash-latest";
 const STRICT = ENV.STRICT_AUTH === "1";
 const MAIL_OK = !!(ENV.RESEND_API_KEY && ENV.MAIL_FROM);
 const SMS_OK = !!(ENV.TWILIO_SID && ENV.TWILIO_TOKEN && ENV.TWILIO_FROM);
+// Testmodus = Codes stehen in der App. Sobald EIN echter Versand (SMS oder E-Mail) eingerichtet ist oder STRICT_AUTH=1 gilt, gibt es
+// nirgends mehr Test-Codes und keine Test-Anmeldung – sonst könnte man über den noch offenen Weg in fremde Konten.
+const TESTMODE = !STRICT && !MAIL_OK && !SMS_OK;
 const MAX_BODY = 11 * 1024 * 1024; // photos and short videos are sent as base64
 const LIMIT = 30, WINDOW = 60 * 1000; // 30 AI messages per minute per visitor
 
@@ -201,7 +204,7 @@ async function makeCode(target, kind) {
   if (review) return null;
   const sent = await deliver(kind, target, code);
   if (sent) await count(kind);
-  if (!sent && STRICT) throw new Error("no_delivery");
+  if (!sent && !TESTMODE) throw new Error("no_delivery");
   return sent ? null : code; // without e-mail/SMS service the code is shown in the app (test mode)
 }
 async function useCode(target, code) {
@@ -311,7 +314,7 @@ async function identity(b) {
       if (!t || !t.sub) throw { code: 401, error: "bad_token" };
       return { key: "apple:" + t.sub, email: t.email ? String(t.email).toLowerCase() : "", verified: true };
     }
-    if (STRICT) throw { code: 401, error: "bad_token" };
+    if (!TESTMODE) throw { code: 401, error: "bad_token" };
     const d = String(b.devId || ""); if (!/^[\w-]{8,64}$/.test(d)) throw { code: 400, error: "bad_device" };
     return { key: "apple:" + d, verified: true }; // test mode: the Apple ID of this device
   }
@@ -708,7 +711,7 @@ function secHeaders(res) {
   res.setHeader("X-Frame-Options", "DENY");
   res.setHeader("X-Content-Type-Options", "nosniff");
   res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
-  res.setHeader("Permissions-Policy", "camera=(self), microphone=(self), geolocation=(self), payment=(), usb=(), interest-cohort=()");
+  res.setHeader("Permissions-Policy", "camera=(self), microphone=(self), geolocation=(), payment=(), usb=(), interest-cohort=()");
   res.setHeader("Cross-Origin-Opener-Policy", "same-origin-allow-popups"); // Google-Fenster (Pop-up) muss antworten dürfen
   res.setHeader("Cross-Origin-Resource-Policy", "same-origin");
   if (ENV.RENDER || ENV.FORCE_HTTPS === "1") res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
@@ -722,8 +725,8 @@ const server = http.createServer((req, res) => {
   }
   if (!/^(GET|POST|PUT|DELETE|HEAD)$/.test(req.method)) return send(res, 405, { error: "method" });
   if (req.method === "GET" && url === "/api/health")
-    return send(res, 200, { ok: true, chat: !!(KEY || GKEY), db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), item: tryon.item(), turn: tryon.turn(), google: ENV.GOOGLE_CLIENT_ID || null, apple: ENV.APPLE_CLIENT_ID || null, appleRedirect: ENV.APPLE_REDIRECT_URI || null, passkey: true, codeTtl: CODE_TTL, strict: STRICT });
-  if (url === "/admin" || url.startsWith("/admin/") || url.startsWith("/api/admin")) return admin.route({ req, res, url, q: db ? q : null, send, json, limited, ip: ipOf(req), secLog, social, account, bannedHash: idHash, ENV, caps: { mail: MAIL_OK, sms: SMS_OK, chat: !!KEY, tryon: tryon.enabled(), google: !!ENV.GOOGLE_CLIENT_ID, apple: !!ENV.APPLE_CLIENT_ID, strict: STRICT, model: MODEL } }).catch(e => { console.error("admin", e); if (!res.headersSent) send(res, 500, { error: "server" }); });
+    return send(res, 200, { ok: true, chat: !!(KEY || GKEY), db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), item: tryon.item(), turn: tryon.turn(), google: ENV.GOOGLE_CLIENT_ID || null, apple: ENV.APPLE_CLIENT_ID || null, appleRedirect: ENV.APPLE_REDIRECT_URI || null, passkey: true, codeTtl: CODE_TTL, strict: !TESTMODE });
+  if (url === "/admin" || url.startsWith("/admin/") || url.startsWith("/api/admin")) return admin.route({ req, res, url, q: db ? q : null, pool: db, send, json, limited, ip: ipOf(req), secLog, social, account, bannedHash: idHash, ENV, caps: { mail: MAIL_OK, sms: SMS_OK, chat: !!KEY, tryon: tryon.enabled(), google: !!ENV.GOOGLE_CLIENT_ID, apple: !!ENV.APPLE_CLIENT_ID, strict: !TESTMODE, model: MODEL } }).catch(e => { console.error("admin", e); if (!res.headersSent) send(res, 500, { error: "server" }); });
   if (req.method === "POST" && url === "/api/chat") return chat(req, res);
   if (req.method === "GET" && seiten.has(url)) return seiten.show(res, url, ENV);
   if (url.startsWith("/api/")) return api(req, res, url).catch(e => { console.error(e); send(res, 500, { error: "server" }); });
@@ -739,14 +742,31 @@ const server = http.createServer((req, res) => {
     });
   }
   if (req.method === "GET" && (url === "/" || url === "/index.html" || url === "/LookGood.html")) {
-    return fs.readFile(path.join(__dirname, "index.html"), (err, html) => {
-      if (err) return send(res, 500, { error: "index.html missing" });
-      res.writeHead(200, { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-cache" });
-      res.end(html);
-    });
+    return page().then(p => {
+      // „no-cache“ + ETag: der Browser fragt jedes Mal kurz nach; hat sich nichts geändert, wird nichts übertragen (304)
+      const h = { "Cache-Control": "no-cache", ETag: p.tag, Vary: "Accept-Encoding" };
+      if (String(req.headers["if-none-match"] || "").replace(/W\//g, "").split(/\s*,\s*/).includes(p.tag)) { res.writeHead(304, h); return res.end(); }
+      const a = String(req.headers["accept-encoding"] || ""), enc = p.br && /\bbr\b/.test(a) ? "br" : p.gz && /\bgzip\b/.test(a) ? "gzip" : "", body = enc ? p[enc === "br" ? "br" : "gz"] : p.raw;
+      res.writeHead(200, { ...h, "Content-Type": "text/html; charset=utf-8", "Content-Length": body.length, ...(enc ? { "Content-Encoding": enc } : {}) });
+      res.end(body);
+    }).catch(() => send(res, 500, { error: "index.html missing" }));
   }
   send(res, 404, { error: "not found" });
 });
+/* Die App-Seite liegt gepackt im Speicher: zuerst schnell (gzip), kurz danach kleiner (brotli) – beides einmal je Serverstart */
+let PAGE = null;
+function page() {
+  if (PAGE) return PAGE;
+  PAGE = fs.promises.readFile(path.join(__dirname, "index.html")).then(raw => new Promise(ok => {
+    const p = { raw, gz: null, br: null, tag: '"' + sha(raw).slice(0, 24) + '"' };
+    zlib.gzip(raw, { level: 6 }, (e, gz) => {
+      if (!e) p.gz = gz; ok(p);
+      zlib.brotliCompress(raw, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9, [zlib.constants.BROTLI_PARAM_LGWIN]: 22, [zlib.constants.BROTLI_PARAM_SIZE_HINT]: raw.length } }, (e2, br) => { if (!e2) p.br = br; });
+    });
+  }));
+  PAGE.catch(() => { PAGE = null; });
+  return PAGE;
+}
 /* Datenbank nicht erreichbar: 5 Versuche, dann beenden. Render behält dann die alte Version bzw. startet neu –
    besser als eine App, die ohne Konten läuft. Ungültiges Zertifikat: sofort beenden (siehe DB_SSL_INSECURE). */
 async function dbStart() {
@@ -762,4 +782,4 @@ async function dbStart() {
     }
   }
 }
-dbStart().then(() => server.listen(PORT, () => console.log("Look Good runs on http://localhost:" + PORT)));
+dbStart().then(() => server.listen(PORT, () => { page().catch(() => {}); console.log("Look Good runs on http://localhost:" + PORT); }));

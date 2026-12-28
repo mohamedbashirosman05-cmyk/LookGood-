@@ -18,7 +18,7 @@ Neue private Entwicklerkonten bei Google müssen die App zuerst mit **mindestens
 - Tag 2–4: Freunde hinzufügen, Nachrichten, Sprachnachricht, Story
 - Tag 5–8: Mo nach einem Outfit fragen, Sprache und Darstellung wechseln
 - Tag 9–12: Schlechtes Internet, Flugmodus, App schließen und wieder öffnen
-- Tag 13–14: PIN einrichten, abmelden, wieder anmelden
+- Tag 13–14: abmelden, wieder anmelden, alles noch da?
 
 Fehler melden die Tester in der App unter **Einstellungen → Hilfe → Problem melden**. Du siehst sie im Kontrollzentrum. Schreib mit, was du geändert hast: Google fragt danach.
 

@@ -277,20 +277,11 @@ soStory=function(u,mine){var go=function(uidv){soApi("/api/stories/"+uidv).then(
 (window.V4PRIV=window.V4PRIV||[]).push(function(B){if(!SRV||!soOn())return;var r=setRow({svg:soSvg(P6I.star),nav:1,t:"Enge Freunde",s:function(){return CLOSE.ids?nPeople(CLOSE.ids.length):""},go:function(){closeFriends(function(){if(typeof subRefresh==="function")subRefresh()})}});
   var L=el("div","list");L.appendChild(r);B.appendChild(L);if(!CLOSE.ids)closeLoad().then(function(){if(typeof subRefresh==="function")subRefresh()})});
 
-/* ---------- Kamera: kurz erklären, bevor das Handy fragt; bei „Nicht erlaubt“ zeigen, wie man es einschaltet ---------- */
-function camPerm(){try{if(navigator.permissions&&navigator.permissions.query)return navigator.permissions.query({name:"camera"}).then(function(r){return r.state}).catch(function(){return"prompt"})}catch(e){}return Promise.resolve("prompt")}
-function camExplain(go){osheet(function(P){var ic=el("div","secic");ic.innerHTML=soSvg(P6I.cam);P.appendChild(ic);P.appendChild(el("h3","secH","LOOK GOOD möchte deine Kamera nutzen"));
-  P.appendChild(el("p","fine secT","Damit nimmst du Fotos und Videos für deine Story auf. Gleich fragt dein Gerät nach der Erlaubnis – tippe dort auf „Erlauben“."));
-  var b=el("button","btn primary","Weiter");b.type="button";b.onclick=function(){closeO();ls("lg_camx",1);go()};P.appendChild(b)},"Jetzt nicht")}
-function camDenied(){var ios=soIOS(),and=/Android/i.test(navigator.userAgent);
-  var steps=ios?["Öffne die Einstellungen deines iPhones.","Tippe auf Apps → Safari → Kamera (bei älteren iPhones: Safari → Kamera).","Wähle „Fragen“ oder „Erlauben“.","Öffne LOOK GOOD neu und tippe noch mal auf die Kamera."]
-    :and?["Tippe oben neben der Adresse auf das Schloss-Symbol (in der Home-Bildschirm-App: lange auf das Symbol drücken → App-Info).","Öffne „Berechtigungen“ → „Kamera“.","Wähle „Zulassen“.","Lade LOOK GOOD neu."]
-    :["Klicke in der Adressleiste auf das Kamera- oder Schloss-Symbol.","Erlaube die Kamera für diese Seite.","Lade die Seite neu."];
-  osheet(function(P){var ic=el("div","secic");ic.innerHTML=soSvg(P6I.cam);P.appendChild(ic);P.appendChild(el("h3","secH","Kamera ist nicht erlaubt"));
-    P.appendChild(el("p","fine secT","LOOK GOOD darf deine Kamera gerade nicht nutzen. So schaltest du sie ein:"));var ol=el("ol","camsteps");steps.forEach(function(s){ol.appendChild(el("li","",s))});P.appendChild(ol);
+/* ---------- Kamera nicht erlaubt: zeigen, wie man sie einschaltet (die Erlaubnis-Fragen stehen in v4_96_erlaubnis.js) ---------- */
+function camExplain(go){go()}
+function camDenied(){osheet(function(P){var ic=el("div","pmic"),s=el("span");s.innerHTML=soSvg(P6I.cam);ic.appendChild(s);P.appendChild(ic);P.appendChild(el("h3","secH","Kamera ist nicht erlaubt"));
+    P.appendChild(el("p","fine secT","LOOK GOOD darf deine Kamera gerade nicht nutzen. So schaltest du sie ein:"));var ol=el("ol","camsteps");pmSteps("cam").forEach(function(s){ol.appendChild(el("li","",s))});P.appendChild(ol);
     var g=el("button","btn","Stattdessen Foto aus der Galerie");g.type="button";g.onclick=function(){soPickFile("image/*,video/*",function(fl){closeO();soFromFile(fl)})};P.appendChild(g)},"Schließen")}
-soCam=(function(o){return function(toU,story){if(!soOn())return o(toU,story);
-  camPerm().then(function(st){if(st==="denied")return camDenied();if(st==="granted"||ls("lg_camx"))return o(toU,story);camExplain(function(){o(toU,story)})})}})(soCam);
 camFail=(function(o){return function(msg){if(/^Der Zugriff auf die Kamera ist blockiert/.test(msg||"")){var c=$("fcam");if(c)c.remove();camStop();camDenied();return}return o.apply(this,arguments)}})(camFail);
 
 /* ---------- Aktivität: Zeit nie abschneiden (Benutzername kürzt sich, die Zeit bleibt) ---------- */

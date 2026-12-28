@@ -1,6 +1,11 @@
 /* Anprobe: Zeile bei „Dein Outfit“ und Erlaubnis */
 .wout #wNote.act{overflow:visible;pointer-events:auto}
 .wnb{border:0;background:none;padding:10px 0;margin:-10px 0;font:inherit;font-weight:700;color:var(--ink);cursor:pointer;text-align:start}
-.tryic{display:grid;place-items:center;width:64px;height:64px;margin:2px auto 0;border-radius:50%;background:var(--soft);color:var(--ink)}
-.tryic svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-.moask .btn:disabled{opacity:.42}
+.trypic{display:flex;justify-content:center;align-items:center;margin:4px 0 2px}
+.trypic span{display:block;overflow:hidden;border-radius:50%;border:3px solid var(--bg);background:var(--card);margin-inline-start:-14px;position:relative}
+.trypic .trych{width:84px;height:84px;margin:0;z-index:1}
+.trypic .trych img{width:210%;max-width:none;display:block;transform:translate(-26%,-3%)}
+[dir=rtl] .trypic .trych img{transform:translate(26%,-3%)}
+.trypic .tryit{width:60px;height:60px;display:grid;place-items:center}
+.trypic .tryit img{width:74%;height:74%;object-fit:contain}
+:is(.moask,#mogate) .btn:disabled{opacity:.42}

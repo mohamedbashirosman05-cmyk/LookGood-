@@ -6,11 +6,13 @@
 const crypto = require("crypto"), fs = require("fs"), path = require("path");
 const passkey = require("./passkey");
 const tryon = require("./tryon");
+const backup = require("./backup");
 let webpush = null; try { webpush = require("web-push"); } catch (e) {}
 const sha = s => crypto.createHash("sha256").update(String(s)).digest("hex");
 const clip = (s, n) => String(s == null ? "" : s).slice(0, n);
 const HOURS = 12;
 const PRIO = { "Gefahr für Kinder": 3, "Selbstverletzung": 3, "Drohung oder Gewalt": 3, "Nacktheit oder sexuelle Inhalte": 2, "Hass oder Diskriminierung": 2, "Könnte jünger als 13 sein": 2, "Belästigung oder Mobbing": 1 };
+const BK = "Sicherung heruntergeladen";
 const FOREVER = "2100-01-01T00:00:00Z";
 
 async function init(q) {
@@ -103,7 +105,7 @@ async function route(x) {
   if (!q) return send(res, 503, { error: "no_db" });
   // Anfragen von fremden Seiten ablehnen
   const org = req.headers.origin; if (org) { let h = ""; try { h = new URL(org).host; } catch (e) {} if (h !== req.headers.host) return send(res, 403, { error: "origin" }); }
-  const b = M === "GET" || M === "DELETE" ? {} : await x.json(req); if (b === null) return send(res, 400, { error: "bad_request" });
+  const b = M === "GET" || M === "DELETE" || url === "/api/admin/restore" ? {} : await x.json(req); if (b === null) return send(res, 400, { error: "bad_request" });
   const pwh = sha("adm|" + USER + "|" + PASS), log = (a, t, i) => q("insert into admin_log(action, target, info) values($1,$2,$3)", [a, t || null, i ? clip(i, 300) : null]);
 
   /* Schritt 1: Name + Passwort */
@@ -150,6 +152,21 @@ async function route(x) {
     try { await register(); } catch (e) { return send(res, 400, { error: (e && e.error) || "bad_key" }); } return send(res, 200, { ok: true });
   }
 
+  /* ----- Sicherung: ganze Datenbank als verschlüsselte Datei ----- */
+  if (M === "POST" && url === "/api/admin/backup") {
+    if (String(b.pass || "").length < 10) return send(res, 400, { error: "short_pass" });
+    if (x.limited("adm:bk", 6, 3600e3)) return send(res, 429, { error: "slow_down" });
+    res.writeHead(200, { "Content-Type": "application/octet-stream", "Content-Disposition": 'attachment; filename="lookgood-sicherung-' + new Date().toISOString().slice(0, 10) + '.lgb"' });
+    try { const n = await backup.dump(x.pool, b.pass, res); x.secLog("backup", { rows: n }); await log(BK, null, n + " Einträge"); } catch (e) { console.error("backup", e.message); res.destroy(); }
+    return;
+  }
+  if (M === "POST" && url === "/api/admin/restore") {
+    if (x.limited("adm:rs", 8, 3600e3)) return send(res, 429, { error: "slow_down" });
+    let pw = ""; try { pw = decodeURIComponent(String(req.headers["x-backup-key"] || "")); } catch (e) {}
+    try { const r = await backup.restore(x.pool, pw, req); x.secLog("restore_db", { rows: r.rows }); await log("Sicherung zurückgeholt", null, r.rows + " Einträge, Stand " + r.at); return send(res, 200, { ok: true, ...r }); }
+    catch (e) { if (!e.bk) console.error("restore", e.message); req.resume(); return send(res, e.bk ? e.code : 500, { error: e.bk || "server" }); }
+  }
+
   const one = async (sql, a) => (await q(sql, a)).rows[0], num = async (sql, a) => (await one(sql, a)).n;
   let m;
   if (M === "GET" && url === "/api/admin/overview") {
@@ -167,7 +184,7 @@ async function route(x) {
       msgs: await num("select count(*)::int as n from messages where created_at > now() - interval '1 day'"), stories: await num("select count(*)::int as n from stories where created_at > now() - interval '1 day'"),
       cost: { mo: { n: u("mo").n, today: u("mo").today || 0, usd: p[1] ? moC : null }, sms: { n: u("sms").n, today: u("sms").today || 0, usd: u("sms").n * 0.144 }, mail: { n: u("email").n, today: u("email").today || 0 }, tryon: await tryon.stats(q) },
       db: await num("select pg_database_size(current_database())::float8 as n"), up: Math.round(process.uptime()), mem: Math.round(process.memoryUsage().rss / 1048576), caps: x.caps,
-      push: await num("select count(*)::int as n from admin_subs")
+      push: await num("select count(*)::int as n from admin_subs"), backup: ((await one("select max(at) as at from admin_log where action = $1", [BK])) || {}).at || null
     });
   }
   /* ----- Meldungen ----- */
@@ -304,5 +321,8 @@ async function cleanup(q) {
   await q("delete from reports where status <> 'open' and handled_at < now() - interval '180 days'"); await q("delete from flags where done and created_at < now() - interval '180 days'");
   await q("delete from notices where created_at < now() - interval '180 days'"); await q("delete from admin_log where at < now() - interval '365 days'"); await q("delete from banned_ids where until < now()");
   await q("delete from recovery where handled and created_at < now() - interval '180 days'"); await q("delete from usage_day where day < current_date - 400");
+  // einmal pro Woche an die Sicherung erinnern
+  const r = (await q(`select (select max(at) from admin_log where action = $1) as last, (select max(at) from admin_log where action = 'Erinnerung Sicherung') as nag, (select min(created_at) from users) as born, (select count(*)::int from admin_subs) as subs`, [BK])).rows[0], old = d => !d || Date.now() - new Date(d) > 7 * 864e5;
+  if (r.subs && r.born && old(r.last || r.born) && old(r.nag)) { await q("insert into admin_log(action) values('Erinnerung Sicherung')"); notify(q, "Sicherung", "Die letzte Sicherung ist älter als 7 Tage. Lade unter „Mehr“ eine neue herunter."); }
 }
 module.exports = { init, route, report, flag, notify, notices, cleanup };

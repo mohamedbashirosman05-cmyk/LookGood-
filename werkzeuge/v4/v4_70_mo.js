@@ -6,14 +6,20 @@ var MOI={sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M4.6 4.
   star:'<path d="M12 3.6l2.5 5.2 5.6.8-4.1 3.9 1 5.6-5-2.7-5 2.7 1-5.6-4.1-3.9 5.6-.8z"/>',
   help:'<circle cx="12" cy="12" r="9"/><path d="M9.4 9.3a2.7 2.7 0 0 1 5.2 1c0 1.8-2.6 2.3-2.6 4"/><path d="M12 17.4h.01"/>',
   cam:'<path d="M4 8.5A2.5 2.5 0 0 1 6.5 6h1.7l1.4-2h4.8l1.4 2h1.7A2.5 2.5 0 0 1 20 8.5v8A2.5 2.5 0 0 1 17.5 19h-11A2.5 2.5 0 0 1 4 16.5z"/><circle cx="12" cy="12.4" r="3.4"/>',
+  hang:'<path d="M12 9.2V8.4a2.2 2.2 0 1 0-2.2-2.2"/><path d="M12 9.2l8.3 6.1a1.5 1.5 0 0 1-.9 2.7H4.6a1.5 1.5 0 0 1-.9-2.7z"/>',
+  lock:'<rect x="5" y="10.5" width="14" height="10" rx="2.6"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/>',
   redo:'<path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4.5V11h-6.5"/>'};
 function moSvg(k){return'<svg viewBox="0 0 24 24" aria-hidden="true">'+MOI[k]+'</svg>'}
 /* Kopfzeile: Panda-Zeichen statt Emoji, keine Bildauswahl mehr */
 (function(){var c=$("cav");if(!c)return;c.onclick=null;c.tabIndex=-1;c.setAttribute("aria-hidden","true");c.innerHTML=FOX_SVG})();
-chatHead=function(){if(!msgs||!CUR)return;var c=$("cav");if(c&&!c.querySelector("svg"))c.innerHTML=FOX_SVG;$("cnm").textContent="Mo";aiSub();if(!H.length||!msgs.firstChild)aiPaint()};
+chatHead=function(){if(!msgs||!CUR)return;var c=$("cav");if(c&&!c.querySelector("svg"))c.innerHTML=FOX_SVG;$("cnm").textContent="Mo";aiSub();moFresh();if(!msgs.firstChild)aiPaint()};
 /* Leerer Chat: Begrüßung + vier Vorschläge (wie bei großen KI-Apps), danach normaler Verlauf */
 function moWelcome(){var w=el("div","mwel");var f=el("span","mwfx");f.innerHTML=FOX_SVG;w.appendChild(f);
   var n=(prof.name||"").trim();w.appendChild(el("h2","",n?tr("Hi #, ich bin Mo.").replace("#",n):tr("Hi, ich bin Mo.")));
+  if(moNeed()){w.classList.add("mwin");w.appendChild(el("p","","Dein Stylist für jeden Tag."));var I=el("div","mwl");
+    [["hang","Outfits aus deiner Garderobe","Mo kennt deine Teile und macht daraus passende Looks."],["cam","Ehrliche Meinung","Schick ein Foto und frag, ob dein Outfit passt."],["lock","Deine Chats bleiben privat","Was du mit Freunden schreibst, sieht Mo nie."]].forEach(function(x){
+      var r=el("div","mwr"),i=el("span","msi");i.innerHTML=moSvg(x[0]);r.appendChild(i);var t=el("span","mwt");t.appendChild(el("b","",x[1]));t.appendChild(el("small","",x[2]));r.appendChild(t);I.appendChild(r)});
+    w.appendChild(I);msgs.appendChild(w);msgs.scrollTop=0;return}
   w.appendChild(el("p","","Dein Stylist für jeden Tag. Frag mich nach Outfits, Farben oder wie die App funktioniert."));
   var L=el("div","mstart");function opt(ic,t,fn){var b=el("button","");b.type="button";var i=el("span","msi");i.innerHTML=moSvg(ic);b.appendChild(i);b.appendChild(el("span","",t));b.onclick=fn;L.appendChild(b)}
   opt("sun","Was ziehe ich heute an?",function(){send(tr("Was ziehe ich heute an?"))});
@@ -65,7 +71,7 @@ function moQ(s){return"'"+tr(s)+"'"}
 function moCtx(){var c=cities[sel],w=wdForAI(),g=prof.gender;
   return{name:prof.name||"",age:prof.birth?age(prof.birth):0,gender:g&&g!=="Keine Angabe"?({"Männlich":"male","Weiblich":"female","Nicht-binär":"non-binary"}[g]||""):"",lang:LN[li()],
     style:(prof.style||[]).map(function(x){return tr(x)}).join(", "),now:new Date().toLocaleString("en-GB",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}),
-    wardrobe:w.all,on:w.on,weather:prof.loc&&c&&LW?LW:""}}
+    wardrobe:w.all,on:w.on,weather:prof.loc&&c&&LW?LW.slice(LW.indexOf(": now ")+2):""}}
 sys=function(){var x=moPrompt(moCtx(),moQ);return x.fixed+x.person};
 /* Garderobe für Mo: Teile haben seit dem 5.12. oft keine Farbe mehr – vorher stürzte das ab und Mo antwortete gar nicht */
 function moItem(i){var c="";try{if(isHex(i.color))c=colName(i.color,1)}catch(e){c=""}
