@@ -1,0 +1,7 @@
+const B="http://localhost:3120",http=require("http"),z=require("zlib"),c=require("crypto"),fs=require("fs");let f=0;const ok=(c,m,x)=>{if(!c)f++;console.log((c?"PASS ":"FAIL ")+m+(x!==undefined?"  ("+x+")":""))};
+const g=(u,h)=>new Promise(r=>http.get(B+u,{headers:h||{}},s=>{const b=[];s.on("data",d=>b.push(d)).on("end",()=>r({s:s.statusCode,h:s.headers,b:Buffer.concat(b)}))}));
+(async()=>{const raw=fs.readFileSync("/home/user/LookGood-/server/index.html"),n=await g("/"),gz=await g("/",{"Accept-Encoding":"gzip"}),br=await g("/",{"Accept-Encoding":"gzip, br"});
+ ok(n.b.equals(raw),"ohne Kompression: gleiche Seite",raw.length);ok(z.gunzipSync(gz.b).equals(raw),"gzip: gleiche Seite",gz.b.length);ok(br.h["content-encoding"]==="br"&&z.brotliDecompressSync(br.b).equals(raw),"Brotli: gleiche Seite",br.b.length);
+ const e=await g("/",{"Accept-Encoding":"gzip, br","If-None-Match":br.h.etag});ok(e.s===304&&!e.b.length,"zweites Öffnen: nichts neu laden (304)",e.s);ok((await g("/",{"If-None-Match":'"alt"'})).s===200,"neue Version: wird geladen");
+ ok(/no-cache|max-age=0/.test(br.h["cache-control"]||""),"Handy fragt immer nach der neuesten Version",br.h["cache-control"]);ok(/geolocation=\(\)/.test(br.h["permissions-policy"]),"Standort für die App ganz gesperrt");ok(!!br.h["content-security-policy"],"Schutz-Kopfzeilen da");
+ const p=await g("/?add=mo");ok(p.s===200&&p.b.equals(raw),"Einladungslink lädt die App");console.log(f?f+" FEHLER":"ALLES OK")})();

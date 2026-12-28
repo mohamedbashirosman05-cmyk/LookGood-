@@ -1,0 +1,9 @@
+const {call,B,loginPage}=require('../aud/seed.js');const C=require('../aud/common.js');const IM=require('../aud/imgs.json');
+const birth=y=>{const d=new Date();d.setFullYear(d.getFullYear()-y);d.setDate(d.getDate()-20);return d.toISOString().slice(0,10)};let n=0;
+async function mk(first,years,o){o=o||{};const t=String(Date.now()).slice(-6);n++;const phone='+49'+(o.pre||'176')+String(10000000+Math.floor(Math.random()*8e7));const c=await call('POST','/api/auth/code',{method:'phone',phone});const j=await call('POST','/api/auth',{mode:'signup',method:'phone',phone,code:c.dev,birth:birth(years)});if(j.status!==200)throw new Error('mk '+j.status+j.error);
+ const user=first.toLowerCase()+t+n+Math.floor(Math.random()*900),b=birth(years);await call('PUT','/api/me/profile',{first,last:o.last||'Test',user,birth:b,vis:'Nur Freunde',photo:o.photo||'',bio:o.bio||''},j.token);
+ const p={name:first,last:o.last||'Test',user,uid:j.uid,login:'Telefonnummer',phone,session:true,done:true,birth:b,gender:o.g||'Männlich',lang:o.lang||'Deutsch',langSet:true,vis:'Nur Freunde',char:'m5',cc:'+49',loc:true,snd:true,nF:true,photo:o.photo||''};
+ await call('PUT','/api/me/data',{data:{lg_prof:JSON.stringify(p),lg_cities:JSON.stringify({list:[{n:'Berlin',r:'Deutschland',lat:52.52,lon:13.40}],sel:0})}},j.token);return{tok:j.token,uid:j.uid,user,first,phone}}
+const txt=(p,s)=>p.evaluate(s=>{const e=[...document.querySelectorAll(s)].pop();return e?e.innerText.replace(/\n+/g,' | '):'–'},s);
+async function open(br,acc,url,o){const ctx=await C.ctxFor(br,o||{});const p=await ctx.newPage();p.errs=[];C.logger(p,p.errs);await p.goto(B+'/');await p.evaluate(()=>localStorage.setItem('lg_seen','1'));await loginPage(p,acc.tok);if(url){await p.goto(B+url);await C.sleep(3500)}return p}
+module.exports={mk,txt,open,call,B,IM,...C};

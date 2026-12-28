@@ -1,0 +1,16 @@
+Browser- und Server-Tests vom 28.12.2026 (nur Test-Konten, alles nachgeahmt, kostet nichts).
+
+Server starten: PostgreSQL lokal, dann in server/ mit PORT=3120 TRUST_PROXY=1 DATABASE_URL=postgres://… ADMIN_USER=chef-test
+  ADMIN_PASSWORD=nur-ein-testwort-123 ANTHROPIC_API_KEY=sk-dummy OPENAI_API_KEY=sk-test-attrappe  node --require ../werkzeuge/tests/mockoai.js server.js
+Achtung: Der Server merkt sich die App-Seite. Nach jedem Neubau den Testserver neu starten.
+Aufruf immer mit  XF=1 B=http://localhost:3120
+
+p96/perm.js <tag> <Sprache> <Alter> [Breite Höhe dark bw]   Erlaubnis-Fragen und Seite "Berechtigungen" (25 Prüfungen)
+p96/pin_ui.js, pin_pad.js, pin_api.js (DB=postgres://…)      PIN beim Anmelden
+p96/rec.js (DB=…)                                            Face ID ohne PIN-Frage, Konto zurückgeben löscht die PIN
+p96/adm.js (TOK, UID_, zweiter leerer Server auf 3121)       Sicherung laden und zurückholen im Kontrollzentrum
+p96/bk.js <Datenbank>                                        Sicherung: jede Tabelle danach gleich, Fälschungen abgelehnt
+p96/codes.js                                                 Testmodus geht aus, sobald echte SMS/E-Mail eingerichtet sind
+p96/seite.js, del.js                                         Laden/Komprimieren der Seite, Konto löschen im Internet
+aud/scan.sh                                                  alle 8 Sprachen, je 61 Bildschirme (dauert rund 4 Minuten)
+p96/store_cap.js + compose.js                                Bilder für die Stores neu aufnehmen
