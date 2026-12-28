@@ -172,7 +172,7 @@ function kldForm(st,pv,im,ai,r,sv){if(!kldCan()||!r||!r.im)return false;
     if(!st.busy){pv.classList.remove("busy");sv.disabled=false;sv.textContent=tr("Speichern")}
     if(st.srv)return;
     if(o){st.img=o.img;st.stu=true;st.clean=false;r.photo=o.photo;im.src=o.img;pv.classList.add("stu");
-      if(ai.textContent===tr("Dein Foto wird aufbereitet …")||ai.textContent===tr("Die KI stellt dein Teil frei und erkennt, was es ist …"))ai.textContent=o.edge?tr("Tipp: Das Teil ist am Bildrand abgeschnitten. Fotografiere es ganz, dann wird das Bild noch schöner."):""}
+      if(ai.textContent===tr("Dein Foto wird aufbereitet …")||ai.textContent===tr("Dein Teil wird freigestellt …"))ai.textContent=o.edge?tr("Tipp: Das Teil ist am Bildrand abgeschnitten. Fotografiere es ganz, dann wird das Bild noch schöner."):""}
     else if(ai.textContent===tr("Dein Foto wird aufbereitet …"))ai.textContent=r.cut?"":tr("Tipp: Mit einem ruhigen, hellen Hintergrund wird das Teil sauber ausgeschnitten.")}
   kldWait().then(function(){return kldProcess(r.im,true)}).then(fin,function(){fin(null)});return true}
 /* schon im Hintergrund laden, sobald jemand ein Teil hinzufügen will */

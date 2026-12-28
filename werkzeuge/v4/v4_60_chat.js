@@ -107,7 +107,7 @@ function soReqUi(){var o=$("schat");if(!o)return;var old=o.querySelector(".reqba
 soPostMsg=function(u,tmp,body){tmp.pending=true;tmp.failed=false;tmp.body0=body;
   soApi("/api/chat/"+u.id,"POST",body).then(function(j){tmp.pending=false;var here=CH.u&&CH.u.id===u.id;
     if(j.status===200&&j.id){tmp.sid=String(j.id);if(body.media)SOMED[tmp.sid]=body.media;if(here){if(CH.req&&!CH.req.iWrote){CH.req.iWrote=true;soReqUi()}CH.sig="";soChatPoll(true)}return}
-    var msg=dmErr(j.error,u)||(j.error==="text_only"?tr("Bis # antwortet, geht nur Text.").replace("#",soNm(u)):j.error==="wait_reply"?tr("Warte, bis # antwortet. Bis dahin gehen höchstens 5 Nachrichten.").replace("#",soNm(u))
+    var msg=dmErr(j.error,u)||guardMsg(j)||(j.error==="text_only"?tr("Bis # antwortet, geht nur Text.").replace("#",soNm(u)):j.error==="wait_reply"?tr("Warte, bis # antwortet. Bis dahin gehen höchstens 5 Nachrichten.").replace("#",soNm(u))
       :j.error==="minor"||j.error==="not_friends"?tr("Mit # kannst du erst schreiben, wenn ihr Freunde seid.").replace("#",soNm(u)):j.error==="blocked"?tr("Ihr könnt euch gerade nicht schreiben.")
       :j.status===429&&CH.req?tr("Heute hast du schon vielen neuen Personen geschrieben. Versuch es morgen wieder."):"");
     if(msg){CH.msgs=CH.msgs.filter(function(x){return x!==tmp});if(here)soChatPaint();say(msg);return}
@@ -144,7 +144,7 @@ soChatClose=(function(o){return function(){CH.req=null;CH.find=null;return o.app
 /* ---------- Kontaktinfo (aus dem Chat-Kopf, wie WhatsApp) ---------- */
 function soContact(u){if(!u)return;var o=soOver("scontact");var top=el("div","otop");top.appendChild(soBack(function(){o.remove()}));top.appendChild(el("b","","Kontaktinfo"));top.appendChild(el("span","otsp"));o.appendChild(top);
   var B=el("div","cinfo");o.appendChild(B);
-  var hd=el("div","cihead");hd.appendChild(soAv(u,96));var n=el("h2");n.textContent=soFull(u);hd.appendChild(n);if(u.user){var un=el("p","puser2");un.textContent="@"+u.user;hd.appendChild(un)}B.appendChild(hd);
+  var hd=el("div","cihead");var ca=soAv(u,96);if(u.pv){var cb=el("button","pavb");cb.type="button";cb.setAttribute("aria-label",tr("Profilbild ansehen"));cb.appendChild(ca);cb.onclick=function(){soBigPic(u)};hd.appendChild(cb)}else hd.appendChild(ca);var n=el("h2");n.textContent=soFull(u);n.dir="auto";hd.appendChild(n);if(u.user&&n.textContent!=="@"+u.user){var un=el("p","puser2");un.textContent="@"+u.user;hd.appendChild(un)}B.appendChild(hd);
   var A=el("div","ciacts");function act(ic,lab,fn){var b=el("button","ciact");b.type="button";var c=el("span","ciic");c.innerHTML=soSvg(SOI[ic]||P6I[ic]);b.appendChild(c);b.appendChild(el("span","",lab));b.onclick=fn;A.appendChild(b);return b}
   act("user","Profil",function(){soProfile(u.id,u)});
   setTimeout(function(){A.querySelectorAll(".ciact span:last-child").forEach(function(x){var f=13;while(x.scrollWidth>x.clientWidth+1&&f>10){f-=.5;x.style.fontSize=f+"px"}})},0);
@@ -185,13 +185,14 @@ soProfile=function(id,hint,byName){var o=soOver("sprof"),top=el("div","otop clea
   function msg(u){o.remove();var f=SOF.friends.filter(function(x){return x.id===u.id})[0]||(SOF.requests||[]).filter(function(x){return x.id===u.id})[0];soChat(f||Object.assign({},u,{req:u.rel!=="friend"}))}
   function paint(u){cur=u;box.textContent="";var me=u.rel==="me",fr=u.rel==="friend",stranger=!me&&!fr&&!!u.rel;mb.style.visibility=!me&&u.rel?"visible":"hidden";
     var who=me?soMe():u,av=soAv(who,112),st=me?(SOF.my&&SOF.my.n?{unseen:0}:null):u.story;
-    if(st){av.classList.add(st.unseen?"hasst":"seenst");var ab=el("button","pavb");ab.type="button";ab.setAttribute("aria-label",tr("Story ansehen"));ab.appendChild(av);ab.onclick=function(){if(me)soStory(soMe(),true);else soStory(u)};box.appendChild(ab)}else box.appendChild(av);
-    var nm=el("h2");nm.textContent=soFull(who);box.appendChild(nm);if(u.user||me){var un=el("p","puser2");un.textContent="@"+(me?prof.user:u.user);box.appendChild(un)}
+    if(!st&&who.pv||!st&&me&&prof.photo){var pb=el("button","pavb");pb.type="button";pb.setAttribute("aria-label",tr("Profilbild ansehen"));pb.appendChild(av);pb.onclick=function(){soBigPic(who)};box.appendChild(pb)}
+    else if(st){av.classList.add(st.unseen?"hasst":"seenst");var ab=el("button","pavb");ab.type="button";ab.setAttribute("aria-label",tr("Story ansehen"));ab.appendChild(av);ab.onclick=function(){if(me)soStory(soMe(),true);else soStory(u)};box.appendChild(ab)}else box.appendChild(av);
+    var nm=el("h2");nm.textContent=soFull(who);nm.dir="auto";box.appendChild(nm);if((u.user||me)&&nm.textContent!=="@"+u.user){var un=el("p","puser2");un.textContent="@"+(me?prof.user:u.user);box.appendChild(un)}
     var bio=me?prof.bio:u.bio;if((me||fr)&&bio){var bi=el("p","pbio");bi.textContent=bio;box.appendChild(bi)}
     var sty=me?(prof.style||[]):(u.style||[]);if(sty.length){var S=el("div","pstyle");S.setAttribute("aria-label",tr("Mein Stil"));S.appendChild(el("small","","Mein Stil"));sty.forEach(function(x){S.appendChild(el("span","pchip",x))});box.appendChild(S)}
     if(u.mutual&&u.mutual.n){var mr=el("div","pmut");var st2=el("span","pmav");(u.mutual.list||[]).forEach(function(x){st2.appendChild(soAv(x,24))});mr.appendChild(st2);var mt=el("span");mt.textContent=mutualText(u.mutual);mr.appendChild(mt);box.appendChild(mr)}
     var A=el("div","pacts");
-    var rq=function(){soApi("/api/friends/request","POST",{to:u.id}).then(function(j){if(j.status===200){u.rel=j.rel;if(j.rel==="friend")u.since=new Date().toISOString();paint(u);soInbox()}})};
+    var rq=function(){soApi("/api/friends/request","POST",{to:u.id}).then(function(j){if(j.status===200){u.rel=j.rel;if(j.rel==="friend")u.since=new Date().toISOString();paint(u);soInbox()}else say(frErr(j))})};
     if(me){pbtn(A,"Profil bearbeiten","pen",function(){o.remove();editProfile()},true);pbtn(A,"Profil teilen","share",soShareMe)}
     else if(fr){if(u.canMsg!==false)pbtn(A,"Nachricht","msg",function(){msg(u)},true)}
     else if(u.rel==="sent"){pbtn(A,"Angefragt","addUser",null,false,true);pbtn(A,"Zurückziehen","x",function(){soApi("/api/friends/"+u.id,"DELETE").then(function(){u.rel="none";paint(u)})})}

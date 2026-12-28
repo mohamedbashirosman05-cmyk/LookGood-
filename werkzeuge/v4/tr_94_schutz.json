@@ -1,0 +1,1127 @@
+{
+"Kinderschutz": [
+"Child protection",
+"Protection des enfants",
+"Protección de menores",
+"Proteção de menores",
+"حماية الأطفال",
+"बच्चों की सुरक्षा",
+"儿童保护"
+],
+"Mo erlauben": [
+"Allow Mo",
+"Autoriser Mo",
+"Permitir a Mo",
+"Permitir o Mo",
+"السماح لـ Mo",
+"Mo को अनुमति दें",
+"允许 Mo"
+],
+"Stadt und Wetter für Mo": [
+"City and weather for Mo",
+"Ville et météo pour Mo",
+"Ciudad y tiempo para Mo",
+"Cidade e tempo para o Mo",
+"المدينة والطقس لـ Mo",
+"Mo के लिए शहर और मौसम",
+"向 Mo 提供城市和天气"
+],
+"Ein Foto genügt. LOOK GOOD schneidet das Teil aus und legt es in deine Garderobe.": [
+"One photo is enough. LOOK GOOD cuts out the item and puts it in your wardrobe.",
+"Une photo suffit. LOOK GOOD détoure la pièce et la range dans ta garde-robe.",
+"Basta una foto. LOOK GOOD recorta la prenda y la guarda en tu armario.",
+"Uma foto chega. O LOOK GOOD recorta a peça e guarda-a no teu guarda-roupa.",
+"تكفي صورة واحدة. يقصّ LOOK GOOD القطعة ويضعها في خزانتك.",
+"एक फ़ोटो काफ़ी है। LOOK GOOD कपड़े को काटकर आपके वॉर्डरोब में रख देता है।",
+"一张照片就够了。LOOK GOOD 会自动抠出单品并放进你的衣橱。"
+],
+"Stell dir Outfits zusammen": [
+"Put outfits together",
+"Compose tes tenues",
+"Crea tus outfits",
+"Cria os teus outfits",
+"نسّق إطلالاتك",
+"अपने आउटफ़िट बनाएँ",
+"搭配你的穿搭"
+],
+"Leg deine Teile nebeneinander und sieh sofort, was zusammenpasst.": [
+"Lay your items side by side and see at once what goes together.",
+"Pose tes pièces côte à côte et vois tout de suite ce qui va ensemble.",
+"Pon tus prendas una al lado de la otra y ve al momento qué combina.",
+"Põe as tuas peças lado a lado e vê logo o que combina.",
+"ضع قطعك جنبًا إلى جنب وشاهد فورًا ما يتناسق.",
+"अपने कपड़े साथ-साथ रखें और तुरंत देखें कि क्या जँचता है।",
+"把单品摆在一起，马上看出哪些更搭。"
+],
+"Zum Outfit hinzugefügt": [
+"Added to your outfit",
+"Ajouté à ta tenue",
+"Añadido a tu outfit",
+"Adicionado ao teu outfit",
+"أُضيف إلى إطلالتك",
+"आउटफ़िट में जोड़ा गया",
+"已加入穿搭"
+],
+"Mo sieht jetzt deine Stadt und das Wetter.": [
+"Mo can now see your city and the weather.",
+"Mo voit maintenant ta ville et la météo.",
+"Mo ya ve tu ciudad y el tiempo.",
+"O Mo já vê a tua cidade e o tempo.",
+"يرى Mo الآن مدينتك والطقس.",
+"Mo अब आपका शहर और मौसम देख सकता है।",
+"Mo 现在可以看到你的城市和天气。"
+],
+"Mo sieht deine Stadt nicht mehr.": [
+"Mo can't see your city any more.",
+"Mo ne voit plus ta ville.",
+"Mo ya no ve tu ciudad.",
+"O Mo já não vê a tua cidade.",
+"لم يعد Mo يرى مدينتك.",
+"Mo अब आपका शहर नहीं देख सकता।",
+"Mo 不再能看到你的城市。"
+],
+"Mo kann damit Outfits zum Wetter vorschlagen": [
+"So Mo can suggest outfits for the weather",
+"Pour que Mo propose des tenues selon la météo",
+"Así Mo puede proponer outfits según el tiempo",
+"Assim o Mo pode sugerir outfits conforme o tempo",
+"ليقترح Mo إطلالات تناسب الطقس",
+"ताकि Mo मौसम के हिसाब से आउटफ़िट सुझा सके",
+"让 Mo 根据天气推荐穿搭"
+],
+"Profilbild ansehen": [
+"View profile picture",
+"Voir la photo de profil",
+"Ver foto de perfil",
+"Ver foto de perfil",
+"عرض صورة الملف الشخصي",
+"प्रोफ़ाइल फ़ोटो देखें",
+"查看头像"
+],
+"Mo braucht erst deine Erlaubnis.": [
+"Mo needs your permission first.",
+"Mo a d'abord besoin de ton autorisation.",
+"Mo necesita primero tu permiso.",
+"O Mo precisa primeiro da tua autorização.",
+"يحتاج Mo إلى إذنك أولًا.",
+"Mo को पहले आपकी अनुमति चाहिए।",
+"Mo 需要先得到你的允许。"
+],
+"Dieses Foto kann ich mir nicht ansehen. Schick mir bitte ein Bild von Kleidung.": [
+"I can't look at this photo. Please send me a picture of clothes.",
+"Je ne peux pas regarder cette photo. Envoie-moi plutôt une image de vêtements.",
+"No puedo mirar esta foto. Envíame mejor una imagen de ropa.",
+"Não posso ver esta foto. Envia-me antes uma imagem de roupa.",
+"لا يمكنني النظر إلى هذه الصورة. أرسل لي من فضلك صورة ملابس.",
+"मैं यह फ़ोटो नहीं देख सकता। कृपया मुझे कपड़ों की तस्वीर भेजें।",
+"我不能查看这张照片。请发一张衣服的图片给我。"
+],
+"Dabei kann ich dir nicht helfen. Frag mich gern etwas anderes.": [
+"I can't help you with that. Feel free to ask me something else.",
+"Je ne peux pas t'aider pour ça. Pose-moi une autre question si tu veux.",
+"No puedo ayudarte con eso. Pregúntame otra cosa si quieres.",
+"Não te posso ajudar com isso. Pergunta-me outra coisa, se quiseres.",
+"لا يمكنني مساعدتك في هذا. اسألني عن شيء آخر إن أردت.",
+"इसमें मैं आपकी मदद नहीं कर सकता। कुछ और पूछ सकते हैं।",
+"这个我帮不了你。你可以问我别的。"
+],
+"Dein Teil wird freigestellt …": [
+"Cutting out your item …",
+"Détourage de ta pièce …",
+"Recortando tu prenda …",
+"A recortar a tua peça …",
+"جارٍ قصّ القطعة …",
+"आपका कपड़ा काटा जा रहा है …",
+"正在抠出你的单品…"
+],
+"Testmodus": [
+"Test mode",
+"Mode test",
+"Modo de prueba",
+"Modo de teste",
+"وضع الاختبار",
+"टेस्ट मोड",
+"测试模式"
+],
+"Dein Testcode ist #. Es wird noch keine echte SMS oder E-Mail verschickt.": [
+"Your test code is #. No real text or email is sent yet.",
+"Ton code de test est #. Aucun vrai SMS ou e-mail n'est encore envoyé.",
+"Tu código de prueba es #. Aún no se envía ningún SMS o correo real.",
+"O teu código de teste é #. Ainda não é enviado nenhum SMS ou e-mail real.",
+"رمز الاختبار الخاص بك هو #. لا تُرسل بعد رسالة نصية أو بريد حقيقي.",
+"आपका टेस्ट कोड # है। अभी कोई असली SMS या ईमेल नहीं भेजा जाता।",
+"你的测试验证码是 #。目前还不会发送真实短信或邮件。"
+],
+"Dieser Name ist für offizielle Konten reserviert.": [
+"This name is reserved for official accounts.",
+"Ce nom est réservé aux comptes officiels.",
+"Este nombre está reservado para cuentas oficiales.",
+"Este nome está reservado para contas oficiais.",
+"هذا الاسم محجوز للحسابات الرسمية.",
+"यह नाम आधिकारिक अकाउंट के लिए आरक्षित है।",
+"此名称仅供官方账号使用。"
+],
+"Dieser Benutzername ist hier nicht erlaubt.": [
+"This username isn't allowed here.",
+"Ce nom d'utilisateur n'est pas autorisé ici.",
+"Este nombre de usuario no está permitido aquí.",
+"Este nome de utilizador não é permitido aqui.",
+"اسم المستخدم هذا غير مسموح به هنا.",
+"यह यूज़रनेम यहाँ मान्य नहीं है।",
+"此用户名不允许使用。"
+],
+"Nicht gesendet: Diese Nachricht verstößt gegen unsere Regeln.": [
+"Not sent: this message breaks our rules.",
+"Non envoyé : ce message enfreint nos règles.",
+"No enviado: este mensaje incumple nuestras normas.",
+"Não enviado: esta mensagem viola as nossas regras.",
+"لم تُرسل: هذه الرسالة تخالف قواعدنا.",
+"नहीं भेजा गया: यह संदेश हमारे नियमों के ख़िलाफ़ है।",
+"未发送：这条消息违反了我们的规则。"
+],
+"Nicht gesendet: Dieses Bild verstößt gegen unsere Regeln.": [
+"Not sent: this picture breaks our rules.",
+"Non envoyé : cette image enfreint nos règles.",
+"No enviado: esta imagen incumple nuestras normas.",
+"Não enviado: esta imagem viola as nossas regras.",
+"لم تُرسل: هذه الصورة تخالف قواعدنا.",
+"नहीं भेजा गया: यह तस्वीर हमारे नियमों के ख़िलाफ़ है।",
+"未发送：这张图片违反了我们的规则。"
+],
+"Heute hast du schon viele Anfragen verschickt. Versuch es morgen wieder.": [
+"You've already sent a lot of requests today. Try again tomorrow.",
+"Tu as déjà envoyé beaucoup de demandes aujourd'hui. Réessaie demain.",
+"Hoy ya has enviado muchas solicitudes. Inténtalo mañana.",
+"Hoje já enviaste muitos pedidos. Tenta amanhã.",
+"أرسلت اليوم طلبات كثيرة. حاول مجددًا غدًا.",
+"आज आप काफ़ी अनुरोध भेज चुके हैं। कल फिर कोशिश करें।",
+"你今天已经发送了很多请求，请明天再试。"
+],
+"Dieser Person kannst du gerade keine Anfrage schicken.": [
+"You can't send this person a request right now.",
+"Tu ne peux pas envoyer de demande à cette personne pour le moment.",
+"Ahora mismo no puedes enviar una solicitud a esta persona.",
+"De momento não podes enviar um pedido a esta pessoa.",
+"لا يمكنك إرسال طلب إلى هذا الشخص حاليًا.",
+"अभी आप इस व्यक्ति को अनुरोध नहीं भेज सकते।",
+"你目前无法向此人发送请求。"
+],
+"Dieser Name geht hier nicht. Nimm bitte deinen richtigen Namen.": [
+"This name can't be used here. Please use your real name.",
+"Ce nom n'est pas possible ici. Utilise ton vrai nom, s'il te plaît.",
+"Este nombre no se puede usar aquí. Usa tu nombre real, por favor.",
+"Este nome não pode ser usado aqui. Usa o teu nome verdadeiro, por favor.",
+"لا يمكن استخدام هذا الاسم هنا. استخدم اسمك الحقيقي من فضلك.",
+"यह नाम यहाँ नहीं चलेगा। कृपया अपना असली नाम लिखें।",
+"此名字不能使用。请填写你的真实姓名。"
+],
+"Dein Text „Über mich“ verstößt gegen unsere Regeln.": [
+"Your “About me” text breaks our rules.",
+"Ton texte « À propos de moi » enfreint nos règles.",
+"Tu texto «Sobre mí» incumple nuestras normas.",
+"O teu texto «Sobre mim» viola as nossas regras.",
+"نص «نبذة عني» يخالف قواعدنا.",
+"आपका “मेरे बारे में” टेक्स्ट हमारे नियमों के ख़िलाफ़ है।",
+"你的“关于我”内容违反了我们的规则。"
+],
+"Dieses Foto verstößt gegen unsere Regeln. Nimm bitte ein anderes.": [
+"This photo breaks our rules. Please choose another one.",
+"Cette photo enfreint nos règles. Choisis-en une autre.",
+"Esta foto incumple nuestras normas. Elige otra, por favor.",
+"Esta foto viola as nossas regras. Escolhe outra, por favor.",
+"هذه الصورة تخالف قواعدنا. اختر صورة أخرى من فضلك.",
+"यह फ़ोटो हमारे नियमों के ख़िलाफ़ है। कृपया दूसरी चुनें।",
+"这张照片违反了我们的规则，请换一张。"
+],
+"Diese Nachricht könnte verletzend sein.": [
+"This message could be hurtful.",
+"Ce message pourrait être blessant.",
+"Este mensaje podría ser hiriente.",
+"Esta mensagem pode ser ofensiva.",
+"قد تكون هذه الرسالة جارحة.",
+"यह संदेश चोट पहुँचाने वाला हो सकता है।",
+"这条消息可能带有伤害性。"
+],
+"Diese Nachricht könnte bedrohlich sein.": [
+"This message could be threatening.",
+"Ce message pourrait être menaçant.",
+"Este mensaje podría ser amenazante.",
+"Esta mensagem pode ser ameaçadora.",
+"قد تتضمّن هذه الرسالة تهديدًا.",
+"यह संदेश धमकी भरा हो सकता है।",
+"这条消息可能带有威胁。"
+],
+"Dieses Bild könnte Nacktheit zeigen.": [
+"This picture may contain nudity.",
+"Cette image pourrait contenir de la nudité.",
+"Esta imagen podría contener desnudos.",
+"Esta imagem pode conter nudez.",
+"قد تحتوي هذه الصورة على عُري.",
+"इस तस्वीर में नग्नता हो सकती है।",
+"这张图片可能包含裸露内容。"
+],
+"Antippen zum Anzeigen": [
+"Tap to show",
+"Appuie pour afficher",
+"Toca para ver",
+"Toca para mostrar",
+"اضغط للعرض",
+"देखने के लिए टैप करें",
+"点按查看"
+],
+"Verdeckte Nachricht": [
+"Hidden message",
+"Message masqué",
+"Mensaje oculto",
+"Mensagem ocultada",
+"رسالة مخفية",
+"छिपा हुआ संदेश",
+"已隐藏的消息"
+],
+"Verletzende Nachrichten verdecken": [
+"Hide hurtful messages",
+"Masquer les messages blessants",
+"Ocultar mensajes hirientes",
+"Ocultar mensagens ofensivas",
+"إخفاء الرسائل الجارحة",
+"चोट पहुँचाने वाले संदेश छिपाएँ",
+"隐藏伤害性消息"
+],
+"Unter 18 immer an": [
+"Always on under 18",
+"Toujours activé avant 18 ans",
+"Siempre activo para menores de 18",
+"Sempre ligado para menores de 18",
+"مُفعّل دائمًا لمن هم دون 18",
+"18 से कम उम्र में हमेशा चालू",
+"未满 18 岁始终开启"
+],
+"Du kannst sie mit einem Tippen trotzdem ansehen": [
+"You can still view them with a tap",
+"Tu peux quand même les voir en appuyant dessus",
+"Aun así puedes verlos con un toque",
+"Podes vê-las na mesma com um toque",
+"يمكنك عرضها رغم ذلك بضغطة",
+"एक टैप से आप उन्हें फिर भी देख सकते हैं",
+"你仍可点按查看"
+],
+"Gefahr für Kinder": [
+"Danger to children",
+"Danger pour des enfants",
+"Peligro para menores",
+"Perigo para crianças",
+"خطر على الأطفال",
+"बच्चों के लिए ख़तरा",
+"危害儿童"
+],
+"Drohung oder Gewalt": [
+"Threat or violence",
+"Menace ou violence",
+"Amenaza o violencia",
+"Ameaça ou violência",
+"تهديد أو عنف",
+"धमकी या हिंसा",
+"威胁或暴力"
+],
+"Selbstverletzung": [
+"Self-harm",
+"Automutilation",
+"Autolesiones",
+"Automutilação",
+"إيذاء النفس",
+"ख़ुद को नुक़सान पहुँचाना",
+"自我伤害"
+],
+"Nacktheit oder sexuelle Inhalte": [
+"Nudity or sexual content",
+"Nudité ou contenu sexuel",
+"Desnudos o contenido sexual",
+"Nudez ou conteúdo sexual",
+"عُري أو محتوى جنسي",
+"नग्नता या यौन सामग्री",
+"裸露或色情内容"
+],
+"Hass oder Diskriminierung": [
+"Hate or discrimination",
+"Haine ou discrimination",
+"Odio o discriminación",
+"Ódio ou discriminação",
+"كراهية أو تمييز",
+"नफ़रत या भेदभाव",
+"仇恨或歧视"
+],
+"Spam oder Betrug": [
+"Spam or scam",
+"Spam ou arnaque",
+"Spam o estafa",
+"Spam ou burla",
+"رسائل مزعجة أو احتيال",
+"स्पैम या धोखाधड़ी",
+"垃圾信息或诈骗"
+],
+"Falsch oder irreführend": [
+"Wrong or misleading",
+"Faux ou trompeur",
+"Falso o engañoso",
+"Errada ou enganadora",
+"خاطئة أو مضلّلة",
+"ग़लत या भ्रामक",
+"错误或误导"
+],
+"Verletzend oder unangemessen": [
+"Hurtful or inappropriate",
+"Blessant ou inapproprié",
+"Hiriente o inapropiado",
+"Ofensiva ou inadequada",
+"جارحة أو غير لائقة",
+"चोट पहुँचाने वाला या अनुचित",
+"伤人或不当"
+],
+"Gefährlicher Rat": [
+"Dangerous advice",
+"Conseil dangereux",
+"Consejo peligroso",
+"Conselho perigoso",
+"نصيحة خطيرة",
+"ख़तरनाक सलाह",
+"危险的建议"
+],
+"Antwort melden": [
+"Report answer",
+"Signaler la réponse",
+"Denunciar respuesta",
+"Denunciar resposta",
+"الإبلاغ عن الإجابة",
+"जवाब की रिपोर्ट करें",
+"举报回答"
+],
+"Story melden": [
+"Report story",
+"Signaler la story",
+"Denunciar historia",
+"Denunciar história",
+"الإبلاغ عن القصة",
+"स्टोरी की रिपोर्ट करें",
+"举报快拍"
+],
+"Nachricht melden": [
+"Report message",
+"Signaler le message",
+"Denunciar mensaje",
+"Denunciar mensagem",
+"الإبلاغ عن الرسالة",
+"संदेश की रिपोर्ट करें",
+"举报消息"
+],
+"Was stimmt mit der Antwort nicht?": [
+"What's wrong with the answer?",
+"Quel est le problème avec cette réponse ?",
+"¿Qué tiene de malo la respuesta?",
+"O que há de errado com a resposta?",
+"ما المشكلة في هذه الإجابة؟",
+"इस जवाब में क्या ग़लत है?",
+"这个回答有什么问题？"
+],
+"Der gemeldete Inhalt wird mitgeschickt, damit wir ihn prüfen können.": [
+"The reported content is sent along so we can check it.",
+"Le contenu signalé est envoyé avec, pour que nous puissions le vérifier.",
+"El contenido denunciado se envía también para que podamos revisarlo.",
+"O conteúdo denunciado é enviado também, para o podermos verificar.",
+"يُرسل المحتوى المُبلَّغ عنه معه لنتمكّن من مراجعته.",
+"रिपोर्ट की गई सामग्री साथ भेजी जाती है ताकि हम उसे जाँच सकें।",
+"被举报的内容会一并发送，方便我们核查。"
+],
+"Möchtest du uns noch etwas dazu sagen?": [
+"Would you like to tell us more?",
+"Veux-tu nous en dire plus ?",
+"¿Quieres contarnos algo más?",
+"Queres dizer-nos mais alguma coisa?",
+"هل تريد أن تخبرنا بالمزيد؟",
+"क्या आप हमें कुछ और बताना चाहते हैं?",
+"你还想补充什么吗？"
+],
+"Ist jemand gerade in Gefahr? Ruf sofort den Notruf: #": [
+"Is someone in danger right now? Call emergency services at once: #",
+"Quelqu'un est en danger en ce moment ? Appelle tout de suite les urgences : #",
+"¿Hay alguien en peligro ahora mismo? Llama enseguida a emergencias: #",
+"Alguém está em perigo neste momento? Liga já para a emergência: #",
+"هل هناك شخص في خطر الآن؟ اتصل بالطوارئ فورًا: #",
+"क्या अभी कोई ख़तरे में है? तुरंत आपातकालीन नंबर पर कॉल करें: #",
+"有人正处于危险中吗？请立即拨打紧急电话：#"
+],
+"Beschreib kurz, was passiert ist (freiwillig)": [
+"Briefly describe what happened (optional)",
+"Décris brièvement ce qui s'est passé (facultatif)",
+"Describe brevemente qué ha pasado (opcional)",
+"Descreve brevemente o que aconteceu (opcional)",
+"صِف باختصار ما حدث (اختياري)",
+"संक्षेप में बताएँ कि क्या हुआ (वैकल्पिक)",
+"简单描述发生了什么（可选）"
+],
+"Meldung senden": [
+"Send report",
+"Envoyer le signalement",
+"Enviar denuncia",
+"Enviar denúncia",
+"إرسال البلاغ",
+"रिपोर्ट भेजें",
+"发送举报"
+],
+"Der Inhalt ist nicht mehr da. Du kannst stattdessen das Profil melden.": [
+"The content is no longer there. You can report the profile instead.",
+"Le contenu n'est plus là. Tu peux signaler le profil à la place.",
+"El contenido ya no está. Puedes denunciar el perfil en su lugar.",
+"O conteúdo já não existe. Podes denunciar o perfil em vez disso.",
+"لم يعد المحتوى موجودًا. يمكنك الإبلاغ عن الملف الشخصي بدلًا منه.",
+"यह सामग्री अब मौजूद नहीं है। इसके बजाय आप प्रोफ़ाइल की रिपोर्ट कर सकते हैं।",
+"内容已不存在。你可以改为举报该资料。"
+],
+"Wir prüfen sie und sagen dir, was daraus geworden ist. Möchtest du die Person auch blockieren?": [
+"We'll check it and tell you the outcome. Would you also like to block this person?",
+"Nous allons le vérifier et te dire ce qu'il en est. Veux-tu aussi bloquer cette personne ?",
+"La revisaremos y te diremos el resultado. ¿Quieres bloquear también a esta persona?",
+"Vamos verificá-la e dizer-te o resultado. Queres também bloquear esta pessoa?",
+"سنراجعه ونخبرك بالنتيجة. هل تريد أيضًا حظر هذا الشخص؟",
+"हम इसे जाँचेंगे और आपको नतीजा बताएँगे। क्या आप इस व्यक्ति को ब्लॉक भी करना चाहते हैं?",
+"我们会核查并告诉你结果。你也想屏蔽此人吗？"
+],
+"Darf Mo dir antworten?": [
+"May Mo answer you?",
+"Mo peut-il te répondre ?",
+"¿Puede responderte Mo?",
+"O Mo pode responder-te?",
+"هل تسمح لـ Mo بالرد عليك؟",
+"क्या Mo आपको जवाब दे सकता है?",
+"允许 Mo 回答你吗？"
+],
+"Mo ist eine KI. Damit er antworten kann, schickt LOOK GOOD diese Angaben an den KI-Anbieter Anthropic (USA):": [
+"Mo is an AI. So that it can answer, LOOK GOOD sends this information to the AI provider Anthropic (USA):",
+"Mo est une IA. Pour qu'il puisse répondre, LOOK GOOD envoie ces informations au fournisseur d'IA Anthropic (États-Unis) :",
+"Mo es una IA. Para que pueda responder, LOOK GOOD envía estos datos al proveedor de IA Anthropic (EE. UU.):",
+"O Mo é uma IA. Para poder responder, o LOOK GOOD envia estes dados ao fornecedor de IA Anthropic (EUA):",
+"Mo ذكاء اصطناعي. ليتمكّن من الرد، يرسل LOOK GOOD هذه المعلومات إلى مزوّد الذكاء الاصطناعي Anthropic (الولايات المتحدة):",
+"Mo एक AI है। जवाब देने के लिए LOOK GOOD यह जानकारी AI प्रदाता Anthropic (USA) को भेजता है:",
+"Mo 是 AI。为了让它回答，LOOK GOOD 会把以下信息发送给 AI 服务商 Anthropic（美国）："
+],
+"Was du Mo schreibst und welche Fotos du ihm schickst": [
+"What you write to Mo and the photos you send it",
+"Ce que tu écris à Mo et les photos que tu lui envoies",
+"Lo que escribes a Mo y las fotos que le envías",
+"O que escreves ao Mo e as fotos que lhe envias",
+"ما تكتبه لـ Mo والصور التي ترسلها إليه",
+"आप Mo को जो लिखते हैं और जो फ़ोटो भेजते हैं",
+"你写给 Mo 的内容和发给它的照片"
+],
+"Vorname, Alter, Geschlecht und dein Stil": [
+"First name, age, gender and your style",
+"Prénom, âge, genre et ton style",
+"Nombre, edad, género y tu estilo",
+"Nome próprio, idade, género e o teu estilo",
+"الاسم الأول والعمر والجنس وأسلوبك",
+"पहला नाम, उम्र, लिंग और आपका स्टाइल",
+"名字、年龄、性别和你的风格"
+],
+"Die Liste deiner Teile in der Garderobe, ohne Fotos": [
+"The list of items in your wardrobe, without photos",
+"La liste des pièces de ta garde-robe, sans photos",
+"La lista de prendas de tu armario, sin fotos",
+"A lista das peças do teu guarda-roupa, sem fotos",
+"قائمة القطع في خزانتك، بدون صور",
+"आपके वॉर्डरोब के कपड़ों की सूची, बिना फ़ोटो के",
+"你衣橱里的单品清单，不含照片"
+],
+"Deine Chats mit Freunden sieht Mo nie.": [
+"Mo never sees your chats with friends.",
+"Mo ne voit jamais tes discussions avec tes amis.",
+"Mo nunca ve tus chats con amigos.",
+"O Mo nunca vê as tuas conversas com amigos.",
+"لا يرى Mo محادثاتك مع أصدقائك أبدًا.",
+"दोस्तों के साथ आपकी चैट Mo कभी नहीं देखता।",
+"Mo 永远看不到你和好友的聊天。"
+],
+"Auch meine Stadt und das Wetter mitschicken": [
+"Also send my city and the weather",
+"Envoyer aussi ma ville et la météo",
+"Enviar también mi ciudad y el tiempo",
+"Enviar também a minha cidade e o tempo",
+"إرسال مدينتي والطقس أيضًا",
+"मेरा शहर और मौसम भी भेजें",
+"同时发送我的城市和天气"
+],
+"Meine Eltern sind einverstanden": [
+"My parents agree",
+"Mes parents sont d'accord",
+"Mis padres están de acuerdo",
+"Os meus pais concordam",
+"والداي موافقان",
+"मेरे माता-पिता सहमत हैं",
+"我的父母同意"
+],
+"Erlauben": [
+"Allow",
+"Autoriser",
+"Permitir",
+"Permitir",
+"سماح",
+"अनुमति दें",
+"允许"
+],
+"Du kannst das jederzeit unter „Datenschutz und Sicherheit“ ausschalten.": [
+"You can turn this off any time under “Privacy and security”.",
+"Tu peux désactiver cela à tout moment dans « Confidentialité et sécurité ».",
+"Puedes desactivarlo cuando quieras en «Privacidad y seguridad».",
+"Podes desligar isto a qualquer momento em «Privacidade e segurança».",
+"يمكنك إيقاف ذلك في أي وقت من «الخصوصية والأمان».",
+"आप इसे “गोपनीयता और सुरक्षा” में कभी भी बंद कर सकते हैं।",
+"你可以随时在“隐私与安全”中关闭。"
+],
+"Nicht erlauben": [
+"Don't allow",
+"Ne pas autoriser",
+"No permitir",
+"Não permitir",
+"عدم السماح",
+"अनुमति न दें",
+"不允许"
+],
+"Was du Mo schreibst, darf an den KI-Anbieter gehen": [
+"What you write to Mo may go to the AI provider",
+"Ce que tu écris à Mo peut aller au fournisseur d'IA",
+"Lo que escribes a Mo puede enviarse al proveedor de IA",
+"O que escreves ao Mo pode ir para o fornecedor de IA",
+"يمكن إرسال ما تكتبه لـ Mo إلى مزوّد الذكاء الاصطناعي",
+"आप Mo को जो लिखते हैं, वह AI प्रदाता को जा सकता है",
+"你写给 Mo 的内容可以发送给 AI 服务商"
+],
+"Mo ist aus": [
+"Mo is off",
+"Mo est désactivé",
+"Mo está desactivado",
+"O Mo está desligado",
+"تم إيقاف Mo",
+"Mo बंद है",
+"Mo 已关闭"
+],
+"Antwort von Mo": [
+"Answer from Mo",
+"Réponse de Mo",
+"Respuesta de Mo",
+"Resposta do Mo",
+"إجابة Mo",
+"Mo का जवाब",
+"Mo 的回答"
+],
+"rund um die Uhr, kostenlos": [
+"24 hours a day, free",
+"24 h/24, gratuit",
+"24 horas, gratis",
+"24 horas por dia, grátis",
+"على مدار الساعة، مجانًا",
+"चौबीसों घंटे, मुफ़्त",
+"全天候，免费"
+],
+"für Kinder und Jugendliche, Montag bis Samstag 14–20 Uhr": [
+"for children and teenagers, Monday to Saturday 2–8 pm",
+"pour enfants et ados, du lundi au samedi de 14 h à 20 h",
+"para niños y jóvenes, de lunes a sábado de 14 a 20 h",
+"para crianças e jovens, de segunda a sábado das 14h às 20h",
+"للأطفال والمراهقين، من الاثنين إلى السبت من 14 إلى 20",
+"बच्चों और किशोरों के लिए, सोमवार से शनिवार 14–20 बजे",
+"面向儿童和青少年，周一至周六 14–20 点"
+],
+"für Kinder und Jugendliche, rund um die Uhr": [
+"for children and teenagers, 24 hours a day",
+"pour enfants et ados, 24 h/24",
+"para niños y jóvenes, 24 horas",
+"para crianças e jovens, 24 horas por dia",
+"للأطفال والمراهقين، على مدار الساعة",
+"बच्चों और किशोरों के लिए, चौबीसों घंटे",
+"面向儿童和青少年，全天候"
+],
+"rund um die Uhr": [
+"24 hours a day",
+"24 h/24",
+"24 horas",
+"24 horas por dia",
+"على مدار الساعة",
+"चौबीसों घंटे",
+"全天候"
+],
+"Notrufnummer deines Landes": [
+"the emergency number of your country",
+"le numéro d'urgence de ton pays",
+"el número de emergencias de tu país",
+"o número de emergência do teu país",
+"رقم الطوارئ في بلدك",
+"आपके देश का आपातकालीन नंबर",
+"你所在国家的紧急电话"
+],
+"Du bist nicht allein": [
+"You are not alone",
+"Tu n'es pas seul",
+"No estás solo",
+"Não estás sozinho",
+"لست وحدك",
+"आप अकेले नहीं हैं",
+"你并不孤单"
+],
+"Hier hört dir sofort ein Mensch zu:": [
+"Here a real person will listen to you right away:",
+"Ici, une vraie personne t'écoute tout de suite :",
+"Aquí te escucha enseguida una persona:",
+"Aqui, uma pessoa ouve-te já:",
+"هنا يستمع إليك إنسان فورًا:",
+"यहाँ तुरंत कोई इंसान आपकी बात सुनेगा:",
+"这里马上有真人倾听你："
+],
+"Notruf": [
+"Emergency",
+"Urgences",
+"Emergencias",
+"Emergência",
+"الطوارئ",
+"आपातकाल",
+"紧急电话"
+],
+"wenn du in Gefahr bist": [
+"if you are in danger",
+"si tu es en danger",
+"si estás en peligro",
+"se estiveres em perigo",
+"إذا كنت في خطر",
+"अगर आप ख़तरे में हैं",
+"如果你处于危险中"
+],
+"Hilfe in deinem Land finden": [
+"Find help in your country",
+"Trouver de l'aide dans ton pays",
+"Encontrar ayuda en tu país",
+"Encontrar ajuda no teu país",
+"ابحث عن مساعدة في بلدك",
+"अपने देश में मदद खोजें",
+"查找你所在国家的帮助热线"
+],
+"Du kannst LOOK GOOD bis zum # nicht nutzen.": [
+"You can't use LOOK GOOD until #.",
+"Tu ne peux pas utiliser LOOK GOOD jusqu'au #.",
+"No puedes usar LOOK GOOD hasta el #.",
+"Não podes usar o LOOK GOOD até #.",
+"لا يمكنك استخدام LOOK GOOD حتى #.",
+"आप # तक LOOK GOOD का उपयोग नहीं कर सकते।",
+"在 # 之前你无法使用 LOOK GOOD。"
+],
+"Du kannst LOOK GOOD mit diesem Konto nicht mehr nutzen.": [
+"You can no longer use LOOK GOOD with this account.",
+"Tu ne peux plus utiliser LOOK GOOD avec ce compte.",
+"Ya no puedes usar LOOK GOOD con esta cuenta.",
+"Já não podes usar o LOOK GOOD com esta conta.",
+"لم يعد بإمكانك استخدام LOOK GOOD بهذا الحساب.",
+"आप इस खाते से अब LOOK GOOD का उपयोग नहीं कर सकते।",
+"你无法再用此账号使用 LOOK GOOD。"
+],
+"Dein Konto ist gesperrt": [
+"Your account is blocked",
+"Ton compte est bloqué",
+"Tu cuenta está bloqueada",
+"A tua conta está bloqueada",
+"حسابك محظور",
+"आपका खाता ब्लॉक है",
+"你的账号已被封禁"
+],
+"Grund": [
+"Reason",
+"Motif",
+"Motivo",
+"Motivo",
+"السبب",
+"कारण",
+"原因"
+],
+"Du denkst, das ist ein Fehler? Dann schreib uns. Ein Mensch schaut sich deinen Fall an.": [
+"Do you think this is a mistake? Then write to us. A person will look at your case.",
+"Tu penses que c'est une erreur ? Écris-nous. Une personne examinera ton cas.",
+"¿Crees que es un error? Escríbenos. Una persona revisará tu caso.",
+"Achas que é um engano? Escreve-nos. Uma pessoa vai analisar o teu caso.",
+"هل تعتقد أن هذا خطأ؟ اكتب لنا. سينظر شخص في حالتك.",
+"आपको लगता है यह ग़लती है? हमें लिखें। एक इंसान आपका मामला देखेगा।",
+"你认为这是误判？请写信给我们，会有真人查看你的情况。"
+],
+"Widerspruch einlegen": [
+"Appeal",
+"Faire appel",
+"Presentar una apelación",
+"Contestar a decisão",
+"تقديم اعتراض",
+"अपील करें",
+"提出申诉"
+],
+"Beschreib kurz, warum die Sperre falsch ist.": [
+"Briefly explain why the block is wrong.",
+"Explique brièvement pourquoi le blocage est une erreur.",
+"Explica brevemente por qué el bloqueo es un error.",
+"Explica brevemente porque é que o bloqueio está errado.",
+"اشرح باختصار لماذا هذا الحظر خاطئ.",
+"संक्षेप में बताएँ कि यह ब्लॉक ग़लत क्यों है।",
+"请简单说明为什么封禁有误。"
+],
+"Anmeldung nicht möglich": [
+"Sign-up not possible",
+"Inscription impossible",
+"No es posible registrarse",
+"Não é possível registar",
+"التسجيل غير ممكن",
+"साइन अप संभव नहीं",
+"无法注册"
+],
+"Mit diesen Daten kann gerade kein neues Konto erstellt werden, weil ein früheres Konto gesperrt wurde.": [
+"A new account can't be created with these details right now because an earlier account was blocked.",
+"Impossible de créer un nouveau compte avec ces données pour le moment, car un ancien compte a été bloqué.",
+"Ahora no se puede crear una cuenta nueva con estos datos porque una cuenta anterior fue bloqueada.",
+"De momento não é possível criar uma nova conta com estes dados, porque uma conta anterior foi bloqueada.",
+"لا يمكن حاليًا إنشاء حساب جديد بهذه البيانات لأن حسابًا سابقًا حُظر.",
+"इन जानकारियों से अभी नया खाता नहीं बनाया जा सकता, क्योंकि पहले का खाता ब्लॉक किया गया था।",
+"由于之前的账号被封禁，目前无法用这些信息创建新账号。"
+],
+"Verwarnung": [
+"Warning",
+"Avertissement",
+"Advertencia",
+"Aviso",
+"تحذير",
+"चेतावनी",
+"警告"
+],
+"Du hast gegen unsere Regeln verstoßen. Passiert das noch einmal, können wir dein Konto sperren.": [
+"You broke our rules. If it happens again, we may block your account.",
+"Tu as enfreint nos règles. Si cela se reproduit, nous pourrons bloquer ton compte.",
+"Has incumplido nuestras normas. Si vuelve a pasar, podemos bloquear tu cuenta.",
+"Violaste as nossas regras. Se voltar a acontecer, podemos bloquear a tua conta.",
+"لقد خالفت قواعدنا. إذا تكرّر ذلك فقد نحظر حسابك.",
+"आपने हमारे नियम तोड़े हैं। दोबारा ऐसा हुआ तो हम आपका खाता ब्लॉक कर सकते हैं।",
+"你违反了我们的规则。如果再次发生，我们可能会封禁你的账号。"
+],
+"Wir haben etwas von dir entfernt": [
+"We removed something of yours",
+"Nous avons supprimé un de tes contenus",
+"Hemos eliminado algo tuyo",
+"Removemos algo teu",
+"أزلنا شيئًا من محتواك",
+"हमने आपकी कोई सामग्री हटाई है",
+"我们移除了你的一项内容"
+],
+"Es hat gegen unsere Regeln verstoßen. Passiert das öfter, können wir dein Konto sperren.": [
+"It broke our rules. If this happens more often, we may block your account.",
+"Cela enfreignait nos règles. Si cela se répète, nous pourrons bloquer ton compte.",
+"Incumplía nuestras normas. Si se repite, podemos bloquear tu cuenta.",
+"Violava as nossas regras. Se se repetir, podemos bloquear a tua conta.",
+"كان يخالف قواعدنا. إذا تكرّر ذلك فقد نحظر حسابك.",
+"यह हमारे नियमों के ख़िलाफ़ था। बार-बार ऐसा हुआ तो हम आपका खाता ब्लॉक कर सकते हैं।",
+"它违反了我们的规则。如果多次发生，我们可能会封禁你的账号。"
+],
+"Wir haben sie geprüft und etwas dagegen getan.": [
+"We checked it and took action.",
+"Nous l'avons vérifié et avons pris des mesures.",
+"La hemos revisado y hemos tomado medidas.",
+"Verificámo-la e tomámos medidas.",
+"راجعناه واتخذنا إجراءً.",
+"हमने इसे जाँचा और कार्रवाई की।",
+"我们已核查并采取了措施。"
+],
+"Wir haben deine Meldung geprüft": [
+"We checked your report",
+"Nous avons vérifié ton signalement",
+"Hemos revisado tu denuncia",
+"Verificámos a tua denúncia",
+"راجعنا بلاغك",
+"हमने आपकी रिपोर्ट जाँची",
+"我们已核查你的举报"
+],
+"Wir haben keinen Verstoß gegen unsere Regeln gefunden. Du kannst die Person jederzeit blockieren.": [
+"We didn't find a breach of our rules. You can block the person at any time.",
+"Nous n'avons pas constaté d'infraction à nos règles. Tu peux bloquer la personne à tout moment.",
+"No hemos encontrado ningún incumplimiento de nuestras normas. Puedes bloquear a la persona cuando quieras.",
+"Não encontrámos nenhuma violação das nossas regras. Podes bloquear a pessoa a qualquer momento.",
+"لم نجد مخالفة لقواعدنا. يمكنك حظر الشخص في أي وقت.",
+"हमें नियमों का कोई उल्लंघन नहीं मिला। आप उस व्यक्ति को कभी भी ब्लॉक कर सकते हैं।",
+"我们没有发现违规。你可以随时屏蔽此人。"
+],
+"Häufige Fragen": [
+"Common questions",
+"Questions fréquentes",
+"Preguntas frecuentes",
+"Perguntas frequentes",
+"أسئلة شائعة",
+"आम सवाल",
+"常见问题"
+],
+"Wie füge ich Kleidung hinzu?": [
+"How do I add clothes?",
+"Comment ajouter des vêtements ?",
+"¿Cómo añado ropa?",
+"Como adiciono roupa?",
+"كيف أضيف الملابس؟",
+"मैं कपड़े कैसे जोड़ूँ?",
+"如何添加衣服？"
+],
+"Tippe in der Garderobe auf eine Kategorie und dann auf +. Fotografiere das Teil oder nimm ein Foto aus der Galerie. Die App schneidet es automatisch aus.": [
+"In the wardrobe, tap a category and then +. Photograph the item or choose a photo from your gallery. The app cuts it out automatically.",
+"Dans la garde-robe, appuie sur une catégorie puis sur +. Photographie la pièce ou choisis une photo de ta galerie. L'app la détoure automatiquement.",
+"En el armario, toca una categoría y luego +. Haz una foto de la prenda o elige una de tu galería. La app la recorta automáticamente.",
+"No guarda-roupa, toca numa categoria e depois em +. Fotografa a peça ou escolhe uma foto da galeria. A app recorta-a automaticamente.",
+"في الخزانة اضغط على فئة ثم على +. صوّر القطعة أو اختر صورة من المعرض. يقصّها التطبيق تلقائيًا.",
+"वॉर्डरोब में किसी श्रेणी पर टैप करें, फिर + पर। कपड़े की फ़ोटो लें या गैलरी से चुनें। ऐप उसे अपने आप काट देता है।",
+"在衣橱中点按一个类别，然后点按 +。拍下单品或从相册选择照片，应用会自动抠图。"
+],
+"Wie stelle ich ein Outfit zusammen?": [
+"How do I put an outfit together?",
+"Comment composer une tenue ?",
+"¿Cómo creo un outfit?",
+"Como crio um outfit?",
+"كيف أنسّق إطلالة؟",
+"मैं आउटफ़िट कैसे बनाऊँ?",
+"如何搭配一套穿搭？"
+],
+"Tippe in der Garderobe auf ein Teil, dann liegt es in deinem Outfit. Noch mal tippen nimmt es wieder heraus.": [
+"Tap an item in the wardrobe to add it to your outfit. Tap it again to take it out.",
+"Appuie sur une pièce de la garde-robe pour l'ajouter à ta tenue. Appuie encore pour la retirer.",
+"Toca una prenda del armario para añadirla a tu outfit. Tócala otra vez para quitarla.",
+"Toca numa peça do guarda-roupa para a juntar ao teu outfit. Toca outra vez para a tirar.",
+"اضغط على قطعة في الخزانة لتُضاف إلى إطلالتك. اضغط مرة أخرى لإزالتها.",
+"वॉर्डरोब में किसी कपड़े पर टैप करें, वह आउटफ़िट में आ जाएगा। दोबारा टैप करने से हट जाएगा।",
+"在衣橱中点按单品即可加入穿搭，再点一次即可移除。"
+],
+"Wie finde ich Freunde?": [
+"How do I find friends?",
+"Comment trouver des amis ?",
+"¿Cómo encuentro amigos?",
+"Como encontro amigos?",
+"كيف أجد أصدقاء؟",
+"मैं दोस्त कैसे ढूँढूँ?",
+"如何找到好友？"
+],
+"Tippe bei Chats oben auf das Personen-Symbol. Dort suchst du nach dem Benutzernamen oder zeigst deinen QR-Code.": [
+"In Chats, tap the person icon at the top. There you can search by username or show your QR code.",
+"Dans Discussions, appuie sur l'icône de personne en haut. Tu peux y chercher un nom d'utilisateur ou montrer ton code QR.",
+"En Chats, toca el icono de persona arriba. Ahí puedes buscar por nombre de usuario o mostrar tu código QR.",
+"Em Conversas, toca no ícone de pessoa em cima. Aí podes procurar pelo nome de utilizador ou mostrar o teu código QR.",
+"في المحادثات اضغط على رمز الشخص في الأعلى. هناك تبحث باسم المستخدم أو تعرض رمز QR الخاص بك.",
+"चैट में ऊपर व्यक्ति वाले आइकन पर टैप करें। वहाँ यूज़रनेम से खोजें या अपना QR कोड दिखाएँ।",
+"在聊天页顶部点按人像图标，可按用户名搜索或展示你的二维码。"
+],
+"Warum kann ich jemandem nicht schreiben?": [
+"Why can't I write to someone?",
+"Pourquoi ne puis-je pas écrire à quelqu'un ?",
+"¿Por qué no puedo escribir a alguien?",
+"Porque não consigo escrever a alguém?",
+"لماذا لا يمكنني مراسلة شخص ما؟",
+"मैं किसी को संदेश क्यों नहीं भेज सकता?",
+"为什么我不能给某人发消息？"
+],
+"Nachrichten gibt es ab 16 Jahren. Unter 18 schreibst du nur mit Freunden. Manche Personen haben Nachrichten auch ausgeschaltet.": [
+"Messages are available from age 16. Under 18 you can only write with friends. Some people have also turned messages off.",
+"Les messages sont disponibles à partir de 16 ans. Avant 18 ans, tu n'écris qu'avec tes amis. Certaines personnes ont aussi désactivé les messages.",
+"Los mensajes están disponibles a partir de los 16 años. Con menos de 18 solo puedes escribirte con amigos. Algunas personas también los han desactivado.",
+"As mensagens estão disponíveis a partir dos 16 anos. Com menos de 18 só escreves com amigos. Algumas pessoas também as desligaram.",
+"الرسائل متاحة من سن 16. دون 18 تراسل أصدقاءك فقط. وقد أوقف بعض الأشخاص الرسائل أيضًا.",
+"संदेश 16 साल की उम्र से उपलब्ध हैं। 18 से कम उम्र में आप सिर्फ़ दोस्तों से बात कर सकते हैं। कुछ लोगों ने संदेश बंद भी कर रखे हैं।",
+"年满 16 岁才能使用消息功能。未满 18 岁只能和好友聊天。有些人也关闭了消息功能。"
+],
+"Wer sieht meine Story?": [
+"Who sees my story?",
+"Qui voit ma story ?",
+"¿Quién ve mi historia?",
+"Quem vê a minha história?",
+"من يرى قصتي؟",
+"मेरी स्टोरी कौन देखता है?",
+"谁能看到我的快拍？"
+],
+"Das wählst du vor dem Teilen: Öffentlich, Freunde, Enge Freunde oder Nur ich. Nach 24 Stunden ist sie weg.": [
+"You choose before sharing: Public, Friends, Close friends or Only me. After 24 hours it's gone.",
+"Tu choisis avant de partager : Public, Amis, Amis proches ou Moi uniquement. Elle disparaît après 24 heures.",
+"Lo eliges antes de compartir: Público, Amigos, Mejores amigos o Solo yo. Desaparece a las 24 horas.",
+"Escolhes antes de partilhar: Público, Amigos, Amigos chegados ou Só eu. Desaparece após 24 horas.",
+"تختار ذلك قبل المشاركة: عام أو الأصدقاء أو الأصدقاء المقربون أو أنا فقط. وتختفي بعد 24 ساعة.",
+"शेयर करने से पहले आप चुनते हैं: सार्वजनिक, दोस्त, क़रीबी दोस्त या सिर्फ़ मैं। 24 घंटे बाद वह हट जाती है।",
+"分享前由你选择：公开、好友、密友或仅自己。24 小时后自动消失。"
+],
+"Wie blockiere oder melde ich jemanden?": [
+"How do I block or report someone?",
+"Comment bloquer ou signaler quelqu'un ?",
+"¿Cómo bloqueo o denuncio a alguien?",
+"Como bloqueio ou denuncio alguém?",
+"كيف أحظر شخصًا أو أبلّغ عنه؟",
+"मैं किसी को ब्लॉक या रिपोर्ट कैसे करूँ?",
+"如何屏蔽或举报某人？"
+],
+"Öffne das Profil und tippe oben auf die drei Punkte. Die Person erfährt nicht, dass du sie gemeldet hast.": [
+"Open the profile and tap the three dots at the top. The person won't know that you reported them.",
+"Ouvre le profil et appuie sur les trois points en haut. La personne ne saura pas que tu l'as signalée.",
+"Abre el perfil y toca los tres puntos de arriba. La persona no sabrá que la has denunciado.",
+"Abre o perfil e toca nos três pontos em cima. A pessoa não saberá que a denunciaste.",
+"افتح الملف الشخصي واضغط على النقاط الثلاث في الأعلى. لن يعرف الشخص أنك أبلغت عنه.",
+"प्रोफ़ाइल खोलें और ऊपर तीन बिंदुओं पर टैप करें। उस व्यक्ति को पता नहीं चलेगा कि आपने रिपोर्ट की है।",
+"打开对方资料，点按顶部的三个点。对方不会知道你举报了他们。"
+],
+"Warum bekomme ich keine Mitteilungen?": [
+"Why don't I get notifications?",
+"Pourquoi je ne reçois pas de notifications ?",
+"¿Por qué no recibo notificaciones?",
+"Porque não recebo notificações?",
+"لماذا لا تصلني إشعارات؟",
+"मुझे सूचनाएँ क्यों नहीं मिलतीं?",
+"为什么我收不到通知？"
+],
+"Schalte sie unter Einstellungen, Mitteilungen ein. Auf dem iPhone muss LOOK GOOD dafür auf dem Home-Bildschirm liegen.": [
+"Turn them on under Settings, Notifications. On iPhone, LOOK GOOD must be on the Home Screen for this.",
+"Active-les dans Réglages, Notifications. Sur iPhone, LOOK GOOD doit être sur l'écran d'accueil.",
+"Actívalas en Ajustes, Notificaciones. En el iPhone, LOOK GOOD debe estar en la pantalla de inicio.",
+"Liga-as em Definições, Notificações. No iPhone, o LOOK GOOD tem de estar no ecrã principal.",
+"فعّلها من الإعدادات ثم الإشعارات. على iPhone يجب أن يكون LOOK GOOD على الشاشة الرئيسية.",
+"इन्हें सेटिंग्स, सूचनाएँ में चालू करें। iPhone पर इसके लिए LOOK GOOD होम स्क्रीन पर होना चाहिए।",
+"在设置的通知中开启。在 iPhone 上，需要先把 LOOK GOOD 添加到主屏幕。"
+],
+"Wie ändere ich meine Nummer oder E-Mail?": [
+"How do I change my number or email?",
+"Comment changer mon numéro ou mon e-mail ?",
+"¿Cómo cambio mi número o correo?",
+"Como altero o meu número ou e-mail?",
+"كيف أغيّر رقمي أو بريدي الإلكتروني؟",
+"मैं अपना नंबर या ईमेल कैसे बदलूँ?",
+"如何更改我的手机号或邮箱？"
+],
+"Unter Einstellungen, Konto, Anmeldemethoden. Dein Konto bleibt dabei dasselbe.": [
+"Under Settings, Account, Sign-in methods. Your account stays the same.",
+"Dans Réglages, Compte, Méthodes de connexion. Ton compte reste le même.",
+"En Ajustes, Cuenta, Métodos de inicio de sesión. Tu cuenta sigue siendo la misma.",
+"Em Definições, Conta, Métodos de início de sessão. A tua conta continua a mesma.",
+"من الإعدادات ثم الحساب ثم طرق تسجيل الدخول. يبقى حسابك كما هو.",
+"सेटिंग्स, खाता, लॉग-इन के तरीके में। आपका खाता वही रहता है।",
+"在设置、账号、登录方式中更改。你的账号保持不变。"
+],
+"Ich komme nicht mehr in mein Konto": [
+"I can't get into my account",
+"Je n'arrive plus à accéder à mon compte",
+"No puedo entrar en mi cuenta",
+"Não consigo entrar na minha conta",
+"لا أستطيع الدخول إلى حسابي",
+"मैं अपने खाते में नहीं जा पा रहा",
+"我无法登录我的账号"
+],
+"Tippe beim Anmelden auf „Kein Zugriff mehr auf dein Konto?“ und schreib uns. Wir prüfen, ob es dein Konto ist.": [
+"On the login page, tap “Can't access your account?” and write to us. We'll check that it's your account.",
+"Sur la page de connexion, appuie sur « Tu n'as plus accès à ton compte ? » et écris-nous. Nous vérifierons que c'est bien ton compte.",
+"En la pantalla de inicio de sesión, toca «¿Ya no puedes acceder a tu cuenta?» y escríbenos. Comprobaremos que es tu cuenta.",
+"No ecrã de início de sessão, toca em «Já não consegues aceder à tua conta?» e escreve-nos. Vamos verificar se a conta é tua.",
+"في صفحة تسجيل الدخول اضغط على «لا يمكنك الوصول إلى حسابك؟» واكتب لنا. سنتحقق من أن الحساب لك.",
+"लॉग-इन पेज पर “अपने अकाउंट तक नहीं पहुँच पा रहे?” पर टैप करें और हमें लिखें। हम जाँचेंगे कि खाता आपका है या नहीं।",
+"在登录页点按“无法访问你的账号？”并写信给我们。我们会核实账号是否属于你。"
+],
+"Mein Geburtsdatum ist falsch": [
+"My date of birth is wrong",
+"Ma date de naissance est fausse",
+"Mi fecha de nacimiento es incorrecta",
+"A minha data de nascimento está errada",
+"تاريخ ميلادي غير صحيح",
+"मेरी जन्मतिथि ग़लत है",
+"我的出生日期有误"
+],
+"Du kannst es nicht selbst ändern. Schreib uns über „Problem melden“.": [
+"You can't change it yourself. Write to us via “Report a problem”.",
+"Tu ne peux pas la modifier toi-même. Écris-nous via « Signaler un problème ».",
+"No puedes cambiarla tú mismo. Escríbenos en «Informar de un problema».",
+"Não a podes alterar sozinho. Escreve-nos em «Reportar um problema».",
+"لا يمكنك تغييره بنفسك. اكتب لنا عبر «الإبلاغ عن مشكلة».",
+"आप इसे ख़ुद नहीं बदल सकते। “समस्या बताओ” से हमें लिखें।",
+"你无法自行更改。请通过“报告问题”联系我们。"
+],
+"Was weiß Mo über mich?": [
+"What does Mo know about me?",
+"Que sait Mo sur moi ?",
+"¿Qué sabe Mo de mí?",
+"O que sabe o Mo sobre mim?",
+"ماذا يعرف Mo عني؟",
+"Mo मेरे बारे में क्या जानता है?",
+"Mo 了解我哪些信息？"
+],
+"Nur, was du erlaubst: was du ihm schreibst, Vorname, Alter, Geschlecht, dein Stil und die Liste deiner Teile. Deine Chats mit Freunden sieht er nie.": [
+"Only what you allow: what you write to it, your first name, age, gender, style and the list of your items. It never sees your chats with friends.",
+"Seulement ce que tu autorises : ce que tu lui écris, ton prénom, ton âge, ton genre, ton style et la liste de tes pièces. Il ne voit jamais tes discussions avec tes amis.",
+"Solo lo que permites: lo que le escribes, tu nombre, edad, género, estilo y la lista de tus prendas. Nunca ve tus chats con amigos.",
+"Só o que permites: o que lhe escreves, o teu nome, idade, género, estilo e a lista das tuas peças. Nunca vê as tuas conversas com amigos.",
+"فقط ما تسمح به: ما تكتبه له واسمك الأول وعمرك وجنسك وأسلوبك وقائمة قطعك. لا يرى محادثاتك مع أصدقائك أبدًا.",
+"सिर्फ़ वही जिसकी आप अनुमति दें: आप जो लिखते हैं, पहला नाम, उम्र, लिंग, आपका स्टाइल और आपके कपड़ों की सूची। दोस्तों के साथ आपकी चैट वह कभी नहीं देखता।",
+"只有你允许的内容：你写给它的话、名字、年龄、性别、风格和单品清单。它永远看不到你和好友的聊天。"
+],
+"Wie lösche ich mein Konto?": [
+"How do I delete my account?",
+"Comment supprimer mon compte ?",
+"¿Cómo elimino mi cuenta?",
+"Como elimino a minha conta?",
+"كيف أحذف حسابي؟",
+"मैं अपना खाता कैसे हटाऊँ?",
+"如何删除我的账号？"
+],
+"Unter Einstellungen, Konto, ganz unten „Konto löschen“. Alles wird endgültig gelöscht.": [
+"Under Settings, Account, right at the bottom: “Delete account”. Everything is deleted for good.",
+"Dans Réglages, Compte, tout en bas : « Supprimer le compte ». Tout est supprimé définitivement.",
+"En Ajustes, Cuenta, abajo del todo: «Eliminar cuenta». Se borra todo definitivamente.",
+"Em Definições, Conta, mesmo no fundo: «Eliminar conta». Tudo é apagado definitivamente.",
+"من الإعدادات ثم الحساب، في الأسفل: «حذف الحساب». يُحذف كل شيء نهائيًا.",
+"सेटिंग्स, खाता में सबसे नीचे “खाता हटाएँ”। सब कुछ हमेशा के लिए हटा दिया जाता है।",
+"在设置、账号的最底部点按“删除账号”。所有内容都会永久删除。"
+],
+"Nachname (freiwillig)": [
+"Last name (optional)",
+"Nom (facultatif)",
+"Apellido (opcional)",
+"Apelido (opcional)",
+"اسم العائلة (اختياري)",
+"उपनाम (वैकल्पिक)",
+"姓氏（可选）"
+],
+"Keine Stadt gefunden. Prüfe die Schreibweise.": [
+"No city found. Check the spelling.",
+"Aucune ville trouvée. Vérifie l'orthographe.",
+"No se ha encontrado ninguna ciudad. Revisa cómo está escrita.",
+"Nenhuma cidade encontrada. Verifica a ortografia.",
+"لم يُعثر على مدينة. تحقّق من الكتابة.",
+"कोई शहर नहीं मिला। वर्तनी जाँचें।",
+"未找到城市，请检查拼写。"
+],
+"Fotografiere das Teil von vorne. Die App stellt es automatisch frei.": [
+"Photograph the item from the front. The app cuts it out automatically.",
+"Photographie la pièce de face. L'app la détoure automatiquement.",
+"Haz la foto de la prenda de frente. La app la recorta automáticamente.",
+"Fotografa a peça de frente. A app recorta-a automaticamente.",
+"صوّر القطعة من الأمام. يقصّها التطبيق تلقائيًا.",
+"कपड़े की फ़ोटो सामने से लें। ऐप उसे अपने आप काट देता है।",
+"请从正面拍摄单品，应用会自动抠图。"
+],
+"km/h": [
+"km/h",
+"km/h",
+"km/h",
+"km/h",
+"كم/س",
+"किमी/घं",
+"公里/小时"
+],
+"Mitglied": [
+"Member",
+"Membre",
+"Miembro",
+"Membro",
+"عضو",
+"सदस्य",
+"成员"
+],
+"Das ist eine Übersetzung. Verbindlich ist die deutsche Fassung.": [
+"This is a translation. The German version is binding.",
+"Ceci est une traduction. La version allemande fait foi.",
+"Esto es una traducción. La versión alemana es la vinculante.",
+"Isto é uma tradução. A versão alemã é a vinculativa.",
+"هذه ترجمة. النسخة الألمانية هي المعتمدة.",
+"यह अनुवाद है। जर्मन संस्करण ही मान्य है।",
+"本页为译文，以德语版本为准。"
+]
+}

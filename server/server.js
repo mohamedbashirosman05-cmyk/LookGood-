@@ -14,10 +14,16 @@
 //   GOOGLE_CLIENT_ID    real "Sign in with Google" (Google Cloud console)
 //   APPLE_CLIENT_ID     real "Sign in with Apple" (Apple Developer, Services ID)
 //   STRICT_AUTH=1       for the store release: no test codes, no test Apple/Google logins
-//   GEMINI_API_KEY      Google AI Studio key: puts the user's clothes on the photo characters (Anprobe, server/tryon.js)
+//   OPENAI_API_KEY      puts the user's clothes on the photo characters (Anprobe, server/tryon.js). Every outfit is paid once and then stored.
+//                       Optional: OPENAI_IMAGE_MODEL, OPENAI_IMAGE_QUALITY, TRYON_PER_USER_DAY (20), TRYON_USD_DAY (5 dollars per day for everybody together), TRYON_KEEP (300 per person)
+//   GEMINI_API_KEY      Google AI Studio key, only for tests together with GOOGLE_AI=1
 //   GEMINI_TEXT_MODEL   optional, default gemini-flash-latest: Mo answers with Google when ANTHROPIC_API_KEY is missing
 //                       (or when Anthropic fails). AI_PROVIDER=gemini forces Google for the chat.
-//   GEMINI_IMAGE_MODEL  optional, default gemini-3.1-flash-image; TRYON_PER_USER_DAY (25), TRYON_DAILY_MAX (300)
+//   GOOGLE_AI=1         only for tests: switches Google AI on (its terms forbid apps that under-18s are likely to use)
+//   REVIEW_PHONE, REVIEW_CODE  one phone number with a fixed 6-digit code for the store reviewers (no SMS is sent)
+//   SMS_PER_DAY         optional, default 150: at most this many SMS codes per day in total (cost protection)
+//   ADMIN_USER, ADMIN_PASSWORD  the control centre at /admin (server/admin.js)
+//   DB_SSL_INSECURE=1   only if the database has no valid certificate (not needed for Neon)
 "use strict";
 const http = require("http");
 const fs = require("fs");
@@ -27,13 +33,18 @@ const zlib = require("zlib");
 const social = require("./social");
 const tryon = require("./tryon");
 const passkey = require("./passkey");
+const bild = require("./bildpruefung");
 const account = require("./account");
+const schutz = require("./schutz");
+const admin = require("./admin");
+const mo = require("./mo_regeln");
+const seiten = require("./seiten");
 
 const ENV = process.env;
 const PORT = ENV.PORT || 3000;
 const KEY = ENV.AI_PROVIDER === "gemini" ? "" : ENV.ANTHROPIC_API_KEY;
 const MODEL = ENV.AI_MODEL || "claude-opus-5-5"; // chosen here, never by the browser
-const GKEY = ENV.GEMINI_API_KEY || "";
+const GKEY = ENV.GOOGLE_AI === "1" ? ENV.GEMINI_API_KEY || "" : "";
 const GMODEL = ENV.GEMINI_TEXT_MODEL || "gemini-flash-latest";
 const STRICT = ENV.STRICT_AUTH === "1";
 const MAIL_OK = !!(ENV.RESEND_API_KEY && ENV.MAIL_FROM);
@@ -58,14 +69,23 @@ function limited(key, max, win) {
 setInterval(() => { const now = Date.now(); for (const [k, l] of hits) if (!l.some(t => now - t < 3600e3)) hits.delete(k); }, 600e3).unref();
 /* Sicherheits-Protokoll: fehlgeschlagene Anmeldungen werden mitgeschrieben; viele in kurzer Zeit = ALARM im Server-Log */
 function secLog(ev, o) { console.log("SECURITY " + ev + " " + JSON.stringify(Object.assign({ at: new Date().toISOString() }, o || {}))); }
+// im Protokoll nie ganze Nummern, Adressen oder Internet-Adressen („+49…51“, „mo…@gmail.com“, „84.112.x.x“)
+function mask(v) { v = String(v || "").slice(0, 80); if (/^\+\d/.test(v)) return v.slice(0, 3) + "…" + v.slice(-2); const at = v.indexOf("@"); return at > 0 ? v.slice(0, 2) + "…" + v.slice(at) : v; }
+function maskIp(ip) { ip = String(ip || ""); return ip.includes(":") ? ip.split(":").slice(0, 3).join(":") + "::" : ip.split(".").slice(0, 2).join(".") + ".x.x"; }
 const fails = new Map();
 function failed(kind, who, ip) {
   const now = Date.now(), k = kind + ":" + who, l = (fails.get(k) || []).filter(t => now - t < 60e3); l.push(now); fails.set(k, l);
-  secLog("login_failed", { kind, who: String(who).slice(0, 60), ip });
-  if (l.length === 5) console.warn("SECURITY ALARM: " + l.length + " failed " + kind + " attempts in " + Math.round((now - l[0]) / 1000) + " s for " + String(who).slice(0, 60) + " (ip " + ip + ")");
+  secLog("login_failed", { kind, who: mask(who), ip: maskIp(ip) });
+  if (l.length === 5) console.warn("SECURITY ALARM: " + l.length + " failed " + kind + " attempts in " + Math.round((now - l[0]) / 1000) + " s for " + mask(who) + " (ip " + maskIp(ip) + ")");
 }
 setInterval(() => { const now = Date.now(); for (const [k, l] of fails) if (!l.some(t => now - t < 60e3)) fails.delete(k); }, 300e3).unref();
-function ipOf(req) { return (req.headers["x-forwarded-for"] || req.socket.remoteAddress || "").split(",")[0].trim(); }
+// Internet-Adresse des Besuchers. Auf Render steht Cloudflare davor und setzt „cf-connecting-ip“ immer selbst – der Besucher kann es
+// nicht fälschen. „x-forwarded-for“ kann dagegen jeder frei erfinden, deshalb zählt dort nur der letzte Eintrag.
+function ipOf(req) {
+  const h = req.headers, last = s => String(s || "").split(",").pop().trim();
+  if (ENV.RENDER) return String(h["cf-connecting-ip"] || h["true-client-ip"] || last(h["x-forwarded-for"]) || req.socket.remoteAddress || "").trim().slice(0, 60);
+  return String((ENV.TRUST_PROXY === "1" && last(h["x-forwarded-for"])) || req.socket.remoteAddress || "");
+}
 function send(res, code, obj) {
   if (res.headersSent) return res.end();
   res.writeHead(code, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
@@ -98,7 +118,7 @@ async function dbInit() {
   if (!ENV.DATABASE_URL) return;
   const { Pool } = require("pg");
   const local = /@(localhost|127\.0\.0\.1)[:/]|host=\/|^postgres(ql)?:\/\/\/?[^@]*$/.test(ENV.DATABASE_URL);
-  db = new Pool({ connectionString: ENV.DATABASE_URL, max: 5, ssl: local ? false : { rejectUnauthorized: false } });
+  db = new Pool({ connectionString: local ? ENV.DATABASE_URL : ENV.DATABASE_URL.replace(/([?&])sslmode=[^&]*&?/, "$1").replace(/[?&]$/, ""), max: 5, ssl: local ? false : { rejectUnauthorized: ENV.DB_SSL_INSECURE !== "1" } });   // Zertifikat der Datenbank wird geprüft
   await db.query(`
     create table if not exists users(
       id text primary key, created_at timestamptz not null default now(), updated_at timestamptz not null default now(),
@@ -121,15 +141,31 @@ async function dbInit() {
       updated_at timestamptz not null default now(), primary key(user_id, id));
     create table if not exists feedback(
       id bigserial primary key, uid text references users(id) on delete set null, text text not null,
-      info jsonb not null default '{}', created_at timestamptz not null default now());`);
+      info jsonb not null default '{}', created_at timestamptz not null default now());
+    alter table feedback drop constraint if exists feedback_uid_fkey;
+    delete from feedback where uid is null or not exists(select 1 from users u where u.id = feedback.uid);
+    alter table feedback add constraint feedback_uid_fkey foreign key (uid) references users(id) on delete cascade;
+    alter table feedback add column if not exists done boolean not null default false;
+    alter table users add column if not exists ai_ok timestamptz;
+    alter table users add column if not exists ban_until timestamptz;
+    alter table users add column if not exists ban_why text;
+    create table if not exists banned_ids(h text primary key, until timestamptz not null);
+    create table if not exists usage_day(day date not null, kind text not null, n integer not null default 0, tin bigint not null default 0, tout bigint not null default 0, primary key(day, kind));`);
   await social.init(q);
   await passkey.init(q);
   await account.init(q);
-  await tryon.init(q);
-  setInterval(() => social.cleanup(q).catch(e => console.error("cleanup", e.message)), 3600e3).unref();
+  await tryon.init(q); tryon.hooks.notify = (t, b) => admin.notify(q, t, b);
+  await admin.init(q);
+  setInterval(() => social.cleanup(q).then(() => admin.cleanup(q)).then(() => tryon.cleanup(q)).catch(e => console.error("cleanup", e.message)), 3600e3).unref();
   console.log("Database ready.");
 }
 const q = (sql, args) => db.query(sql, args);
+/* Zähler pro Tag (Mo, SMS, E-Mail …) für die Kostenübersicht im Kontrollsystem */
+async function count(kind, n, tin, tout) {
+  try { await q(`insert into usage_day(day, kind, n, tin, tout) values(current_date, $1, $2, $3, $4) on conflict(day, kind) do update set n = usage_day.n + $2, tin = usage_day.tin + $3, tout = usage_day.tout + $4`, [kind, n || 1, tin || 0, tout || 0]); }
+  catch (e) { console.error("count", e.message); }
+}
+const usedToday = async kind => ((await q("select n from usage_day where day = current_date and kind = $1", [kind])).rows[0] || { n: 0 }).n;
 let socialRoute = null;
 
 /* ---------- codes (e-mail / SMS) ---------- */
@@ -154,11 +190,17 @@ async function deliver(kind, to, code) {
   return false;
 }
 const CODE_TTL = Math.max(60, Number(process.env.CODE_TTL) || 120);   // Codes gelten 2 Minuten
+const REVIEW = /^\+\d{7,16}$/.test(ENV.REVIEW_PHONE || "") && /^\d{6}$/.test(ENV.REVIEW_CODE || "") ? { phone: ENV.REVIEW_PHONE, code: ENV.REVIEW_CODE } : null;
+const SMS_PER_DAY = +ENV.SMS_PER_DAY || 150;
 async function makeCode(target, kind) {
-  const code = String(crypto.randomInt(100000, 1000000));
+  const review = REVIEW && target === REVIEW.phone;                      // Prüfer von Apple und Google: fester Code, keine SMS
+  if (kind === "sms" && SMS_OK && !review && await usedToday("sms") >= SMS_PER_DAY) { console.warn("SECURITY ALARM: daily SMS limit reached (" + SMS_PER_DAY + ")"); throw new Error("sms_limit"); }
+  const code = review ? REVIEW.code : String(crypto.randomInt(100000, 1000000));
   await q(`insert into codes(target, code_hash, expires_at, tries) values($1,$2, now() + make_interval(secs => $3), 0)
            on conflict(target) do update set code_hash = excluded.code_hash, expires_at = excluded.expires_at, tries = 0`, [target, sha(target + "|" + code), CODE_TTL]);
+  if (review) return null;
   const sent = await deliver(kind, target, code);
+  if (sent) await count(kind);
   if (!sent && STRICT) throw new Error("no_delivery");
   return sent ? null : code; // without e-mail/SMS service the code is shown in the app (test mode)
 }
@@ -207,9 +249,11 @@ async function exportOf(uid) {
     wardrobe: (await one("select item from items where user_id = $1 order by updated_at", [uid])).map(r => r.item),
     friends, blocked, messages,
     stories: (await one("select id, meta, created_at from stories where owner = $1", [uid])),
-    reports_made: (await one("select target, reason, created_at from reports where reporter = $1", [uid])),
+    ai_permission_since: u.ai_ok || null, tryon_permission_since: u.try_ok || null,
+    outfit_pictures: (await one("select created_at, data from tryons where user_id = $1 order by coalesce(used_at, created_at) desc limit 60", [uid])).map(r => ({ created_at: r.created_at, image: r.data })), account_status: { banned_until: u.ban_until || null, reason: u.ban_why || null, notices: await one("select kind, why, created_at from notices where uid = $1", [uid]) },
+    reports_made: (await one("select kind, target, reason, created_at from reports where reporter = $1", [uid])),
     feedback_sent: (await one("select text, created_at from feedback where uid = $1", [uid])),
-    note: "Fotos, Videos und Sprachnachrichten aus Chats sind als has_media markiert. Flashes werden nach dem Öffnen gelöscht, Storys nach 24 Stunden. / Chat photos, videos and voice notes are marked has_media."
+    note: "Fotos, Videos und Sprachnachrichten aus Chats sind als has_media markiert. Storys werden nach 24 Stunden gelöscht. / Chat photos, videos and voice notes are marked has_media."
   };
 }
 
@@ -280,18 +324,24 @@ async function session(uid) {
   return token;
 }
 async function payload(uid, token) {
-  const u = (await q("select id, login, data, ver, pw_hash from users where id = $1", [uid])).rows[0];
+  const u = (await q("select id, login, data, ver, pw_hash, ban_until, ban_why, ai_ok, try_ok from users where id = $1", [uid])).rows[0];
   const items = (await q("select item from items where user_id = $1 order by updated_at", [uid])).rows.map(r => r.item);
   const ids = (await q("select key, kind from identities where user_id = $1", [uid])).rows;
-  return { token, uid: u.id, login: u.login, data: u.data, ver: u.ver, items, hasPw: !!u.pw_hash, ids };
+  return { token, uid: u.id, login: u.login, ban: banOf(u), ai: !!u.ai_ok, aiTry: !!u.try_ok, notices: await admin.notices(q, u.id), data: u.data, ver: u.ver, items, hasPw: !!u.pw_hash, ids };
 }
+// gesperrtes Konto? → { until, why } (until = null: dauerhaft)
+function banOf(u) { if (!u || !u.ban_until || new Date(u.ban_until) <= new Date()) return null; const d = new Date(u.ban_until); return { until: d.getUTCFullYear() > 2090 ? null : d.toISOString(), why: u.ban_why || "" }; }
+const idHash = key => sha("lg-ban|" + key);
+async function bannedId(key) { return (await q("select 1 from banned_ids where h = $1 and until > now()", [idHash(key)])).rows.length > 0; }
 async function userOf(req) {
   const m = /^Bearer (.+)$/.exec(req.headers.authorization || "");
   if (!m) return null;
   if (m[1].length > 100) return null;
   const r = await q(`update sessions set last_seen = now() where token_hash = $1
       and last_seen > now() - interval '365 days' and created_at > now() - interval '730 days' returning user_id`, [sha(m[1])]);
-  return r.rows[0] ? { uid: r.rows[0].user_id, th: sha(m[1]) } : null;
+  if (!r.rows[0]) return null;
+  const u = (await q("select ban_until, ban_why from users where id = $1", [r.rows[0].user_id])).rows[0];
+  return { uid: r.rows[0].user_id, th: sha(m[1]), ban: banOf(u) };
 }
 
 /* ---------- angemeldet bleiben (21.12.2026) ----------
@@ -365,7 +415,7 @@ async function api(req, res, url) {
     if (M === "POST" && url === "/api/auth/restore") {
       const r = await rtFind(req);
       if (!r) { if (cookieOf(req, "lg_rt")) res.setHeader("Set-Cookie", rtCookie(req, "", 0)); return send(res, 401, { error: "no_restore" }); }
-      secLog("restore", { uid: r.uid, ip });
+      secLog("restore", { uid: r.uid, ip: maskIp(ip) });
       return sendA(res, 200, await payload(r.uid, await session(r.uid)));
     }
     // Geburtsdatum prüfen (erster Schritt beim Registrieren)
@@ -379,10 +429,10 @@ async function api(req, res, url) {
     if (M === "POST" && url === "/api/auth/code") {
       const id = await identity(b);
       if (b.method !== "email" && b.method !== "phone") return send(res, 400, { error: "bad_method" });
-      if (limited("code:" + id.target, 5, 3600e3) || limited("codeip:" + ip, 20, 3600e3)) return send(res, 429, { error: "slow_down" });
+      if (limited("code:" + id.target, 5, 3600e3) || limited("coded:" + id.target, 10, 864e5) || limited("codeip:" + ip, b.method === "phone" && SMS_OK ? 6 : 20, 3600e3)) return send(res, 429, { error: "slow_down" });
       let dev;
       try { dev = await makeCode(id.target, b.method === "phone" ? "sms" : "email"); }
-      catch (e) { console.error("CODE send failed:", String(e && e.message || e).slice(0, 300)); return send(res, 502, { error: "send_failed" }); }
+      catch (e) { console.error("CODE send failed:", String(e && e.message || e).slice(0, 300)); return send(res, e && e.message === "sms_limit" ? 429 : 502, { error: e && e.message === "sms_limit" ? "slow_down" : "send_failed" }); }
       return send(res, 200, dev ? { sent: false, dev, ttl: CODE_TTL } : { sent: true, ttl: CODE_TTL });
     }
     // Create an account or log in
@@ -390,6 +440,7 @@ async function api(req, res, url) {
       const id = await identity(b), o = await ownerOf(id.key);
       if (b.mode === "signup") {
         if (o) return send(res, 409, { error: "exists", login: o.login });
+        if (await bannedId(id.key)) return send(res, 403, { error: "banned_id" });
         const ag = ageGate(req, res, b.birth); if (ag) return send(res, ageCode(ag), { error: ag });
         if (b.method === "email" && !pwStrong(b.password)) return send(res, 400, { error: "weak_password" });
         if ((b.method === "email" || b.method === "phone") && !(await useCode(id.target, b.code))) return send(res, 401, { error: "bad_code" });
@@ -408,7 +459,7 @@ async function api(req, res, url) {
           if (!pwCheck(b.password, o.pw_hash)) { failed("password", o.id, ip); return send(res, 401, { error: "wrong_password" }); }
         }
         if (b.method === "phone" && !(await useCode(id.target, b.code))) { failed("code", id.target, ip); return send(res, 401, { error: "bad_code" }); }
-        secLog("login", { uid: o.id, method: b.method, ip });
+        secLog("login", { uid: o.id, method: b.method, ip: maskIp(ip) });
         return sendA(res, 200, await payload(o.id, await session(o.id)));
       }
       return send(res, 400, { error: "bad_mode" });
@@ -420,17 +471,29 @@ async function api(req, res, url) {
       if (!pwStrong(b.password)) return send(res, 400, { error: "weak_password" });
       if (!(await useCode(id.target, b.code))) { failed("reset_code", id.target, ip); return send(res, 401, { error: "bad_code" }); }
       await q("update users set pw_hash = $1 where id = $2", [pwHash(b.password), o.id]);
-      secLog("password_reset", { uid: o.id, ip });
+      secLog("password_reset", { uid: o.id, ip: maskIp(ip) });
       await q("delete from sessions where user_id = $1", [o.id]);
       await q("delete from restores where user_id = $1", [o.id]);
       await q("delete from push_subs where uid = $1", [o.id]);
       return sendA(res, 200, await payload(o.id, await session(o.id)));
     }
 
-    const AX = { q, req, res, url, M, b, send, limited, ip, ENV, identity, ownerOf, useCode, pushTo: social.pushTo };
+    const AX = { q, req, res, url, M, b, send, limited, ip, ENV, identity, ownerOf, useCode, bannedId, pushTo: social.pushTo };
     if ((url === "/api/legal" || url === "/api/recovery") && await account.route(Object.assign({ me: null }, AX))) return;
     const me = await userOf(req);
     if (!me) return send(res, 401, { error: "login_required" });
+    // gesperrt: nur noch Daten herunterladen, Konto löschen, abmelden und Widerspruch
+    if (me.ban && !(url === "/api/appeal" || url === "/api/me/export" || url === "/api/auth/logout" || (url === "/api/me" && (M === "GET" || M === "DELETE")))) return send(res, 403, { error: "banned", until: me.ban.until, why: me.ban.why });
+    if (M === "POST" && url === "/api/appeal") {
+      if (limited("appeal:" + me.uid, 3, 864e5)) return send(res, 429, { error: "slow_down" });
+      const text = String(b.text || "").trim().slice(0, 1500); if (text.length < 10) return send(res, 400, { error: "too_short" });
+      await q("insert into feedback(uid, text, info) values($1,$2,$3)", [me.uid, text, { appeal: true }]); console.log("APPEAL", me.uid);
+      return send(res, 200, { ok: true });
+    }
+    // Hinweise des Teams (Verwarnung, entfernter Inhalt, Ergebnis einer Meldung)
+    if (M === "POST" && url === "/api/me/notices/seen") { await q("update notices set seen = true where uid = $1 and id <= $2", [me.uid, /^\d{1,18}$/.test(String(b.id)) ? b.id : 0]); return send(res, 200, { ok: true }); }
+    // Erlaubnis, dass Nachrichten an Mo zum KI-Anbieter geschickt werden (jederzeit widerrufbar)
+    if (M === "PUT" && url === "/api/me/ai") { const col = b.what === "try" ? "try_ok" : "ai_ok"; await q(`update users set ${col} = case when $2 then coalesce(${col}, now()) else null end where id = $1`, [me.uid, b.on === true]); return send(res, 200, { on: b.on === true }); }
     if ((url.startsWith("/api/me/sessions") || url.startsWith("/api/me/alerts") || url.startsWith("/api/me/methods")) && await account.route(Object.assign({ me }, AX))) return;
     if (M === "POST" && url === "/api/auth/logout") { await account.dropSession(q, me.uid, me.th); await dropRestore(req, res); return send(res, 200, { ok: true }); }
     // ältere Anmeldungen (vor dem Merk-Cookie) bekommen es beim nächsten Start
@@ -455,7 +518,7 @@ async function api(req, res, url) {
       await q(`insert into items(user_id, id, item) values($1,$2,$3) on conflict(user_id, id) do update set item = excluded.item, updated_at = now()`, [me.uid, m[1], b.item]);
       return send(res, 200, { ok: true });
     }
-    if (m && M === "DELETE") { await q("delete from items where user_id = $1 and id = $2", [me.uid, m[1]]); return send(res, 200, { ok: true }); }
+    if (m && M === "DELETE") { await q("delete from items where user_id = $1 and id = $2", [me.uid, m[1]]); await tryon.forget(q, me.uid, m[1]); return send(res, 200, { ok: true }); }
     // Add or change the e-mail of an account (with code)
     if (M === "POST" && url === "/api/me/email") {
       const id = await identity({ method: "email", email: b.email }), o = await ownerOf(id.key);
@@ -480,7 +543,7 @@ async function api(req, res, url) {
       await q("delete from restores where user_id = $1", [me.uid]);
       await q("delete from push_subs where uid = $1 and th is not null and th <> $2", [me.uid, me.th]);
       await giveRestore(req, res, me.uid, me.th);
-      secLog("password_changed", { uid: me.uid, ip });
+      secLog("password_changed", { uid: me.uid, ip: maskIp(ip) });
       return send(res, 200, { ok: true });
     }
     // "Problem melden" aus den Einstellungen (steht im Server-Log als FEEDBACK und in der Tabelle feedback)
@@ -491,7 +554,7 @@ async function api(req, res, url) {
       const info = {};
       if (b.info && typeof b.info === "object") for (const k of ["v", "lang", "ua", "w", "h", "theme"]) if (b.info[k] != null) info[k] = String(b.info[k]).slice(0, 200);
       await q("insert into feedback(uid, text, info) values($1,$2,$3)", [me.uid, text, info]);
-      console.log("FEEDBACK", JSON.stringify({ uid: me.uid, text: text.slice(0, 500), info }));
+      console.log("FEEDBACK", me.uid);
       return send(res, 200, { ok: true });
     }
     // "Meine Daten herunterladen" (DSGVO Art. 15 + 20): alles, was über die Person gespeichert ist, als JSON-Datei
@@ -502,10 +565,13 @@ async function api(req, res, url) {
         "Content-Disposition": 'attachment; filename="lookgood-daten-' + new Date().toISOString().slice(0, 10) + '.json"' });
       return res.end(json);
     }
-    if (url.startsWith("/api/tryon")) { if (limited("try:" + me.uid, 6, 60e3)) return send(res, 429, { error: "slow_down" }); if (await tryon.route(q, req, res, url, M, b, me, send)) return; }
+    if (url.startsWith("/api/tryon")) { if (limited("try:" + me.uid, 60, 60e3)) return send(res, 429, { error: "slow_down" }); if (await tryon.route(q, req, res, url, M, b, me, send, limited)) return; }
     if (!socialRoute) socialRoute = social.makeRoute(q, send, limited);
     if (await socialRoute(req, res, url, M, b, me)) return;
-    if (M === "DELETE" && url === "/api/me") { await dropRestore(req, res); await q("delete from users where id = $1", [me.uid]); return send(res, 200, { ok: true }); }
+    if (M === "DELETE" && url === "/api/me") {
+      // ein gesperrtes Konto löschen und neu anmelden umgeht die Sperre nicht: nur ein nicht zurückrechenbarer Wert der Nummer bleibt bis zum Ende der Sperre
+      if (me.ban) for (const r of (await q("select key from identities where user_id = $1", [me.uid])).rows) await q("insert into banned_ids(h, until) select $1, ban_until from users where id = $2 on conflict(h) do update set until = greatest(banned_ids.until, excluded.until)", [idHash(r.key), me.uid]);
+      await dropRestore(req, res); await q("delete from users where id = $1", [me.uid]); return send(res, 200, { ok: true }); }
     return send(res, 404, { error: "not_found" });
   } catch (e) {
     if (e && e.code && e.error) return send(res, e.code, { error: e.error });
@@ -517,15 +583,19 @@ async function api(req, res, url) {
 /* ---------- AI chat (Mo) ----------
    Anthropic when ANTHROPIC_API_KEY is set, otherwise (or if Anthropic fails) Google Gemini with GEMINI_API_KEY.
    The browser always sends and receives the Anthropic Messages format. */
-async function askAnthropic(system, messages) {
+/* Die Anweisung für Mo baut der Server selbst (mo_regeln.js). „fixed“ ist für alle gleich und wird beim Anbieter zwischengespeichert. */
+async function askAnthropic(sys, messages) {
   const r = await fetch("https://api.anthropic.com/v1/messages", {
     method: "POST",
     headers: { "content-type": "application/json", "x-api-key": KEY, "anthropic-version": "2023-06-01" },
-    body: JSON.stringify({ model: MODEL, max_tokens: 600, system, messages })
+    body: JSON.stringify({ model: MODEL, max_tokens: 1500, output_config: { effort: "low" }, system: [{ type: "text", text: sys.fixed, cache_control: { type: "ephemeral" } }, { type: "text", text: sys.person }], messages })
   });
   const out = await r.json().catch(() => ({}));
   if (!r.ok) { console.error("Anthropic error:", r.status, JSON.stringify(out).slice(0, 400)); const e = new Error(/credit/i.test(JSON.stringify(out)) ? "no_credit" : "upstream"); throw e; }
-  return out.content;
+  const u = out.usage || {}; if (db) count("mo", 1, (u.input_tokens || 0) + Math.round((u.cache_creation_input_tokens || 0) * 1.25) + Math.round((u.cache_read_input_tokens || 0) * 0.05), u.output_tokens || 0);
+  const text = (out.content || []).filter(p => p.type === "text").map(p => p.text || "").join("").trim();
+  if (!text) { console.error("Anthropic: no text", out.stop_reason); throw new Error(out.stop_reason === "refusal" ? "refusal" : "upstream"); }
+  return [{ type: "text", text }];
 }
 function toGemini(messages) {
   const out = [];
@@ -542,7 +612,8 @@ function toGemini(messages) {
   while (out.length && out[0].role !== "user") out.shift();
   return out;
 }
-async function askGemini(system, messages) {
+async function askGemini(sys, messages) {
+  const system = sys.fixed + sys.person;
   const contents = toGemini(messages);
   if (!contents.length) throw new Error("bad");
   const r = await fetch("https://generativelanguage.googleapis.com/v1beta/models/" + encodeURIComponent(GMODEL) + ":generateContent", {
@@ -561,23 +632,43 @@ async function chat(req, res) {
   if (!KEY && !GKEY) return send(res, 500, { error: "no_key" });
   if (limited("chat:" + ipOf(req), LIMIT, WINDOW)) return send(res, 429, { error: "slow down" });
   // Mo nur für angemeldete Nutzer (sonst könnte jeder im Internet auf deine Kosten mit der KI schreiben)
+  let U = null;
   if (db) {
     const me = await userOf(req).catch(() => null);
     if (!me) return send(res, 401, { error: "login_required" });
-    if (limited("chatu:" + me.uid, 20, 60e3) || limited("chatd:" + me.uid, +ENV.CHAT_PER_DAY || 300, 864e5)) return send(res, 429, { error: "slow down" });
+    if (me.ban) return send(res, 403, { error: "banned", until: me.ban.until, why: me.ban.why });
+    U = (await q("select first, birth, ai_ok from users where id = $1", [me.uid])).rows[0];
+    if (!U || !U.ai_ok) return send(res, 403, { error: "ai_consent" });      // ohne Erlaubnis geht nichts an die KI
+    if (limited("chatu:" + me.uid, 20, 60e3) || limited("chatd:" + me.uid, +ENV.CHAT_PER_DAY || 100, 864e5)) return send(res, 429, { error: "slow down" });
   }
   const data = await json(req);
   if (!data) return send(res, 400, { error: "bad request" });
   if (!Array.isArray(data.messages) || !data.messages.length || data.messages.length > 40) return send(res, 400, { error: "bad messages" });
-  const system = typeof data.system === "string" ? data.system.slice(0, 14000) : "";
+  // nur Text und Bilder durchlassen, Länge begrenzen; „system“ vom Handy wird nicht mehr angenommen
+  const messages = [];
+  for (const m of data.messages) {
+    const list = Array.isArray(m && m.content) ? m.content : [{ type: "text", text: String((m && m.content) || "") }], parts = [];
+    for (const p of list.slice(0, 4)) {
+      if (p && p.type === "text" && typeof p.text === "string" && p.text.trim()) parts.push({ type: "text", text: p.text.slice(0, 4000) });
+      else if (p && p.type === "image" && p.source && /^image\/(jpeg|png|webp)$/.test(p.source.media_type) && typeof p.source.data === "string" && p.source.data.length < 4e6 && /^[A-Za-z0-9+/=]+$/.test(p.source.data)) parts.push({ type: "image", source: { type: "base64", media_type: p.source.media_type, data: p.source.data } });
+    }
+    if (parts.length) messages.push({ role: m.role === "assistant" ? "assistant" : "user", content: parts });
+  }
+  while (messages.length && messages[0].role !== "user") messages.shift();
+  if (!messages.length || messages[messages.length - 1].role !== "user") return send(res, 400, { error: "bad messages" });
+  // Nacktbilder gehen nicht an die KI
+  for (const p of messages[messages.length - 1].content) if (p.type === "image") { const v = await bild.check("data:" + p.source.media_type + ";base64," + p.source.data); if (v && v.bad) return send(res, 400, { error: "photo_blocked" }); }
+  const cx = data.ctx && typeof data.ctx === "object" ? data.ctx : {}, S = (k, n) => String(cx[k] == null ? "" : cx[k]).slice(0, n);
+  const system = mo.prompt({ name: (U && U.first) || S("name", 40), age: U ? social.ageOf(U.birth) : +cx.age || 0, gender: S("gender", 20), lang: mo.SPR.includes(cx.lang) ? cx.lang : "English",
+    style: S("style", 160), now: S("now", 80), wardrobe: S("wardrobe", 4000), on: S("on", 600), weather: S("weather", 500) });
   try {
     let content;
     if (KEY) {
-      try { content = await askAnthropic(system, data.messages); }
-      catch (e) { if (!GKEY) throw e; console.error("Anthropic failed, using Google for this answer."); content = await askGemini(system, data.messages); }
-    } else content = await askGemini(system, data.messages);
+      try { content = await askAnthropic(system, messages); }
+      catch (e) { if (!GKEY) throw e; console.error("Anthropic failed, using Google for this answer."); content = await askGemini(system, messages); }
+    } else content = await askGemini(system, messages);
     send(res, 200, { content });
-  } catch (e) { send(res, 502, { error: e && e.message === "no_credit" ? "no_credit" : "upstream" }); }
+  } catch (e) { send(res, 502, { error: e && ["no_credit", "refusal"].includes(e.message) ? e.message : "upstream" }); }
 }
 
 /* ---------- Dateien für das Freistellen auf dem Gerät (einmal geladen, danach im Browser zwischengespeichert) ---------- */
@@ -608,8 +699,8 @@ function mfile(req, res, name) {
 /* ---------- start ---------- */
 /* Sicherheits-Header für jede Antwort (Schutz gegen fremde Skripte, Einbetten in fremde Seiten, MIME-Tricks) */
 const CSP = ["default-src 'self'", "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://accounts.google.com/gsi/client https://appleid.cdn-apple.com", "style-src 'self' 'unsafe-inline' https://accounts.google.com/gsi/style",
-  "font-src 'self' data:", "img-src 'self' data: blob: https:", "media-src 'self' data: blob:",
-  "connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://photon.komoot.io https://images.unsplash.com https://accounts.google.com https://www.googleapis.com https://appleid.apple.com",
+  "font-src 'self' data:", "img-src 'self' data: blob: https://lh3.googleusercontent.com", "media-src 'self' data: blob:",
+  "connect-src 'self' https://api.open-meteo.com https://geocoding-api.open-meteo.com https://accounts.google.com https://www.googleapis.com https://appleid.apple.com",
   "frame-src https://accounts.google.com https://appleid.apple.com", "worker-src 'self' blob:", "manifest-src 'self'",
   "object-src 'none'", "base-uri 'none'", "form-action 'self'", "frame-ancestors 'none'"].join("; ");
 function secHeaders(res) {
@@ -631,8 +722,10 @@ const server = http.createServer((req, res) => {
   }
   if (!/^(GET|POST|PUT|DELETE|HEAD)$/.test(req.method)) return send(res, 405, { error: "method" });
   if (req.method === "GET" && url === "/api/health")
-    return send(res, 200, { ok: true, chat: !!(KEY || GKEY), db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), google: ENV.GOOGLE_CLIENT_ID || null, apple: ENV.APPLE_CLIENT_ID || null, appleRedirect: ENV.APPLE_REDIRECT_URI || null, passkey: true, codeTtl: CODE_TTL, strict: STRICT });
+    return send(res, 200, { ok: true, chat: !!(KEY || GKEY), db: !!db, mail: MAIL_OK, sms: SMS_OK, tryon: tryon.enabled(), item: tryon.item(), turn: tryon.turn(), google: ENV.GOOGLE_CLIENT_ID || null, apple: ENV.APPLE_CLIENT_ID || null, appleRedirect: ENV.APPLE_REDIRECT_URI || null, passkey: true, codeTtl: CODE_TTL, strict: STRICT });
+  if (url === "/admin" || url.startsWith("/admin/") || url.startsWith("/api/admin")) return admin.route({ req, res, url, q: db ? q : null, send, json, limited, ip: ipOf(req), secLog, social, account, bannedHash: idHash, ENV, caps: { mail: MAIL_OK, sms: SMS_OK, chat: !!KEY, tryon: tryon.enabled(), google: !!ENV.GOOGLE_CLIENT_ID, apple: !!ENV.APPLE_CLIENT_ID, strict: STRICT, model: MODEL } }).catch(e => { console.error("admin", e); if (!res.headersSent) send(res, 500, { error: "server" }); });
   if (req.method === "POST" && url === "/api/chat") return chat(req, res);
+  if (req.method === "GET" && seiten.has(url)) return seiten.show(res, url, ENV);
   if (url.startsWith("/api/")) return api(req, res, url).catch(e => { console.error(e); send(res, 500, { error: "server" }); });
   // Kleidungsfotos kostenlos auf dem Gerät freistellen: Laufzeit (onnxruntime-web, MIT) + Modell u2netp (Apache-2.0)
   if ((req.method === "GET" || req.method === "HEAD") && url.startsWith("/m/v1/")) return mfile(req, res, url.slice(6));
@@ -654,5 +747,19 @@ const server = http.createServer((req, res) => {
   }
   send(res, 404, { error: "not found" });
 });
-dbInit().catch(e => { console.error("Database error:", e.message); db = null; })
-  .finally(() => server.listen(PORT, () => console.log("Look Good runs on http://localhost:" + PORT)));
+/* Datenbank nicht erreichbar: 5 Versuche, dann beenden. Render behält dann die alte Version bzw. startet neu –
+   besser als eine App, die ohne Konten läuft. Ungültiges Zertifikat: sofort beenden (siehe DB_SSL_INSECURE). */
+async function dbStart() {
+  for (let n = 1; ; n++) {
+    try { return await dbInit(); }
+    catch (e) {
+      const cert = /certificate|self.signed|altname/i.test(e.message + " " + (e.code || ""));
+      console.error("Database error (try " + n + "): " + e.message + (cert ? " – The database certificate is not valid. Set DB_SSL_INSECURE=1 only if you trust this database." : ""));
+      try { if (db) await db.end(); } catch (x) { /* schon zu */ }
+      db = null;
+      if (cert || n >= 5) process.exit(1);
+      await new Promise(r => setTimeout(r, 3000));
+    }
+  }
+}
+dbStart().then(() => server.listen(PORT, () => console.log("Look Good runs on http://localhost:" + PORT)));

@@ -5,6 +5,7 @@
    - Konto-Wiederherstellung: Anfrage ohne Anmeldung (wird gespeichert und steht im Server-Log als RECOVERY)
    - Impressum-Angaben kommen aus Umgebungsvariablen (IMPRESSUM_NAME, IMPRESSUM_ADDRESS, IMPRESSUM_EMAIL, IMPRESSUM_PHONE) */
 "use strict";
+const admin = require("./admin");
 
 async function init(q) {
   await q(`
@@ -86,7 +87,7 @@ function route(x) {
       const r = { name: s("name", 80), username: s("username", 40).replace(/^@/, ""), contact: s("contact", 120), text: s("text", 1500) };
       if (r.contact.length < 5 || r.text.length < 10) { send(res, 400, { error: "too_short" }); return true; }
       const id = (await q("insert into recovery(name, username, contact, text) values($1,$2,$3,$4) returning id", [r.name, r.username, r.contact, r.text])).rows[0].id;
-      console.log("RECOVERY " + JSON.stringify({ id, username: r.username, name: r.name, contact: r.contact, text: r.text.slice(0, 300) }));
+      console.log("RECOVERY " + id); admin.notify(q, "Konto-Wiederherstellung", "Neue Anfrage" + (r.username ? " von @" + r.username : ""));
       send(res, 200, { ok: true }); return true;
     }
     if (!me) return false;
@@ -148,11 +149,12 @@ function route(x) {
       if (o && o.id !== me.uid) { send(res, 409, { error: "exists" }); return true; }
       if (o) { send(res, 200, { ok: true }); return true; }
       if (!(await useCode(id.target, b.code))) { send(res, 401, { error: "bad_code" }); return true; }
+      if (x.bannedId && await x.bannedId(id.key)) { send(res, 403, { error: "banned_id" }); return true; }
       const old = (await q("select key from identities where user_id = $1 and key like 'tel:%'", [me.uid])).rows;
       await q("insert into identities(key, user_id, kind) values($1,$2,'phone')", [id.key, me.uid]);
       for (const r of old) await q("delete from identities where user_id = $1 and key = $2", [me.uid, r.key]);
       await relabel(q, me.uid);
-      console.log("SECURITY phone_changed " + JSON.stringify({ uid: me.uid, ip }));
+      console.log("SECURITY phone_changed " + JSON.stringify({ uid: me.uid }));
       send(res, 200, { ok: true }); return true;
     }
     // Google verbinden (echtes Google-Fenster)

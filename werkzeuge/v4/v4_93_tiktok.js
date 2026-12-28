@@ -62,4 +62,4 @@ soPaint=(function(o){return function(){o.apply(this,arguments);var r=$("srow2");
     :soNote("msg","Nachrichten sind aus","Du hast Nachrichten ausgeschaltet.","Einschalten",function(){myAge()<18?dmSet("friends"):dmPick()},hide);
   function hide(){ls("lg_dmhide",m);n.remove()}n.classList.add("dmnote");r.parentNode.insertBefore(n,r)}})(soPaint);
 /* Melden: Verdacht auf unter 13 (wie bei TikTok) */
-REASONS.splice(REASONS.length-1,0,"Könnte jünger als 13 sein");
+/* die Liste der Gründe steht in v4_94_schutz.js */

@@ -89,6 +89,25 @@ must('\napplyLang();\n})();\n</script>', '\n/* ===== LOOK GOOD v4 (24.12.2026) =
 s = s.replace('L<span class="o">oo</span>k G<span class="o">oo</span>d', 'L<span class="o">OO</span>K G<span class="o">OO</span>D')
 s = s.replace('Look Good', 'LOOK GOOD')
 
+# ---------- 6) Mos Regeln und Rechtstexte auch für den Server (eine Quelle) ----------
+def lese(name): return open(os.path.join(HERE, name), encoding='utf-8').read()
+regeln = lese('v4_69_moregeln.js')
+D8 = {}
+blk = s[s.index('var D={'):s.index('for(var k in D)D[k]=D[k].split("|");')]
+for m in list(re.finditer(r'^"((?:[^"\\]|\\.)*)":"((?:[^"\\]|\\.)*)"', blk, re.M)) + list(re.finditer(r'D\["((?:[^"\\]|\\.)*)"\]="((?:[^"\\]|\\.)*)"', blk)):
+    D8[json.loads('"' + m.group(1) + '"')] = json.loads('"' + m.group(2).replace("\\'", "'") + '"').split('|')
+namen = sorted(set(re.findall(r'q\("([^"]+)"\)', regeln)))
+fehlt = [n for n in namen if n not in D8]
+if fehlt: sys.exit('Knopf-Name für Mo ohne Übersetzung: %r' % fehlt)
+kopf = '// Automatisch erzeugt von werkzeuge/v4/patch_v4.py – nicht von Hand ändern.\n"use strict";\n'
+SPR = ["Deutsch", "English", "Français", "Español", "Português", "العربية", "हिन्दी", "中文"]
+open(os.path.join(ROOT, 'server/mo_regeln.js'), 'w', encoding='utf-8').write(kopf + regeln
+    + 'const NAMEN=' + json.dumps({n: [n] + D8[n] for n in namen}, ensure_ascii=False) + ';\nconst SPR=' + json.dumps(SPR, ensure_ascii=False) + ';\n'
+    + 'module.exports={SPR,prompt:c=>{const l=Math.max(0,SPR.indexOf(c.lang));return moPrompt(c,s=>"\'"+((NAMEN[s]&&NAMEN[s][l])||s)+"\'")}};\n')
+recht = lese('v4_51_legal.js')
+i = recht.index('var LEGAL='); j = recht.index('/*/notr*/', i)
+open(os.path.join(ROOT, 'server/recht.js'), 'w', encoding='utf-8').write(kopf + recht[i:j].replace('var LEGAL=', 'const LEGAL=', 1).replace('var LEGALPH=', 'const LEGALPH=', 1) + 'module.exports={LEGAL,LEGALPH};\n')
+
 for out in ['LookGood.html', 'index.html', 'server/index.html']:
     open(os.path.join(ROOT, out), 'w', encoding='utf-8').write(s)
 print('OK', len(s), 'Zeichen,', len(T), 'neue Übersetzungen')

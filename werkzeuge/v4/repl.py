@@ -72,7 +72,8 @@ must('tGet(tryKey()).then(function(x){if(!x)tryOn()})}', 'tGet(tryKey()).then(fu
 
 # ---- Paket 4: Home/Wetter, Städte, Uhrzeit ----
 must('[["wind",tr("Wind")+" "+Math.round(cur.wind_speed_10m)+" km/h"],["drop",tr("Feuchte")+',
-     '[["wind",tr("Wind")+" "+Math.round(cur.wind_speed_10m)+" km/h"],["drop",tr("Luftfeuchte")+')
+     '[["wind",tr("Wind")+" "+Math.round(cur.wind_speed_10m)+" "+tr("km/h")],["drop",tr("Luftfeuchte")+')
+must('tr("Gefühlt")+" "+Math.round(cur.apparent_temperature)+"°"','tr("Gefühlt")+" "+(li()===5?"\\u200e":"")+Math.round(cur.apparent_temperature)+"°"')
 must('H.appendChild(slot(j===0?"Jetzt":t.slice(11,16),wmo(d.hourly.weather_code[i0+j],isD).i,Math.round(d.hourly.temperature_2m[i0+j])+"°",j===0?"now1":""))',
      'H.appendChild(slot(j===0?"Jetzt":hourLbl(t),wmo(j===0?cur.weather_code:d.hourly.weather_code[i0+j],j===0?day:isD).i,Math.round(j===0?cur.temperature_2m:d.hourly.temperature_2m[i0+j])+"°",j===0?"now1":""))')
 must('r.appendChild(el("b","",["Heute","Morgen","Übermorgen"][n]));', 'r.appendChild(el("b","",dayLbl(x,n)));')
@@ -152,7 +153,7 @@ must('color:r.color,color2:r.color2,img:img,clean:st.clean,at:Date.now()};',
      'color:r.color,color2:r.color2,img:img,clean:st.clean,at:Date.now()};if(st.stu){it.stu=1;if(r.photo)it.photo=r.photo}')
 must('sv.onclick=function(){if(st.busy)return;', 'sv.onclick=function(){if(st.busy||st.kbusy)return;')
 must('if(!(SRV&&SRV.tryon&&soOn())){if(!r.cut)ai.textContent=tr("Tipp: Mit einem ruhigen, hellen Hintergrund wird das Teil sauber ausgeschnitten.");return}',
-     'var kl=kldForm(st,pv,im,ai,r,sv);if(!(SRV&&SRV.tryon&&soOn())){if(!r.cut&&!kl)ai.textContent=tr("Tipp: Mit einem ruhigen, hellen Hintergrund wird das Teil sauber ausgeschnitten.");return}')
+     'var kl=kldForm(st,pv,im,ai,r,sv);if(!(SRV&&SRV.item&&soOn())){if(!r.cut&&!kl)ai.textContent=tr("Tipp: Mit einem ruhigen, hellen Hintergrund wird das Teil sauber ausgeschnitten.");return}')
 must('if(j.status!==200){ai.textContent=tr("Das automatische Freistellen ist gerade nicht verfügbar. Das Teil wird auf dem Gerät ausgeschnitten.");return}',
      'if(j.status!==200){if(!kl)ai.textContent=tr("Das automatische Freistellen ist gerade nicht verfügbar. Das Teil wird auf dem Gerät ausgeschnitten.");else if(st.kbusy)ai.textContent=tr("Dein Foto wird aufbereitet …");return}')
 must('if(j.img){st.img=j.img;st.clean=true;im.src=j.img;pv.classList.add("clean")}',
@@ -172,3 +173,60 @@ must('    else if(f.opts){var g=el("div","opts");vals[f.id]=f.val||"";','    els
 must('''    if(prof.birth&&age(prof.birth)<18&&a>=18)return"Dein Alter kann nicht nachträglich erhöht werden. Ist es falsch, schreib uns über „Problem melden“.";''','')
 must('if(a<13)return"Du musst mindestens 13 Jahre alt sein.";','if(a<13)return"Du kannst LOOK GOOD gerade nicht nutzen";')
 must('if(a<13)return oerr("Du musst mindestens 13 Jahre alt sein.");','if(a<13)return oerr("Du kannst LOOK GOOD gerade nicht nutzen");')
+
+# ---- 27.12.: Prüfliste (v4_94_schutz.js) ----
+def drop(key):
+    """Übersetzung eines Textes entfernen, den es in der App nicht mehr gibt"""
+    global s
+    k = json.dumps(key, ensure_ascii=False)
+    s, n = re.subn(r'(?m)^(?:D\[' + re.escape(k) + r'\]=|' + re.escape(k) + r':)"(?:[^"\\]|\\.)*"[,;]?[ \t]*\n?', '', s)
+    if not n: sys.exit('drop: nicht gefunden: %s' % key[:80])
+must('ai:"Mo",loc:true,', 'ai:"Mo",loc:false,aiok:false,aitry:false,')
+must('if(!h||!h.db)return;SRV=h;', 'if(!h||!h.db)return;SRV=h;srvUi();')
+must('if(p.status===401)return lost();if(p.status!==200)return;', 'if(p.status===401)return lost();if(p.status!==200)return;meHook(p);')
+must('if(!l)return oerr("Gib deinen Nachnamen ein.");', '')
+must('    if(!v.last)return"Gib deinen Nachnamen ein.";\n', '')
+must('{id:"last",label:"Nachname"', '{id:"last",label:"Nachname (freiwillig)"')
+must('<label>Nachname<input id="oLast"', '<label>Nachname (freiwillig)<input id="oLast"')
+must('oerr(r.available===false?"Dieser Benutzername ist schon vergeben.":', 'oerr(r.available===false?unMsg(r):')
+must('if(!c.available)return oerr("Dieser Benutzername ist schon vergeben.")', 'if(!c.available)return oerr(unMsg(c))')
+must('&&unNorm(v.user)!==prof.user)return"Dieser Benutzername ist schon vergeben.";', '&&unNorm(v.user)!==prof.user)return unMsg(UNC[unNorm(v.user)]);')
+must('show("Schon vergeben. Füg etwas hinzu, z. B. eine Zahl.","bad",r.alt)', 'show(r.blocked?unMsg(r):"Schon vergeben. Füg etwas hinzu, z. B. eine Zahl.","bad",r.alt)')
+must('if(j.status===200)soPS=sg;else if(j.status===409', 'if(j.status===200){soPS=sg;profGood()}else if(profBad(j)){}else if(j.status===409')
+must('er.textContent=tr(j.status===409?"Schon vergeben. Versuch einen anderen.":', 'er.textContent=tr(j.status===409?"Schon vergeben. Versuch einen anderen.":j.error==="username_blocked"?unMsg({blocked:j.why}):', 2)
+must('else say("Anfrage gesendet");after();soInbox()}else say("Keine Verbindung zum Server. Versuch es gleich noch mal.")', 'else say("Anfrage gesendet");after();soInbox()}else say(frErr(j))')
+must('max_tokens:400,system:sys(),messages', 'ctx:moCtx(),messages')
+must('j&&j.error==="no_credit"?"nocredit":r.status===429', 'j&&j.error==="no_credit"?"nocredit":j&&["ai_consent","photo_blocked","refusal","banned"].indexOf(j.error)>=0?j.error:r.status===429')
+must('more.classList.toggle("hidden",!it.mine);', 'more.classList.toggle("hidden",!it.mine&&!it.story);')
+must('function ownMenu(){var it=items[i];if(!it||!it.mine)return;', 'function ownMenu(){var it=items[i];if(!it)return;if(!it.mine)return stMenu(it,close);')
+must('.then(function(j){say(j.status===200?(btn?"Reaktion gesendet":"Antwort gesendet"):"Nicht gesendet. Versuch es noch mal.")});', '.then(function(j){say(j.status===200?(btn?"Reaktion gesendet":"Antwort gesendet"):guardMsg(j)||"Nicht gesendet. Versuch es noch mal.")});')
+must('sc.textContent="";var im=document.createElement("img");im.alt="";im.src=photo(c.n);im.onerror=function(){im.remove()};sc.appendChild(im);', 'skyPaint(sc,k,night,cur&&cur.weather_code,hash(c.n.toLowerCase()));')
+i = s.index('var PH={frankfurt:"photo-'); j = s.index('\n', s.index('function photo(n)', i)); s = s[:i] + s[j+1:]
+i = s.index('function online(q){'); j = s.index('function citySheet(){', i); s = s[:i] + 'function online(q){return Promise.resolve([])}\n' + s[j:]
+must('msg("Keine Treffer in der Liste. Die Online-Suche ist in dieser Vorschau nicht erreichbar.")', 'msg("Keine Stadt gefunden. Prüfe die Schreibweise.")')
+must('var res=el("div","stack");panel.appendChild(res);\n  var timer,seq=0;', 'var res=el("div","stack cres");panel.appendChild(res);\n  var timer,seq=0;')
+must('$("wnote").textContent=err&&window.claude?tr("Diese Vorschau darf keine Wetterdaten abrufen. Öffne die Datei-Version im Browser, dann lädt das echte Wetter."):"";', '$("wnote").textContent="";')
+must('"Fotografiere das Teil von vorne. Die KI stellt es frei und erkennt, was es ist.",function', '"Fotografiere das Teil von vorne. Die App stellt es automatisch frei.",function')
+must('ai.textContent=tr("Die KI stellt dein Teil frei und erkennt, was es ist …")', 'ai.textContent=tr("Dein Teil wird freigestellt …")')
+must('$("cc").value=best;', 'ccSet($("cc"),best);')
+must('Math.min(1,300/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);prof.photo=c.toDataURL("image/jpeg",.85);', 'Math.min(1,480/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=im.width*s;c.height=im.height*s;c.getContext("2d").drawImage(im,0,0,c.width,c.height);var pq=.86;do{prof.photo=c.toDataURL("image/jpeg",pq);pq-=.12}while(prof.photo.length>14e4&&pq>.3);')
+must('},tr("Wir schicken dir einen Code per E-Mail.")+" "+tr("Prototyp: Es wird noch keine E-Mail verschickt."))}', '},tr("Wir schicken dir einen Code per E-Mail."))}')
+i = s.index('  setTimeout(function(){form("Code eingeben",[{id:"c",label:"6-stelliger Code",ph:"123456"}'); j = s.index('return""},tr("Wir schicken dir einen Code per E-Mail."))}', i); s = s[:i] + '  offline();' + s[j:]
+must('k==="noserver"?"Der KI-Server ist noch nicht eingerichtet. Öffne die Online-Ansicht oder verbinde den Server (siehe README).":k==="nokey"?"Mo ist auf dem Server noch nicht eingerichtet: Es fehlt der KI-Schlüssel (siehe README).":', '')
+must('j.error==="no_credit"?"Das Guthaben für die Google-KI ist aufgebraucht. Bitte in Google AI Studio aufladen.":j.error==="limit"?"Für heute ist kein weiteres Drehen', 'j.error==="limit"?"Für heute ist kein weiteres Drehen')
+must('if(!SRV.tryon)return info("Anprobe noch nicht eingerichtet","Auf dem Server fehlt noch der Google-Schlüssel. Sobald er eingetragen ist, funktioniert das Anziehen.");', 'if(!SRV.tryon)return;')
+must('if(!SRV)return info("Drehen braucht den Server","Das Dreh-Video macht die Google-KI über deinen LOOK GOOD Server. Öffne die App über deinen Online-Link und melde dich an.");', 'if(!SRV)return;')
+for _k in ["Der KI-Server ist noch nicht eingerichtet. Öffne die Online-Ansicht oder verbinde den Server (siehe README).",
+    "Mo ist auf dem Server noch nicht eingerichtet: Es fehlt der KI-Schlüssel (siehe README).",
+    "Die Anmeldung mit Apple braucht den LOOK GOOD-Server. Öffne die App über deinen Render-Link.",
+    "Das Guthaben für die Google-KI ist aufgebraucht. Bitte in Google AI Studio aufladen.",
+    "Prototyp: Die Anmeldung ist noch nicht mit einem Server verbunden.", "Prototyp: Ohne Server wird noch nichts gespeichert.", "Prototyp: Es wird noch keine E-Mail verschickt.",
+    "Diese Vorschau darf keine Wetterdaten abrufen. Öffne die Datei-Version im Browser, dann lädt das echte Wetter.",
+    "Keine Treffer in der Liste. Die Online-Suche ist in dieser Vorschau nicht erreichbar.",
+    "Anprobe noch nicht eingerichtet", "Auf dem Server fehlt noch der Google-Schlüssel. Sobald er eingetragen ist, funktioniert das Anziehen.",
+    "Die KI zieht deinem Charakter deine Kleidung über den LOOK GOOD Server an. Öffne die App über deinen Online-Link und melde dich an.",
+    "Das Dreh-Video macht die Google-KI über deinen LOOK GOOD Server. Öffne die App über deinen Online-Link und melde dich an.",
+    "Die KI ist noch nicht mit einem Server verbunden. Trage in der Datei bei AI_URL deinen Server ein.",
+    "Fotografiere das Teil von vorne. Die KI stellt es frei und erkennt, was es ist.", "Die KI stellt dein Teil frei und erkennt, was es ist …",
+    "Hier findest du bald deine Freunde und Snaps."]: drop(_k)
+must('"Mit Apple anmelden");$("bApple").classList.remove("hidden");', '"Mit Apple anmelden");srvUi();')

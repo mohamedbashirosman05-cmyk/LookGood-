@@ -404,15 +404,6 @@
 "Google जुड़ गया",
 "已关联 Google"
 ],
-"Die Anmeldung mit Google wird gerade eingerichtet.": [
-"Sign-in with Google is being set up.",
-"La connexion avec Google est en cours de configuration.",
-"El inicio de sesión con Google se está configurando.",
-"O início de sessão com a Google está a ser configurado.",
-"تسجيل الدخول عبر Google قيد الإعداد.",
-"Google से लॉग-इन अभी सेट हो रहा है।",
-"Google 登录正在设置中。"
-],
 "Gerade aktiv": [
 "Active now",
 "Actif à l'instant",
@@ -691,15 +682,6 @@
 "تتم الآن إضافة بيانات مقدّم الخدمة.",
 "प्रदाता की जानकारी अभी जोड़ी जा रही है।",
 "提供者信息正在补充中。"
-],
-"Diese Seite gibt es auf Deutsch und Englisch. Verbindlich ist die deutsche Fassung.": [
-"This page is available in German and English. The German version is binding.",
-"Cette page existe en allemand et en anglais. La version allemande fait foi.",
-"Esta página está en alemán e inglés. La versión alemana es la vinculante.",
-"Esta página existe em alemão e inglês. A versão alemã é a vinculativa.",
-"هذه الصفحة متوفرة بالألمانية والإنجليزية. النسخة الألمانية هي المعتمدة.",
-"यह पेज जर्मन और अंग्रेज़ी में है। जर्मन संस्करण ही मान्य है।",
-"本页面提供德语和英语版本，以德语版本为准。"
 ],
 "Mit dem Fortfahren stimmst du den {T} zu. Wie wir mit deinen Daten umgehen, steht in der {P}.": [
 "By continuing, you agree to the {T}. How we handle your data is explained in the {P}.",

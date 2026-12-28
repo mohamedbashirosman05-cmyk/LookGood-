@@ -179,4 +179,26 @@ async function route(x) {
   }
 }
 
-module.exports = { init, route };
+/* für das Kontrollsystem (admin.js): dieselbe Prüfung, eigene Schlüssel */
+const createOptions = (c, w, uid, name, exclude) => ({ challenge: c, rp: { name: "LOOK GOOD", id: w.rpId }, user: { id: b64(Buffer.from(uid)), name, displayName: name }, pubKeyCredParams: PARAMS, timeout: TTL, attestation: "none",
+  excludeCredentials: (exclude || []).map(k => ({ type: "public-key", id: k.id })), authenticatorSelection: { residentKey: "preferred", userVerification: "required" } });
+function verifyCreate(b, kind) {
+  const cd = JSON.parse(Buffer.from(String(b.clientDataJSON || ""), "base64url").toString("utf8")), c = takeChallenge(cd, kind, "webauthn.create");
+  const ad = parseAuth(Buffer.from(cbor(Buffer.from(String(b.attestationObject || ""), "base64url")).get("authData")));
+  if (!ad.rpIdHash.equals(sha(c.rpId))) throw { code: 400, error: "bad_rp" };
+  if (!ad.up || !ad.uv) throw { code: 401, error: "not_verified" };
+  if (!ad.credId || !ad.cose) throw { code: 400, error: "no_key" };
+  const key = coseJwk(ad.cose); crypto.createPublicKey({ key: key.jwk, format: "jwk" });
+  return { id: b64(ad.credId), jwk: key.jwk, alg: key.alg, count: ad.count };
+}
+function verifyGet(req, b, kind, pk) {
+  const raw = Buffer.from(String(b.clientDataJSON || ""), "base64url"); takeChallenge(JSON.parse(raw.toString("utf8")), kind, "webauthn.get");
+  const adBuf = Buffer.from(String(b.authenticatorData || ""), "base64url"), ad = parseAuth(adBuf);
+  if (!ad.rpIdHash.equals(sha(where(req).rpId))) throw { code: 400, error: "bad_rp" };
+  if (!ad.up || !ad.uv) throw { code: 401, error: "not_verified" };
+  const ok = crypto.verify(pk.alg === -8 ? null : "sha256", Buffer.concat([adBuf, sha(raw)]), { key: crypto.createPublicKey({ key: pk.jwk, format: "jwk" }), dsaEncoding: "der" }, Buffer.from(String(b.signature || ""), "base64url"));
+  if (!ok) throw { code: 401, error: "bad_signature" };
+  if (ad.count && Number(pk.sign_count) && ad.count <= Number(pk.sign_count)) throw { code: 401, error: "cloned" };
+  return ad.count;
+}
+module.exports = { init, route, newChallenge, createOptions, verifyCreate, verifyGet };

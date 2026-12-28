@@ -44,14 +44,14 @@ var CLQ={};
 function cityLocalize(){var L=lcode(),todo=cities.filter(function(c){return!(c.al===L)&&!(c.ln&&c.ln[L])&&!CLQ[L+"|"+c.lat+"|"+c.lon]});
   todo.slice(0,6).forEach(function(c){CLQ[L+"|"+c.lat+"|"+c.lon]=1;
     function pick(list){var best=null,bd=1e9;list.forEach(function(x){var dd=Math.abs(x.lat-c.lat)+Math.abs(x.lon-c.lon);if(dd<bd){bd=dd;best=x}});return bd<=.6?best:null}
-    geoOM(c.n,L).catch(function(){return[]}).then(function(r){var b=pick(r);if(b||pl()!==L)return b;return _online(c.n).then(pick).catch(function(){return null})}).then(function(best){
+    geoOM(c.n,L).catch(function(){return[]}).then(function(r){var b=pick(r);return b}).then(function(best){
       if(!best)return;c.ln=c.ln||{};c.ln[L]=best.n;c.adm2=c.adm2||{};c.adm2[L]=best.adm||"";if(!c.cc&&best.cc)c.cc=best.cc;save();
       if($("cName")&&cities[sel]===c){$("cName").textContent=cityName(c);$("cReg").textContent=cityRegion(c)}
       var ch=document.querySelectorAll("#cities .cw > button:first-child");cities.forEach(function(x,n){if(ch[n])ch[n].textContent=cityName(x)})}).catch(function(){})})}
-/* Ortssuche: Photon kann nur Deutsch/Englisch/Französisch – für andere Sprachen zuerst Open-Meteo (mehrsprachige Namen) */
+/* Ortssuche: nur Open-Meteo (mehrsprachige Ortsnamen); ohne Netz hilft die eingebaute Städteliste local() */
 function geoOM(q,L){return fetch("https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+"&count=10&language="+L+"&format=json").then(function(r){if(!r.ok)throw new Error("http");return r.json()})
   .then(function(j){return(j.results||[]).map(function(x){return{n:x.name,region:[x.admin1,x.country].filter(Boolean).join(", "),lat:x.latitude,lon:x.longitude,cc:String(x.country_code||"").toUpperCase(),adm:x.admin1||"",al:L}})})}
-var _online=online;online=function(q){var L=lcode();if(pl()===L||q.length<2)return _online(q);return geoOM(q,L).then(function(r){return r.length?r:_online(q)}).catch(function(){return _online(q)})};
+online=function(q){return q.length<2?Promise.resolve([]):geoOM(q,lcode())};
 /* Städte-Reihe: weicher Rand nur, wenn sie wirklich weiterscrollt */
 function cityFade(){var C=$("cities");if(!C)return;var rtl=document.documentElement.dir==="rtl",max=C.scrollWidth-C.clientWidth,x=Math.abs(C.scrollLeft);
   C.classList.toggle("fadeE",max>4&&x<max-4);C.classList.toggle("fadeS",max>4&&x>4)}

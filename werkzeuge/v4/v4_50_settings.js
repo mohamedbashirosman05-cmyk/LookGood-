@@ -20,7 +20,7 @@ function setRow(r){var row=el(r.go?"button":"div","set"+(r.cls?" "+r.cls:""));if
   var tx=el("span","tx");tx.appendChild(el("b","",r.t));var s=typeof r.s==="function"?r.s():tr(r.s||"");if(s){var sm=document.createElement("small");sm.textContent=s;tx.appendChild(sm)}row.appendChild(tx);
   if(r.pill){row.appendChild(el("span","spill",r.pill))}
   if(r.sw){var tg=el("button","sw");tg.type="button";tg.setAttribute("role","switch");tg.setAttribute("aria-label",tr(r.t));tg.setAttribute("aria-checked",String(prof[r.sw]!==false));
-    tg.onclick=function(){prof[r.sw]=prof[r.sw]===false;saveProf();paintProf();if(r.sw==="loc")say(prof.loc?"Die KI darf deinen Standort nutzen.":"Die KI sieht deinen Standort nicht mehr.");if(r.sw==="nF")soPushToggle(prof.nF);if(r.on)r.on(prof[r.sw])};row.appendChild(tg)}
+    tg.onclick=function(){prof[r.sw]=prof[r.sw]===false;saveProf();paintProf();if(r.sw==="loc")say(prof.loc?"Mo sieht jetzt deine Stadt und das Wetter.":"Mo sieht deine Stadt nicht mehr.");if(r.sw==="nF")soPushToggle(prof.nF);if(r.on)r.on(prof[r.sw])};row.appendChild(tg)}
   else if(r.go&&r.nav)row.insertAdjacentHTML("beforeend",CHEV);
   return row}
 function setList(B,rows,head){if(head)B.appendChild(el("h3","sh",head));var L=el("div","list");rows.forEach(function(r){if(r)L.appendChild(setRow(r))});B.appendChild(L);return L}
@@ -69,7 +69,10 @@ function pgPriv(){subPage("Datenschutz und Sicherheit",function(B){
     SRV&&soOn()?{svg:soSvg(SOI.msg),t:"Wer darf dir schreiben",s:function(){return dmSub()},go:function(){dmPick()},nav:1}:null,
     SRV&&soOn()?{svg:soSvg(SOI.users),t:"Konto anderen vorschlagen",s:function(){return tr(myAge()<18?"Nur anderen unter 18, nie Erwachsenen":"Freunde deiner Freunde sehen dich als Vorschlag")},sw:"sug",on:function(){soProfSync()}}:null,
     {i:"ban",t:"Blockierte Personen",s:"Wen du blockiert hast",go:function(){blockedSheet()},nav:1},
-    {i:"pin",t:"Standort für die KI",s:"Die KI darf deine Stadt für Vorschläge nutzen",sw:"loc"}]);
+    SRV&&soOn()?coverRow():null,
+    SRV&&soOn()?moRow():null,
+    SRV&&soOn()&&(SRV.tryon||prof.aitry)?tryRow():null,
+    {i:"pin",t:"Stadt und Wetter für Mo",s:"Mo kann damit Outfits zum Wetter vorschlagen",sw:"loc"}]);
   if(window.V4PRIV)V4PRIV.forEach(function(f){f(B)})})}
 function pgChats(){subPage("Chats",function(B){
   setList(B,[{i:"eye",t:"Lesebestätigungen",s:"Zeigt, wann ihr Nachrichten gelesen habt. Aus heißt: in beide Richtungen aus.",sw:"rr",on:function(v){if(typeof rrSync==="function")rrSync(v)}},
@@ -87,7 +90,7 @@ function pgLang(){subPage("Sprache",function(B){B.appendChild(el("p","fine subin
     r.onclick=function(){prof.lang=n;prof.langSet=true;saveProf();applyLang();paintProf();subRefresh()};L.appendChild(r)});B.appendChild(L)})}
 function pgHelp(){subPage("Hilfe",function(B){
   setList(B,[{i:"help",t:"Frag Mo",s:"Mo kennt die App und hilft dir sofort",go:function(){subAllClose();$("profile").classList.add("hidden");showTab("chat")},nav:1},
-    {i:"bug",t:"Problem melden",s:"Etwas klappt nicht? Schreib es uns",go:function(){bugSheet()},nav:1}])})}
+    {i:"bug",t:"Problem melden",s:"Etwas klappt nicht? Schreib es uns",go:function(){bugSheet()},nav:1}]);faqList(B)})}
 /* ---------- Anmeldemethoden (wie TikTok) ---------- */
 function ltr(v){return"\u2066"+v+"\u2069"}
 function telShow(v){return ltr(telShow0(v))}
@@ -103,7 +106,7 @@ function pgMethods(){if(!SRV)return loginSheet();subPage("Anmeldemethoden",funct
         menu("Telefon",telShow(T.value),[{t:"Nummer ändern",fn:function(){telLink(true)}},{t:"Entfernen",fn:function(){mRm(T,"Telefon")}}])}},
       {i:"mail",t:"E-Mail",s:function(){return E?ltr(E.value)+(j.hasPw?"":" · "+tr("ohne Passwort")):C},pill:E?null:"Verbinden",nav:!!E,go:function(){if(!E)return emailSheet();
         menu("E-Mail",ltr(E.value),[{t:"E-Mail ändern",fn:emailSheet},{t:j.hasPw?"Passwort ändern":"Passwort festlegen",fn:function(){prof.pw=j.hasPw?(prof.pw||"srv"):"";pwSheet()}},{t:"Entfernen",fn:function(){mRm(E,"E-Mail")}}])}},
-      {svg:svgOf('.btn.sso[data-go="Google"] svg'),t:"Google",s:function(){return G?ltr(G.value):C},pill:G?null:"Verbinden",nav:!!G,go:function(){if(!G)return gLink();
+      !G&&!(SRV&&SRV.google)?null:{svg:svgOf('.btn.sso[data-go="Google"] svg'),t:"Google",s:function(){return G?ltr(G.value):C},pill:G?null:"Verbinden",nav:!!G,go:function(){if(!G)return gLink();
         menu("Google",ltr(G.value),[{t:"Entfernen",fn:function(){mRm(G,"Google")}}])}},
       {i:"face",t:tr(pkName()),s:function(){return P.length?tr("Verbunden")+(P.length>1?" · "+P.length:""):C},pill:P.length?null:"Verbinden",nav:!!P.length,go:function(){if(!P.length)return pkAdd(function(){subRefresh()});pkSheet()}}];
     if(A)rows.push({svg:svgOf("#iApple svg"),t:"Apple",s:"Verbunden",nav:1,go:function(){menu("Apple","",[{t:"Entfernen",fn:function(){mRm(A,"Apple")}}])}});
@@ -132,11 +135,11 @@ function mMsg(k){return k.error==="exists"?"Das gehört schon zu einem anderen K
 /* Telefonnummer verbinden oder ändern: Nummer → SMS-Code → fertig (das Konto bleibt dasselbe) */
 function telLink(change){osheet(function(P){P.appendChild(el("h3","",change?"Nummer ändern":"Telefonnummer verbinden"));
   P.appendChild(el("p","fine",change?"Deine neue Nummer bekommt einen Code per SMS. Dein Konto, deine Chats und Freunde bleiben, wie sie sind.":"Wir schicken dir einen Code per SMS."));
-  var lab=el("label","phone tlink"),cs=document.createElement("select");cs.innerHTML=$("cc").innerHTML;cs.value=prof.cc||$("cc").value||"+49";cs.setAttribute("aria-label",tr("Land"));
-  var inp=document.createElement("input");inp.type="tel";inp.inputMode="tel";inp.autocomplete="tel-national";inp.setAttribute("aria-label",tr("Telefonnummer"));lab.appendChild(cs);lab.appendChild(inp);P.appendChild(lab);
+  var lab=el("label","phone tlink"),cs=document.createElement("select");ccFill(cs);ccSet(cs,prof.cc||$("cc").value||"+49");cs.setAttribute("aria-label",tr("Land"));
+  var inp=document.createElement("input");inp.type="tel";inp.inputMode="tel";inp.autocomplete="tel-national";inp.setAttribute("aria-label",tr("Telefonnummer"));lab.appendChild(cs);ccWrap(cs);lab.appendChild(inp);P.appendChild(lab);
   var er=el("p","err");er.setAttribute("role","alert");P.appendChild(er);var b=el("button","btn primary","Code senden");b.type="button";b.disabled=true;P.appendChild(b);
-  function dig(){return inp.value.replace(/\D/g,"").replace(/^0+/,"")}function ok(){var d=dig(),r=TL[cs.value]||[6,14];return d.length>=r[0]&&d.length<=r[1]&&(!r[2]||r[2].test(d))}
-  inp.oninput=cs.onchange=function(){b.disabled=!ok();er.textContent=""};
+  function dig(){return telNorm(inp.value,cs.value)}function ok(){var d=dig(),r=TL[cs.value]||[6,14];return d.length>=r[0]&&d.length<=r[1]&&(!r[2]||r[2].test(d))}
+  inp.oninput=function(){b.disabled=!ok();er.textContent=""};cs.addEventListener("change",inp.oninput);
   b.onclick=function(){if(!ok())return;var cc=cs.value,d=dig(),full=cc+d;if(full===(prof.cc||"")+(prof.phone||"")||full===prof.phone){er.textContent=tr("Das ist schon deine Nummer.");return}b.disabled=true;
     mSendCode({method:"phone",phone:full},true).then(function(m){b.disabled=false;if(m){er.textContent=tr(m);return}codeStep("Code eingeben",tr("Wir haben dir einen 6-stelligen Code an # geschickt.").replace("#","\u2066"+telFmt(cc,d)+"\u2069"),function(){mSendCode({method:"phone",phone:full},true,true).then(function(m){if(m)say(m)})},function(c){
       return api("/api/me/methods/phone","POST",{phone:full,code:c}).then(function(k){if(k.status!==200)return mMsg(k);prof.cc=cc;prof.phone=d;saveProf();say("Telefonnummer gespeichert");meRefresh().then(subRefresh);return""}).catch(function(){return"Keine Verbindung zum Server. Versuch es gleich noch mal."})})})};
@@ -149,7 +152,7 @@ var _emailSheet=emailSheet;emailSheet=function(){if(!SRV)return _emailSheet();
 /* Google verbinden: echtes Google-Fenster, dann an das Konto hängen */
 var _gAuth=gAuth;gAuth=function(tok,u,md){if(!GG.link)return _gAuth(tok,u,md);GG.link=false;
   api("/api/me/methods/google","POST",{accessToken:tok}).then(function(k){if(k.status!==200)return mErr(k);if(!prof.email&&u&&u.email)prof.email=String(u.email);saveProf();say("Google ist verbunden");subRefresh()}).catch(offline)};
-function gLink(){if(!SRV||!SRV.google)return osheet(function(P){P.appendChild(el("h3","","Google"));P.appendChild(el("p","fine","Die Anmeldung mit Google wird gerade eingerichtet."))},"Verstanden");GG.link=true;gTap()}
+function gLink(){if(!SRV||!SRV.google)return;GG.link=true;gTap()}
 /* ---------- Geräte ---------- */
 function ago(t){var d=new Date(t),s=(Date.now()-d)/1000,L=LC[li()]||"en";if(s<90)return tr("Gerade aktiv");
   try{var R=new Intl.RelativeTimeFormat(L,{numeric:"auto"});if(s<3600)return R.format(-Math.round(s/60),"minute");if(s<86400)return R.format(-Math.round(s/3600),"hour");if(s<7*86400)return R.format(-Math.round(s/86400),"day")}catch(e){}

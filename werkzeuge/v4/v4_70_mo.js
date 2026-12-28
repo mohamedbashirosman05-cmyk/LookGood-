@@ -23,7 +23,7 @@ function moWelcome(){var w=el("div","mwel");var f=el("span","mwfx");f.innerHTML=
   w.appendChild(L);msgs.appendChild(w);msgs.scrollTop=0}
 function moBubbles(){H.forEach(function(m){var t=m.content.map(function(p){return p.text||""}).join("");
   if(t==="(photo)"){var b=bub(m.role==="user"?"me":"ai","");b.classList.add("mph");var s=el("span","mphi");s.innerHTML=moSvg("cam");b.appendChild(s);b.appendChild(document.createTextNode(tr("Foto")))}
-  else bub(m.role==="user"?"me":"ai",t)})}
+  else bub(m.role==="user"?"me":"ai",t)});moAfter()}
 aiPaint=function(){msgs.textContent="";if(!H.length){moWelcome();return}bub("ai",tr(GREET).replace("#","Mo"));moBubbles()};
 /* Foto: rundes Auswahlblatt wie im Chat (Galerie / Kamera); Datei-Auswahl startet direkt im Tippen */
 var MOPRE="";
@@ -39,14 +39,19 @@ function moErr(k){if(!AI_URL&&k!=="slow")return"Mo ist hier nicht verfügbar. Ö
   if(k==="noserver")return"Mo ist hier nicht verfügbar. Öffne LOOK GOOD über deinen Link, dann bin ich für dich da.";
   if(navigator.onLine===false)return"Keine Internetverbindung. Versuch es noch mal, wenn du wieder online bist.";
   if(k==="slow")return"Kurz durchatmen – zu viele Nachrichten auf einmal. Versuch es gleich noch mal.";
+  if(k==="ai_consent")return"Mo braucht erst deine Erlaubnis.";
+  if(k==="photo_blocked")return"Dieses Foto kann ich mir nicht ansehen. Schick mir bitte ein Bild von Kleidung.";
+  if(k==="refusal")return"Dabei kann ich dir nicht helfen. Frag mich gern etwas anderes.";
   return"Mo ist gerade nicht erreichbar. Versuch es gleich noch mal."}
 function moRun(hh,cc){busy=true;aiSub();var tb=bub("ai typing","");tb.setAttribute("aria-label",tr("Mo schreibt …"));for(var i=0;i<3;i++)tb.appendChild(document.createElement("i"));
-  ask(hh).then(function(a){tb.remove();busy=false;aiSub();hh.push({role:"assistant",content:[{type:"text",text:a}]});saveChat(cc);if(cc===CUR)bub("ai",a)})
-  .catch(function(e){tb.remove();busy=false;aiSub();var lu=hh.pop();saveChat();if(cc!==CUR)return;var k=e&&e.message,b=bub("ai err",tr(moErr(k)));
+  ask(hh).then(function(a){tb.remove();busy=false;aiSub();hh.push({role:"assistant",content:[{type:"text",text:a}]});saveChat(cc);if(cc===CUR){bub("ai",a);moAfter()}})
+  .catch(function(e){tb.remove();busy=false;aiSub();var lu=hh.pop();saveChat();if(cc!==CUR)return;var k=e&&e.message,b=bub("ai err",tr(moErr(k)));moAfter(lu);
+    if(k==="ai_consent"){prof.aiok=false;saveProf();moMay(function(){b.remove();hh.push(lu);saveChat(cc);moRun(hh,cc)});return}if(k==="photo_blocked"||k==="refusal")return;
     if(AI_URL&&k!=="noserver"){var r=el("button","mretry");r.type="button";r.innerHTML=moSvg("redo");r.appendChild(el("span","","Erneut versuchen"));
       r.onclick=function(){if(busy)return;b.remove();hh.push(lu);saveChat(cc);moRun(hh,cc)};b.appendChild(r)}})}
 send=function(txt){
   txt=(txt==null?cin.value:txt).trim();if((!txt&&!pend)||busy)return;
+  if(!moMay(function(){send(txt)}))return;
   var hh=H,cc=CUR;if(msgs.querySelector(".mwel")){msgs.textContent="";bub("ai",tr(GREET).replace("#","Mo"))}
   msgs.querySelectorAll(".m.err .mretry").forEach(function(x){x.remove()});
   cin.value="";var im=pend;clrImg();bub("me",txt,im);
@@ -54,30 +59,17 @@ send=function(txt){
   var parts=[];if(im)parts.push({type:"image",source:{type:"base64",media_type:"image/jpeg",data:im.split(",")[1]}});
   parts.push({type:"text",text:txt||"(photo)"});hh.push({role:"user",content:parts});saveChat(cc);moRun(hh,cc)};
 /*notr*/
-/* Was Mo über die App weiß – Knopf-Namen in der App-Sprache, damit Mo genau die Wörter nennt, die man sieht */
+/* Was Mo über die App weiß, steht in v4_69_moregeln.js (moFacts) – dort nach JEDER App-Änderung anpassen.
+   Knopf-Namen in der App-Sprache, damit Mo genau die Wörter nennt, die man sieht */
 function moQ(s){return"'"+tr(s)+"'"}
-function moFacts(){var q=moQ;
-  return"APP FACTS (LOOK GOOD as it is now; use only these, never invent buttons or features. Button and screen names are given in quotes exactly as the app shows them in the app language): "
-  +"Four tabs at the bottom: "+q("Home")+" (weather for the chosen cities: now, the next hours and the next days, with a short line on what to wear for it; add cities with +, remove one with its x after confirming), "+q("Garderobe")+" (the wardrobe with the person's character), "+q("Chats")+" (friends, stories, messages) and Mo (that is you). "
-  +"Profile: tap the round profile picture at the top right. There: "+q("Profil bearbeiten")+" (photo, name, @username, "+q("Über mich")+", "+q("Mein Stil")+" = up to 3 style words, gender; the date of birth is only shown there, it cannot be changed – if it is wrong, use "+q("Problem melden")+") and "+q("Profil teilen")+". The gear icon opens "+q("Einstellungen")+": "
-  +q("Konto")+" ("+q("Anmeldemethoden")+": phone, e-mail, Google, Apple/Face ID – connect another one or remove one, at least one always stays, every connected method opens the same account; "+q("Geräte")+": where the account is signed in, sign out one device or all; "+q("Meine Daten herunterladen")+"; "+q("Konto löschen")+" at the bottom), "
-  +q("Datenschutz und Sicherheit")+" ("+q("Wer sieht dein Profil")+": friends only or nobody; "+q("Wer darf dir schreiben")+": from 18 everyone, friends or nobody; at 16–17 friends (on automatically from the 16th birthday) or nobody; under 16 there are no messages; "+q("Konto anderen vorschlagen")+": off at first under 18, and minors are never suggested to adults; "+q("Blockierte Personen")+"; "+q("Standort für die KI")+"; "+q("Enge Freunde")+"), "
-  +q("Chats")+" ("+q("Lesebestätigungen")+", off means off in both directions; "+q("Sende-Ton")+"; "+q("Verlauf mit Mo")+": save or delete the chats with you), "
-  +q("Mitteilungen")+", "+q("Darstellung")+" (colours "+q("Farbig")+" or "+q("Schwarz-Weiß")+", mode "+q("Hell")+", "+q("Dunkel")+" or "+q("Wie das Handy")+"), "+q("Sprache")+" (8 languages), "+q("Hilfe")+" (ask Mo, "+q("Problem melden")+"), "+q("Rechtliches")+" (privacy policy, terms, imprint) and "+q("Abmelden")+". "
-  +"Sign-in: phone number with an SMS code (valid 2 minutes, then a new code can be sent), Google or Apple. One phone number = one account; signing in again brings back everything (cities, character, wardrobe, friends, chats). The app stays signed in until the person taps "+q("Abmelden")+". Lost access to everything: on the sign-in screen "+q("Kein Zugriff mehr auf dein Konto?")+" sends a recovery request to the team. "
-  +"Wardrobe: the person picks one of 12 characters (later: the round person button on the character = "+q("Charakter wechseln")+"). Buttons on the left (big pieces): "+[q("Tops"),q("Hosen & Röcke"),q("Kleider"),q("Jacken"),q("Schuhe"),q("Taschen")].join(", ")+"; on the right (small pieces): "+[q("Accessoires"),q("Schmuck"),q("Uhren"),q("Brillen"),q("Socken"),q("Mehr")].join(", ")+". With a male character there is no "+q("Kleider")+" button and the trousers button is called "+q("Hosen")+" (without skirts). "+q("Mehr")+" is only for adding a clothing type that is missing: type the real name (e.g. abaya, thobe, kimono, bikini, macawiis) and tap "+q("Hinzufügen")+"; the type then gets its own button in the columns (big pieces on the left, small ones on the right, added at the bottom; the columns scroll when they get long, "+q("Mehr")+" stays at the bottom right). "+q("Bearbeiten")+" in "+q("Mehr")+" lists the added types with "+q("Entfernen")+"; "+q("Diese Art entfernen")+" at the bottom of such a type does the same. There is no underwear category. Inside a category the sheet opens on the first type that has pieces; the chips at the top show only types that already have pieces. Tap a category, then + to photograph a piece (lying on the floor or bed is fine, ideally the whole piece in the picture); the app cuts it out for free right on the phone and turns it into a clean product picture (straight, centred, soft light and shadow, colours and prints kept). Older items: edit (three dots) → "+q("Foto verbessern")+" shows before/after, then "+q("Übernehmen")+". "+q("Bearbeiten")+" in a category, then tap a piece: "+q("Verschieben")+" (choose another button and type, e.g. a T-shirt that landed in the wrong place) or "+q("Löschen")+". Tapping a piece puts it on the character right away with an AI try-on; if the try-on is not available at the moment, the outfit is still saved. A dress replaces top and trousers. "
-  +"Friends and chats: the person+ icon in "+q("Chats")+" = "+q("Freunde hinzufügen")+": search by @username at the top (results show only the @username, never real names); below it the own QR code (tap it to show it big for scanning), "+q("Link teilen")+" and "+q("Kopieren")+" for the invite link; the bell shows friend requests. Adults can also write to adults who are not their friends: these chats stay under "+q("Anfragen")+" at the top of the chat list until both are friends, and until the first reply only text works. People aged 13–15 cannot send or receive messages, not even with friends or family, but they can add friends of any age and watch and like their stories. From the 16th birthday messages with friends are on automatically (nothing to turn on); under 18 only friends can write. If someone cannot receive messages, the app does not say why. Under 18 there are no push notifications at night. Ticks in a chat: one grey tick = sent, two grey = delivered, two in colour = read. In a chat: + for a photo from the gallery or camera, tap the microphone once for a voice message, long press a message to reply, react, copy or delete it for everyone, swipe it to the right to reply. Tapping the name at the top opens "+q("Kontaktinfo")+" (photos and videos, voice messages, links, "+q("Im Chat suchen")+", mute, block, report). Profiles of people who are not friends are private: only photo, first name, @username, style and mutual friends. "
-  +"Stories: in "+q("Chats")+" tap "+q("Deine Story")+", take a photo or video, then choose who may see it: "+q("Öffentlich")+", "+q("Freunde")+", "+q("Enge Freunde")+" or "+q("Nur ich")+" (under 18 never public). Stories disappear after 24 hours. In the story row a coloured ring (one piece per story) means a new story, grey means already seen, and the circle shows a small picture of the newest story. The small + on the own circle (or the + at the top while watching the own story) adds another story; single stories are deleted with ⋯ then "+q("Story löschen")+". A photo or video can also go straight to friends with "+q("Senden an")+". "
-  +"Chats with you: the pen icon at the top starts a new chat, the list icon shows all earlier chats (rename, delete, search). "
-  +"iPhone: notifications only arrive after adding LOOK GOOD to the Home Screen (Safari: Share, then Add to Home Screen). "
-  +"LOOK GOOD has no streaks, no posts and no group chats. If the answer is not in these facts, say honestly that you are not sure and point to "+q("Problem melden")+". You cannot change settings, reset passwords, see other people's data or contact the team yourself; never pretend you did, explain the steps instead. "}
-sys=(function(o){return function(){APPFACTS=moFacts();var st=(prof.style||[]).map(function(x){return tr(x)}).join(", ");
-  return o()+(st?" Style words the person chose for their profile: "+st+".":"")
-  +" LANGUAGE (important): always answer in the language of the person's latest message, also when LOOK GOOD does not offer that language (for example Turkish, Russian, Japanese, Somali, Swahili). Only when the message has no clear language (just an emoji, a photo or a name) use the app language ("+LN[li()]+"). When you name a button, keep the name exactly as in APP FACTS and explain it in the person's language."}})(sys);
+function moCtx(){var c=cities[sel],w=wdForAI(),g=prof.gender;
+  return{name:prof.name||"",age:prof.birth?age(prof.birth):0,gender:g&&g!=="Keine Angabe"?({"Männlich":"male","Weiblich":"female","Nicht-binär":"non-binary"}[g]||""):"",lang:LN[li()],
+    style:(prof.style||[]).map(function(x){return tr(x)}).join(", "),now:new Date().toLocaleString("en-GB",{weekday:"long",day:"numeric",month:"long",hour:"2-digit",minute:"2-digit"}),
+    wardrobe:w.all,on:w.on,weather:prof.loc&&c&&LW?LW:""}}
+sys=function(){var x=moPrompt(moCtx(),moQ);return x.fixed+x.person};
 /* Garderobe für Mo: Teile haben seit dem 5.12. oft keine Farbe mehr – vorher stürzte das ab und Mo antwortete gar nicht */
 function moItem(i){var c="";try{if(isHex(i.color))c=colName(i.color,1)}catch(e){c=""}
   return (c?c+" ":"")+(i.sub||i.cat||"piece")+(i.no?" #"+i.no:"")+(i.name?" ('"+i.name+"')":"")}
-wdForAI=function(){try{if(!WD||!WD.items||!WD.items.length)return"";var its=WD.items.slice(-60).map(moItem),on=fitItems()||{},w=Object.keys(on).filter(function(k){return on[k]}).map(function(k){return moItem(on[k])});
-  return " Their wardrobe in the app (type, number, colour if known): "+its.join("; ")+"."+(w.length?" Currently put on in the app: "+w.join(", ")+".":"")+" When you suggest outfits, prefer pieces from their wardrobe and name them like this (e.g. 'your T-Shirt #2')."}catch(e){return""}};
+wdForAI=function(){var R={all:"",on:""};try{if(!WD||!WD.items||!WD.items.length)return R;var on=fitItems()||{};R.all=WD.items.slice(-60).map(moItem).join("; ");R.on=Object.keys(on).filter(function(k){return on[k]}).map(function(k){return moItem(on[k])}).join(", ")}catch(e){}return R};
 /*/notr*/
 V4LANG.push(function(){if(msgs&&msgs.querySelector(".mwel"))aiPaint()});

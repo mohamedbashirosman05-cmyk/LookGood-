@@ -41,8 +41,8 @@ function wearTap(it,k){var s=slotOf(it);
   if(WD.fit[s]===it.id){delete WD.fit[s];saveFit();catSheet(k,true);return}
   WD.fit[s]=it.id;if(s==="dresses"){delete WD.fit.tops;delete WD.fit.bottoms}if(s==="tops"||s==="bottoms")delete WD.fit.dresses;
   saveFit();catSheet(k,true);
-  if(tryReady()&&catBase(it)!=="under")setTimeout(function(){if(cur==="wardrobe")closeSheet()},380);
-  else if(!wearTap.told){wearTap.told=true;setTimeout(function(){say(tr("Angezogen")+" · "+itLabel(it))},200)}}
+  if((tryReady()||tryWant())&&catBase(it)!=="under")setTimeout(function(){if(cur==="wardrobe")closeSheet()},380);
+  else if(!wearTap.told){wearTap.told=true;setTimeout(function(){say(tr("Zum Outfit hinzugefügt")+" · "+itLabel(it))},200)}}
 /* ---------- Anprobe: automatisch, wenn möglich; sonst ruhiger Hinweis auf der Bühne ---------- */
 function tryReady(){return !!(SRV&&SRV.tryon&&soOn()&&!TRY.down)}
 function tryNote(){say("Die Anprobe am Charakter ist gerade nicht verfügbar. Dein Outfit ist gespeichert.")}
@@ -51,7 +51,7 @@ mainBtn=function(act){var b=$("wTry");if(!b)return;b.classList.add("hidden");var
   var k=tryKey(),show=act==="try"&&!TRY.busy&&!VIEW.busy;
   if(show&&tryReady()&&TRY.fail!==k){n.classList.add("hidden");clearTimeout(mainBtn.t);mainBtn.t=setTimeout(function(){
       if(tryKey()===k&&!TRY.busy&&cur==="wardrobe"&&sheet.classList.contains("hidden"))tryOn()},450);return}
-  n.textContent=tr("Anprobe kommt bald");n.classList.toggle("hidden",!show)};
+  n.classList.add("hidden")};
 /* wenn das Blatt zugeht und ein neues Outfit wartet: jetzt anziehen */
 var _closeSheet=closeSheet;closeSheet=function(){_closeSheet();if(cur==="wardrobe"&&$("wPh"))setTimeout(wdPhotoShow,60)};
 /* ---------- Mehr: Unterwäsche + eigene Arten + Charakter ---------- */

@@ -11,8 +11,8 @@ KEYS.forEach(function(k){$("t-"+k).onclick=function(){showTab(k)}});
 var _soPaint=soPaint;soPaint=function(){var hb=document.querySelector("header.bar");if(AVB&&hb&&AVB.parentNode!==hb&&$("v-friends").contains(AVB))hb.appendChild(AVB);_soPaint.apply(this,arguments);if(cur==="friends")placeHead("friends")};
 
 /* ---------- Willkommen: drei kurze Seiten (wie Pinterest/Duolingo), dann Konto erstellen / Anmelden ---------- */
-var WPG=[{v:"items",t:"Fotografiere deine Kleidung",p:"Ein Foto genügt – LOOK GOOD sortiert alles in deine Garderobe."},
-  {v:"people",t:"Probiere sie an",p:"Deine Figur trägt deine Teile. So siehst du, was zusammenpasst."},
+var WPG=[{v:"items",t:"Fotografiere deine Kleidung",p:"Ein Foto genügt. LOOK GOOD schneidet das Teil aus und legt es in deine Garderobe."},
+  {v:"people",t:"Stell dir Outfits zusammen",p:"Leg deine Teile nebeneinander und sieh sofort, was zusammenpasst."},
   {v:"mo",t:"Mo stylt dich jeden Tag",p:"Passend zum Wetter, zu deinem Tag und zu dem, was du hast."}];
 function buildWelcome(){var w=$("welcome");if(!w)return;var top=w.querySelector(".wtop");var box=$("wel");
   if(!box){box=el("div","wel");box.id="wel";if(top)top.replaceWith(box);else w.querySelector(".wrap").insertBefore(box,w.querySelector(".wrap").firstChild)}

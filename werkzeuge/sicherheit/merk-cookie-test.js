@@ -1,6 +1,6 @@
 // Merk-Cookie: Sicherheitsprüfungen (gegen Server mit FORCE_HTTPS=1 auf 3111)
-const B='http://localhost:3111';let f=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)f++};
-async function call(m,u,b,{tok,ck}={}){const h={'Content-Type':'application/json'};if(tok)h.Authorization='Bearer '+tok;if(ck)h.Cookie=ck;
+const B='http://localhost:3111',XFF='10.8.'+(Math.random()*250|0)+'.'+(Math.random()*250|0);let f=0;const ok=(c,m)=>{console.log((c?'PASS ':'FAIL ')+m);if(!c)f++};
+async function call(m,u,b,{tok,ck}={}){const h={'Content-Type':'application/json','X-Forwarded-For':XFF};if(tok)h.Authorization='Bearer '+tok;if(ck)h.Cookie=ck;
  const r=await fetch(B+u,{method:m,headers:h,body:b?JSON.stringify(b):undefined});let j={};try{j=await r.json()}catch(e){}j.status=r.status;j.sc=r.headers.get('set-cookie')||'';return j}
 (async()=>{const e='rt'+Date.now()+'@t.de',pw='Sicher!123';
  const c=await call('POST','/api/auth/code',{method:'email',email:e});const s=await call('POST','/api/auth',{mode:'signup',method:'email',email:e,password:pw,code:c.dev,birth:'2000-05-05'});

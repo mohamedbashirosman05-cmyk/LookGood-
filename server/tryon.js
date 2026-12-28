@@ -1,15 +1,28 @@
-// LOOK GOOD – Anprobe: Kleidung aus der eigenen Garderobe auf den Foto-Charakter (Google Gemini Bild-KI).
-// Benötigt die Umgebungsvariable GEMINI_API_KEY (nie in den Code schreiben).
-// Optional: GEMINI_IMAGE_MODEL (Standard gemini-3.1-flash-image), TRYON_PER_USER_DAY (Standard 25), TRYON_DAILY_MAX (Standard 300),
-//           ITEM_PER_USER_DAY (Standard 40), ITEM_DAILY_MAX (Standard 300 – Produktfotos aller Nutzer zusammen pro Tag).
+// LOOK GOOD – Anprobe: Kleidung aus der eigenen Garderobe auf den Foto-Charakter (Bild-KI, bezahlt).
+// Anbieter: OpenAI, sobald OPENAI_API_KEY gesetzt ist (nie in den Code schreiben). OpenAI erlaubt Apps ab 13 mit Schutzmaßnahmen,
+//           Google verbietet sie für Apps, die auch unter 18-Jährige nutzen – Google läuft nur noch zum Testen mit GOOGLE_AI=1.
+// Geld sparen: Jede Kombination (Figur + Teile) wird EINMAL bezahlt und danach aus der Datenbank gezeigt (Tabelle tryons).
+//           Laufende Bilder werden nie doppelt bestellt, auch wenn das Handy die Verbindung verliert.
+// Optional: OPENAI_IMAGE_MODEL (Standard gpt-image-2.6-flare), OPENAI_IMAGE_QUALITY (low|medium|high, Standard medium),
+//           TRYON_PER_USER_DAY (Standard 20 neue Bilder), TRYON_USD_DAY (Standard 5 – höchste Ausgabe pro Tag für alle zusammen), TRYON_KEEP (Standard 300 Bilder pro Person)
+//           Nur Google: GEMINI_IMAGE_MODEL, TURN_*, ITEM_*.
 "use strict";
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
 
-const KEY = process.env.GEMINI_API_KEY || "";
+// Google erlaubt seine KI nicht für Apps, die auch unter 18-Jährige nutzen. Deshalb ist sie aus, bis GOOGLE_AI=1 gesetzt wird (nur zum Testen).
+const KEY = process.env.GOOGLE_AI === "1" ? process.env.GEMINI_API_KEY || "" : "";
 const MODEL = process.env.GEMINI_IMAGE_MODEL || "gemini-3.1-flash-image";
-const PER_USER_DAY = +process.env.TRYON_PER_USER_DAY || 25;
+const OKEY = process.env.OPENAI_API_KEY || "";
+const OMODEL = process.env.OPENAI_IMAGE_MODEL || "gpt-image-2.6-flare";
+const OQUAL = /^(low|medium|high)$/.test(process.env.OPENAI_IMAGE_QUALITY || "") ? process.env.OPENAI_IMAGE_QUALITY : "medium";
+const USD_DAY = +process.env.TRYON_USD_DAY || 5, KEEP = +process.env.TRYON_KEEP || 300, EST = 0.08;   // EST: geschätzter Preis, solange der echte noch nicht feststeht
+const OPRICE = { text: 5, image: 8, out: 30 };                    // US-Dollar je 1 Mio. Tokens (OpenAI-Preisliste, Dezember 2026)
+const WAIT = +process.env.TRYON_WAIT_MS || 20000;                 // so lange hält der Server eine Anfrage offen, danach fragt das Handy nach
+const bild = require("./bildpruefung");
+let sharp = null; try { sharp = require("sharp"); } catch (e) {}
+const PER_USER_DAY = +process.env.TRYON_PER_USER_DAY || 20;
 const VIDEO_MODEL = process.env.GEMINI_VIDEO_MODEL || "gemini-omni-1.1-flash";
 const TURN_PER_USER_DAY = +process.env.TURN_PER_USER_DAY || 3;   // 360°-Videos kosten ca. 0,60 € pro Stück
 const TURN_DAILY_MAX = +process.env.TURN_DAILY_MAX || 30;
@@ -39,6 +52,11 @@ async function init(q) {
     create table if not exists turns(
       user_id text not null references users(id) on delete cascade, key text not null, data text not null,
       created_at timestamptz not null default now(), primary key(user_id, key));
+    alter table tryons add column if not exists used_at timestamptz;
+    alter table tryons add column if not exists ids text[];
+    alter table users add column if not exists try_ok timestamptz;
+    create table if not exists tryon_log(id bigserial primary key, uid text references users(id) on delete set null, at timestamptz not null default now(), usd real not null default 0, ok boolean not null default true);
+    create index if not exists tryon_log_at on tryon_log(at);
     create table if not exists base_turns(char text primary key, data text not null, created_at timestamptz not null default now());`);
 }
 
@@ -68,7 +86,7 @@ function role(it) {
   }
 }
 function prompt(items) {
-  const lines = items.map((it, i) => `- image ${i + 2}: ${role(it)}${it.name ? ` (the user calls it "${String(it.name).slice(0, 40)}")` : ""}.`);
+  const lines = items.map((it, i) => `- image ${i + 2}: ${role(it)}.`);
   return `Virtual try-on. The FIRST image is the model photo. The other images are photos of clothes and accessories from the user's own wardrobe, taken with a phone (the background may have been removed):
 ${lines.join("\n")}
 Dress the person from the first image in exactly these items. Anything not listed stays exactly as in the first image.
@@ -92,6 +110,44 @@ async function generate(char, items) {
   if (!p) { console.error("Gemini: no image", JSON.stringify(d).slice(0, 300)); throw { code: 422, error: "no_image" }; }
   const id = p.inlineData || p.inline_data;
   return "data:" + (id.mimeType || id.mime_type || "image/png") + ";base64," + id.data;
+}
+
+/* ---------- OpenAI: ein Bild für das ganze Outfit ---------- */
+async function flat(dataUrl) {                                     // Freigestelltes auf ruhigem Hellgrau, klein genug, damit es wenig kostet
+  if (!sharp) return dataUrl;
+  try { const b = Buffer.from(dataUrl.slice(dataUrl.indexOf(",") + 1), "base64");
+    return "data:image/jpeg;base64," + (await sharp(b, { limitInputPixels: 40e6 }).rotate().resize(768, 768, { fit: "inside", withoutEnlargement: true }).flatten({ background: "#efeff1" }).jpeg({ quality: 92 }).toBuffer()).toString("base64");
+  } catch (e) { return dataUrl; }
+}
+async function small(b64) {                                        // zum Speichern: WebP, etwa 100–200 KB statt 1,5 MB
+  if (!sharp) return "data:image/png;base64," + b64;
+  return "data:image/webp;base64," + (await sharp(Buffer.from(b64, "base64")).webp({ quality: 88 }).toBuffer()).toString("base64");
+}
+function priceOf(u) {
+  if (!u || !u.output_tokens) return EST;
+  const d = u.input_tokens_details || {}, img = d.image_tokens || 0, txt = d.text_tokens != null ? d.text_tokens : Math.max(0, (u.input_tokens || 0) - img);
+  return (txt * OPRICE.text + img * OPRICE.image + u.output_tokens * OPRICE.out) / 1e6;
+}
+async function openai(char, items, uid) {
+  const images = [{ image_url: "data:image/jpeg;base64," + charImg(char) }];
+  for (const it of items) images.push({ image_url: await flat(it.img) });
+  const body = { model: OMODEL, images, prompt: prompt(items), size: "848x1264", quality: OQUAL, output_format: "png", background: "opaque", moderation: "auto", n: 1, store: false,
+    safety_identifier: crypto.createHash("sha256").update("lg-try|" + uid).digest("hex").slice(0, 40) };
+  let r, d;
+  try { r = await fetch("https://api.openai.com/v1/images/edits", { method: "POST", headers: { "content-type": "application/json", authorization: "Bearer " + OKEY }, body: JSON.stringify(body), signal: AbortSignal.timeout(170000) }); d = await r.json(); }
+  catch (e) { console.error("OpenAI:", e.name, e.message); throw { code: 502, error: "ai_failed", maybe: !!r || e.name === "TimeoutError" }; }
+  if (!r.ok) {
+    const e = d && d.error || {}, c = String(e.code || e.type || "");
+    console.error("OpenAI error:", r.status, c, String(e.message || "").slice(0, 300));
+    if (/moderation|safety|content_policy/.test(c + String(e.message || "").toLowerCase())) throw { code: 422, error: "blocked" };
+    if (/insufficient_quota|billing/.test(c)) throw { code: 502, error: "no_credit" };
+    if (r.status === 401 || r.status === 403) throw { code: 502, error: "ai_setup" };
+    if (r.status === 429) throw { code: 429, error: "ai_busy" };
+    throw { code: 502, error: "ai_failed" };
+  }
+  const b64 = d && d.data && d.data[0] && d.data[0].b64_json, usd = priceOf(d && d.usage);
+  if (!b64) { console.error("OpenAI: no image"); throw { code: 502, error: "ai_failed", usd }; }
+  return { img: await small(b64), usd };
 }
 
 async function imageEdit(parts) {
@@ -231,31 +287,98 @@ Keep the item 100% identical to the photo: exact colours and shade, fabric and t
   return true;
 }
 
-// POST /api/tryon {char, items:[{id, cat, sub, name, img}]}  → {img, key, cached}
-async function route(q, req, res, url, M, b, me, send) {
-  if (M !== "POST" || !/^\/api\/tryon(\/(green|turn|item))?$/.test(url)) return false;
-  if (!KEY) { send(res, 503, { error: "no_ai" }); return true; }
-  if (url === "/api/tryon/item") return item(q, b, me, send, res);
-  if (url !== "/api/tryon") return view(q, req, res, url, M, b, me, send);
-  const char = String(b.char || "");
-  if (!CHARS.includes(char)) { send(res, 400, { error: "bad_char" }); return true; }
-  const items = (Array.isArray(b.items) ? b.items : []).filter(it => it && it.cat !== "under").slice(0, 8);
-  if (!items.length) { send(res, 400, { error: "no_items" }); return true; }
-  for (const it of items) if (typeof it.img !== "string" || it.img.length > 3e6 || !IMG_RE.test(it.img)) { send(res, 400, { error: "bad_image" }); return true; }
-  const key = keyOf(char, items);
-  const hit = (await q("select data from tryons where user_id = $1 and key = $2", [me.uid, key])).rows[0];
-  if (hit) { send(res, 200, { img: hit.data, key, cached: true }); return true; }
-  const d = new Date().toISOString().slice(0, 10);
-  if (d !== today) { today = d; todayN = 0; }
-  const n = (await q("select count(*)::int as n from tryons where user_id = $1 and created_at > now() - interval '24 hours'", [me.uid])).rows[0].n;
-  if (n >= PER_USER_DAY || todayN >= ALL_DAY) { send(res, 429, { error: "limit" }); return true; }
-  todayN++;
-  const img = await generate(char, items);
-  await q("insert into tryons(user_id, key, data) values($1,$2,$3) on conflict(user_id, key) do update set data = excluded.data, created_at = now()", [me.uid, key, img]);
-  // höchstens 40 Anproben pro Person aufheben
-  await q(`delete from tryons where user_id = $1 and key not in (select key from tryons where user_id = $1 order by created_at desc limit 40)`, [me.uid]);
-  send(res, 200, { img, key, cached: false });
+/* ---------- Anprobe: jede Kombination nur einmal bezahlen ---------- */
+const NOSEND = /bikini|swim|lingerie|underwear|\bbra\b|panties|thong|boxer|briefs/i;   // Unterwäsche und Bademode gehen nie an die Bild-KI
+const itemHash = it => crypto.createHash("sha1").update(it.img).digest("hex").slice(0, 16);
+// Schlüssel = Figur + Inhalt der Fotos + wie getragen; Reihenfolge und Teile-Nummer sind egal
+const comboKey = (char, items) => crypto.createHash("sha256").update("o1|" + char + "|" + items.map(it => role(it) + ":" + itemHash(it)).sort().join(",")).digest("hex").slice(0, 40);
+const jobs = new Map();                                            // laufende Bestellungen: "uid|key" → { p, run }; bleiben nach dem Ende noch 30 Sekunden für das Nachfragen
+const running = () => [...jobs.values()].filter(j => j.run).length;
+const clean = new Map();                                          // schon geprüfte Fotos (nur Prüfwerte), spart Rechenzeit
+async function naked(it) {
+  const h = itemHash(it); if (clean.has(h)) return clean.get(h);
+  const v = await bild.check(it.img), bad = !!(v && v.bad); if (clean.size > 3000) clean.clear(); clean.set(h, bad); return bad;
+}
+let told = {};                                                     // Hinweis an den Inhaber höchstens einmal am Tag je Grund
+function tell(why, title, text) { const d = new Date().toISOString().slice(0, 10); if (told[why] === d) return; told[why] = d; if (hooks.notify) hooks.notify(title, text); }
+const hooks = { notify: null };
+const spent = async q => (await q("select coalesce(sum(usd), 0)::float8 as s from tryon_log where at >= date_trunc('day', now())")).rows[0].s;
+async function lookup(q, uid, key) {
+  return (await q("update tryons set used_at = now() where user_id = $1 and key = $2 returning data", [uid, key])).rows[0];
+}
+async function order(q, uid, key, char, items) {
+  // Nacktbilder gehen nicht an die KI
+  for (const it of items) if (await naked(it)) throw { code: 422, error: "blocked" };
+  let out;
+  try { out = OKEY ? await openai(char, items, uid) : { img: await generate(char, items), usd: 0.07 }; }
+  catch (e) {
+    if (e && (e.usd || e.maybe)) await q("insert into tryon_log(uid, usd, ok) values((select id from users where id = $1), $2, false)", [uid, e.usd || EST]);
+    if (e && e.error === "no_credit") tell("credit", "Anprobe steht still", "Das Guthaben beim Bild-Anbieter ist leer.");
+    if (e && e.error === "ai_setup") tell("setup", "Anprobe geht nicht", "Der Bild-Anbieter nimmt den Schlüssel nicht an oder das Konto ist noch nicht bestätigt.");
+    throw e;
+  }
+  await q("insert into tryon_log(uid, usd) values((select id from users where id = $1), $2)", [uid, out.usd]);
+  await q("insert into tryons(user_id, key, data, used_at, ids) values($1,$2,$3,now(),$4) on conflict(user_id, key) do update set data = excluded.data, used_at = now(), ids = excluded.ids", [uid, key, out.img, items.map(it => String(it.id))]);
+  await q("delete from tryons where user_id = $1 and key not in (select key from tryons where user_id = $1 order by coalesce(used_at, created_at) desc limit $2)", [uid, KEEP]);
+  return out.img;
+}
+// wartet kurz; ist das Bild dann noch nicht fertig, fragt das Handy mit GET /api/tryon/<key> nach (kostet nichts extra)
+async function answer(job, key, send, res) {
+  let t; const fertig = !job.run, late = Symbol("late"), r = await Promise.race([job.p.then(img => ({ img }), err => ({ err })), new Promise(ok => { t = setTimeout(() => ok(late), WAIT); })]);
+  clearTimeout(t);
+  if (r === late) send(res, 202, { pending: true, key });
+  else if (r.err) { if (!r.err.error) console.error("Anprobe:", r.err); send(res, r.err.code || 502, { error: r.err.error || "ai_failed" }); }
+  else send(res, 200, { img: r.img, key, cached: fertig });
   return true;
 }
+// POST /api/tryon {char, items:[{id, cat, sub, kind, img}]}  → {img, key, cached} oder 202 {pending, key}
+async function route(q, req, res, url, M, b, me, send, limited) {
+  const g = M === "GET" && /^\/api\/tryon\/([0-9a-f]{40})$/.exec(url);
+  if (g) {
+    const job = jobs.get(me.uid + "|" + g[1]); if (job) return answer(job, g[1], send, res);
+    const hit = await lookup(q, me.uid, g[1]);
+    send(res, hit ? 200 : 404, hit ? { img: hit.data, key: g[1], cached: true } : { error: "not_found" }); return true;
+  }
+  if (M !== "POST" || !/^\/api\/tryon(\/(green|turn|item))?$/.test(url)) return false;
+  if (url !== "/api/tryon") {                                      // nur noch mit Google (Test)
+    if (!KEY) { send(res, 503, { error: "no_ai" }); return true; }
+    if (limited && limited("tryg:" + me.uid, 6, 60e3)) { send(res, 429, { error: "slow_down" }); return true; }
+    return url === "/api/tryon/item" ? item(q, b, me, send, res) : view(q, req, res, url, M, b, me, send);
+  }
+  if (!OKEY && !KEY) { send(res, 503, { error: "no_ai" }); return true; }
+  const char = String(b.char || "");
+  if (!CHARS.includes(char)) { send(res, 400, { error: "bad_char" }); return true; }
+  const items = (Array.isArray(b.items) ? b.items : []).filter(it => it && it.cat !== "under" && !NOSEND.test(String(it.kind || "") + " " + String(it.sub || ""))).slice(0, 10);
+  if (!items.length) { send(res, 400, { error: "no_items" }); return true; }
+  for (const it of items) if (!it.id || String(it.id).length > 80 || typeof it.img !== "string" || it.img.length > 3e6 || !IMG_RE.test(it.img)) { send(res, 400, { error: "bad_image" }); return true; }
+  const key = comboKey(char, items), jk = me.uid + "|" + key;
+  const old = jobs.get(jk); if (old && (old.run || !old.err)) return answer(old, key, send, res);
+  const hit = await lookup(q, me.uid, key);
+  if (hit) { send(res, 200, { img: hit.data, key, cached: true }); return true; }
+  // ab hier kostet es Geld: Erlaubnis, dann Grenzen
+  if (!((await q("select try_ok from users where id = $1", [me.uid])).rows[0] || {}).try_ok) { send(res, 403, { error: "ai_consent" }); return true; }
+  const n = (await q("select count(*)::int as n from tryon_log where uid = $1 and at > now() - interval '24 hours'", [me.uid])).rows[0].n;
+  let mine = 0; for (const [k, j] of jobs) if (j.run && k.startsWith(me.uid + "|")) mine++;
+  if (n + mine >= PER_USER_DAY) { send(res, 429, { error: "limit" }); return true; }
+  if (await spent(q) + (running() + 1) * EST > USD_DAY) {
+    tell("budget", "Anprobe: Tagesgrenze erreicht", "Heute sind " + USD_DAY + " Dollar verbraucht. Morgen geht es weiter."); send(res, 429, { error: "limit_all" }); return true;
+  }
+  if (mine >= 2 || (limited && limited("tryn:" + me.uid, 8, 60e3))) { send(res, 429, { error: "slow_down" }); return true; }
+  const twin = jobs.get(jk); if (twin && (twin.run || !twin.err)) return answer(twin, key, send, res);    // zwei Anfragen im selben Augenblick
+  const job = { ids: items.map(it => String(it.id)), run: true, err: false }; job.p = order(q, me.uid, key, char, items); jobs.set(jk, job);
+  job.p.then(() => { job.run = false; }, () => { job.run = false; job.err = true; }).then(() => setTimeout(() => { if (jobs.get(jk) === job) jobs.delete(jk); }, 30e3).unref());
+  return answer(job, key, send, res);
+}
+// ein Teil wird gelöscht → Bilder mit diesem Teil auch
+function forget(q, uid, id) {
+  const del = () => q("delete from tryons where user_id = $1 and $2 = any(ids)", [uid, String(id)]);
+  for (const [k, j] of jobs) if (k.startsWith(uid + "|") && j.ids.includes(String(id))) { if (j.run) j.p.then(del, () => {}).catch(e => console.error("Anprobe:", e.message)); else jobs.delete(k); }
+  return del();
+}
+async function stats(q) {
+  const r = (await q("select count(*) filter (where ok)::int as n, count(*) filter (where ok and at >= date_trunc('day', now()))::int as today, coalesce(sum(usd), 0)::float8 as usd, coalesce(sum(usd) filter (where at >= date_trunc('day', now())), 0)::float8 as usd_today from tryon_log where at >= date_trunc('month', now())")).rows[0];
+  return { ...r, max: USD_DAY };
+}
+const cleanup = q => q("delete from tryon_log where at < now() - interval '400 days'");
 
-module.exports = { init, route, enabled: () => !!KEY, model: MODEL, look: () => LOOK };
+module.exports = { init, route, forget, stats, cleanup, hooks, enabled: () => !!(OKEY || KEY), turn: () => !!KEY, item: () => !!KEY, openai: () => !!OKEY, model: OKEY ? OMODEL : MODEL, look: () => LOOK };

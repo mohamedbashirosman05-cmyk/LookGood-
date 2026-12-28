@@ -1,0 +1,146 @@
+{
+ "Anprobe einschalten": [
+  "Turn on try-on",
+  "Activer l'essayage",
+  "Activar la prueba",
+  "Ativar a prova",
+  "تشغيل التجربة",
+  "ट्राई-ऑन चालू करें",
+  "开启试穿"
+ ],
+ "Die Anprobe ist für heute ausgeschöpft. Morgen geht es weiter.": [
+  "Try-on is used up for today. It continues tomorrow.",
+  "L'essayage est épuisé pour aujourd'hui. Il reprend demain.",
+  "La prueba se ha agotado por hoy. Mañana sigue.",
+  "A prova esgotou-se por hoje. Amanhã continua.",
+  "انتهت التجربة لهذا اليوم. تعود غدًا.",
+  "आज के लिए ट्राई-ऑन पूरा हो गया। कल फिर शुरू होगा।",
+  "今天的试穿次数已用完，明天继续。"
+ ],
+ "Dieses Outfit kann die Anprobe nicht zeigen.": [
+  "Try-on can't show this outfit.",
+  "L'essayage ne peut pas montrer cette tenue.",
+  "La prueba no puede mostrar este outfit.",
+  "A prova não consegue mostrar este visual.",
+  "لا يمكن للتجربة عرض هذه الإطلالة.",
+  "ट्राई-ऑन यह आउटफ़िट नहीं दिखा सकता।",
+  "试穿无法展示这套搭配。"
+ ],
+ "Soll dein Charakter deine Kleidung tragen?": [
+  "Should your character wear your clothes?",
+  "Ton personnage doit-il porter tes vêtements ?",
+  "¿Quieres que tu personaje lleve tu ropa?",
+  "A tua personagem deve usar a tua roupa?",
+  "هل تريد أن ترتدي شخصيتك ملابسك؟",
+  "क्या आपका कैरेक्टर आपके कपड़े पहने?",
+  "要让你的人物穿上你的衣服吗？"
+ ],
+ "Dafür schickt LOOK GOOD diese Bilder an den KI-Anbieter OpenAI:": [
+  "For this, LOOK GOOD sends these pictures to the AI provider OpenAI:",
+  "Pour cela, LOOK GOOD envoie ces images au fournisseur d'IA OpenAI :",
+  "Para ello, LOOK GOOD envía estas imágenes al proveedor de IA OpenAI:",
+  "Para isso, o LOOK GOOD envia estas imagens ao fornecedor de IA OpenAI:",
+  "لذلك يرسل LOOK GOOD هذه الصور إلى مزوّد الذكاء الاصطناعي OpenAI:",
+  "इसके लिए LOOK GOOD ये तस्वीरें AI प्रदाता OpenAI को भेजता है:",
+  "为此，LOOK GOOD 会把以下图片发送给 AI 服务商 OpenAI："
+ ],
+ "Fotos der Teile in deinem Outfit": [
+  "Photos of the pieces in your outfit",
+  "Les photos des pièces de ta tenue",
+  "Fotos de las prendas de tu outfit",
+  "Fotos das peças do teu visual",
+  "صور القطع في إطلالتك",
+  "आपके आउटफ़िट के कपड़ों की फ़ोटो",
+  "你搭配中各件单品的照片"
+ ],
+ "Das Bild deines Charakters": [
+  "The picture of your character",
+  "L'image de ton personnage",
+  "La imagen de tu personaje",
+  "A imagem da tua personagem",
+  "صورة شخصيتك",
+  "आपके कैरेक्टर की तस्वीर",
+  "你的人物图片"
+ ],
+ "Dein Name, dein Alter und deine Chats gehen nicht mit.": [
+  "Your name, your age and your chats are not sent.",
+  "Ton nom, ton âge et tes discussions ne sont pas envoyés.",
+  "Tu nombre, tu edad y tus chats no se envían.",
+  "O teu nome, a tua idade e as tuas conversas não são enviados.",
+  "لا يُرسل اسمك ولا عمرك ولا محادثاتك.",
+  "आपका नाम, उम्र और चैट नहीं भेजे जाते।",
+  "不会发送你的姓名、年龄和聊天。"
+ ],
+ "Anprobe erlauben": [
+  "Allow try-on",
+  "Autoriser l'essayage",
+  "Permitir la prueba",
+  "Permitir a prova",
+  "السماح بالتجربة",
+  "ट्राई-ऑन की अनुमति दें",
+  "允许试穿"
+ ],
+ "Fotos deiner Kleidung dürfen an den KI-Anbieter gehen": [
+  "Photos of your clothes may go to the AI provider",
+  "Les photos de tes vêtements peuvent aller au fournisseur d'IA",
+  "Las fotos de tu ropa pueden enviarse al proveedor de IA",
+  "As fotos da tua roupa podem ir para o fornecedor de IA",
+  "يمكن إرسال صور ملابسك إلى مزوّد الذكاء الاصطناعي",
+  "आपके कपड़ों की फ़ोटो AI प्रदाता को जा सकती हैं",
+  "你的衣物照片可以发送给 AI 服务商"
+ ],
+ "Die Anprobe ist aus": [
+  "Try-on is off",
+  "L'essayage est désactivé",
+  "La prueba está desactivada",
+  "A prova está desligada",
+  "التجربة متوقفة",
+  "ट्राई-ऑन बंद है",
+  "试穿已关闭"
+ ],
+ "Wie funktioniert die Anprobe?": [
+  "How does try-on work?",
+  "Comment fonctionne l'essayage ?",
+  "¿Cómo funciona la prueba?",
+  "Como funciona a prova?",
+  "كيف تعمل التجربة؟",
+  "ट्राई-ऑन कैसे काम करता है?",
+  "试穿是怎么工作的？"
+ ],
+ "Tippe ein Teil an, dann zeigt ein KI-Bild deinen Charakter damit. Das erste Mal dauert ein paar Sekunden, danach ist dasselbe Outfit sofort da. Das Bild kann leicht von deiner Kleidung abweichen.": [
+  "Tap a piece and an AI image shows your character wearing it. The first time takes a few seconds, after that the same outfit is there at once. The image may differ slightly from your clothes.",
+  "Touche une pièce et une image IA montre ton personnage avec. La première fois prend quelques secondes, ensuite la même tenue s'affiche tout de suite. L'image peut légèrement différer de tes vêtements.",
+  "Toca una prenda y una imagen de IA muestra a tu personaje con ella. La primera vez tarda unos segundos; después, el mismo outfit aparece al instante. La imagen puede variar un poco respecto a tu ropa.",
+  "Toca numa peça e uma imagem de IA mostra a tua personagem com ela. A primeira vez demora alguns segundos; depois, o mesmo visual aparece logo. A imagem pode variar um pouco em relação à tua roupa.",
+  "اضغط على قطعة لتظهر شخصيتك بها في صورة بالذكاء الاصطناعي. تستغرق المرة الأولى بضع ثوانٍ، وبعدها تظهر الإطلالة نفسها فورًا. قد تختلف الصورة قليلًا عن ملابسك.",
+  "किसी कपड़े पर टैप करें, फिर एक AI तस्वीर आपके कैरेक्टर को उसमें दिखाती है। पहली बार कुछ सेकंड लगते हैं, उसके बाद वही आउटफ़िट तुरंत दिखता है। तस्वीर आपके कपड़ों से थोड़ी अलग हो सकती है।",
+  "点击一件单品，AI 图片就会显示你的人物穿上它的样子。第一次需要几秒钟，之后同样的搭配会立即显示。图片可能与你的衣服略有差异。"
+ ],
+ "Von KI erstellt": [
+  "Made with AI",
+  "Créé par IA",
+  "Creado con IA",
+  "Criado com IA",
+  "صورة بالذكاء الاصطناعي",
+  "AI से बना",
+  "由 AI 生成"
+ ],
+ "Morgen geht es weiter": [
+  "More tomorrow",
+  "La suite demain",
+  "Mañana sigue",
+  "Amanhã continua",
+  "نكمل غدًا",
+  "कल फिर जारी",
+  "明天继续"
+ ],
+ "Die Anprobe hat gerade nicht geklappt.": [
+  "Try-on didn't work just now.",
+  "L'essayage n'a pas fonctionné.",
+  "La prueba no ha funcionado.",
+  "A prova não funcionou agora.",
+  "لم تنجح التجربة الآن.",
+  "ट्राई-ऑन अभी नहीं हो पाया।",
+  "试穿刚才没有成功。"
+ ]
+}

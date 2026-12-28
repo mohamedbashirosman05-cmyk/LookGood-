@@ -18,11 +18,9 @@ async function waitApp(p){for(let i=0;i<40;i++){await p.waitForTimeout(400);try{
  // ---------- 1) Login-Seite: Apple-Logo, kein Face ID ----------
  for(const nm of ['win','iphone']){const ctx=await b.newContext({viewport:{width:390,height:844},userAgent:UA[nm],hasTouch:true});const p=await phone(ctx,nm);await boot(p);
   await p.click('#wSign');await p.waitForTimeout(500);await born(p);
-  const t=await txt(p,'#bApple');ok(/Apple/.test(t)&&!/Face|Hello|Finger|Passkey/.test(t),nm+': Apple-Knopf = "'+t+'"');
-  ok(await p.evaluate(()=>!!document.querySelector('#iApple svg.al')),nm+': Apple-Logo im Knopf');
+  // seit 28.12.: Google/Apple erscheinen erst, wenn der Server sie wirklich kann (keine „wird eingerichtet“-Knöpfe)
+  ok(!(await vis(p,'#bApple'))&&!(await vis(p,'#bGoogle')),nm+': ohne Kennung kein Apple- und kein Google-Knopf');
   await p.screenshot({path:O+nm+'_signup.png'});
-  await p.click('#bApple');await p.waitForTimeout(500);ok(/eingerichtet|being set up/.test(await txt(p,'#opanel')),nm+': Apple ohne Entwicklerkonto → ehrlicher Hinweis');
-  await p.screenshot({path:O+nm+'_apple_sheet.png'});await p.click('#opanel .link');await p.waitForTimeout(300);
   await p.click('#swMode');await p.waitForTimeout(400);ok(!(await vis(p,'#bPk')),nm+': Login-Seite ohne Face-ID-Link');await p.screenshot({path:O+nm+'_login.png'});
   ok(p.errs.length===0,nm+': keine JS-Fehler '+p.errs.join(' | '));await ctx.close()}
  // ---------- 2) Handy A: Registrieren mit Nummer ----------
